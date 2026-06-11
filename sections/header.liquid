@@ -1,0 +1,235 @@
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<div class="macc-header-wrapper">
+  <header class="macc-header">
+    
+    <div class="macc-header-left">
+      <button class="macc-icon-btn macc-mobile-only" id="MaccMenuToggle" aria-label="Open Menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+
+      <nav class="macc-desktop-nav macc-desktop-only">
+        {%- if section.settings.menu != blank -%}
+          {%- for link in section.settings.menu.links -%}
+            <a href="{{ link.url }}" class="macc-nav-link">{{ link.title }}</a>
+          {%- endfor -%}
+        {%- endif -%}
+      </nav>
+    </div>
+
+    <div class="macc-header-center">
+      <a href="{{ routes.root_url }}" class="macc-logo">
+        {%- if section.settings.logo != blank -%}
+          {{ section.settings.logo | image_url: width: 400 | image_tag: class: 'macc-logo-img', alt: shop.name }}
+        {%- else -%}
+          <span class="macc-logo-text">{{ shop.name }}</span>
+        {%- endif -%}
+      </a>
+    </div>
+
+    <div class="macc-header-right">
+      <a href="{{ routes.search_url }}" class="macc-icon-btn" aria-label="Search">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      </a>
+
+      {%- if shop.customer_accounts_enabled -%}
+        <a href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}" class="macc-icon-btn macc-desktop-only" aria-label="Account">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        </a>
+      {%- endif -%}
+
+      <a href="{{ routes.cart_url }}" class="macc-icon-btn macc-cart-btn" aria-label="Cart" id="cart-icon-bubble">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+        {%- if cart != empty -%}
+          <span class="macc-cart-badge">{{ cart.item_count }}</span>
+        {%- endif -%}
+      </a>
+    </div>
+
+  </header>
+</div>
+
+<div id="MaccDrawer" class="macc-drawer">
+  <div class="macc-drawer-backdrop" id="MaccDrawerCloseBg"></div>
+  <div class="macc-drawer-panel">
+    <div class="macc-drawer-header">
+      <span class="macc-drawer-title">Menu</span>
+      <button class="macc-icon-btn" id="MaccDrawerCloseBtn" aria-label="Close Menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <nav class="macc-drawer-links">
+      {%- if section.settings.menu != blank -%}
+        {%- for link in section.settings.menu.links -%}
+          <a href="{{ link.url }}" class="macc-drawer-link">{{ link.title }}</a>
+        {%- endfor -%}
+      {%- endif -%}
+      
+      {%- if shop.customer_accounts_enabled -%}
+        <div class="macc-drawer-footer">
+          <a href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}" class="macc-drawer-link macc-drawer-account">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            {%- if customer -%}Account{%- else -%}Log In / Register{%- endif -%}
+          </a>
+        </div>
+      {%- endif -%}
+    </nav>
+  </div>
+</div>
+
+<script>
+  // Clean, native JavaScript for the mobile drawer (No Dawn dependencies)
+  document.addEventListener('DOMContentLoaded', () => {
+    const drawer = document.getElementById('MaccDrawer');
+    const openBtn = document.getElementById('MaccMenuToggle');
+    const closeBtn = document.getElementById('MaccDrawerCloseBtn');
+    const closeBg = document.getElementById('MaccDrawerCloseBg');
+
+    const openDrawer = () => { drawer.classList.add('is-open'); document.body.style.overflow = 'hidden'; };
+    const closeDrawer = () => { drawer.classList.remove('is-open'); document.body.style.overflow = ''; };
+
+    if(openBtn) openBtn.addEventListener('click', openDrawer);
+    if(closeBtn) closeBtn.addEventListener('click', closeDrawer);
+    if(closeBg) closeBg.addEventListener('click', closeDrawer);
+  });
+</script>
+
+<style>
+  /* --- ISOLATION & STICKY CORE --- */
+  .macc-header-wrapper {
+    position: sticky;
+    top: 0;
+    /* This z-index forces the header above literally everything else on the page */
+    z-index: 2147483647 !important; 
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    font-family: 'Inter', sans-serif;
+  }
+
+  .macc-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 24px; max-width: 1400px; margin: 0 auto; height: 75px;
+  }
+
+  /* --- LAYOUT COLUMNS --- */
+  .macc-header-left, .macc-header-right { flex: 1; display: flex; align-items: center; }
+  .macc-header-right { justify-content: flex-end; gap: 16px; }
+  .macc-header-center { flex: 2; display: flex; justify-content: center; }
+
+  /* --- LOGO --- */
+  .macc-logo { text-decoration: none; display: flex; align-items: center; }
+  .macc-logo-img { max-height: 45px; width: auto; object-fit: contain; }
+  .macc-logo-text { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; color: #121212; text-transform: uppercase; }
+
+  /* --- DESKTOP NAV --- */
+  .macc-desktop-nav { display: flex; gap: 28px; }
+  .macc-nav-link { 
+    font-size: 13px; font-weight: 600; text-transform: uppercase; 
+    color: #121212; text-decoration: none; letter-spacing: 0.05em; transition: opacity 0.2s; 
+  }
+  .macc-nav-link:hover { opacity: 0.6; }
+
+  /* --- ICONS & BUTTONS --- */
+  .macc-icon-btn { 
+    background: none; border: none; padding: 6px; cursor: pointer; 
+    display: flex; align-items: center; justify-content: center; color: #121212; 
+    transition: opacity 0.2s; pointer-events: auto !important; 
+  }
+  .macc-icon-btn:hover { opacity: 0.6; }
+  
+  .macc-cart-btn { position: relative; }
+  .macc-cart-badge {
+    position: absolute; top: 0px; right: -2px;
+    background: #e63946; color: #fff; font-size: 10px; font-weight: 700;
+    height: 18px; min-width: 18px; border-radius: 50px;
+    display: flex; align-items: center; justify-content: center; padding: 0 5px;
+    border: 2px solid #fff; box-sizing: content-box;
+  }
+
+  /* --- INDEPENDENT MOBILE DRAWER --- */
+  .macc-drawer { position: fixed; inset: 0; z-index: 2147483647; pointer-events: none; }
+  .macc-drawer.is-open { pointer-events: auto; }
+  
+  .macc-drawer-backdrop {
+    position: absolute; inset: 0; background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+    opacity: 0; transition: opacity 0.4s ease; cursor: pointer;
+  }
+  .macc-drawer.is-open .macc-drawer-backdrop { opacity: 1; }
+
+  .macc-drawer-panel {
+    position: absolute; top: 0; left: 0; bottom: 0; width: 85%; max-width: 380px;
+    background: #fff; transform: translateX(-100%); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex; flex-direction: column; box-shadow: 15px 0 40px rgba(0,0,0,0.15);
+  }
+  .macc-drawer.is-open .macc-drawer-panel { transform: translateX(0); }
+
+  .macc-drawer-header { display: flex; justify-content: space-between; align-items: center; padding: 24px; border-bottom: 1px solid #f0f0f0; }
+  .macc-drawer-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #999; }
+  
+  .macc-drawer-links { display: flex; flex-direction: column; padding: 10px 24px; overflow-y: auto; flex-grow: 1; }
+  .macc-drawer-link {
+    font-size: 20px; font-weight: 500; color: #121212; text-decoration: none;
+    padding: 18px 0; border-bottom: 1px solid #f5f5f5; transition: transform 0.2s, color 0.2s;
+  }
+  .macc-drawer-link:hover { transform: translateX(5px); color: #666; }
+  
+  .macc-drawer-footer { margin-top: auto; padding-top: 20px; }
+  .macc-drawer-account { font-size: 15px; display: flex; align-items: center; gap: 12px; border-bottom: none; color: #666; }
+
+  /* --- RESPONSIVE LOGIC --- */
+  @media (min-width: 990px) { .macc-mobile-only { display: none !important; } }
+  @media (max-width: 989px) { 
+    .macc-desktop-only { display: none !important; } 
+    .macc-header { padding: 0 16px; height: 65px; }
+    .macc-logo-text { font-size: 20px; }
+    .macc-logo-img { max-height: 35px; }
+    .macc-header-right { gap: 10px; }
+  }
+</style>
+<style>
+  /* --- NUCLEAR FIX: BREAK OUT OF DAWN'S INVISIBLE WRAPPER --- */
+  .macc-header-wrapper {
+    position: fixed !important; /* Rips the header out of the broken Shopify container */
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    z-index: 2147483647 !important;
+  }
+  
+  /* Pushes the rest of the website down so it doesn't hide under the new fixed header */
+  #MainContent, main, .content-for-layout {
+    padding-top: 75px !important; 
+  }
+
+  /* Force the drawer to the absolute front of the browser */
+  .macc-drawer {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    z-index: 2147483647 !important;
+  }
+</style>
+{% schema %}
+{
+  "name": "Maccaron Master Header",
+  "class": "section-header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Custom Logo Image"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "default": "main-menu",
+      "label": "Main Navigation Menu"
+    }
+  ]
+}
+{% endschema %}

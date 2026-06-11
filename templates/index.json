@@ -1,0 +1,297 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "multicolumn": {
+      "type": "multicolumn",
+      "blocks": {
+        "column1": {
+          "type": "column",
+          "settings": {
+            "title": "Column",
+            "text": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column2": {
+          "type": "column",
+          "settings": {
+            "title": "Column",
+            "text": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column3": {
+          "type": "column",
+          "settings": {
+            "title": "Column",
+            "text": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column1",
+        "column2",
+        "column3"
+      ],
+      "disabled": true,
+      "settings": {
+        "title": "",
+        "heading_size": "h1",
+        "image_width": "third",
+        "image_ratio": "adapt",
+        "button_label": "",
+        "button_link": "",
+        "columns_desktop": 3,
+        "column_alignment": "center",
+        "background_style": "none",
+        "color_scheme": "scheme-1",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "minimal_hero_Fd6Hmx": {
+      "type": "minimal-hero",
+      "blocks": {
+        "slide_cPUztq": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/file_00000000bcb07208b8dea5d8964d5114.png",
+            "banner_link": "shopify://products/lucky-scoop",
+            "heading": "",
+            "subheading": "",
+            "content_alignment": "left",
+            "text_style": "dark",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0,
+            "show_sizes": false,
+            "size_list": "30ml, 50ml, 100ml"
+          }
+        },
+        "slide_b6CzaJ": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/file_000000008ce071fa9373279e7bf1f00b.png",
+            "banner_link": "shopify://products/uno-keychain-with-playable-cards-inside-random-colour",
+            "heading": "",
+            "subheading": "",
+            "content_alignment": "left",
+            "text_style": "dark",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0,
+            "show_sizes": false,
+            "size_list": "30ml, 50ml, 100ml"
+          }
+        }
+      },
+      "block_order": [
+        "slide_cPUztq",
+        "slide_b6CzaJ"
+      ],
+      "name": "Minimal Hero",
+      "settings": {
+        "desktop_sizing_mode": "custom",
+        "desktop_width": 89,
+        "desktop_height": 610,
+        "mobile_sizing_mode": "auto_2",
+        "mobile_width": 100,
+        "mobile_height": 400,
+        "bg_color": "#ffffff",
+        "autoplay_delay": 5,
+        "margin_top": 0,
+        "margin_bottom": 0
+      }
+    },
+    "divider_6FLLw3": {
+      "type": "divider",
+      "name": "Douyin Section Divider",
+      "settings": {
+        "thickness": 1,
+        "line_color": "#f3f3f3",
+        "margin_top": 0,
+        "margin_bottom": 0
+      }
+    },
+    "product_minimal_car2_nD8WiE": {
+      "type": "product-minimal-car2",
+      "name": "Douyin Product Carousel",
+      "settings": {
+        "title": "New Arrivals",
+        "collection": "new-arrivals",
+        "bg_color": "#ffffff",
+        "padding_y": 25
+      }
+    },
+    "divider_JgJAbk": {
+      "type": "divider",
+      "name": "Douyin Section Divider",
+      "settings": {
+        "thickness": 1,
+        "line_color": "#f4f4f4",
+        "margin_top": 0,
+        "margin_bottom": 0
+      }
+    },
+    "douyin_brands_cGwfr9": {
+      "type": "douyin-brands",
+      "blocks": {
+        "brand_HXfJdb": {
+          "type": "brand",
+          "settings": {
+            "image": "shopify://shop_images/gege-bear-minimal-logo_-_Edited.png",
+            "title": "Gege bear"
+          }
+        },
+        "brand_xxBt8z": {
+          "type": "brand",
+          "settings": {
+            "image": "shopify://shop_images/Untitled_design.png",
+            "title": "Cappuvini"
+          }
+        },
+        "brand_jibbJE": {
+          "type": "brand",
+          "settings": {
+            "image": "shopify://shop_images/Untitled_design_1.png",
+            "title": "Herorange"
+          }
+        },
+        "brand_iEaCeT": {
+          "type": "brand",
+          "settings": {
+            "image": "shopify://shop_images/Untitled_design_2.png",
+            "title": "Ysl"
+          }
+        }
+      },
+      "block_order": [
+        "brand_HXfJdb",
+        "brand_xxBt8z",
+        "brand_jibbJE",
+        "brand_iEaCeT"
+      ],
+      "name": "Douyin Brands",
+      "settings": {
+        "title": "Top Brands",
+        "view_all_link": "",
+        "bg_color": "#fcfafa",
+        "padding_y": 10
+      }
+    },
+    "divider_RJCNdM": {
+      "type": "divider",
+      "name": "Douyin Section Divider",
+      "settings": {
+        "thickness": 1,
+        "line_color": "#f4f4f4",
+        "margin_top": 0,
+        "margin_bottom": 0
+      }
+    },
+    "minimal_product_carousel_4daMr8": {
+      "type": "minimal-product-carousel",
+      "name": "Product Carousel",
+      "settings": {
+        "title": "Trending Now",
+        "collection": "trending",
+        "bg_color": "#ffffff",
+        "padding_y": 25
+      }
+    },
+    "divider_tghQQi": {
+      "type": "divider",
+      "name": "Douyin Section Divider",
+      "settings": {
+        "thickness": 1,
+        "line_color": "#f3f3f3",
+        "margin_top": 0,
+        "margin_bottom": 0
+      }
+    },
+    "minimal_categories_RhN8Pp": {
+      "type": "minimal-categories",
+      "blocks": {
+        "category_bwVRJk": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/need-a-minimalist-image-for-skincare-asian-style.png",
+            "title": "Skincare",
+            "link": "shopify://collections/skin-care"
+          }
+        },
+        "category_jQUJ7n": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/need-product-type-minimalist-and-asian.png",
+            "title": "Face",
+            "link": "shopify://collections/face-makeup"
+          }
+        },
+        "category_DdEn9X": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/minimalist-eye-makeup-products-asian-style.png",
+            "title": "EYe",
+            "link": "shopify://collections/eye-make-up"
+          }
+        },
+        "category_wAXeWG": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/minimalist-lip-makeup-products-asian-style.png",
+            "title": "Lip",
+            "link": "shopify://collections/lip-makeup-1"
+          }
+        }
+      },
+      "block_order": [
+        "category_bwVRJk",
+        "category_jQUJ7n",
+        "category_DdEn9X",
+        "category_wAXeWG"
+      ],
+      "name": "Category Circles",
+      "settings": {
+        "title": "Shop by Category",
+        "bg_color": "#ffffff",
+        "padding_y": 25
+      }
+    },
+    "divider_W4cWCL": {
+      "type": "divider",
+      "name": "Douyin Section Divider",
+      "settings": {
+        "thickness": 1,
+        "line_color": "#f3f3f3",
+        "margin_top": 0,
+        "margin_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "multicolumn",
+    "minimal_hero_Fd6Hmx",
+    "divider_6FLLw3",
+    "product_minimal_car2_nD8WiE",
+    "divider_JgJAbk",
+    "douyin_brands_cGwfr9",
+    "divider_RJCNdM",
+    "minimal_product_carousel_4daMr8",
+    "divider_tghQQi",
+    "minimal_categories_RhN8Pp",
+    "divider_W4cWCL"
+  ]
+}

@@ -1,0 +1,710 @@
+{%- comment -%}
+  DOUYIN SHOP: CART MASTER (V54.0 - APP CONSISTENCY)
+  - UI Upgrade: Ported precise grid dy-nav from PDP & Search.
+  - UI Upgrade: Slide-down predictive search tray included.
+  - UI Upgrade: Softened native Shopify tables & forced #FF1493 pill buttons.
+  - Vibe: Universal Asian Soft Neutral System.
+{%- endcomment -%}
+
+{{ 'component-cart.css' | asset_url | stylesheet_tag }}
+{{ 'component-cart-items.css' | asset_url | stylesheet_tag }}
+{{ 'component-totals.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+{{ 'component-discounts.css' | asset_url | stylesheet_tag }}
+{{ 'quantity-popover.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  /* --- ASIAN SOFT NEUTRAL SYSTEM (GLOBAL OVERRIDES) --- */
+  #shopify-section-header, header, sticky-header, #shopify-section-announcement-bar { display: none !important; }
+  body { font-family: 'Inter', sans-serif; background: #fff; -webkit-font-smoothing: antialiased; }
+  
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  .section-{{ section.id }}-padding strong, 
+  .section-{{ section.id }}-padding .h4,
+  .section-{{ section.id }}-padding b {
+    font-weight: 500;
+  }
+
+  /* Soften Native Cart Tables */
+  .cart-items th { border-bottom: 1px solid #F0E9E9 !important; color: #8A8485; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .cart-item { border-bottom: 0.5px solid #F0E9E9; padding-bottom: 20px; padding-top: 20px; }
+  .cart-item:last-child { border-bottom: none; }
+  .cart-item__media img { border-radius: 12px; border: 0.5px solid #EAE3E3; background: #FAF7F7; }
+  .cart-item__name { font-weight: 600 !important; color: #2C2829 !important; text-decoration: none !important; font-size: 14px; }
+  .cart-item__name:hover { color: #FF1493 !important; }
+  .cart-item__final-price { color: #FF1493; font-weight: 700; font-size: 15px; }
+  
+  /* Force Douyin Buttons */
+  .button { background-color: #FF1493 !important; color: #fff !important; border-radius: 50px !important; border: none !important; text-transform: uppercase; font-size: 12px !important; font-weight: 700 !important; letter-spacing: 0.5px !important; box-shadow: 0 4px 15px rgba(255, 20, 147, 0.2) !important; transition: 0.2s; }
+  .button::after { display: none !important; }
+  .button:active { transform: scale(0.96); }
+
+  /* Quantity Selectors */
+  .quantity { border-radius: 50px !important; border: 1px solid #EAE3E3 !important; height: 38px !important; background: #FAF7F7; }
+  .quantity__button { color: #2C2829 !important; }
+  
+  /* Empty State Centering */
+  .cart__warnings { margin-top: 40px; }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  /* --- PRECISION GRID NAV --- */
+  .dy-nav-wrapper { position: sticky; top: 0; z-index: 1000; background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 0.5px solid #EAE3E3; margin-bottom: 20px; }
+  .dy-nav { display: grid; grid-template-columns: 50px 1fr 120px; align-items: center; height: 54px; padding: 0 16px; }
+  .dy-nav-left { display: flex; align-items: center; }
+  .dy-nav-center { display: flex; justify-content: center; min-width: 0; }
+  .dy-nav-right { display: flex; justify-content: flex-end; gap: 16px; align-items: center; }
+  .dy-nav-title { font-size: 14px; font-weight: 600; color: #4A4445; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.1px; }
+  .dy-nav-icon { color: #2C2829; text-decoration: none; display: flex; position: relative; background: none; border: none; padding: 0; cursor: pointer; transition: 0.3s; align-items: center; justify-content: center; }
+  .dy-nav-icon:hover { color: #FF1493; }
+  .dy-badge { position: absolute; top: -6px; right: -8px; background: #FF1493; color: #fff; font-size: 9px; font-weight: 800; min-width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1.5px solid #fff; transition: 0.2s cubic-bezier(0.17, 0.89, 0.32, 1.49); }
+
+  /* --- SLIDE-DOWN SEARCH TRAY --- */
+  .dy-search-backdrop { position: fixed; inset: 0; background: rgba(44, 40, 41, 0.4); backdrop-filter: blur(2px); z-index: 998; visibility: hidden; opacity: 0; transition: 0.3s; }
+  .dy-search-backdrop.is-active { visibility: visible; opacity: 1; }
+  
+  .dy-search-tray { position: fixed; top: 54px; left: 0; width: 100%; background: #fff; z-index: 999; transform: translateY(-100%); transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); box-shadow: 0 15px 30px rgba(0,0,0,0.06); padding-bottom: 20px; visibility: hidden; }
+  .dy-search-tray.is-active { transform: translateY(0); visibility: visible; }
+  
+  .dy-search-tray-inner { max-width: 600px; margin: 0 auto; display: flex; align-items: center; gap: 12px; padding: 10px 20px; border-bottom: 1.5px solid #EAE3E3; transition: 0.3s; }
+  .dy-search-tray-inner:focus-within { border-color: #FF1493; }
+  
+  .dy-search-input { flex: 1; border: none; outline: none; font-size: 16px; color: #2C2829; font-family: inherit; font-weight: 500; padding: 8px 0; background: transparent; }
+  .dy-search-input::placeholder { color: #B3ADAE; }
+  .dy-search-close { background: none; border: none; color: #2C2829; padding: 4px; cursor: pointer; display: flex; align-items: center; transition: 0.2s; }
+  .dy-search-close:hover { color: #FF1493; transform: scale(1.1); }
+  
+  .dy-search-results { max-width: 600px; margin: 0 auto; padding: 15px 20px 0; display: grid; grid-template-columns: 1fr; gap: 12px; max-height: 60vh; overflow-y: auto; scrollbar-width: none; }
+  .dy-search-card { display: flex; gap: 15px; text-decoration: none; align-items: center; background: #fff; padding: 10px; border-radius: 10px; transition: 0.2s; border: 1px solid transparent; }
+  .dy-search-card:hover { background: #FFF0F4; border-color: rgba(255,20,147,0.15); }
+  .dy-search-img { width: 55px; height: 55px; border-radius: 6px; object-fit: cover; background: #FAF7F7; mix-blend-mode: multiply; border: 0.5px solid #EAE3E3; text-indent: -9999px; color: transparent; }
+  .dy-search-info { display: flex; flex-direction: column; gap: 4px; }
+  .dy-search-title { font-size: 13px; color: #2C2829; font-weight: 500; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.4; }
+  .dy-search-price { font-size: 14px; font-weight: 700; color: #FF1493; }
+  .dy-search-empty { text-align: center; color: #8A8485; font-size: 14px; padding: 30px 20px; font-weight: 500; }
+{%- endstyle -%}
+
+{%- unless settings.cart_type == 'drawer' -%}
+  <script src="{{ 'cart.js' | asset_url }}" defer="defer"></script>
+{%- endunless -%}
+
+<script src="{{ 'quantity-popover.js' | asset_url }}" defer="defer"></script>
+
+<div class="dy-nav-wrapper">
+  <nav class="dy-nav">
+    <div class="dy-nav-left">
+      <a href="/" class="dy-nav-icon" aria-label="Home">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </a>
+    </div>
+    
+    <div class="dy-nav-center">
+      <h1 class="dy-nav-title">{{ 'sections.cart.title' | t }}</h1>
+    </div>
+    
+    <div class="dy-nav-right">
+      <button type="button" class="dy-nav-icon" aria-label="Search" onclick="toggleDySearch()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      </button>
+
+      <a href="/pages/wishlist" class="dy-nav-icon" aria-label="Wishlist">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </a>
+
+      <a href="/cart" class="dy-nav-icon" aria-label="Cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span id="CartNavCartCount" class="dy-badge" style="{% if cart.item_count > 0 %}display: flex;{% else %}display: none;{% endif %}">{{ cart.item_count }}</span>
+      </a>
+    </div>
+  </nav>
+</div>
+
+<div id="DySearchBackdrop" class="dy-search-backdrop" onclick="toggleDySearch()"></div>
+<div id="DySearchTray" class="dy-search-tray">
+  <form action="{{ routes.search_url }}" method="get" class="dy-search-tray-inner" id="DySearchForm">
+    <input type="hidden" name="type" value="product">
+    
+    <button type="submit" style="background:none; border:none; padding:0; display:flex; cursor:pointer;" aria-label="Submit Search">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A09D9D" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    </button>
+    
+    <input type="search" id="DySearchInput" name="q" class="dy-search-input" placeholder="Search collection..." autocomplete="off" required>
+    
+    <button type="button" class="dy-search-close" onclick="toggleDySearch()" aria-label="Close Search">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </form>
+  <div id="DySearchResults" class="dy-search-results"></div>
+</div>
+
+<cart-items class="isolate{% if cart == empty %} is-empty{% else %} section-{{ section.id }}-padding{% endif %}">
+  <div class="page-width">
+    
+    <div class="cart__warnings">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#EAE3E3" stroke-width="1.5" style="margin: 0 auto 15px; display: block;"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <h1 class="cart__empty-text" style="font-weight: 600; font-size: 16px;">{{ 'sections.cart.empty' | t }}</h1>
+      <a href="{{ routes.all_products_collection_url }}" class="button" style="margin-top: 15px;">
+        {{ 'general.continue_shopping' | t }}
+      </a>
+
+      {%- if shop.customer_accounts_enabled and customer == null -%}
+        <h2 class="cart__login-title" style="margin-top: 40px; font-size: 14px;">{{ 'sections.cart.login.title' | t }}</h2>
+        <p class="cart__login-paragraph">
+          {{ 'sections.cart.login.paragraph_html' | t: link: routes.account_login_url }}
+        </p>
+      {%- endif -%}
+    </div>
+
+    <form action="{{ routes.cart_url }}" class="cart__contents critical-hidden" method="post" id="cart">
+      <div class="cart__items" id="main-cart-items" data-id="{{ section.id }}">
+        <div class="js-contents">
+          {%- if cart != empty -%}
+            <table class="cart-items">
+              <caption class="visually-hidden">
+                {{ 'sections.cart.title' | t }}
+              </caption>
+              <thead>
+                <tr>
+                  <th class="caption-with-letter-spacing" colspan="2" scope="col">
+                    {{ 'sections.cart.headings.product' | t }}
+                  </th>
+                  <th class="medium-hide large-up-hide right caption-with-letter-spacing" colspan="1" scope="col">
+                    {{ 'sections.cart.headings.total' | t }}
+                  </th>
+                  <th
+                    class="cart-items__heading--wide cart-items__heading--quantity small-hide caption-with-letter-spacing"
+                    colspan="1"
+                    scope="col"
+                  >
+                    {{ 'sections.cart.headings.quantity' | t }}
+                  </th>
+                  <th class="small-hide right caption-with-letter-spacing" colspan="1" scope="col">
+                    {{ 'sections.cart.headings.total' | t }}
+                  </th>
+                </tr>
+              </thead>
+
+              <tbody>
+                {%- for item in cart.items -%}
+                  <tr
+                    class="cart-item {% if item.parent_relationship.parent != null %}cart-item__nested-line{% endif %}"
+                    id="CartItem-{{ item.index | plus: 1 }}"
+                    {% if item.parent_relationship.parent != null %}
+                      aria-label="{{- 'products.product.nested_label' | t: title: item.product.title, parent_title: item.parent_relationship.parent.title | escape -}}"
+                    {% endif %}
+                  >
+                    <td class="cart-item__media">
+                      {% if item.image %}
+                        <a href="{{ item.url }}" class="cart-item__link" aria-hidden="true" tabindex="-1"> </a>
+                        <div class="cart-item__image-container {% if item.parent_relationship.parent == null %}global-media-settings{% endif %}">
+                          <img
+                            src="{{ item.image | image_url: width: 300 }}"
+                            class="cart-item__image {% if item.parent_relationship.parent != null %}global-media-settings{% endif %}"
+                            alt="{{ item.image.alt | escape }}"
+                            loading="lazy"
+                            width="150"
+                            height="{{ 150 | divided_by: item.image.aspect_ratio | ceil }}"
+                          >
+                        </div>
+                      {% endif %}
+                    </td>
+
+                    <td class="cart-item__details">
+                      {%- if settings.show_vendor -%}
+                        <p class="caption-with-letter-spacing" style="font-size: 10px; color: #8A8485;">{{ item.product.vendor }}</p>
+                      {%- endif -%}
+
+                      <a href="{{ item.url }}" class="cart-item__name h4 break">{{ item.product.title | escape }}</a>
+
+                      {%- if item.original_price != item.final_price -%}
+                        <div class="cart-item__discounted-prices">
+                          <span class="visually-hidden">
+                            {{ 'products.product.price.regular_price' | t }}
+                          </span>
+                          <s class="cart-item__old-price product-option" style="color: #A8A1A2;">
+                            {{- item.original_price | money -}}
+                          </s>
+                          <span class="visually-hidden">
+                            {{ 'products.product.price.sale_price' | t }}
+                          </span>
+                          <span class="cart-item__final-price product-option">
+                            {{ item.final_price | money }}
+                          </span>
+                        </div>
+                      {%- else -%}
+                        <div class="product-option cart-item__final-price">
+                          {{ item.original_price | money }}
+                        </div>
+                      {%- endif -%}
+
+                      {%- if item.product.has_only_default_variant == false
+                        or item.properties.size != 0
+                        or item.selling_plan_allocation != null
+                      -%}
+                        <dl>
+                          {%- if item.product.has_only_default_variant == false -%}
+                            {%- for option in item.options_with_values -%}
+                              <div class="product-option" style="color: #8A8485; font-size: 12px; margin-top: 4px;">
+                                <dt style="display:inline;">{{ option.name }}:</dt>
+                                <dd style="display:inline; margin-left: 2px;">{{ option.value }}</dd>
+                              </div>
+                            {%- endfor -%}
+                          {%- endif -%}
+
+                          {%- for property in item.properties -%}
+                            {%- assign property_first_char = property.first | slice: 0 -%}
+                            {%- if property.last != blank and property_first_char != '_' -%}
+                              <div class="product-option" style="color: #8A8485; font-size: 12px;">
+                                <dt style="display:inline;">{{ property.first }}:</dt>
+                                <dd style="display:inline; margin-left: 2px;">
+                                  {%- if property.last contains '/uploads/' -%}
+                                    <a href="{{ property.last }}" class="link" target="_blank">
+                                      {{ property.last | split: '/' | last }}
+                                    </a>
+                                  {%- else -%}
+                                    {{ property.last }}
+                                  {%- endif -%}
+                                </dd>
+                              </div>
+                            {%- endif -%}
+                          {%- endfor -%}
+                        </dl>
+
+                        <p class="product-option" style="color: #8A8485; font-size: 12px;">{{ item.selling_plan_allocation.selling_plan.name }}</p>
+                      {%- endif -%}
+
+                      <ul class="discounts list-unstyled" role="list" aria-label="{{ 'customer.order.discount' | t }}">
+                        {%- for discount in item.line_level_discount_allocations -%}
+                          <li class="discounts__discount" style="color: #FF1493; background: #FFF0F4; display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 11px; margin-top: 5px;">
+                            {{- 'icon-discount.svg' | inline_asset_content -}}
+                            {{ discount.discount_application.title | escape }}
+                          </li>
+                        {%- endfor -%}
+                      </ul>
+                    </td>
+
+                    <td class="cart-item__totals right medium-hide large-up-hide">
+                      {%- render 'loading-spinner' -%}
+                      <div class="cart-item__price-wrapper">
+                        {%- if item.original_line_price != item.final_line_price -%}
+                          <dl class="cart-item__discounted-prices">
+                            <dt class="visually-hidden">
+                              {{ 'products.product.price.regular_price' | t }}
+                            </dt>
+                            <dd>
+                              <s class="cart-item__old-price price price--end" style="color: #A8A1A2;">
+                                {{ item.original_line_price | money }}
+                              </s>
+                            </dd>
+                            <dt class="visually-hidden">
+                              {{ 'products.product.price.sale_price' | t }}
+                            </dt>
+                            <dd class="price price--end cart-item__final-price">
+                              {{ item.final_line_price | money }}
+                            </dd>
+                          </dl>
+                        {%- else -%}
+                          <span class="price price--end cart-item__final-price">
+                            {{ item.original_line_price | money }}
+                          </span>
+                        {%- endif -%}
+
+                        {%- if item.variant.available and item.unit_price_measurement -%}
+                          {% render 'unit-price', price: item.unit_price, measurement: item.unit_price_measurement %}
+                        {%- endif -%}
+                      </div>
+                    </td>
+                    {%- liquid
+                      assign has_qty_rules = false
+                      if item.variant.quantity_rule.increment > 1 or item.variant.quantity_rule.min > 1 or item.variant.quantity_rule.max != null
+                        assign has_qty_rules = true
+                      endif
+
+                      assign has_vol_pricing = false
+                      if item.variant.quantity_price_breaks.size > 0
+                        assign has_vol_pricing = true
+                      endif
+                    -%}
+                    <td class="cart-item__quantity{% if has_qty_rules or has_vol_pricing %} cart-item__quantity--info{% endif %}">
+                      <quantity-popover>
+                        <div class="cart-item__quantity-wrapper quantity-popover-wrapper">
+                          <label class="visually-hidden" for="Quantity-{{ item.index | plus: 1 }}">
+                            {{ 'products.product.quantity.label' | t }}
+                          </label>
+                          <div class="quantity-popover-container{% if has_qty_rules or has_vol_pricing %} quantity-popover-container--hover{% endif %}">
+                            {%- if has_qty_rules or has_vol_pricing -%}
+                              <button
+                                type="button"
+                                aria-expanded="false"
+                                class="quantity-popover__info-button quantity-popover__info-button--icon-only button button--tertiary small-hide medium-hide"
+                              >
+                                {{- 'icon-info.svg' | inline_asset_content -}}
+                              </button>
+                            {%- endif -%}
+                            <quantity-input class="quantity cart-quantity">
+                              {% assign can_update_quantity = item.instructions.can_update_quantity | default: true %}
+                              <button
+                                class="quantity__button"
+                                name="minus"
+                                type="button"
+                                {% if can_update_quantity == false %}
+                                  disabled
+                                {% endif %}
+                              >
+                                <span class="visually-hidden">
+                                  {{- 'products.product.quantity.decrease' | t: product: item.product.title | escape -}}
+                                </span>
+                                <span class="svg-wrapper">
+                                  {{- 'icon-minus.svg' | inline_asset_content -}}
+                                </span>
+                              </button>
+                              <input
+                                class="quantity__input"
+                                data-quantity-variant-id="{{ item.variant.id }}"
+                                type="number"
+                                name="updates[]"
+                                value="{{ item.quantity }}"
+                                {% # theme-check-disable %}
+                                data-cart-quantity="{{ cart | item_count_for_variant: item.variant.id }}"
+                                min="0"
+                                data-min="{{ item.variant.quantity_rule.min }}"
+                                {% if item.variant.quantity_rule.max != null %}
+                                  max="{{ item.variant.quantity_rule.max }}"
+                                {% endif %}
+                                step="{{ item.variant.quantity_rule.increment }}"
+                                {% # theme-check-enable %}
+                                aria-label="{{ 'products.product.quantity.input_label' | t: product: item.product.title | escape }}"
+                                id="Quantity-{{ item.index | plus: 1 }}"
+                                data-index="{{ item.index | plus: 1 }}"
+                                {% if can_update_quantity == false %}
+                                  disabled
+                                {% endif %}
+                                style="color: #2C2829; font-weight: 600;"
+                              >
+                              <button
+                                class="quantity__button"
+                                name="plus"
+                                type="button"
+                                {% if can_update_quantity == false %}
+                                  disabled
+                                {% endif %}
+                              >
+                                <span class="visually-hidden">
+                                  {{- 'products.product.quantity.increase' | t: product: item.product.title | escape -}}
+                                </span>
+                                <span class="svg-wrapper">
+                                  {{- 'icon-plus.svg' | inline_asset_content -}}
+                                </span>
+                              </button>
+                            </quantity-input>
+                          </div>
+                          <cart-remove-button
+                            id="Remove-{{ item.index | plus: 1 }}"
+                            data-index="{{ item.index | plus: 1 }}"
+                            {% assign can_remove = item.instructions.can_remove | default: true %}
+                            {% if can_remove == false %}
+                              class="hidden"
+                            {% endif %}
+                          >
+                            <a
+                              href="{{ item.url_to_remove }}"
+                              class="button button--tertiary"
+                              aria-label="{{ 'sections.cart.remove_title' | t: title: item.title | escape }}"
+                              style="background: transparent !important; color: #8A8485 !important; box-shadow: none !important;"
+                            >
+                              <span class="svg-wrapper">
+                                {{- 'icon-remove.svg' | inline_asset_content -}}
+                              </span>
+                            </a>
+                          </cart-remove-button>
+                        </div>
+                        {%- if has_qty_rules or has_vol_pricing -%}
+                          <button
+                            type="button"
+                            class="quantity-popover__info-button quantity-popover__info-button--icon-with-label button button--tertiary large-up-hide"
+                            aria-expanded="false"
+                            style="background: transparent !important; color: #8A8485 !important; box-shadow: none !important;"
+                          >
+                            {{- 'icon-info.svg' | inline_asset_content -}}
+                            <span>
+                              {%- if has_vol_pricing -%}
+                                {{ 'products.product.volume_pricing.note' | t }}
+                              {%- elsif has_qty_rules -%}
+                                {{ 'products.product.quantity.note' | t }}
+                              {%- endif -%}
+                            </span>
+                          </button>
+                        {%- endif -%}
+                        {%- if has_vol_pricing or has_qty_rules -%}
+                          <div
+                            class="cart-items__info global-settings-popup quantity-popover__info"
+                            tabindex="-1"
+                            hidden
+                          >
+                            {%- if has_qty_rules == false -%}
+                              <span class="volume-pricing-label caption">
+                                {{- 'products.product.volume_pricing.title' | t -}}
+                              </span>
+                            {%- endif -%}
+                            <div class="quantity__rules caption">
+                              {%- if item.variant.quantity_rule.increment > 1 -%}
+                                <span class="divider">
+                                  {{-
+                                    'products.product.quantity.multiples_of'
+                                    | t: quantity: item.variant.quantity_rule.increment
+                                  -}}
+                                </span>
+                              {%- endif -%}
+                              {%- if item.variant.quantity_rule.min > 1 -%}
+                                <span class="divider">
+                                  {{-
+                                    'products.product.quantity.min_of'
+                                    | t: quantity: item.variant.quantity_rule.min
+                                  -}}
+                                </span>
+                              {%- endif -%}
+                              {%- if item.variant.quantity_rule.max != null -%}
+                                <span class="divider">
+                                  {{-
+                                    'products.product.quantity.max_of'
+                                    | t: quantity: item.variant.quantity_rule.max
+                                  -}}
+                                </span>
+                              {%- endif -%}
+                            </div>
+                            <button
+                              class="button-close button button--tertiary large-up-hide"
+                              type="button"
+                              aria-label="{{ 'accessibility.close' | t }}"
+                              style="background: transparent !important; box-shadow: none !important;"
+                            >
+                              <span class="svg-wrapper">
+                                {{- 'icon-close.svg' | inline_asset_content -}}
+                              </span>
+                            </button>
+                            {%- if item.variant.quantity_price_breaks.size > 0 -%}
+                              <volume-pricing class="parent-display">
+                                <ul class="list-unstyled">
+                                  <li>
+                                    <span>{{ item.variant.quantity_rule.min }}+</span>
+                                    {%- assign price = item.variant.price | money_with_currency -%}
+                                    <span> {{ 'sections.quick_order_list.each' | t: money: price }}</span>
+                                  </li>
+                                  {%- for price_break in item.variant.quantity_price_breaks -%}
+                                    <li>
+                                      <span>
+                                        {{- price_break.minimum_quantity -}}
+                                        <span aria-hidden="true">+</span></span
+                                      >
+                                      {%- assign price = price_break.price | money_with_currency -%}
+                                      <span> {{ 'sections.quick_order_list.each' | t: money: price }}</span>
+                                    </li>
+                                  {%- endfor -%}
+                                </ul>
+                              </volume-pricing>
+                            {%- endif -%}
+                          </div>
+                        {%- endif -%}
+                        <div class="cart-item__error" id="Line-item-error-{{ item.index | plus: 1 }}" role="alert">
+                          <small class="cart-item__error-text" style="color: #FF1493;"></small>
+                          <span class="svg-wrapper">
+                            {{- 'icon-error.svg' | inline_asset_content -}}
+                          </span>
+                        </div>
+                      </quantity-popover>
+                    </td>
+
+                    <td class="cart-item__totals right small-hide">
+                      {%- render 'loading-spinner' -%}
+                      <div class="cart-item__price-wrapper">
+                        {%- if item.original_line_price != item.final_line_price -%}
+                          <dl class="cart-item__discounted-prices">
+                            <dt class="visually-hidden">
+                              {{ 'products.product.price.regular_price' | t }}
+                            </dt>
+                            <dd>
+                              <s class="cart-item__old-price price price--end" style="color: #A8A1A2;">
+                                {{ item.original_line_price | money }}
+                              </s>
+                            </dd>
+                            <dt class="visually-hidden">
+                              {{ 'products.product.price.sale_price' | t }}
+                            </dt>
+                            <dd class="price price--end cart-item__final-price">
+                              {{ item.final_line_price | money }}
+                            </dd>
+                          </dl>
+                        {%- else -%}
+                          <span class="price price--end cart-item__final-price">
+                            {{ item.original_line_price | money }}
+                          </span>
+                        {%- endif -%}
+
+                        {%- if item.variant.available and item.unit_price_measurement -%}
+                          {% render 'unit-price', price: item.unit_price, measurement: item.unit_price_measurement %}
+                        {%- endif -%}
+                      </div>
+                    </td>
+                  </tr>
+                {%- endfor -%}
+              </tbody>
+            </table>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <p class="visually-hidden" id="cart-live-region-text" aria-live="polite" role="status"></p>
+      <p
+        class="visually-hidden"
+        id="shopping-cart-line-item-status"
+        aria-live="polite"
+        aria-hidden="true"
+        role="status"
+      >
+        {{ 'accessibility.loading' | t }}
+      </p>
+    </form>
+  </div>
+</cart-items>
+
+<script>
+  /* --- PREDICTIVE SEARCH LOGIC & HARDWIRED ENTER KEY --- */
+  let dySearchTimeout;
+
+  window.toggleDySearch = function() {
+    const tray = document.getElementById('DySearchTray');
+    const backdrop = document.getElementById('DySearchBackdrop');
+    const input = document.getElementById('DySearchInput');
+    
+    if (tray.classList.contains('is-active')) {
+      tray.classList.remove('is-active');
+      backdrop.classList.remove('is-active');
+      document.body.style.overflow = '';
+    } else {
+      tray.classList.add('is-active');
+      backdrop.classList.add('is-active');
+      document.body.style.overflow = 'hidden';
+      setTimeout(() => input.focus(), 100);
+    }
+  };
+
+  const dySearchInput = document.getElementById('DySearchInput');
+  const dySearchForm = document.getElementById('DySearchForm');
+
+  if (dySearchInput && dySearchForm) {
+    dySearchInput.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.keyCode === 13) {
+        e.preventDefault(); 
+        if (dySearchInput.value.trim().length > 0) {
+          dySearchForm.submit(); 
+        }
+      }
+    });
+
+    dySearchForm.addEventListener('submit', function(e) {
+      if (dySearchInput.value.trim().length === 0) {
+        e.preventDefault();
+      }
+    });
+
+    dySearchInput.addEventListener('input', function(e) {
+      const q = e.target.value.trim();
+      const res = document.getElementById('DySearchResults');
+      clearTimeout(dySearchTimeout);
+
+      if (q.length < 2) { res.innerHTML = ''; return; }
+
+      res.innerHTML = '<div class="dy-search-empty">Searching products...</div>';
+
+      dySearchTimeout = setTimeout(() => {
+        fetch(`/search/suggest.json?q=${encodeURIComponent(q)}&resources[type]=product&resources[limit]=5`)
+          .then(response => response.json())
+          .then(data => {
+            const prods = data.resources.results.products;
+            if (prods && prods.length > 0) {
+              res.innerHTML = prods.map(p => `
+                <a href="${p.url}" class="dy-search-card">
+                  <img src="${p.featured_image.url}" alt="${p.title}" class="dy-search-img">
+                  <div class="dy-search-info">
+                    <span class="dy-search-title">${p.title}</span>
+                    <span class="dy-search-price">${p.price}</span>
+                  </div>
+                </a>
+              `).join('');
+            } else {
+              res.innerHTML = '<div class="dy-search-empty">No products found for "' + q + '"</div>';
+            }
+          })
+          .catch(() => { res.innerHTML = '<div class="dy-search-empty">Unable to load results.</div>'; });
+      }, 300);
+    });
+  }
+
+  /* --- CART BADGE SYNC (Listens to native Dawn updates) --- */
+  function syncNavCartBadge() {
+    fetch('/cart.js').then(res => res.json()).then(cart => {
+      const badge = document.getElementById('CartNavCartCount');
+      if (badge) {
+        badge.innerText = cart.item_count;
+        badge.style.display = cart.item_count > 0 ? 'flex' : 'none';
+      }
+    });
+  }
+
+  // Hook into Shopify's native DOM mutations to sync our new header badge when quantities change
+  document.addEventListener('DOMContentLoaded', () => {
+    syncNavCartBadge();
+    const cartItemsDiv = document.getElementById('main-cart-items');
+    if (cartItemsDiv) {
+      const observer = new MutationObserver(syncNavCartBadge);
+      observer.observe(cartItemsDiv, { childList: true, subtree: true });
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "t:sections.main-cart-items.name",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,63 @@
+{%- comment -%}
+  DOUYIN SHOP: SECTION DIVIDER (V2 - BULLETPROOF)
+  - Added 'display: block' and 'clear: both' to prevent the theme from hiding empty divs.
+{%- endcomment -%}
+
+<div style="
+  display: block;
+  clear: both;
+  width: 100%;
+  height: {{ section.settings.thickness }}px; 
+  background-color: {{ section.settings.line_color }}; 
+  margin-top: {{ section.settings.margin_top }}px;
+  margin-bottom: {{ section.settings.margin_bottom }}px;
+"></div>
+
+{% schema %}
+{
+  "name": "Douyin Section Divider",
+  "settings": [
+    {
+      "type": "range",
+      "id": "thickness",
+      "min": 1,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Thickness (1px for thin line, 8px for Maccaron block)",
+      "default": 8
+    },
+    {
+      "type": "color",
+      "id": "line_color",
+      "label": "Color",
+      "default": "#EAEAEA" 
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Spacing",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Spacing",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "Douyin Section Divider"
+    }
+  ]
+}
+{% endschema %}

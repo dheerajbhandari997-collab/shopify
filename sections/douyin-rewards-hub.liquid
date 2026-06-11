@@ -1,0 +1,238 @@
+{%- comment -%}
+  DOUYIN SHOP: "AURA" HUB (V11.0)
+  - Theme: Editorial Noir / Rose Gold / High-Fashion Brutalism.
+  - Fix: Physical "Ticking" Needle + Instant API Code Generation.
+  - Font: Syne (Headings) + Inter (UI).
+{%- endcomment -%}
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Syne:wght@800&display=swap" rel="stylesheet">
+
+<div class="dy-v11-root" style="background: {{ section.settings.bg_color | default: '#000' }};">
+  <div class="dy-v11-shell">
+    
+    <div class="dy-v11-header">
+      <div class="dy-v11-badge">PRIVATE ACCESS</div>
+      <h1 class="dy-v11-title">THE AURA<br>VAULT</h1>
+      <p class="dy-v11-tag">INSTANT RADIANCE • UNIQUE VOUCHERS ONLY</p>
+    </div>
+
+    <div class="dy-v11-nav">
+      <div class="dy-v11-pill active" data-game="wheel">THE WHEEL</div>
+      <div class="dy-v11-pill" data-game="swipe">THE SWIPE</div>
+      <div class="dy-v11-pill" data-game="compact">THE COMPACT</div>
+    </div>
+
+    <div class="dy-v11-stage">
+      
+      <div id="Game-wheel" class="dy-v11-view active">
+        <div class="dy-v11-wheel-area">
+          <div class="dy-v11-needle" id="WheelNeedle"></div>
+          
+          <div class="dy-v11-wheel-outer">
+            <canvas id="CanvasWheel" width="600" height="600"></canvas>
+            <div class="dy-v11-wheel-mirror"></div>
+          </div>
+
+          <button id="BtnWheel" class="dy-v11-action-btn">
+            <span class="btn-shimmer"></span>
+            ACTIVATE AURA
+          </button>
+        </div>
+      </div>
+
+      <div id="Game-swipe" class="dy-v11-view">
+        <div class="dy-v11-lipstick-wrap">
+          <div class="dy-v11-prize-bg" id="SwipePrize">----</div>
+          <canvas id="CanvasSwipe"></canvas>
+        </div>
+        <p class="dy-v11-hint">SWIPE TO REVEAL</p>
+      </div>
+
+      <div id="Game-compact" class="dy-v11-view">
+        <div class="dy-v11-compact-wrap">
+          <div class="dy-v11-compact" id="CompactTrigger">
+            <div class="dy-v11-mirror-glow">✨</div>
+          </div>
+        </div>
+        <p class="dy-v11-hint">TAP TO OPEN THE VAULT</p>
+      </div>
+
+    </div>
+
+    <div id="AuraModal" class="dy-v11-modal">
+      <div class="dy-v11-modal-card">
+        <h2 class="dy-v11-modal-title">RADIANCE<br>UNLOCKED</h2>
+        <div id="AuraTier" class="dy-v11-modal-tier">GOLD TIER ACCESS</div>
+        <div class="dy-v11-code-box">
+           <span id="AuraCode">----</span>
+        </div>
+        <button class="dy-v11-action-btn" onclick="copyAura()">CLAIM ACCESS</button>
+        <button class="dy-v11-close" onclick="closeAura()">EXIT VAULT</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<style>
+  :root { --gold: #D4AF37; --pink: #FF1493; --black: #000; --glass: rgba(255,255,255,0.03); }
+  .dy-v11-root { font-family: 'Inter', sans-serif; padding: 60px 20px; color: #fff; min-height: 100vh; }
+  .dy-v11-shell { max-width: 420px; margin: 0 auto; }
+  
+  /* HEADER */
+  .dy-v11-header { text-align: left; margin-bottom: 40px; border-left: 3px solid var(--pink); padding-left: 20px; }
+  .dy-v11-badge { font-size: 9px; font-weight: 900; letter-spacing: 2px; color: var(--pink); margin-bottom: 5px; }
+  .dy-v11-title { font-family: 'Syne', sans-serif; font-size: 42px; line-height: 0.9; margin: 0; letter-spacing: -2px; }
+  .dy-v11-tag { font-size: 10px; font-weight: 700; opacity: 0.4; letter-spacing: 2px; margin-top: 10px; }
+
+  /* NAV */
+  .dy-v11-nav { display: flex; gap: 10px; margin-bottom: 30px; }
+  .dy-v11-pill { flex: 1; text-align: center; padding: 12px; border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; font-size: 10px; font-weight: 800; cursor: pointer; transition: 0.3s; }
+  .dy-v11-pill.active { background: #fff; color: #000; border-color: #fff; }
+
+  /* STAGE */
+  .dy-v11-stage { background: #0A0A0A; border-radius: 0 40px 0 40px; padding: 40px 20px; border: 1px solid #1A1A1A; box-shadow: 0 50px 100px rgba(0,0,0,0.8); }
+  .dy-v11-view { display: none; text-align: center; }
+  .dy-v11-view.active { display: block; animation: dySlideUp 0.5s ease; }
+  @keyframes dySlideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* THE WHEEL & NEEDLE */
+  .dy-v11-wheel-area { position: relative; width: 300px; margin: 0 auto; }
+  .dy-v11-needle { 
+    position: absolute; top: -10px; left: 50%; transform: translateX(-50%); 
+    width: 4px; height: 40px; background: var(--gold); z-index: 100; 
+    border-radius: 2px; transform-origin: top center; transition: transform 0.1s;
+    box-shadow: 0 0 15px rgba(212,175,55,0.5);
+  }
+  .dy-v11-wheel-outer { position: relative; padding: 5px; background: #111; border-radius: 50%; border: 1px solid #222; }
+  #CanvasWheel { width: 100%; border-radius: 50%; }
+  .dy-v11-wheel-mirror { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 60px; height: 60px; background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); border-radius: 50%; border: 1px solid rgba(255,255,255,0.1); }
+
+  /* LIPSTICK SWIPE */
+  .dy-v11-lipstick-wrap { position: relative; width: 260px; height: 360px; margin: 0 auto; border-radius: 20px; overflow: hidden; background: #000; border: 1px solid #222; }
+  .dy-v11-prize-bg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: 'Syne', sans-serif; font-size: 32px; color: var(--pink); font-weight: 800; }
+  #CanvasSwipe { position: absolute; top: 0; left: 0; touch-action: none; }
+
+  /* BUTTONS & MODAL */
+  .dy-v11-action-btn { background: #fff; color: #000; border: none; padding: 22px; width: 100%; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 14px; letter-spacing: 2px; cursor: pointer; transition: 0.3s; margin-top: 30px; position: relative; overflow: hidden; }
+  .dy-v11-action-btn:hover { background: var(--pink); color: #fff; }
+  .dy-v11-hint { font-size: 9px; font-weight: 800; opacity: 0.3; letter-spacing: 3px; margin-top: 25px; text-transform: uppercase; }
+
+  .dy-v11-modal { display: none; position: fixed; inset: 0; background: #000; z-index: 10000; align-items: center; justify-content: center; padding: 20px; }
+  .dy-v11-modal.active { display: flex; }
+  .dy-v11-modal-card { background: #0A0A0A; width: 100%; max-width: 380px; padding: 60px 30px; text-align: center; border: 1px solid #222; border-radius: 0 40px 0 40px; }
+  .dy-v11-modal-title { font-family: 'Syne', sans-serif; font-size: 48px; line-height: 0.8; margin: 0; letter-spacing: -3px; }
+  .dy-v11-modal-tier { font-size: 10px; font-weight: 900; color: var(--pink); letter-spacing: 3px; margin: 20px 0 40px; }
+  .dy-v11-code-box { background: #000; padding: 30px; border: 1px solid #222; margin-bottom: 40px; }
+  #AuraCode { font-family: monospace; font-size: 26px; font-weight: 900; letter-spacing: 4px; color: #fff; }
+  .dy-v11-close { background: none; border: none; color: #444; font-size: 10px; font-weight: 800; margin-top: 20px; cursor: pointer; letter-spacing: 1px; }
+</style>
+
+<script>
+  const API_URL = 'http://140.245.12.107:3000/api/generate-reward';
+  const today = new Date().toDateString();
+
+  // INSTANT API ENGINE
+  async function generateAura() {
+    const r = Math.random();
+    let tier = 'lose', label = 'NO ALIGNMENT TODAY', title = 'VOID';
+    if (r > 0.15) {
+      const winR = Math.random();
+      if(winR < 0.01) { tier = 'platinum'; label = 'PLATINUM: FREE SHIP'; title = 'AURIC'; }
+      else if(winR < 0.04) { tier = 'gold'; label = 'GOLD: ₹50 OFF'; title = 'GOLDEN'; }
+      else if(winR < 0.20) { tier = 'silver'; label = 'SILVER: ₹30 OFF'; title = 'RADIANT'; }
+      else { tier = 'bronze_20'; label = 'CORE: ₹20 OFF'; title = 'SYNCED'; }
+    }
+    if(tier === 'lose') return { tier, label, title, code: null };
+    try {
+      const res = await fetch(API_URL, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({tier}) });
+      const data = await res.json();
+      return { code: data.discountCode, label, tier, title };
+    } catch(e) {
+      return { code: 'AURA-10', label: 'CORE: ₹10 OFF', tier: 'bronze_10', title: 'SYNCED' };
+    }
+  }
+
+  function openAura(p) {
+    document.getElementById('AuraTier').innerText = p.label;
+    document.getElementById('AuraCode').innerText = p.tier === 'lose' ? 'VOID' : p.code;
+    document.getElementById('AuraModal').classList.add('active');
+  }
+
+  window.closeAura = () => document.getElementById('AuraModal').classList.remove('active');
+  window.copyAura = () => { navigator.clipboard.writeText(document.getElementById('AuraCode').innerText); window.location.href='/collections/all'; };
+
+  // NAV & GAMES
+  document.querySelectorAll('.dy-v11-pill').forEach(pill => {
+    pill.onclick = (e) => {
+      document.querySelectorAll('.dy-v11-pill, .dy-v11-view').forEach(x => x.classList.remove('active'));
+      e.target.classList.add('active');
+      document.getElementById('Game-' + e.target.dataset.game).classList.add('active');
+      if(e.target.dataset.game === 'swipe') initSwipe();
+    }
+  });
+
+  // WHEEL LOGIC (Vibe Check + Needle Tick)
+  const canvas = document.getElementById('CanvasWheel');
+  const ctx = canvas.getContext('2d');
+  const needle = document.getElementById('WheelNeedle');
+  const segs = ['₹10', 'VOID', '₹50', '₹20', 'VOID', '₹30', 'PLAT', '₹10'];
+  const clrs = ['#FF1493', '#000', '#D4AF37', '#FF1493', '#000', '#FF69B4', '#8A2BE2', '#FF1493'];
+
+  function drawWheel(ang = 0) {
+    ctx.clearRect(0,0,600,600); ctx.save(); ctx.translate(300,300); ctx.rotate(ang);
+    for(let i=0; i<8; i++){
+      ctx.beginPath(); ctx.moveTo(0,0); ctx.arc(0,0,300,i*Math.PI/4,(i+1)*Math.PI/4);
+      ctx.fillStyle = clrs[i]; ctx.fill();
+      ctx.save(); ctx.rotate(i*Math.PI/4+Math.PI/8);
+      ctx.fillStyle = '#fff'; ctx.font = '900 32px Syne'; ctx.textAlign='right'; ctx.fillText(segs[i], 270, 10); ctx.restore();
+    } ctx.restore();
+  }
+  drawWheel();
+
+  document.getElementById('BtnWheel').onclick = async () => {
+    if(localStorage.getItem('v11_spin') === today) return;
+    const btn = document.getElementById('BtnWheel'); btn.innerText = "READING AURA...";
+    const p = await generateAura();
+    localStorage.setItem('v11_spin', today);
+    let v = 0.35, friction = 0.985, cur = 0, lastS = 0;
+    function anim() {
+      cur += v; v *= friction; drawWheel(cur);
+      let s = Math.floor(((cur % (Math.PI*2)) / (Math.PI*2)) * 8);
+      if(s !== lastS) { 
+        needle.style.transform = 'translateX(-50%) rotate(-25deg)'; 
+        setTimeout(()=>needle.style.transform='translateX(-50%) rotate(0)', 50); 
+        lastS = s; 
+      }
+      if(v > 0.002) requestAnimationFrame(anim); else { openAura(p); btn.innerText = "ALIGNED"; }
+    } anim();
+  };
+
+  // SWIPE LOGIC
+  let swInit = false;
+  function initSwipe() {
+    if(swInit) return;
+    const c = document.getElementById('CanvasSwipe'); const sctx = c.getContext('2d');
+    c.width = 260; c.height = 360; sctx.fillStyle = '#FF1493'; sctx.fillRect(0,0,260,360);
+    sctx.fillStyle = '#fff'; sctx.font = '900 18px Syne'; sctx.fillText('SWIPE TO UNLOCK', 50, 180);
+    let draw = false;
+    const scratch = async (e) => {
+      if(!draw) return;
+      const rect = c.getBoundingClientRect();
+      const x = (e.clientX || e.touches[0].clientX) - rect.left;
+      const y = (e.clientY || e.touches[0].clientY) - rect.top;
+      sctx.globalCompositeOperation = 'destination-out';
+      sctx.beginPath(); sctx.arc(x,y,40,0,Math.PI*2); sctx.fill();
+      const pix = sctx.getImageData(0,0,260,360).data;
+      let count = 0; for(let i=3; i<pix.length; i+=100) if(pix[i]===0) count++;
+      if(count > 450 && !swInit) { swInit=true; const p = await generateAura(); document.getElementById('SwipePrize').innerText = p.tier==='lose'?'VOID':p.label.split(':')[1]; setTimeout(()=>openAura(p), 1000); }
+    };
+    c.onmousedown = () => { if(localStorage.getItem('v11_swipe')!==today) draw=true; };
+    c.onmousemove = scratch; window.onmouseup = () => { if(draw) localStorage.setItem('v11_swipe', today); draw=false; };
+    c.ontouchstart = c.onmousedown; c.ontouchmove = scratch;
+  }
+</script>
+
+{% schema %}
+{ "name": "Douyin Aura Elite", "settings": [{ "type": "color", "id": "bg_color", "label": "BG", "default": "#000" }], "presets": [{"name": "Douyin Aura Elite"}] }
+{% endschema %}

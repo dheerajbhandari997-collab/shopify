@@ -1,0 +1,280 @@
+{%- comment -%}
+  DOUYIN SHOP: MINIMAL HEADER (V48.0 - INSTANT CART SYNC)
+  - Fix: Global Network Interceptor catches all AJAX cart add/remove actions instantly.
+  - Fix: Removed custom price math. Now uses Shopify's native pre-formatted API prices.
+  - Fix: Hidden Alt-Text in search thumbnails to prevent blue link artifacts.
+  - UI: Added dynamic "pop" scale animation to the cart badge when updated.
+  - Feature: Predictive Search Overlay with solid white background.
+{%- endcomment -%}
+
+<div class="minimal-header-wrapper" id="MinimalHeader" style="--header-padding: {{ section.settings.header_padding }}px;">
+  <header class="minimal-header">
+    
+    <div class="minimal-header__logo-container">
+      <a href="{{ routes.root_url }}" class="minimal-header__logo-link">
+        {%- if section.settings.logo != blank -%}
+          <img src="{{ section.settings.logo | image_url: width: 600 }}" 
+               alt="{{ shop.name }}" 
+               class="minimal-header__logo-img"
+               style="width: {{ section.settings.logo_width }}px !important;">
+        {%- else -%}
+          <span class="minimal-header__logo-text">{{ shop.name }}</span>
+        {%- endif -%}
+      </a>
+    </div>
+
+    <nav class="minimal-header__nav">
+      <ul class="minimal-header__menu-desktop">
+        {%- if section.settings.menu != blank -%}
+          {%- for link in section.settings.menu.links -%}
+            <li><a href="{{ link.url }}" class="minimal-header__link">{{ link.title }}</a></li>
+          {%- endfor -%}
+        {%- endif -%}
+      </ul>
+    </nav>
+
+    <div class="minimal-header__icons">
+      <button class="minimal-header__icon" aria-label="Search" onclick="openDySearch()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </button>
+      
+      <a href="{{ routes.cart_url }}" class="minimal-header__icon" id="HeaderCartTarget" onclick="event.preventDefault(); if(typeof openCartDrawer === 'function') openCartDrawer();">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+        <span id="HeaderCartCount" class="minimal-header__cart-count" style="{% if cart.item_count > 0 %}display:flex;{% else %}display:none;{% endif %}">
+          {{ cart.item_count }}
+        </span>
+      </a>
+    </div>
+
+  </header>
+
+  <div id="DySearchOverlay" class="dy-search-overlay">
+    <div class="dy-search-header">
+      <button type="button" class="dy-search-close" onclick="closeDySearch()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <div class="dy-search-input-wrap">
+        <input type="search" id="DySearchInput" class="dy-search-input" placeholder="Search skincare, makeup, brands..." autocomplete="off">
+        <button type="button" id="DySearchClear" class="dy-search-clear" onclick="clearDySearch()" style="display:none;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="DySearchResults" class="dy-search-results">
+      <div class="dy-search-empty-state">Type to find your beauty routine...</div>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* --- BASE & STICKY --- */
+  .minimal-header-wrapper {
+    position: sticky; top: 0; width: 100%; z-index: 2147483647 !important; 
+    background: #fff; border-bottom: 1px solid #f2f2f2; 
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  
+  .minimal-header { 
+    display: flex; align-items: center; justify-content: space-between; 
+    padding: var(--header-padding) 2.5rem; 
+    max-width: 1450px; margin: 0 auto; gap: 40px;
+  }
+
+  .minimal-header__logo-container { flex-shrink: 0; display: flex; align-items: center; }
+  .minimal-header__logo-img { height: auto; display: block; }
+  .minimal-header__logo-text { font-weight: 800; font-size: 1.8rem; color: #2C2829; }
+
+  .minimal-header__nav { flex-grow: 1; display: flex; align-items: center; }
+  .minimal-header__menu-desktop { display: flex; gap: 3rem; list-style: none; margin: 0; padding: 0; }
+  .minimal-header__link { text-decoration: none; color: #2C2829; font-size: 1.2rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; }
+
+  .minimal-header__icons { display: flex; gap: 2.2rem; align-items: center; flex-shrink: 0; }
+  .minimal-header__icon { 
+    width: 26px; height: 26px; color: #2C2829; background: none; border: none; cursor: pointer; position: relative; 
+    display: flex; align-items: center; justify-content: center; padding: 0;
+  }
+  .minimal-header__icon svg { width: 100%; height: 100%; transition: transform 0.2s ease; }
+  
+  .minimal-header__cart-count { 
+    position: absolute; top: -5px; right: -8px; 
+    background: #FF1493; color: #fff; font-size: 10px; font-weight: 800; 
+    width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 1.5px solid #fff;
+    transition: transform 0.2s cubic-bezier(0.17, 0.89, 0.32, 1.49);
+  }
+
+  /* --- SEARCH OVERLAY --- */
+  .dy-search-overlay { 
+    position: fixed; inset: 0; background: #ffffff !important; 
+    z-index: 100000; transform: translateY(100%); 
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); 
+    display: flex; flex-direction: column; visibility: hidden; 
+  }
+  .dy-search-overlay.is-active { transform: translateY(0); visibility: visible; }
+  
+  .dy-search-header { display: flex; align-items: center; padding: 12px 16px; border-bottom: 0.5px solid #F0E9E9; gap: 12px; background: #fff; }
+  .dy-search-close { background: none; border: none; color: #2C2829; cursor: pointer; display: flex; align-items: center; padding: 5px; }
+  
+  .dy-search-input-wrap { flex: 1; position: relative; display: flex; align-items: center; }
+  .dy-search-input { width: 100%; background: #FAF7F7; border: 0.5px solid #EAE3E3; border-radius: 50px; padding: 12px 40px 12px 20px; font-size: 14px; outline: none; font-family: inherit; color: #2C2829; }
+  .dy-search-clear { position: absolute; right: 12px; background: none; border: none; color: #B3ADAE; padding: 4px; cursor: pointer; }
+
+  .dy-search-results { flex: 1; overflow-y: auto; padding: 10px 16px 100px; background: #ffffff !important; }
+  .dy-search-item { display: flex; align-items: center; padding: 16px 0; border-bottom: 0.5px solid #F0E9E9; text-decoration: none; gap: 15px; }
+  
+  .dy-search-thumb { 
+    width: 65px; height: 80px; border-radius: 8px; background: #FAF7F7; 
+    object-fit: cover; mix-blend-mode: multiply; flex-shrink: 0; 
+    text-indent: -9999px; color: transparent; 
+  }
+  
+  .dy-search-item-title { font-size: 14px; font-weight: 400; color: #2C2829; margin-bottom: 4px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .dy-search-item-price { font-size: 14px; font-weight: 600; color: #FF1493; }
+  .dy-search-empty-state { text-align: center; padding: 60px 20px; color: #8A8485; font-size: 14px; }
+
+  @media (max-width: 899px) {
+    .minimal-header__menu-desktop { display: none; }
+    .minimal-header { padding: 1.2rem 1.5rem; gap: 15px; }
+    .minimal-header__logo-container { flex-grow: 1; }
+    .minimal-header__icon { width: 24px; height: 24px; }
+  }
+</style>
+
+<script>
+  /* --- STICKY BEHAVIOR --- */
+  let lastScrollTop = 0;
+  window.addEventListener('scroll', () => {
+    let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    const header = document.getElementById('MinimalHeader');
+    if (scrollTop > lastScrollTop && scrollTop > 150) { 
+      header.style.transform = 'translateY(-100%)'; 
+    } else { 
+      header.style.transform = 'translateY(0)'; 
+    }
+    lastScrollTop = scrollTop;
+  });
+
+  /* --- INSTANT CART SYNC (THE MAGIC FIX) --- */
+  window.dySyncCart = function() {
+    // Fetches the cart JSON without caching to ensure fresh data
+    fetch('/cart.js', { cache: 'no-store' })
+      .then(r => r.json())
+      .then(c => {
+        const badge = document.getElementById('HeaderCartCount');
+        if (badge) {
+          const currentCount = parseInt(badge.innerText) || 0;
+          badge.innerText = c.item_count;
+          badge.style.display = c.item_count > 0 ? 'flex' : 'none';
+          
+          // If the count changed, do a satisfying UI "pop"
+          if (currentCount !== c.item_count) {
+            badge.style.transform = 'scale(1.4)';
+            setTimeout(() => badge.style.transform = 'scale(1)', 250);
+          }
+        }
+      })
+      .catch(e => console.error('Cart sync error:', e));
+  };
+
+  /* GLOBAL NETWORK INTERCEPTOR */
+  // This watches the browser for ANY add, remove, or change cart requests
+  // and updates the header instantly without needing a page refresh.
+  const origFetch = window.fetch;
+  window.fetch = async function(...args) {
+    const response = await origFetch.apply(this, args);
+    const url = args[0];
+    if (typeof url === 'string' && (url.includes('/cart/add') || url.includes('/cart/change') || url.includes('/cart/update') || url.includes('/cart/clear'))) {
+      window.dySyncCart();
+    }
+    return response;
+  };
+
+  // Fallback interceptor for older apps/themes that still use XMLHttpRequest
+  const origXHR = XMLHttpRequest.prototype.open;
+  XMLHttpRequest.prototype.open = function() {
+    this.addEventListener('load', function() {
+      if (this.responseURL && (this.responseURL.includes('/cart/add') || this.responseURL.includes('/cart/change') || this.responseURL.includes('/cart/update') || this.responseURL.includes('/cart/clear'))) {
+        window.dySyncCart();
+      }
+    });
+    origXHR.apply(this, arguments);
+  };
+
+  /* --- SEARCH OVERLAY LOGIC --- */
+  let searchTimeout;
+
+  function openDySearch() {
+    document.getElementById('DySearchOverlay').classList.add('is-active');
+    setTimeout(() => document.getElementById('DySearchInput').focus(), 200);
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeDySearch() {
+    document.getElementById('DySearchOverlay').classList.remove('is-active');
+    document.body.style.overflow = '';
+  }
+
+  function clearDySearch() {
+    document.getElementById('DySearchInput').value = '';
+    document.getElementById('DySearchClear').style.display = 'none';
+    document.getElementById('DySearchResults').innerHTML = '<div class="dy-search-empty-state">Type to find your beauty routine...</div>';
+  }
+
+  document.getElementById('DySearchInput').addEventListener('input', function(e) {
+    const q = e.target.value.trim();
+    const clr = document.getElementById('DySearchClear');
+    const res = document.getElementById('DySearchResults');
+    
+    clr.style.display = q.length > 0 ? 'block' : 'none';
+    clearTimeout(searchTimeout);
+
+    if (q.length < 2) {
+      res.innerHTML = '<div class="dy-search-empty-state">Type to find your beauty routine...</div>';
+      return;
+    }
+
+    res.innerHTML = '<div class="dy-search-empty-state">Searching...</div>';
+
+    searchTimeout = setTimeout(() => {
+      fetch(`/search/suggest.json?q=${encodeURIComponent(q)}&resources[type]=product&resources[limit]=10`)
+        .then(response => response.json())
+        .then(data => {
+          const prods = data.resources.results.products;
+          if (prods && prods.length > 0) {
+            res.innerHTML = prods.map(p => `
+              <a href="${p.url}" class="dy-search-item">
+                <img src="${p.featured_image.url}" alt="${p.title}" class="dy-search-thumb">
+                <div style="display:flex; flex-direction:column;">
+                  <span class="dy-search-item-title">${p.title}</span>
+                  <span class="dy-search-item-price">${p.price}</span>
+                </div>
+              </a>
+            `).join('');
+          } else {
+            res.innerHTML = '<div class="dy-search-empty-state">No products found for "' + q + '"</div>';
+          }
+        })
+        .catch(() => {
+           res.innerHTML = '<div class="dy-search-empty-state">Unable to load results.</div>';
+        });
+    }, 400);
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Minimal Header",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo Image" },
+    { "type": "range", "id": "logo_width", "min": 50, "max": 300, "step": 5, "unit": "px", "label": "Custom Logo Width", "default": 110 },
+    { "type": "range", "id": "header_padding", "min": 5, "max": 40, "step": 1, "unit": "px", "label": "Vertical Spacing", "default": 15 },
+    { "type": "link_list", "id": "menu", "label": "Desktop Menu", "default": "main-menu" }
+  ]
+}
+{% endschema %}

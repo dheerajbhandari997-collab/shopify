@@ -1,0 +1,776 @@
+{%- comment -%}
+  DOUYIN SHOP: PDP MASTER (V54.0 - FLIGHT PATH FIX)
+  - Fix: Ghost Bag target is now visibility-aware. Won't fly to hidden headers.
+  - UI Upgrade: PDP Nav now features a slide-down live predictive search tray.
+  - UI Upgrade: Added Wishlist (Heart) icon to PDP internal navigation.
+  - UI Upgrade: Playful green "Buy Now" with tilted "Best Offer" badge and live price.
+  - Logic: Universal Cart Sync instantly updates Mobile Nav, Desktop Header, and PDP badges.
+{%- endcomment -%}
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  /* --- ASIAN SOFT NEUTRAL SYSTEM --- */
+  #shopify-section-header, header, .header-wrapper, sticky-header, #shopify-section-announcement-bar { display: none !important; }
+  body { background: #fff; margin: 0; padding: 0; font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; color: #4A4445; overflow-x: hidden; }
+
+  /* --- PRECISION GRID NAV --- */
+  .dy-nav { 
+    position: sticky; top: 0; z-index: 1000; 
+    background: rgba(255,255,255,0.95); backdrop-filter: blur(20px);
+    display: grid; grid-template-columns: 50px 1fr 120px; 
+    align-items: center; height: 54px; padding: 0 16px;
+    border-bottom: 0.5px solid #f2f2f2; 
+  }
+  .dy-nav-left { display: flex; align-items: center; }
+  .dy-nav-center { display: flex; justify-content: center; min-width: 0; }
+  .dy-nav-right { display: flex; justify-content: flex-end; gap: 16px; align-items: center; }
+  .dy-nav-title { font-size: 13px; font-weight: 600; color: #4A4445; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.1px; }
+  .dy-nav-icon { color: #2C2829; text-decoration: none; display: flex; position: relative; background: none; border: none; padding: 0; cursor: pointer; transition: 0.3s; align-items: center; justify-content: center; }
+  .dy-nav-icon:hover { color: #FF1493; }
+  
+  /* CART BADGE */
+  .dy-badge { position: absolute; top: -6px; right: -8px; background: #FF1493; color: #fff; font-size: 9px; font-weight: 800; min-width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1.5px solid #fff; transition: 0.2s cubic-bezier(0.17, 0.89, 0.32, 1.49); }
+
+  /* --- PDP SLIDE-DOWN SEARCH TRAY --- */
+  .pdp-search-backdrop { position: fixed; inset: 0; background: rgba(44, 40, 41, 0.4); backdrop-filter: blur(2px); z-index: 998; visibility: hidden; opacity: 0; transition: 0.3s; }
+  .pdp-search-backdrop.is-active { visibility: visible; opacity: 1; }
+  
+  .pdp-search-tray { position: fixed; top: 54px; left: 0; width: 100%; background: #fff; z-index: 999; transform: translateY(-100%); transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); box-shadow: 0 15px 30px rgba(0,0,0,0.06); padding-bottom: 20px; visibility: hidden; }
+  .pdp-search-tray.is-active { transform: translateY(0); visibility: visible; }
+  
+  .pdp-search-tray-inner { max-width: 600px; margin: 0 auto; display: flex; align-items: center; gap: 12px; padding: 10px 20px; border-bottom: 1.5px solid #EAE3E3; transition: 0.3s; }
+  .pdp-search-tray-inner:focus-within { border-color: #FF1493; }
+  
+  .pdp-search-input { flex: 1; border: none; outline: none; font-size: 16px; color: #2C2829; font-family: inherit; font-weight: 500; padding: 8px 0; background: transparent; }
+  .pdp-search-input::placeholder { color: #B3ADAE; }
+  .pdp-search-close { background: none; border: none; color: #2C2829; padding: 4px; cursor: pointer; display: flex; align-items: center; transition: 0.2s; }
+  .pdp-search-close:hover { color: #FF1493; transform: scale(1.1); }
+  
+  .pdp-search-results { max-width: 600px; margin: 0 auto; padding: 15px 20px 0; display: grid; grid-template-columns: 1fr; gap: 12px; max-height: 60vh; overflow-y: auto; scrollbar-width: none; }
+  .pdp-search-card { display: flex; gap: 15px; text-decoration: none; align-items: center; background: #fff; padding: 10px; border-radius: 10px; transition: 0.2s; border: 1px solid transparent; }
+  .pdp-search-card:hover { background: #FFF0F4; border-color: rgba(255,20,147,0.15); }
+  .pdp-search-img { width: 55px; height: 55px; border-radius: 6px; object-fit: cover; background: #FAF7F7; mix-blend-mode: multiply; border: 0.5px solid #EAE3E3; text-indent: -9999px; color: transparent; }
+  .pdp-search-info { display: flex; flex-direction: column; gap: 4px; }
+  .pdp-search-title { font-size: 13px; color: #2C2829; font-weight: 500; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.4; }
+  .pdp-search-price { font-size: 14px; font-weight: 700; color: #FF1493; }
+  .pdp-search-empty { text-align: center; color: #8A8485; font-size: 14px; padding: 30px 20px; font-weight: 500; }
+
+  /* --- GALLERY & THUMBNAILS --- */
+  .dy-gallery-area { border-bottom: 0.5px solid #f8f8f8; position: relative; }
+  .dy-gallery-slider { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; scroll-behavior: smooth; position: relative; }
+  .dy-gallery-slider::-webkit-scrollbar { display: none; }
+  .dy-media { flex: 0 0 100vw; display: flex; justify-content: center; scroll-snap-align: start; }
+  .dy-media img { width: 88%; height: auto; object-fit: contain; padding: 20px 0 10px; mix-blend-mode: multiply; text-indent: -9999px; color: transparent; }
+
+  /* SMALLER THUMBNAILS */
+  .dy-thumbnails { display: flex; gap: 8px; overflow-x: auto; padding: 10px 20px 20px; scrollbar-width: none; scroll-behavior: smooth; }
+  .dy-thumbnails::-webkit-scrollbar { display: none; }
+  .dy-thumb-btn { flex: 0 0 46px; height: 46px; border-radius: 8px; padding: 0; background: #FAF7F7; border: 1.5px solid transparent; overflow: hidden; cursor: pointer; transition: 0.2s; opacity: 0.6; }
+  .dy-thumb-btn img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; text-indent: -9999px; color: transparent; }
+  .dy-thumb-btn.is-active { border-color: #FF1493; opacity: 1; }
+
+  /* --- BODY CONTENT --- */
+  .dy-pdp { padding-bottom: 120px; } 
+  .dy-main { padding: 25px 22px; max-width: 600px; margin: 0 auto; }
+  .dy-vendor { font-size: 11px; font-weight: 700; text-transform: uppercase; color: #A09D9D; letter-spacing: 1px; display: block; margin-bottom: 10px; }
+  .dy-title-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 15px; margin-bottom: 12px; }
+  .dy-product-title { font-size: 19px; font-weight: 500; line-height: 1.4; color: #2C2829; margin: 0; flex: 1; letter-spacing: -0.3px; }
+  .pdp-heart-btn svg { fill: none; stroke: #4A4445; transition: 0.2s; }
+  .pdp-heart-btn.is-active svg { fill: #FF1493; stroke: #FF1493; }
+
+  /* DORAN RATING PILL */
+  .dy-rating { font-size: 12px; font-weight: 600; margin-bottom: 25px; color: #2C2829; display: flex; align-items: center; }
+  .dy-star { color: #FFB400; font-size: 14px; margin-right: 5px; }
+  .dy-revs { margin-left: 6px; font-weight: 500; color: #8A8485; border-left: 1px solid #EAE3E3; padding-left: 8px; cursor: pointer; text-decoration: underline; text-decoration-color: #EAE3E3; text-underline-offset: 3px; }
+
+  /* PRICE */
+  .dy-price-row { display: flex; align-items: baseline; gap: 10px; margin-bottom: 25px; }
+  .dy-curr { font-size: 26px; font-weight: 700; color: #FF1493; }
+  .dy-old { color: #B3ADAE; text-decoration: line-through; font-size: 16px; font-weight: 400; }
+  .dy-pct { color: #FF1493; font-size: 14px; font-weight: 700; background: #FFF0F4; padding: 2px 6px; border-radius: 4px; }
+
+  /* --- INLINED SAFE DYNAMIC TRUST PILLS --- */
+  .dy-trust-pills { display: flex; justify-content: flex-start; gap: 10px; margin-bottom: 30px; flex-wrap: wrap; }
+  .dy-trust-pill { flex: 1; background: #FFF0F4; border-radius: 6px; padding: 8px 6px; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 6px; border: 1px solid rgba(255,20,147,0.05); }
+  .dy-trust-icon { color: #FF1493; display: flex; align-items: center; justify-content: center; }
+  .dy-trust-icon svg { width: 14px; height: 14px; stroke-width: 2; }
+  .dy-trust-text { font-size: 11px; font-weight: 600; color: #4A4445; white-space: nowrap; line-height: 1; }
+
+  /* VARIANT PILLS */
+  .dy-label { font-size: 12px; font-weight: 600; text-transform: uppercase; color: #2C2829; letter-spacing: 0.5px; margin-bottom: 12px; display: block; }
+  .dy-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 25px; }
+  .dy-pill-input { display: none; }
+  .dy-pill-label { border: 1px solid #EAE3E3; padding: 10px 20px; border-radius: 6px; font-size: 13px; font-weight: 500; cursor: pointer; color: #554F50; background: #fff; transition: 0.2s; }
+  .dy-pill-input:checked + .dy-pill-label { border-color: #FF1493; color: #FF1493; background: #fff; font-weight: 600; box-shadow: 0 4px 10px rgba(255, 20, 147, 0.08); }
+
+  /* QUANTITY */
+  .dy-qty-block { margin-bottom: 35px; }
+  .dy-qty-area { display: flex; align-items: center; border: 1px solid #EAE3E3; border-radius: 6px; width: fit-content; padding: 2px; }
+  .dy-qty-btn { width: 38px; height: 38px; border: none; background: transparent; font-size: 20px; color: #B3ADAE; cursor: pointer; }
+  .dy-qty-val { width: 40px; border: none; text-align: center; font-weight: 600; font-size: 14px; background: transparent; color: #2C2829; }
+  .dy-stock-msg { font-size: 11px; color: #FF1493; font-weight: 700; display: block; margin-bottom: 10px; height: 14px; transition: 0.2s; }
+
+  /* ========================================= */
+  /* QUIRKY NEWME-STYLE BUTTONS (SWAPPED)      */
+  /* ========================================= */
+  .dy-actions { display: flex; gap: 12px; margin-bottom: 35px; align-items: stretch; }
+  
+  .dy-buy-wrap { flex: 1; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; }
+  
+  .dy-best-offer-badge { 
+    position: absolute; top: -10px; left: 50%; transform: translateX(-50%) rotate(-4deg); 
+    background: #2C2829; color: #fff; font-size: 10px; font-weight: 700; font-style: italic;
+    padding: 3px 8px; border-radius: 4px; z-index: 2; letter-spacing: 0.5px;
+    box-shadow: 2px 2px 0px rgba(0,0,0,0.15);
+  }
+  
+  .dy-btn-buy { 
+    width: 100%; background: #00A859; color: #fff; border: none; height: 50px; 
+    border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer; transition: 0.2s cubic-bezier(0.17, 0.89, 0.32, 1.49); 
+    display: flex; align-items: center; justify-content: center; gap: 4px;
+    box-shadow: 0 4px 12px rgba(0, 168, 89, 0.2);
+  }
+  .dy-btn-buy:active { transform: scale(0.96); }
+  .dy-btn-buy.sold-out { background: #FAF7F7 !important; color: #B3ADAE !important; cursor: not-allowed; border: 1px solid #EAE3E3; box-shadow: none; }
+  
+  .dy-sold-text { font-size: 10px; font-weight: 500; color: #8A8485; margin-top: 8px; }
+  .dy-sold-highlight { color: #00A859; font-weight: 700; }
+  
+  .dy-btn-add { 
+    flex: 0.8; border: 1.5px solid #2C2829; color: #2C2829; background: #fff; 
+    height: 50px; border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer; 
+    transition: 0.2s cubic-bezier(0.17, 0.89, 0.32, 1.49); display: flex; align-items: center; justify-content: center; 
+  }
+  .dy-btn-add.success { background: #2C2829 !important; color: #fff !important; }
+  .dy-btn-add.sold-out { border-color: #EAE3E3 !important; color: #B3ADAE !important; background: #FAF7F7 !important; cursor: not-allowed; }
+  .dy-btn-add:not(.sold-out):active { transform: scale(0.96); }
+
+  /* COLLAPSIBLE STRIPS */
+  .dy-strip { border-top: 1px solid #F0E9E9; padding: 20px 0; display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 600; color: #2C2829; cursor: pointer; }
+  .dy-strip svg { transition: 0.3s; color: #D1CDCE; }
+  .dy-strip.active svg { transform: rotate(180deg); color: #FF1493; }
+  
+  /* REVIEWS CONTAINER */
+  .dy-section-divider { height: 8px; background: #FAF7F7; width: 100%; border-top: 1px solid #F0E9E9; border-bottom: 1px solid #F0E9E9; }
+  .dy-review-container { padding: 30px 22px; max-width: 600px; margin: 0 auto; }
+  .dy-review-strip { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+  .dy-review-strip h2 { font-size: 16px; font-weight: 700; color: #2C2829; margin: 0; letter-spacing: -0.2px; }
+  .dy-badge-inline { background: #FFF0F4; color: #FF1493; font-size: 11px; padding: 4px 10px; border-radius: 50px; font-weight: 700; }
+  
+  /* NATIVE WRITE REVIEW BUTTON */
+  .dy-write-btn { background: #fff; border: 1px solid #EAE3E3; padding: 6px 14px; border-radius: 50px; font-size: 12px; font-weight: 600; color: #2C2829; cursor: pointer; transition: 0.2s; }
+  .dy-write-btn:hover { border-color: #FF1493; color: #FF1493; }
+
+  /* STICKY FOOTER */
+  .dy-sticky { position: fixed; bottom: 25px; left: 50%; transform: translateX(-50%) translateY(150%); width: calc(100% - 30px); max-width: 480px; background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); border-radius: 16px; padding: 12px; display: flex; gap: 10px; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); z-index: 2000; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border: 1px solid #EAE3E3; align-items: stretch; }
+  .dy-sticky.active { transform: translateX(-50%) translateY(0); }
+  
+  .dy-sticky .dy-btn-add { flex: 0.3; height: 46px; border-radius: 8px; border: 1.5px solid #2C2829; background: #fff; color: #2C2829; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; transition: 0.2s; }
+  .dy-sticky .dy-btn-add:active { transform: scale(0.96); }
+  .dy-sticky .dy-btn-buy { width: 100%; height: 46px; border-radius: 8px; }
+
+  /* PORTED GHOST BAG ANIMATION CSS */
+  .dy-ghost-bag {
+    position: fixed; z-index: 2147483647; pointer-events: none;
+    width: 22px; height: 22px; background: #2C2829; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; color: #fff;
+    box-shadow: 0 5px 15px rgba(44, 40, 41, 0.3); border: 1.5px solid #2C2829;
+    transition: all 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes cart-bump { 0% { transform: scale(1); } 50% { transform: scale(1.5); } 100% { transform: scale(1); } }
+  .cart-bump-active { animation: cart-bump 0.5s ease-out !important; }
+</style>
+
+<nav class="dy-nav">
+  <div class="dy-nav-left">
+    <a href="/" class="dy-nav-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></a>
+  </div>
+  <div class="dy-nav-center"><h2 class="dy-nav-title">{{ product.title }}</h2></div>
+  <div class="dy-nav-right">
+    
+    <button type="button" class="dy-nav-icon" aria-label="Search" onclick="togglePdpSearch()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    </button>
+
+    <a href="/pages/wishlist" class="dy-nav-icon" aria-label="Wishlist">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    </a>
+
+    <a href="/cart" class="dy-nav-icon" id="DyHeaderCartIcon" onclick="event.preventDefault(); if(typeof openCartDrawer === 'function') openCartDrawer(); else window.location.href='/cart';">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span id="PDPNavCartCount" class="dy-badge" style="{% if cart.item_count > 0 %}display: flex;{% else %}display: none;{% endif %}">{{ cart.item_count | default: 0 }}</span>
+    </a>
+  </div>
+</nav>
+
+<div id="PdpSearchBackdrop" class="pdp-search-backdrop" onclick="togglePdpSearch()"></div>
+<div id="PdpSearchTray" class="pdp-search-tray">
+  <div class="pdp-search-tray-inner">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A09D9D" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    <input type="search" id="PdpSearchInput" class="pdp-search-input" placeholder="Search skincare, makeup..." autocomplete="off">
+    <button type="button" class="pdp-search-close" onclick="togglePdpSearch()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div id="PdpSearchResults" class="pdp-search-results"></div>
+</div>
+
+{%- assign p_id = product.id | default: 12345 -%}
+{%- assign id_string = p_id | append: "" -%}
+{%- assign last_digit = id_string | slice: -1, 1 | plus: 0 -%}
+{%- assign math_seed = last_digit -%}
+
+{%- assign doran_rating = product.metafields.doran.prAvgRating -%}
+{%- assign doran_count = product.metafields.doran.prReviewCount -%}
+{%- assign manual_rating = product.metafields.custom.fake_rating -%}
+{%- assign manual_count = product.metafields.custom.fake_review_count -%}
+
+{%- if doran_count != blank and doran_count > 0 -%}
+  {%- assign display_rating = doran_rating -%}
+  {%- assign display_count = doran_count -%}
+{%- elsif manual_count != blank and manual_count > 0 or manual_rating != blank -%}
+  {%- assign display_rating = manual_rating | default: '5.0' -%}
+  {%- assign display_count = manual_count | default: 1 -%}
+{%- else -%}
+  {%- assign fake_decimal = math_seed | modulo: 5 | plus: 5 -%}
+  {%- assign display_rating = "4." | append: fake_decimal -%}
+  {%- assign display_count = math_seed | times: 17 | plus: 34 -%}
+{%- endif -%}
+
+{%- comment -%} SAFE DYNAMIC TRUST TAG ENGINE (2-Items) {%- endcomment -%}
+{%- assign trust_idx = math_seed | modulo: 4 -%}
+{%- if trust_idx == 0 -%}
+  {%- assign t1_icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>' -%}
+  {%- assign t1_label = 'Secure Payments' -%}
+  {%- assign t2_icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="1" y="3" width="15" height="13"/><polyline points="16 8 20 8 23 11 23 16 16 16"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>' -%}
+  {%- assign t2_label = 'Fast Delivery' -%}
+{%- elsif trust_idx == 1 -%}
+  {%- assign t1_icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>' -%}
+  {%- assign t1_label = 'Top Rated' -%}
+  {%- assign t2_icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>' -%}
+  {%- assign t2_label = 'Premium Quality' -%}
+{%- elsif trust_idx == 2 -%}
+  {%- assign t1_icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>' -%}
+  {%- assign t1_label = 'Trending Now' -%}
+  {%- assign t2_icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>' -%}
+  {%- assign t2_label = 'Secure Checkout' -%}
+{%- else -%}
+  {%- assign t1_icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>' -%}
+  {%- assign t1_label = 'High Demand' -%}
+  {%- assign t2_icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="1" y="3" width="15" height="13"/><polyline points="16 8 20 8 23 11 23 16 16 16"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>' -%}
+  {%- assign t2_label = 'Fast Dispatch' -%}
+{%- endif -%}
+
+<div class="dy-pdp">
+  <div class="dy-gallery-area">
+    <div class="dy-gallery-slider" id="DyGallerySlider">
+      {%- for media in product.media -%}
+        <div class="dy-media" data-media-id="{{ media.id }}">{{ media | image_url: width: 900 | image_tag: loading: 'eager' }}</div>
+      {%- endfor -%}
+    </div>
+    {%- if product.media.size > 1 -%}
+      <div class="dy-thumbnails" id="DyThumbnails">
+        {%- for media in product.media -%}
+          <button type="button" class="dy-thumb-btn {% if forloop.first %}is-active{% endif %}" data-target-id="{{ media.id }}" onclick="dyScrollToMedia('{{ media.id }}')">{{ media | image_url: width: 150 | image_tag: loading: 'lazy' }}</button>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="dy-main">
+    <span class="dy-vendor">{{ product.vendor }}</span>
+    <div class="dy-title-row">
+      <h1 class="dy-product-title">{{ product.title }}</h1>
+      <button type="button" class="pdp-heart-btn" data-product-handle="{{ product.handle }}" onclick="toggleDouyinHeart(this, '{{ product.handle }}')" style="background:none; border:none; padding:0; cursor:pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+    </div>
+
+    <div class="dy-rating" onclick="document.getElementById('ReviewTrigger').scrollIntoView({behavior: 'smooth'})">
+      <span class="dy-star">★</span> {{ display_rating }} <span class="dy-revs">{{ display_count }} Reviews</span>
+    </div>
+
+    <div class="dy-price-row">
+      <span class="dy-curr" id="MainPrice">{{ product.selected_or_first_available_variant.price | money }}</span>
+      {%- assign curr_var = product.selected_or_first_available_variant -%}
+      {%- assign p_price = curr_var.price | default: 0 -%}
+      {%- assign c_price = curr_var.compare_at_price | default: 0 -%}
+      {% if c_price > p_price %}
+        <span class="dy-old">{{ c_price | money }}</span>
+        {%- assign savings = c_price | minus: p_price | times: 100.0 | divided_by: c_price | round -%}
+        <span class="dy-pct">{{ savings }}% OFF</span>
+      {% endif %}
+    </div>
+
+    <div class="dy-trust-pills">
+      <div class="dy-trust-pill">
+        <span class="dy-trust-icon">{{ t1_icon }}</span>
+        <span class="dy-trust-text">{{ t1_label }}</span>
+      </div>
+      <div class="dy-trust-pill">
+        <span class="dy-trust-icon">{{ t2_icon }}</span>
+        <span class="dy-trust-text">{{ t2_label }}</span>
+      </div>
+    </div>
+
+    {%- form 'product', product, id: 'dy-pdp-form' -%}
+      <input type="hidden" name="id" id="VariantSelectorID" value="{{ product.selected_or_first_available_variant.id }}">
+      {%- unless product.has_only_default_variant -%}{%- for option in product.options_with_values -%}
+          <label class="dy-label">{{ option.name }}</label>
+          <div class="dy-pills">
+            {%- for value in option.values -%}
+              <input type="radio" id="Opt-{{forloop.parentloop.index}}-{{forloop.index}}" name="{{ option.name }}" value="{{ value | escape }}" class="dy-pill-input" {% if option.selected_value == value %}checked{% endif %}>
+              <label for="Opt-{{forloop.parentloop.index}}-{{forloop.index}}" class="dy-pill-label">{{ value }}</label>
+            {%- endfor -%}
+          </div>
+      {%- endfor -%}{%- endunless -%}
+
+      <label class="dy-label">Quantity</label>
+      <div class="dy-qty-block">
+        <div class="dy-stock-msg" id="StockMsg"></div>
+        <div class="dy-qty-area">
+          <button type="button" class="dy-qty-btn" onclick="pdpQtyShift(-1)">-</button>
+          <input type="number" name="quantity" id="PdpQtyVal" value="1" min="1" readonly class="dy-qty-val">
+          <button type="button" class="dy-qty-btn" onclick="pdpQtyShift(1)">+</button>
+        </div>
+      </div>
+
+      <div class="dy-actions" id="PdpTriggers">
+        
+        <div class="dy-buy-wrap">
+          <span class="dy-best-offer-badge">Best Offer</span>
+          <button type="button" class="dy-btn-buy" onclick="pdpFastBuy()">
+            Buy Now @<span id="BtnBuyPrice">{{ product.selected_or_first_available_variant.price | money }}</span>
+          </button>
+          <span class="dy-sold-text">
+            <span class="dy-sold-highlight">
+              <span id="DyDynamicSoldCount">{{ product.id | modulo: 50 | plus: 15 }}</span> items
+            </span> sold in last 2 hours
+          </span>
+        </div>
+
+        <button type="button" class="dy-btn-add" onclick="pdpBagToss(event, this)">Add To Bag</button>
+
+      </div>
+
+      <div class="dy-strip" onclick="togglePdpSection(this, 'DeliveryInfoBlock')">
+        <span>Delivery Info</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+      </div>
+      <div id="DeliveryInfoBlock" style="display: none; font-size: 13px; line-height: 1.8; color: #666; padding: 10px 0 20px;">
+        <strong>Dispatch:</strong> Within 48 Hours<br>
+        <strong>Delivery:</strong> 5-7 Business Days
+      </div>
+
+      <div class="dy-strip" onclick="togglePdpSection(this, 'PdpDescBlock')">
+        <span>Detailed Description</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+      </div>
+      <div id="PdpDescBlock" style="display: none; font-size: 14px; line-height: 1.8; color: #666; padding: 10px 0 30px;">{{ product.description }}</div>
+    {%- endform -%}
+  </div>
+
+  <div class="dy-section-divider"></div>
+  <div class="dy-review-container" id="ReviewTrigger">
+    <div class="dy-review-strip">
+       <div style="display: flex; align-items: center; gap: 10px;">
+         <h2>Customer Reviews</h2>
+         <div class="dy-badge-inline">{{ display_count }}</div>
+       </div>
+       <button type="button" class="dy-write-btn" onclick="forceDoranWriteReview()">✎ Write Review</button>
+    </div>
+    
+    <div class="dy-doran-wrapper">
+       {%- for block in section.blocks -%}{%- case block.type -%}{%- when '@app' -%}{% render block %}{%- endcase -%}{%- endfor -%}
+    </div>
+  </div>
+</div>
+
+<div class="dy-sticky" id="DyStickyBar">
+  
+  <div class="dy-buy-wrap" style="flex: 1;">
+    <span class="dy-best-offer-badge" style="top: -6px; padding: 1px 6px; font-size: 9px;">Best Offer</span>
+    <button type="button" class="dy-btn-buy" onclick="pdpFastBuy()">Buy Now</button>
+  </div>
+
+  <button type="button" class="dy-btn-add" onclick="pdpBagToss(event, this, true)">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+  </button>
+
+</div>
+
+<script type="application/json" id="PdpInventory">
+{
+  {%- for v in product.variants -%}
+    "{{ v.id }}": {
+      "q": {{ v.inventory_quantity | default: 0 }},
+      "m": "{{ v.inventory_management }}",
+      "p": "{{ v.inventory_policy }}",
+      "a": {{ v.available | json }}
+    }{%- unless forloop.last -%},{%- endunless -%}
+  {%- endfor -%}
+}
+</script>
+<script type="application/json" id="VariantMediaMap">
+{
+  {%- for v in product.variants -%}
+    "{{ v.id }}": "{{ v.featured_media.id | default: v.featured_image.id | default: '' }}"{%- unless forloop.last -%},{%- endunless -%}
+  {%- endfor -%}
+}
+</script>
+
+<script>
+  const variants = {{ product.variants | json }};
+  const inventory = JSON.parse(document.getElementById('PdpInventory').textContent);
+  const mediaMap = JSON.parse(document.getElementById('VariantMediaMap').textContent);
+  
+  // GLOBAL STATE FOR INVENTORY
+  let stockLimit = null;
+  let isAvailable = true;
+  window.dyCartItems = {};
+
+  // LIVE PREDICTIVE SEARCH LOGIC FOR PDP NAV
+  let pdpSearchTimeout;
+
+  window.togglePdpSearch = function() {
+    const tray = document.getElementById('PdpSearchTray');
+    const backdrop = document.getElementById('PdpSearchBackdrop');
+    const input = document.getElementById('PdpSearchInput');
+    
+    if (tray.classList.contains('is-active')) {
+      tray.classList.remove('is-active');
+      backdrop.classList.remove('is-active');
+      document.body.style.overflow = '';
+    } else {
+      tray.classList.add('is-active');
+      backdrop.classList.add('is-active');
+      document.body.style.overflow = 'hidden';
+      setTimeout(() => input.focus(), 100);
+    }
+  };
+
+  document.getElementById('PdpSearchInput').addEventListener('input', function(e) {
+    const q = e.target.value.trim();
+    const res = document.getElementById('PdpSearchResults');
+    
+    clearTimeout(pdpSearchTimeout);
+
+    if (q.length < 2) {
+      res.innerHTML = '';
+      return;
+    }
+
+    res.innerHTML = '<div class="pdp-search-empty">Searching products...</div>';
+
+    pdpSearchTimeout = setTimeout(() => {
+      fetch(`/search/suggest.json?q=${encodeURIComponent(q)}&resources[type]=product&resources[limit]=5`)
+        .then(response => response.json())
+        .then(data => {
+          const prods = data.resources.results.products;
+          if (prods && prods.length > 0) {
+            res.innerHTML = prods.map(p => `
+              <a href="${p.url}" class="pdp-search-card">
+                <img src="${p.featured_image.url}" alt="${p.title}" class="pdp-search-img">
+                <div class="pdp-search-info">
+                  <span class="pdp-search-title">${p.title}</span>
+                  <span class="pdp-search-price">${p.price}</span>
+                </div>
+              </a>
+            `).join('');
+          } else {
+            res.innerHTML = '<div class="pdp-search-empty">No products found for "' + q + '"</div>';
+          }
+        })
+        .catch(() => {
+           res.innerHTML = '<div class="pdp-search-empty">Unable to load results.</div>';
+        });
+    }, 300);
+  });
+
+  window.forceDoranWriteReview = () => {
+    const doranBtn = document.querySelector('.doran-write-review-btn, .doran-add-review, [data-doran-action="write"]');
+    if (doranBtn) {
+      doranBtn.click();
+    } else {
+      alert('Review submission is managed by the Doran widget below. Make sure it is enabled in your Doran App settings.');
+    }
+  };
+
+  window.dyScrollToMedia = function(id) {
+    if (!id || id === 'null' || id === '') return;
+    const m = document.querySelector(`.dy-media[data-media-id="${id}"]`);
+    const t = document.querySelector(`.dy-thumb-btn[data-target-id="${id}"]`);
+    
+    if(m) { document.getElementById('DyGallerySlider').scrollTo({ left: m.offsetLeft, behavior: 'smooth' }); }
+    if(t) {
+      document.querySelectorAll('.dy-thumb-btn').forEach(b => b.classList.remove('is-active'));
+      t.classList.add('is-active');
+      const thumbSlider = document.getElementById('DyThumbnails');
+      if (thumbSlider) thumbSlider.scrollTo({ left: t.offsetLeft - 50, behavior: 'smooth' });
+    }
+  };
+
+  document.querySelectorAll('.dy-pill-input').forEach(i => {
+    i.addEventListener('change', () => {
+      const sels = Array.from(document.querySelectorAll('.dy-pill-input:checked')).map(v => v.value);
+      const m = variants.find(v => v.options.every((o, idx) => o === sels[idx]));
+      if(m) {
+        document.getElementById('VariantSelectorID').value = m.id;
+        
+        // Sync Main Price AND Button Price dynamically
+        const formattedPrice = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(m.price/100);
+        document.getElementById('MainPrice').innerText = formattedPrice;
+        
+        const btnPrice = document.getElementById('BtnBuyPrice');
+        if (btnPrice) btnPrice.innerText = formattedPrice;
+
+        updateStockLimit(m.id);
+        dyScrollToMedia(mediaMap[m.id]);
+      }
+    });
+  });
+
+  // UNIVERSAL CART SYNC LOGIC
+  window.syncPdpCartState = function() {
+    fetch('/cart.js', { cache: 'no-store' }).then(r => r.json()).then(c => {
+      window.dyCartItems = {};
+      c.items.forEach(item => {
+        window.dyCartItems[item.variant_id] = item.quantity;
+      });
+
+      // Targets PDP Header, Minimal Header, and Mobile Nav
+      document.querySelectorAll('.cart-count-bubble, #HeaderCartCount, .minimal-header__cart-count, .dy-badge, #DouyinCartCount, #DouyinMobileCartCount, #PDPNavCartCount').forEach(b => {
+        b.innerText = c.item_count;
+        b.style.display = c.item_count > 0 ? 'flex' : 'none';
+      });
+      
+      document.dispatchEvent(new CustomEvent('cart:updated'));
+    });
+  };
+
+  window.togglePdpSection = (el, blockId) => {
+    const b = document.getElementById(blockId);
+    b.style.display = b.style.display === 'none' ? 'block' : 'none';
+    el.classList.toggle('active');
+  };
+
+  const stickyObs = new IntersectionObserver((es) => {
+    document.getElementById('DyStickyBar').classList.toggle('active', !es[0].isIntersecting && es[0].boundingClientRect.top < 0);
+  });
+  stickyObs.observe(document.getElementById('PdpTriggers'));
+
+  /* STRICT INVENTORY STATE MANAGER */
+  function updateStockLimit(id) {
+    const inv = inventory[id];
+    if (!inv) return;
+    
+    isAvailable = inv.a;
+    stockLimit = (inv.m === 'shopify' && inv.p === 'deny') ? inv.q : null;
+    
+    const qtyInput = document.getElementById('PdpQtyVal');
+    qtyInput.value = 1; 
+    
+    const mainAddBtn = document.querySelector('#PdpTriggers .dy-btn-add');
+    const mainBuyBtn = document.querySelector('#PdpTriggers .dy-btn-buy');
+    const stickyAddBtn = document.querySelector('#DyStickyBar .dy-btn-add');
+    const stickyBuyBtn = document.querySelector('#DyStickyBar .dy-btn-buy');
+    const stockMsg = document.getElementById('StockMsg');
+    
+    if (!isAvailable) {
+      if(mainAddBtn) { mainAddBtn.innerText = 'Sold Out'; mainAddBtn.disabled = true; mainAddBtn.classList.add('sold-out'); }
+      if(mainBuyBtn) { mainBuyBtn.disabled = true; mainBuyBtn.classList.add('sold-out'); }
+      if(stickyAddBtn) { stickyAddBtn.innerHTML = 'Sold Out'; stickyAddBtn.disabled = true; stickyAddBtn.classList.add('sold-out'); }
+      if(stickyBuyBtn) { stickyBuyBtn.disabled = true; stickyBuyBtn.classList.add('sold-out'); }
+      stockMsg.innerText = 'Out of Stock';
+    } else {
+      if(mainAddBtn) { mainAddBtn.innerText = 'Add To Bag'; mainAddBtn.disabled = false; mainAddBtn.classList.remove('sold-out'); }
+      if(mainBuyBtn) { mainBuyBtn.disabled = false; mainBuyBtn.classList.remove('sold-out'); }
+      if(stickyAddBtn) { 
+        stickyAddBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>'; 
+        stickyAddBtn.disabled = false; 
+        stickyAddBtn.classList.remove('sold-out'); 
+      }
+      if(stickyBuyBtn) { stickyBuyBtn.disabled = false; stickyBuyBtn.classList.remove('sold-out'); }
+      stockMsg.innerText = '';
+    }
+  }
+
+  /* CART-AWARE QTY SHIFTER */
+  window.pdpQtyShift = (v) => {
+    if (!isAvailable) return;
+    
+    const i = document.getElementById('PdpQtyVal');
+    const m = document.getElementById('StockMsg');
+    const currentVid = document.getElementById('VariantSelectorID').value;
+    
+    let nv = parseInt(i.value) + v;
+    if(nv < 1) nv = 1;
+    
+    const inCartQty = window.dyCartItems[currentVid] || 0;
+    
+    if(stockLimit !== null && (nv + inCartQty) > stockLimit) {
+      nv = Math.max(1, stockLimit - inCartQty);
+      
+      if (stockLimit - inCartQty <= 0) {
+        m.innerText = `All ${stockLimit} available are already in your bag.`;
+        nv = 1; 
+      } else {
+        m.innerText = `Only ${stockLimit - inCartQty} more available (You have ${inCartQty} in bag).`;
+      }
+      setTimeout(() => m.innerText = '', 3500);
+    } else {
+      m.innerText = '';
+    }
+    
+    i.value = nv;
+  };
+
+  /* CART-AWARE FAST BUY */
+  window.pdpFastBuy = () => {
+    if (!isAvailable) return;
+    
+    const currentVid = document.getElementById('VariantSelectorID').value;
+    const selectedQty = parseInt(document.getElementById('PdpQtyVal').value) || 1;
+    const inCartQty = window.dyCartItems[currentVid] || 0;
+    
+    if (stockLimit !== null && (inCartQty + selectedQty > stockLimit)) {
+      const m = document.getElementById('StockMsg');
+      if (stockLimit - inCartQty <= 0) {
+        m.innerText = `All ${stockLimit} available are already in your bag.`;
+      } else {
+        m.innerText = `You have ${inCartQty} in bag. Only ${stockLimit - inCartQty} more available.`;
+      }
+      setTimeout(() => m.innerText = '', 3500);
+      return; 
+    }
+
+    const f = document.getElementById('dy-pdp-form');
+    const h = document.createElement('input'); h.type='hidden'; h.name='return_to'; h.value='/checkout';
+    f.appendChild(h); f.submit();
+  };
+
+  /* CART-AWARE GHOST BAG ANIMATION & SYNC (FLIGHT PATH FIX) */
+  window.pdpBagToss = (e, btn, isSticky = false) => {
+    e.preventDefault();
+    if (btn.classList.contains('sold-out') || btn.disabled || !isAvailable) return;
+
+    const currentVid = document.getElementById('VariantSelectorID').value;
+    const selectedQty = parseInt(document.getElementById('PdpQtyVal').value) || 1;
+    const inCartQty = window.dyCartItems[currentVid] || 0;
+
+    // CART-AWARENESS CHECK
+    if (stockLimit !== null && (inCartQty + selectedQty > stockLimit)) {
+      const m = document.getElementById('StockMsg');
+      if (stockLimit - inCartQty <= 0) {
+        m.innerText = `All ${stockLimit} available are already in your bag.`;
+      } else {
+        m.innerText = `You have ${inCartQty} in bag. Only ${stockLimit - inCartQty} more available.`;
+      }
+      setTimeout(() => m.innerText = '', 3500);
+      return; // BLOCKS THE ADD TO CART
+    }
+
+    const originalText = btn.innerHTML;
+    
+    // VISIBILITY-AWARE TARGET FINDER
+    // Prioritizes PDP Nav -> Mobile Nav -> Global Header
+    const possibleTargets = [
+      document.getElementById('DyHeaderCartIcon'),
+      document.getElementById('DouyinCartCount'), 
+      document.getElementById('HeaderCartTarget')
+    ];
+    
+    // Finds the first cart icon that actually exists AND is currently visible on screen
+    const target = possibleTargets.find(el => el && el.getBoundingClientRect().width > 0);
+    const btnRect = btn.getBoundingClientRect();
+
+    if (target) {
+      const targetRect = target.getBoundingClientRect();
+      const ghost = document.createElement('div');
+      ghost.className = 'dy-ghost-bag';
+      ghost.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>`;
+      
+      ghost.style.top = `${btnRect.top + (btnRect.height / 2) - 11}px`; 
+      ghost.style.left = `${btnRect.left + (btnRect.width / 2) - 11}px`;
+      document.body.appendChild(ghost);
+      
+      ghost.offsetHeight; 
+      
+      requestAnimationFrame(() => { 
+        ghost.style.top = `${targetRect.top + (targetRect.height / 2) - 11}px`; 
+        ghost.style.left = `${targetRect.left + (targetRect.width / 2) - 11}px`; 
+        ghost.style.transform = 'scale(0.3) rotate(15deg)'; 
+      });
+      
+      setTimeout(() => { 
+        ghost.remove(); 
+        target.classList.add('cart-bump-active'); 
+        setTimeout(() => target.classList.remove('cart-bump-active'), 500); 
+      }, 850);
+    }
+    
+    btn.classList.add('success');
+    if (!isSticky) { btn.innerText = 'Added ✓'; } else { btn.innerHTML = '✓'; }
+    
+    const stickyBtn = document.querySelector('#DyStickyBar .dy-btn-add');
+    const mainBtn = document.querySelector('#PdpTriggers .dy-btn-add');
+    
+    if (stickyBtn && btn !== stickyBtn) { stickyBtn.classList.add('success'); stickyBtn.innerHTML = '✓'; }
+    if (mainBtn && btn !== mainBtn) { mainBtn.classList.add('success'); mainBtn.innerText = 'Added ✓'; }
+
+    const formData = new FormData(document.getElementById('dy-pdp-form'));
+    fetch('/cart/add.js', { method: 'POST', body: formData }).then(() => { 
+      
+      // FIRE UNIVERSAL SYNC
+      syncPdpCartState(); 
+      if (typeof dyUpdateMobileCartBadge === 'function') dyUpdateMobileCartBadge();
+      
+      setTimeout(() => { 
+        btn.classList.remove('success'); 
+        btn.innerHTML = originalText;
+        if (stickyBtn && btn !== stickyBtn) { stickyBtn.classList.remove('success'); stickyBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>'; }
+        if (mainBtn && btn !== mainBtn) { mainBtn.classList.remove('success'); mainBtn.innerText = 'Add To Bag'; }
+      }, 1500); 
+    });
+  };
+
+  window.toggleDouyinHeart = (btn, h) => {
+    btn.classList.toggle('is-active');
+    let l = JSON.parse(localStorage.getItem('douyin_wishlist') || '[]');
+    if(btn.classList.contains('is-active')) { if(!l.includes(h)) l.push(h); } else l = l.filter(i => i !== h);
+    localStorage.setItem('douyin_wishlist', JSON.stringify(l));
+  };
+
+  /* --- TIME-SYNCED DETERMINISTIC SCARCITY SCRIPT --- */
+  window.onload = () => { 
+    syncPdpCartState(); 
+    updateStockLimit(document.getElementById('VariantSelectorID').value);
+    
+    const saved = JSON.parse(localStorage.getItem('douyin_wishlist') || '[]');
+    const hb = document.querySelector('.pdp-heart-btn');
+    if(hb && saved.includes('{{ product.handle }}')) hb.classList.add('is-active');
+
+    const initialVariantId = document.getElementById('VariantSelectorID').value;
+    if (initialVariantId && mediaMap[initialVariantId]) {
+      dyScrollToMedia(mediaMap[initialVariantId]);
+    }
+
+    // Dynamic Time-Synced Scarcity Calculation
+    const todayDay = new Date().getDate(); 
+    const pIdLast2 = {{ product.id | modulo: 100 | default: 15 }};
+    const dynamicSold = ((pIdLast2 + todayDay) * 7 % 64) + 12; // Generates a believable number between 12 and 75
+    
+    const soldEl = document.getElementById('DyDynamicSoldCount');
+    if(soldEl) soldEl.innerText = dynamicSold;
+  };
+</script>
+
+{% schema %}
+{
+  "name": "Douyin PDP Master",
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ]
+}
+{% endschema %}

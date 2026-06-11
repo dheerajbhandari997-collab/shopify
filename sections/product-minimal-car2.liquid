@@ -1,0 +1,274 @@
+{%- comment -%}
+  DOUYIN SHOP: PRODUCT CAROUSEL MASTER (V52.1 - CLEAN MACCARON VIBE)
+  - Layout: Horizontal scrollable carousel.
+  - Vibe: Ultra-minimal editorial look. 
+  - Tags: Single muted gray pill (Top Rated, Bestseller, etc. - No COD).
+  - Cleaned: Wishlist and extra tags removed.
+{%- endcomment -%}
+
+<div class="douyin-carousel-wrap" style="padding: {{ section.settings.padding_y | default: 40 }}px 0; background-color: {{ section.settings.bg_color | default: '#ffffff' }};">
+  
+  <div class="douyin-carousel-header-wrap">
+    <div class="douyin-carousel-header">
+      <h2 class="douyin-carousel-title">{{ section.settings.title | default: 'Trending Now' }}</h2>
+      {% if section.settings.collection != blank %}
+        <a href="{{ section.settings.collection.url }}" class="douyin-carousel-view-all">View All</a>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="douyin-carousel-track-container">
+    <div class="douyin-carousel-track">
+      {%- if section.settings.collection != blank -%}
+        {%- for card_product in section.settings.collection.products limit: 12 -%}
+          
+          {%- comment -%} SAFE MATH ENGINE {%- endcomment -%}
+          {%- assign id_string = card_product.id | append: "" -%}
+          {%- assign last_digit = id_string | slice: -1, 1 | plus: 0 -%}
+          {%- assign math_seed = last_digit -%}
+          {%- if card_product.id == blank -%}
+            {%- assign math_seed = forloop.index -%}
+          {%- endif -%}
+
+          {%- comment -%} SMART RATING ENGINE {%- endcomment -%}
+          {%- assign doran_rating = card_product.metafields.doran.prAvgRating -%}
+          {%- assign doran_count = card_product.metafields.doran.prReviewCount -%}
+          {%- assign manual_rating = card_product.metafields.custom.fake_rating -%}
+          {%- assign manual_count = card_product.metafields.custom.fake_review_count -%}
+
+          {%- if doran_count != blank and doran_count > 0 -%}
+            {%- assign display_rating = doran_rating -%}
+            {%- assign display_count = doran_count -%}
+          {%- elsif manual_rating != blank -%}
+            {%- assign display_rating = manual_rating -%}
+            {%- assign display_count = manual_count | default: 12 -%}
+          {%- else -%}
+            {%- assign fake_decimal = math_seed | modulo: 5 | plus: 5 -%}
+            {%- assign display_rating = "4." | append: fake_decimal -%}
+            {%- assign display_count = math_seed | times: 17 | plus: 34 -%}
+          {%- endif -%}
+
+          {%- comment -%} SINGLE TAG ENGINE (NO COD/AUTHENTIC) {%- endcomment -%}
+          {%- assign trust_idx = math_seed | modulo: 4 -%}
+          {%- if trust_idx == 0 -%}
+            {%- assign t_label = 'Top Rated' -%}
+          {%- elsif trust_idx == 1 -%}
+            {%- assign t_label = 'Bestseller' -%}
+          {%- elsif trust_idx == 2 -%}
+            {%- assign t_label = 'Premium' -%}
+          {%- else -%}
+            {%- assign t_label = 'In Demand' -%}
+          {%- endif -%}
+
+          <div class="douyin-carousel-card">
+            
+            <div class="douyin-carousel-img-wrap">
+              <button type="button" 
+                      class="douyin-heart-toggle" 
+                      data-product-handle="{{ card_product.handle }}" 
+                      onclick="toggleDouyinHeart(this, '{{ card_product.handle }}')" 
+                      aria-label="Add to Wishlist">
+                <svg class="heart-outline" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                <svg class="heart-filled" width="14" height="14" viewBox="0 0 24 24" fill="url(#pinkGradient)" stroke="none"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+
+              <a href="{{ card_product.url }}" class="douyin-carousel-img-link">
+                <img src="{{ card_product.featured_image | image_url: width: 400 }}" 
+                     alt="{{ card_product.title | escape }}" 
+                     loading="lazy" 
+                     class="douyin-carousel-img">
+              </a>
+            </div>
+                   
+            <div class="douyin-carousel-info">
+              
+              <h3 class="douyin-product-title"><a href="{{ card_product.url }}">{{ card_product.title | truncate: 40 }}</a></h3>
+              
+              <div class="douyin-price-block">
+                <span class="douyin-current-price">{{ card_product.price | money }}</span>
+                {%- assign c_price = card_product.price | default: 0 -%}
+                {%- assign o_price = card_product.compare_at_price | default: 0 -%}
+                {%- if o_price > c_price -%}
+                  {%- assign savings = o_price | minus: c_price | times: 100.0 | divided_by: o_price | round -%}
+                  <span class="douyin-discount-percent">{{ savings }}% OFF</span>
+                  <span class="douyin-old-price">{{ o_price | money }}</span>
+                {%- endif -%}
+              </div>
+
+              <div class="douyin-rating">
+                <span class="douyin-star">★</span> {{ display_rating }} 
+                <span class="douyin-review-count">({{ display_count }})</span>
+              </div>
+
+              {%- comment -%} SINGLE GRAY PILL TAG {%- endcomment -%}
+              <div class="douyin-carousel-pill-wrap">
+                 <div class="douyin-trust-pill">{{ t_label }}</div>
+              </div>
+
+            </div>
+          </div>
+
+        {%- endfor -%}
+      {%- else -%}
+        {%- comment -%} Placeholder empty state {%- endcomment -%}
+        {%- for i in (1..4) -%}
+          <div class="douyin-carousel-card">
+            <div class="douyin-carousel-img-wrap" style="background: #f4f4f4; display: flex; align-items: center; justify-content: center;">
+               {{ 'product-' | append: i | placeholder_svg_tag: 'placeholder-svg' }}
+            </div>
+            <div class="douyin-carousel-info">
+               <h3 class="douyin-product-title">Sample Product Title</h3>
+               <span class="douyin-current-price">$19.99</span>
+               <div class="douyin-carousel-pill-wrap" style="margin-top: 8px;">
+                 <div class="douyin-trust-pill">Top Rated</div>
+              </div>
+            </div>
+          </div>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+
+  <svg style="width:0;height:0;position:absolute;" aria-hidden="true" focusable="false">
+    <linearGradient id="pinkGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF69B4" />
+      <stop offset="100%" stop-color="#FF1493" />
+    </linearGradient>
+  </svg>
+</div>
+
+<style>
+  /* --- BASE & LAYOUT --- */
+  .douyin-carousel-wrap { max-width: 100vw; overflow: hidden; font-family: 'Inter', -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+  
+  .douyin-carousel-header-wrap { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+  .douyin-carousel-header { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 16px; border-bottom: 1px solid #f0f0f0; margin-bottom: 24px; }
+  .douyin-carousel-title { font-size: 22px; font-weight: 700; color: #111; margin: 0; letter-spacing: -0.5px; }
+  .douyin-carousel-view-all { font-size: 13px; font-weight: 600; color: #888; text-decoration: none; text-transform: uppercase; letter-spacing: 0.5px; transition: color 0.2s; }
+  .douyin-carousel-view-all:hover { color: #FF1493; }
+
+  /* --- HORIZONTAL TRACK SCROLLING --- */
+  .douyin-carousel-track-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 16px; 
+    -ms-overflow-style: none;
+    scrollbar-width: none; 
+  }
+  .douyin-carousel-track-container::-webkit-scrollbar { display: none; }
+
+  .douyin-carousel-track { 
+    display: flex; 
+    gap: 16px; 
+    overflow-x: auto; 
+    scroll-snap-type: x mandatory; 
+    scroll-padding-left: 16px; 
+    padding-bottom: 10px; 
+  }
+
+  /* --- CARD DESIGN --- */
+  .douyin-carousel-card { 
+    flex: 0 0 160px; 
+    display: flex; 
+    flex-direction: column; 
+    scroll-snap-align: start;
+    position: relative; 
+  }
+
+  @media (min-width: 768px) {
+    .douyin-carousel-card { flex: 0 0 220px; }
+    .douyin-carousel-track { gap: 24px; }
+  }
+
+  .douyin-carousel-img-wrap { 
+    position: relative; 
+    width: 100%; 
+    aspect-ratio: 1 / 1.1; 
+    border-radius: 8px; 
+    background: #FAF7F7; 
+    overflow: hidden; 
+    margin-bottom: 14px;
+  }
+  
+  .douyin-carousel-img-link { display: block; width: 100%; height: 100%; }
+  
+  .douyin-carousel-img { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+    transition: transform 0.5s ease; 
+  }
+  .douyin-carousel-card:hover .douyin-carousel-img { transform: scale(1.04); }
+  
+  /* Floating Heart */
+  .douyin-heart-toggle { position: absolute; top: 8px; right: 8px; width: 26px; height: 26px; border-radius: 50%; background: rgba(255, 255, 255, 0.9); border: none; box-shadow: 0 2px 6px rgba(0,0,0,0.08); display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 10; transition: 0.2s; }
+  .douyin-heart-toggle .heart-outline { color: #888; position: absolute; transition: 0.3s; width: 13px; height: 13px; }
+  .douyin-heart-toggle .heart-filled { opacity: 0; transform: scale(0.5); position: absolute; transition: 0.3s; width: 13px; height: 13px;}
+  .douyin-heart-toggle.is-active .heart-outline { opacity: 0; }
+  .douyin-heart-toggle.is-active .heart-filled { opacity: 1; transform: scale(1); animation: heartPop 0.4s cubic-bezier(0.17, 0.89, 0.32, 1.49); }
+  @keyframes heartPop { 0% { transform: scale(0.5); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }
+
+  /* --- TEXT & INFO --- */
+  .douyin-carousel-info { flex: 1; display: flex; flex-direction: column; justify-content: flex-start; }
+
+  .douyin-product-title { font-size: 14px; font-weight: 500; color: #222; line-height: 1.35; margin: 0 0 6px 0; }
+  .douyin-product-title a { text-decoration: none; color: inherit; transition: color 0.2s; }
+  .douyin-product-title a:hover { color: #FF1493; }
+  
+  .douyin-price-block { display: flex; align-items: baseline; gap: 6px; margin-bottom: 4px; flex-wrap: wrap; }
+  .douyin-current-price { font-size: 16px; font-weight: 700; color: #111; } 
+  .douyin-discount-percent { font-size: 11px; font-weight: 700; color: #FF1493; } 
+  .douyin-old-price { font-size: 12px; font-weight: 400; color: #999; text-decoration: line-through; margin-left: 2px; }
+  
+  .douyin-rating { font-size: 12px; font-weight: 600; color: #555; display: flex; align-items: center; gap: 3px; }
+  .douyin-star { color: #444; font-size: 11px; } 
+  .douyin-review-count { color: #999; font-weight: 400; font-size: 11px;}
+
+  /* --- UPDATED MACCARON TAG (SINGLE GRAY PILL) --- */
+  .douyin-carousel-pill-wrap { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .douyin-trust-pill { 
+    display: inline-flex; 
+    align-items: center; 
+    padding: 3px 8px; 
+    font-size: 10px; 
+    font-weight: 500; 
+    color: #555; 
+    background: #F4F4F4; 
+    border-radius: 12px; 
+    letter-spacing: 0.2px;
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    let wishlist = JSON.parse(localStorage.getItem('douyin_wishlist') || '[]');
+    document.querySelectorAll('.douyin-heart-toggle').forEach(btn => {
+      let handle = btn.getAttribute('data-product-handle');
+      if (wishlist.includes(handle)) { btn.classList.add('is-active'); }
+    });
+  });
+
+  window.toggleDouyinHeart = function(button, handle) {
+    button.classList.toggle('is-active');
+    let wishlist = JSON.parse(localStorage.getItem('douyin_wishlist') || '[]');
+    if (button.classList.contains('is-active')) {
+      if (!wishlist.includes(handle)) wishlist.push(handle);
+    } else {
+      wishlist = wishlist.filter(item => item !== handle);
+    }
+    localStorage.setItem('douyin_wishlist', JSON.stringify(wishlist));
+  };
+</script>
+
+{% schema %}
+{
+  "name": "Douyin Product Carousel",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Heading", "default": "Trending Now" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#ffffff" },
+    { "type": "range", "id": "padding_y", "min": 20, "max": 100, "step": 5, "unit": "px", "label": "Vertical Padding", "default": 40 }
+  ],
+  "presets": [ { "name": "Douyin Product Carousel" } ]
+}
+{% endschema %}

@@ -1,0 +1,280 @@
+<footer class="minimal-footer" style="background-color: {{ section.settings.bg_color }};">
+  <div class="minimal-footer__container">
+    
+    <div class="minimal-footer__brand">
+      <div class="minimal-footer__logo-wrapper">
+        {%- if section.settings.logo != blank -%}
+          <a href="{{ routes.root_url }}">
+            {{ section.settings.logo | image_url: width: section.settings.logo_width | image_tag: 
+              class: 'minimal-footer__logo-img',
+              loading: 'lazy',
+              alt: shop.name 
+            }}
+          </a>
+        {%- else -%}
+          <h3 class="minimal-footer__logo">{{ shop.name }}</h3>
+        {%- endif -%}
+      </div>
+      
+      <p class="minimal-footer__text">{{ section.settings.newsletter_text }}</p>
+      
+      {%- form 'customer', id: 'ContactFooter', class: 'minimal-footer__form' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <div class="minimal-footer__input-group">
+          <input type="email" 
+                 name="contact[email]" 
+                 class="minimal-footer__input" 
+                 placeholder="Enter your email" 
+                 required>
+          <button type="submit" class="minimal-footer__submit-btn" aria-label="Subscribe">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      {%- endform -%}
+    </div>
+
+    <div class="minimal-footer__links-wrapper">
+      {%- for block in section.blocks -%}
+        <div class="minimal-footer__menu" {{ block.shopify_attributes }}>
+          <h4 class="minimal-footer__heading">{{ block.settings.title }}</h4>
+          <ul class="minimal-footer__list">
+            {%- for link in block.settings.menu.links -%}
+              <li><a href="{{ link.url }}" class="minimal-footer__link">{{ link.title }}</a></li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endfor -%}
+    </div>
+
+  </div>
+
+  <div class="minimal-footer__bottom">
+    <p>&copy; {{ 'now' | date: "%Y" }} {{ shop.name }}. All rights reserved.</p>
+    <div class="minimal-footer__payment-icons">
+      {%- for type in shop.enabled_payment_types -%}
+        {{ type | payment_type_svg_tag: class: 'minimal-footer__icon' }}
+      {%- endfor -%}
+    </div>
+  </div>
+</footer>
+
+<style>
+  .minimal-footer {
+    padding: 6rem 2rem 2rem;
+    border-top: 1px solid rgba(0,0,0,0.05);
+    color: #282828;
+  }
+
+  .minimal-footer__container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 6rem;
+    margin-bottom: 6rem;
+  }
+
+  /* Brand & Newsletter */
+  .minimal-footer__logo-wrapper {
+    margin-bottom: 1.5rem;
+  }
+
+  .minimal-footer__logo-img {
+    height: auto;
+    display: block;
+  }
+
+  .minimal-footer__logo {
+    font-size: 2rem;
+    font-weight: 400;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 0;
+  }
+
+  .minimal-footer__text {
+    font-size: 1.4rem;
+    color: #666;
+    margin-bottom: 2.5rem;
+    line-height: 1.6;
+  }
+
+  .minimal-footer__input-group {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 0.5rem;
+    transition: border-color 0.3s ease;
+  }
+
+  .minimal-footer__input-group:focus-within {
+    border-color: #000;
+  }
+
+  .minimal-footer__input {
+    flex-grow: 1;
+    border: none;
+    background: transparent;
+    padding: 1rem 0;
+    font-size: 1.4rem;
+    outline: none;
+  }
+
+  .minimal-footer__submit-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #000;
+    padding: 0 1rem;
+    transition: transform 0.2s;
+  }
+
+  .minimal-footer__submit-btn:hover {
+    transform: translateX(4px);
+  }
+
+  /* Menus */
+  .minimal-footer__links-wrapper {
+    display: flex;
+    gap: 6rem;
+    justify-content: flex-end;
+  }
+
+  .minimal-footer__heading {
+    font-size: 1.3rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 2rem;
+  }
+
+  .minimal-footer__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .minimal-footer__link {
+    text-decoration: none;
+    color: #666;
+    font-size: 1.4rem;
+    transition: color 0.2s;
+  }
+
+  .minimal-footer__link:hover {
+    color: #000;
+  }
+
+  /* Bottom Bar */
+  .minimal-footer__bottom {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(0,0,0,0.05);
+    font-size: 1.2rem;
+    color: #888;
+  }
+
+  .minimal-footer__payment-icons {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .minimal-footer__icon {
+    height: 24px;
+    width: auto;
+  }
+
+  /* Mobile Adjustments */
+  @media (max-width: 768px) {
+    .minimal-footer {
+      padding: 4rem 2rem 2rem;
+    }
+    .minimal-footer__container {
+      grid-template-columns: 1fr;
+      gap: 4rem;
+    }
+    .minimal-footer__links-wrapper {
+      justify-content: flex-start;
+      flex-wrap: wrap;
+      gap: 4rem;
+    }
+    .minimal-footer__menu {
+      min-width: 140px;
+    }
+    .minimal-footer__bottom {
+      flex-direction: column;
+      gap: 1.5rem;
+      text-align: center;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Minimal Footer",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#fafafa"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo Image"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "min": 50,
+      "max": 300,
+      "step": 5,
+      "unit": "px",
+      "label": "Logo Width",
+      "default": 150
+    },
+    {
+      "type": "textarea",
+      "id": "newsletter_text",
+      "label": "Newsletter Text",
+      "default": "Join our inner circle for 10% off your first order and exclusive access to new drops."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link_list",
+      "name": "Menu",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "Quick Links"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Minimal Footer",
+      "blocks": [
+        { "type": "link_list" },
+        { "type": "link_list" }
+      ]
+    }
+  ]
+}
+{% endschema %}

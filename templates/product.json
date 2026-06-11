@@ -1,0 +1,48 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product-minimal",
+      "blocks": {
+        "google_youtube_automated_discounts_price_X3jerq": {
+          "type": "shopify://apps/google-youtube/blocks/automated_discounts_price/14ec7bd0-ac77-49a9-9417-90752398bdff",
+          "settings": {}
+        },
+        "koin_promotion_widget_x3FcJP": {
+          "type": "shopify://apps/koin/blocks/promotion_widget/02895843-ca31-4ee5-82a1-bfd81a36a58d",
+          "settings": {
+            "product": "{{product}}",
+            "form": "",
+            "isStatic": false
+          }
+        }
+      },
+      "block_order": [
+        "google_youtube_automated_discounts_price_X3jerq",
+        "koin_promotion_widget_x3FcJP"
+      ],
+      "custom_css": [],
+      "settings": {}
+    },
+    "recommendations": {
+      "type": "minimal-recommendations",
+      "settings": {
+        "title": "You May Also Like",
+        "bg_color": "#ffffff",
+        "padding_y": 25
+      }
+    }
+  },
+  "order": [
+    "main",
+    "recommendations"
+  ]
+}

@@ -1,0 +1,341 @@
+{%- comment -%}
+  DOUYIN SHOP: BUILT-IN WISHLIST PAGE (V55.0 - FULL HEADER SYNC)
+  - UI Upgrade: Ported precise grid dy-nav from PDP & Search for universal consistency.
+  - UI Upgrade: Simple search link icon included in nav.
+  - Engine: LocalStorage + Live Shopify Data Fetch.
+  - Animation: Bulletproof Flying Micro-Bag drop targeting universal DyHeaderCartIcon.
+{%- endcomment -%}
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<div class="douyin-wishlist-page">
+  
+  <div class="dy-nav-wrapper">
+    <nav class="dy-nav">
+      <div class="dy-nav-left">
+        <a href="javascript:history.back()" class="dy-nav-icon" aria-label="Go Back">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </a>
+      </div>
+      
+      <div class="dy-nav-center">
+        <h1 class="dy-nav-title">{{ section.settings.title | default: 'My Wishlist' }}</h1>
+      </div>
+      
+      <div class="dy-nav-right">
+        <a href="/search" class="dy-nav-icon" aria-label="Search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </a>
+
+        <a href="/pages/wishlist" class="dy-nav-icon" aria-label="Wishlist">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </a>
+
+        <a href="/cart" class="dy-nav-icon" id="DyHeaderCartIcon" onclick="event.preventDefault(); if(typeof openCartDrawer === 'function') openCartDrawer(); else window.location.href='/cart';">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span id="WishlistNavCartCount" class="dy-badge" style="{% if cart.item_count > 0 %}display: flex;{% else %}display: none;{% endif %}">{{ cart.item_count }}</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <div class="douyin-wishlist-container">
+    <div class="douyin-wishlist-grid" id="DouyinWishlistGrid">
+      <div class="douyin-loading-state">
+        <div class="douyin-pulse-dot"></div>
+        <p>Loading your favorites...</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<style>
+  /* --- ASIAN SOFT NEUTRAL SYSTEM --- */
+  #shopify-section-header, header, sticky-header, #shopify-section-announcement-bar { display: none !important; }
+  .douyin-wishlist-page { font-family: 'Inter', sans-serif; background: {{ section.settings.bg_color | default: '#fff' }}; min-height: 100vh; color: #2C2829; -webkit-font-smoothing: antialiased; padding-bottom: 80px; overflow-x: hidden; }
+
+  /* --- PRECISION GRID NAV --- */
+  .dy-nav-wrapper { position: sticky; top: 0; z-index: 1000; background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 0.5px solid #EAE3E3; margin-bottom: 20px; }
+  
+  .dy-nav { display: grid; grid-template-columns: 50px 1fr 120px; align-items: center; height: 54px; padding: 0 16px; }
+  .dy-nav-left { display: flex; align-items: center; }
+  .dy-nav-center { display: flex; justify-content: center; min-width: 0; }
+  .dy-nav-right { display: flex; justify-content: flex-end; gap: 16px; align-items: center; }
+  
+  .dy-nav-title { font-size: 14px; font-weight: 600; color: #4A4445; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.1px; }
+  .dy-nav-icon { color: #2C2829; text-decoration: none; display: flex; position: relative; background: none; border: none; padding: 0; cursor: pointer; transition: 0.3s; align-items: center; justify-content: center; }
+  .dy-nav-icon:hover { color: #FF1493; }
+  
+  .dy-badge { position: absolute; top: -6px; right: -8px; background: #FF1493; color: #fff; font-size: 9px; font-weight: 800; min-width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1.5px solid #fff; transition: 0.2s cubic-bezier(0.17, 0.89, 0.32, 1.49); }
+
+  /* --- WISHLIST BODY --- */
+  .douyin-wishlist-container { max-width: 600px; margin: 0 auto; padding: 0 16px; }
+
+  /* --- GRID & STATES --- */
+  .douyin-wishlist-grid { display: flex; flex-direction: column; gap: 0; }
+  .douyin-empty-state, .douyin-loading-state { text-align: center; padding: 80px 20px; color: #8A8485; font-size: 14px; display: flex; flex-direction: column; align-items: center; gap: 15px; }
+  .douyin-pulse-dot { width: 8px; height: 8px; background: #FF1493; border-radius: 50%; animation: pulse 1s infinite alternate; }
+  @keyframes pulse { from { opacity: 0.3; transform: scale(0.8); } to { opacity: 1; transform: scale(1.2); } }
+  .douyin-btn-solid { display: inline-block; background: #FF1493; color: #fff; text-decoration: none; padding: 15px 30px; border-radius: 50px; font-weight: 600; font-size: 13px; margin-top: 10px; box-shadow: 0 4px 15px rgba(255, 20, 147, 0.2); transition: 0.3s; }
+  .douyin-btn-solid:active { transform: scale(0.95); }
+
+  /* --- PRODUCT CARD --- */
+  .douyin-wishlist-card { 
+    position: relative; display: flex; gap: 16px; background: transparent; 
+    padding: 24px 0; border-bottom: 0.5px solid #F0E9E9;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+  .douyin-wishlist-card:last-child { border-bottom: none; }
+  .douyin-wishlist-card.removing { opacity: 0; transform: translateX(20px); pointer-events: none; }
+
+  /* REMOVE BUTTON (X) */
+  .douyin-wishlist-remove { 
+    position: absolute; top: 24px; right: 0; background: transparent; border: none; 
+    color: #B3ADAE; cursor: pointer; padding: 4px; display: flex; align-items: center; justify-content: center;
+    transition: color 0.2s; z-index: 2;
+  }
+  .douyin-wishlist-remove:hover { color: #2C2829; }
+
+  /* IMAGE */
+  .douyin-wishlist-img-wrap { 
+    width: 110px; height: 110px; flex-shrink: 0; border-radius: 12px; 
+    background: #FAF7F7; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    border: 0.5px solid #EAE3E3;
+  }
+  .douyin-wishlist-img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }
+
+  /* DETAILS */
+  .douyin-wishlist-info { flex: 1; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; padding-right: 15px; }
+  .douyin-brand-name { font-size: 11px; font-weight: 700; color: #A09D9D; margin-bottom: 4px; display: block; text-transform: uppercase; letter-spacing: 0.5px; }
+  .douyin-product-title { font-size: 13px; font-weight: 500; color: #2C2829; line-height: 1.4; margin: 0 0 8px 0; }
+  .douyin-product-title a { text-decoration: none; color: inherit; transition: 0.2s; }
+  .douyin-product-title a:hover { color: #FF1493; }
+
+  /* PRICE */
+  .douyin-price-block { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; flex-wrap: wrap; }
+  .douyin-current-price { font-size: 14px; font-weight: 700; color: #FF1493; }
+  .douyin-discount-percent { font-size: 11px; font-weight: 700; color: #FF1493; background: #FFF0F4; padding: 2px 6px; border-radius: 4px; }
+  .douyin-old-price { font-size: 12px; font-weight: 400; color: #B3ADAE; text-decoration: line-through; }
+
+  /* PORTED RATING UI */
+  .douyin-rating { font-size: 11px; font-weight: 600; color: #4A4445; display: flex; align-items: center; gap: 3px; margin-bottom: 12px; }
+  .douyin-star { color: #FFB400; font-size: 10px; }
+  .douyin-review-count { color: #B3ADAE; font-weight: 400; }
+
+  /* BUTTON */
+  .douyin-wishlist-add-btn { 
+    width: 100%; height: 34px; border-radius: 50px; background: transparent; 
+    border: 1px solid #FF1493; color: #FF1493; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; 
+    transition: all 0.2s ease;
+  }
+  .douyin-wishlist-add-btn:active { transform: scale(0.97); background: #FFF0F4; }
+  .douyin-wishlist-add-btn.success { background: #2C2829 !important; border-color: #2C2829 !important; color: #fff !important; }
+  .douyin-wishlist-add-btn.sold-out { border-color: #EAE3E3; color: #B3ADAE; background: #FAF7F7; cursor: not-allowed; }
+
+  /* MICRO-BAG FLYER ANIMATION */
+  .dy-ghost-bag {
+    position: fixed; z-index: 2147483647; pointer-events: none;
+    width: 22px; height: 22px; background: #FF1493; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; color: #fff;
+    box-shadow: 0 5px 15px rgba(255, 20, 147, 0.3); border: 1.5px solid #FF1493;
+    transition: all 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes cart-bump { 0% { transform: scale(1); } 50% { transform: scale(1.5); } 100% { transform: scale(1); } }
+  .cart-bump-active { animation: cart-bump 0.5s ease-out !important; }
+
+  @media (min-width: 768px) {
+    .douyin-wishlist-container { max-width: 900px; }
+    .douyin-wishlist-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const grid = document.getElementById('DouyinWishlistGrid');
+    const currencyFormat = '{{ cart.currency.iso_code }}'; 
+    let wishlist = JSON.parse(localStorage.getItem('douyin_wishlist') || '[]');
+
+    if (wishlist.length === 0) {
+      renderEmptyState();
+      return;
+    }
+
+    // FETCH LIVE DATA
+    Promise.all(wishlist.map(handle => 
+      fetch(`/products/${handle}.js`).then(res => res.json()).catch(e => null) 
+    ))
+    .then(products => {
+      grid.innerHTML = ''; 
+      const validProducts = products.filter(p => p !== null);
+      
+      if (validProducts.length === 0) {
+        renderEmptyState();
+        return;
+      }
+
+      validProducts.forEach(product => {
+        // Formats
+        let imgUrl = product.images.length > 0 ? product.images[0] : '';
+        imgUrl = imgUrl.replace(/\.(png|jpg|jpeg|gif|webp)/, '_300x.$1');
+        
+        let price = new Intl.NumberFormat('en-IN', { style: 'currency', currency: currencyFormat, maximumFractionDigits: 0 }).format(product.price / 100);
+        
+        // Restore Discounts
+        let comparePriceHtml = '';
+        if (product.compare_at_price > product.price) {
+            let oldPrice = new Intl.NumberFormat('en-IN', { style: 'currency', currency: currencyFormat, maximumFractionDigits: 0 }).format(product.compare_at_price / 100);
+            let savings = Math.round(((product.compare_at_price - product.price) / product.compare_at_price) * 100);
+            comparePriceHtml = `<span class="douyin-discount-percent">${savings}% OFF</span> <span class="douyin-old-price">${oldPrice}</span>`;
+        }
+
+        // PORTED RATING LOGIC (Auto-Math Fallback for JS Fetch)
+        const fake_decimal = product.id % 5 + 5;
+        let ratingVal = "4." + fake_decimal;
+        let reviewCount = (product.id % 180) + 24;
+
+        const isAvailable = product.available;
+        const btnHtml = isAvailable 
+          ? `<button type="button" class="douyin-wishlist-add-btn" onclick="microBagDrop(event, this)">Add</button>`
+          : `<button type="button" class="douyin-wishlist-add-btn sold-out" disabled>Sold Out</button>`;
+
+        const cardHtml = `
+          <div class="douyin-wishlist-card" data-handle="${product.handle}">
+            <button class="douyin-wishlist-remove" onclick="removeWishlistItem(this, '${product.handle}')" aria-label="Remove">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+            <div class="douyin-wishlist-img-wrap">
+              <a href="${product.url}"><img src="${imgUrl}" alt="${product.title}" class="douyin-wishlist-img"></a>
+            </div>
+            <div class="douyin-wishlist-info">
+              <div class="douyin-wishlist-meta">
+                <span class="douyin-brand-name">${product.vendor}</span>
+                <h3 class="douyin-product-title"><a href="${product.url}">${product.title}</a></h3>
+                <div class="douyin-price-block">
+                  <span class="douyin-current-price">${price}</span>
+                  ${comparePriceHtml}
+                </div>
+                <div class="douyin-rating">
+                  <span class="douyin-star">★</span> ${ratingVal} <span class="douyin-review-count">(${reviewCount} Reviews)</span>
+                </div>
+              </div>
+              <form method="post" action="/cart/add" class="douyin-wishlist-form">
+                <input type="hidden" name="id" value="${product.variants[0].id}" />
+                ${btnHtml}
+              </form>
+            </div>
+          </div>
+        `;
+        grid.insertAdjacentHTML('beforeend', cardHtml);
+      });
+    });
+
+    function renderEmptyState() {
+      grid.innerHTML = `
+        <div class="douyin-empty-state">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#EAE3E3" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <p>Your wishlist is currently empty.</p>
+          <a href="/collections/all" class="douyin-btn-solid">Continue Shopping</a>
+        </div>
+      `;
+    }
+  });
+
+  // REMOVE ITEM
+  window.removeWishlistItem = function(button, handle) {
+    const card = button.closest('.douyin-wishlist-card');
+    card.classList.add('removing');
+    
+    let wishlist = JSON.parse(localStorage.getItem('douyin_wishlist') || '[]');
+    wishlist = wishlist.filter(item => item !== handle);
+    localStorage.setItem('douyin_wishlist', JSON.stringify(wishlist));
+
+    setTimeout(() => {
+      card.remove();
+      if (document.querySelectorAll('.douyin-wishlist-card').length === 0) {
+        location.reload();
+      }
+    }, 400);
+  };
+
+  /* --- CART BADGE SYNC --- */
+  function syncWishlistBadges() {
+    fetch('/cart.js').then(res => res.json()).then(cart => {
+      const b = document.getElementById('WishlistNavCartCount');
+      if (b) { 
+        const currentCount = parseInt(b.innerText) || 0;
+        b.innerText = cart.item_count; 
+        b.style.display = cart.item_count > 0 ? 'flex' : 'none'; 
+        
+        if (currentCount !== cart.item_count) {
+          b.style.transform = 'scale(1.5)';
+          setTimeout(() => b.style.transform = 'scale(1)', 250);
+        }
+      }
+    });
+  }
+  
+  window.addEventListener('load', syncWishlistBadges);
+
+  /* --- EXACT USER BAG DROP (QUIRKY) --- */
+  window.microBagDrop = function(event, button) {
+    event.preventDefault();
+    if (button.classList.contains('sold-out') || button.disabled) return;
+
+    const originalContent = button.innerHTML;
+    const target = document.getElementById('DyHeaderCartIcon');
+    const btnRect = button.getBoundingClientRect();
+
+    if (target) {
+      const targetRect = target.getBoundingClientRect();
+      const flyer = document.createElement('div');
+      flyer.className = 'dy-ghost-bag';
+      flyer.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>`;
+      
+      flyer.style.top = `${btnRect.top + (btnRect.height / 2) - 11}px`;
+      flyer.style.left = `${btnRect.left + (btnRect.width / 2) - 11}px`;
+      document.body.appendChild(flyer);
+
+      flyer.offsetHeight; 
+
+      requestAnimationFrame(() => {
+        flyer.style.top = `${targetRect.top + (targetRect.height / 2) - 11}px`;
+        flyer.style.left = `${targetRect.left + (targetRect.width / 2) - 11}px`;
+        flyer.style.transform = 'scale(0.3) rotate(15deg)';
+      });
+
+      setTimeout(() => {
+        flyer.remove();
+        target.classList.add('cart-bump-active');
+        setTimeout(() => target.classList.remove('cart-bump-active'), 500);
+      }, 900);
+    }
+
+    button.classList.add('success');
+    button.innerHTML = '✓';
+    
+    const formData = new FormData(button.closest('form'));
+    fetch('/cart/add.js', { method: 'POST', body: formData })
+      .then(() => {
+        syncWishlistBadges();
+        if (typeof dySyncCart === 'function') dySyncCart();
+        setTimeout(() => {
+          button.classList.remove('success');
+          button.innerHTML = originalContent;
+        }, 1500);
+      });
+  };
+</script>
+
+{% schema %}
+{
+  "name": "Douyin Wishlist Page",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Heading", "default": "My Wishlist" },
+    { "type": "color", "id": "bg_color", "label": "Background Color", "default": "#ffffff" }
+  ],
+  "presets": [ { "name": "Douyin Wishlist Page" } ]
+}
+{% endschema %}

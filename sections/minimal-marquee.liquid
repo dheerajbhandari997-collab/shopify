@@ -1,0 +1,106 @@
+<div class="minimal-marquee" style="background-color: {{ section.settings.bg_color }}; padding: {{ section.settings.padding_y }}px 0;">
+  <div class="minimal-marquee__track" style="animation-duration: {{ section.settings.speed }}s;">
+    {%- for i in (1..15) -%}
+      <span class="minimal-marquee__item" style="color: {{ section.settings.text_color }};">
+        {{ section.settings.text }} 
+        <span class="minimal-marquee__separator">✦</span>
+      </span>
+    {%- endfor -%}
+  </div>
+</div>
+
+<style>
+  .minimal-marquee {
+    overflow: hidden;
+    white-space: nowrap;
+    display: flex;
+    width: 100%;
+    border-bottom: 1px solid rgba(0,0,0,0.05); /* Very subtle divider line */
+  }
+
+  .minimal-marquee__track {
+    display: flex;
+    white-space: nowrap;
+    /* The animation loops endlessly */
+    animation: marquee-scroll linear infinite;
+  }
+
+  .minimal-marquee__item {
+    display: inline-flex;
+    align-items: center;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    padding-right: 3rem;
+  }
+
+  .minimal-marquee__separator {
+    margin-left: 3rem;
+    font-size: 1.4rem;
+    opacity: 0.4;
+  }
+
+  @keyframes marquee-scroll {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      /* Shifts exactly enough to loop seamlessly */
+      transform: translateX(-50%); 
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Minimal Marquee",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Marquee Text",
+      "default": "Free Shipping on Orders Over ₹999"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#282828"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "unit": "s",
+      "label": "Animation Speed (Lower is faster)",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "padding_y",
+      "min": 10,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Top & Bottom Padding",
+      "default": 16
+    }
+  ],
+  "presets": [
+    {
+      "name": "Minimal Marquee",
+      "category": "Text"
+    }
+  ]
+}
+{% endschema %}

@@ -14,9 +14,15 @@
       {%- endif -%}
 
       {%- if card_product.featured_media -%}
-        <img src="{{ card_product.featured_media | image_url: width: 600 }}" 
-             alt="{{ card_product.title | escape }}" 
-             class="minimal-card__img" 
+        <img src="{{ card_product.featured_media | image_url: width: 600 }}"
+             srcset="{{ card_product.featured_media | image_url: width: 400 }} 400w,
+                     {{ card_product.featured_media | image_url: width: 600 }} 600w,
+                     {{ card_product.featured_media | image_url: width: 900 }} 900w"
+             sizes="(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw"
+             alt="{{ card_product.title | escape }}"
+             width="600"
+             height="750"
+             class="minimal-card__img"
              loading="lazy">
       {%- else -%}
         {{ 'product-1' | placeholder_svg_tag: 'minimal-card__img placeholder' }}
@@ -26,7 +32,7 @@
 
       <div class="minimal-card__glass-panel">
         <div class="minimal-card__info">
-          <h3 class="minimal-card__title">{{ card_product.title | truncate: 35 }}</h3>
+          <h3 class="minimal-card__title">{{ card_product.title }}</h3>
           <div class="minimal-card__price-row">
             <span class="minimal-card__price">{{ card_product.price | money }}</span>
             {%- if card_product.compare_at_price > card_product.price -%}

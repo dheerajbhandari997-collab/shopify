@@ -33,58 +33,81 @@
   .douyin-pill { white-space: nowrap; font-size: 12px; font-weight: 500; padding: 8px 18px; border-radius: 50px; background: #FAF7F7; color: #8A8485; text-decoration: none; border: 0.5px solid #EAE3E3; transition: 0.2s; }
   .douyin-pill.active { background: #FFF0F4; color: #FF1493; border-color: #FF1493; font-weight: 600; box-shadow: 0 2px 8px rgba(255, 20, 147, 0.1); }
 
-  /* --- PRODUCT ROW --- */
-  .douyin-main-container { padding: 0 16px; max-width: 600px; margin: 0 auto; }
-  .douyin-list-grid { display: flex; flex-direction: column; gap: 0; }
-  .douyin-list-card { display: flex; gap: 16px; padding: 24px 0; border-bottom: 0.5px solid #F0E9E9; position: relative; }
-  .douyin-list-card:last-child { border-bottom: none; }
-  
-  .douyin-list-img-wrap { position: relative; width: 125px; height: 135px; flex-shrink: 0; border-radius: 12px; background: #FAF7F7; overflow: hidden; display: block; border: 0.5px solid #EAE3E3; }
-  .douyin-list-img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; transition: 0.5s ease; text-indent: -9999px; color: transparent; }
-  .douyin-list-img-wrap:hover .douyin-list-img { transform: scale(1.05); }
-  
-  .douyin-heart-toggle { position: absolute; top: 6px; right: 6px; width: 28px; height: 28px; border-radius: 50%; background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(8px); border: none; display: flex; align-items: center; justify-content: center; z-index: 5; cursor: pointer; transition: 0.3s; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06); }
+  /* --- PRODUCT GRID (2-COL MOBILE-FIRST CARD LAYOUT) --- */
+  .douyin-main-container { padding: 0 12px 16px; max-width: 100%; margin: 0 auto; }
+  .douyin-list-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding-top: 16px; }
+
+  .douyin-list-card { display: flex; flex-direction: column; padding: 0; border-bottom: none; position: relative; background: #fff; border-radius: 16px; box-shadow: 0 2px 14px rgba(0,0,0,0.07); overflow: hidden; transition: box-shadow 0.3s ease, transform 0.3s ease; }
+  .douyin-list-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.12); transform: translateY(-2px); }
+
+  .douyin-list-img-wrap { position: relative; width: 100%; aspect-ratio: 4/5; flex-shrink: 0; background: #FAF7F7; overflow: hidden; display: block; border: none; }
+  .douyin-list-img-wrap > a { position: absolute; inset: 0; display: block; }
+  .douyin-list-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; display: block; color: transparent; }
+  .douyin-list-img-wrap:hover .douyin-list-img { transform: scale(1.06); }
+
+  .douyin-heart-toggle { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border-radius: 50%; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(8px); border: none; display: flex; align-items: center; justify-content: center; z-index: 5; cursor: pointer; transition: 0.3s; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); }
   .douyin-heart-toggle .heart-outline { color: #8A8485; position: absolute; transition: 0.3s; }
   .douyin-heart-toggle .heart-filled { opacity: 0; transform: scale(0.5); position: absolute; transition: 0.3s; }
   .douyin-heart-toggle.is-active .heart-outline { opacity: 0; }
   .douyin-heart-toggle.is-active .heart-filled { opacity: 1; transform: scale(1); animation: heartPop 0.4s cubic-bezier(0.17, 0.89, 0.32, 1.49); }
   @keyframes heartPop { 0% { transform: scale(0.5); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }
+  @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
-  .douyin-list-info { flex: 1; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; padding-right: 5px; }
-  .douyin-product-title { font-size: 14px; font-weight: 500; color: #2C2829; line-height: 1.4; margin: 0 0 8px; }
+  .douyin-list-info { flex: 1; display: flex; flex-direction: column; padding: 10px 10px 12px; min-width: 0; }
+
+  .douyin-product-title { font-size: 12px; font-weight: 500; color: #2C2829; line-height: 1.4; margin: 0 0 6px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: calc(12px * 1.4 * 2); }
   .douyin-product-title a { text-decoration: none; color: inherit; transition: 0.2s; }
   .douyin-product-title a:hover { color: #FF1493; }
-  
-  .douyin-price-block { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; flex-wrap: wrap; }
-  .douyin-current-price { font-size: 16px; font-weight: 700; color: #FF1493; }
-  .douyin-discount-percent { font-size: 11px; font-weight: 700; color: #FF1493; background: #FFF0F4; padding: 2px 6px; border-radius: 4px; }
-  .douyin-old-price { font-size: 13px; font-weight: 400; color: #B3ADAE; text-decoration: line-through; margin-left: 2px; }
-  
-  .douyin-rating { font-size: 11px; font-weight: 600; color: #4A4445; display: flex; align-items: center; gap: 3px; margin-bottom: 10px; }
-  .douyin-star { color: #FFB400; font-size: 11px; margin-right: 2px; }
+
+  .douyin-price-block { display: flex; align-items: center; gap: 4px; margin-bottom: 4px; flex-wrap: wrap; }
+  .douyin-current-price { font-size: 14px; font-weight: 700; color: #FF1493; }
+  .douyin-discount-percent { font-size: 10px; font-weight: 700; color: #FF1493; background: #FFF0F4; padding: 1px 5px; border-radius: 4px; }
+  .douyin-old-price { font-size: 11px; font-weight: 400; color: #B3ADAE; text-decoration: line-through; margin-left: 1px; }
+
+  .douyin-rating { font-size: 11px; font-weight: 600; color: #4A4445; display: flex; align-items: center; gap: 3px; margin-bottom: 8px; }
+  .douyin-star { color: #FFB400; font-size: 10px; margin-right: 1px; }
   .douyin-review-count { color: #B3ADAE; font-weight: 400; }
 
-  .douyin-mini-trust { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 12px; }
+  .douyin-mini-trust { display: none; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
   .douyin-trust-pill { display: flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 700; color: #8A8485; letter-spacing: 0.2px; text-transform: uppercase; }
   .dy-icon-svg { color: #FF1493; display: flex; align-items: center; justify-content: center; }
-  .dy-icon-svg svg { width: 13px; height: 13px; stroke-width: 2; }
+  .dy-icon-svg svg { width: 12px; height: 12px; stroke-width: 2; }
 
-  .douyin-btn-group { display: flex; gap: 8px; width: 100%; margin-top: auto; }
-  .douyin-btn { flex: 1; height: 34px; border-radius: 50px; font-size: 11px; font-weight: 700; cursor: pointer; transition: 0.2s; display: flex; align-items: center; justify-content: center; text-transform: uppercase; letter-spacing: 0.5px; }
-  .douyin-btn:active { transform: scale(0.96); }
-  
-  .douyin-add-btn { background: #fff; border: 1px solid #FF1493; color: #FF1493; }
-  .douyin-add-btn.success { background: #2C2829 !important; border-color: #2C2829 !important; color: #fff !important; }
-  .douyin-add-btn.sold-out { border-color: #EAE3E3; color: #B3ADAE; background: #FAF7F7; cursor: not-allowed; }
-  .douyin-buy-btn { background: #FF1493; border: none; color: #fff; box-shadow: 0 4px 10px rgba(255, 20, 147, 0.2); }
+  .douyin-btn-group { display: flex; gap: 6px; width: 100%; margin-top: auto; }
+  .douyin-btn { flex: 1; height: 30px; border-radius: 50px; font-size: 10px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; text-transform: uppercase; letter-spacing: 0.5px; border: none; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+  .douyin-btn:active { transform: scale(0.95); }
+
+  @keyframes dy-btn-bounce { 0%, 100% { transform: scale(1); } 35% { transform: scale(1.06); } 70% { transform: scale(0.97); } }
+
+  .douyin-add-btn { background: linear-gradient(135deg, #FF6EB4 0%, #FF1493 100%); color: #fff; box-shadow: 0 3px 10px rgba(255, 20, 147, 0.25); }
+  .douyin-add-btn:hover:not(:disabled):not(.sold-out) { animation: dy-btn-bounce 0.4s ease; box-shadow: 0 5px 14px rgba(255, 20, 147, 0.35); }
+  .douyin-add-btn.success { background: #2C2829 !important; color: #fff !important; box-shadow: none !important; }
+  .douyin-add-btn.sold-out { background: #FAF7F7; color: #B3ADAE; box-shadow: none; cursor: not-allowed; }
+  .douyin-buy-btn { background: #2C2829; color: #fff; box-shadow: 0 3px 10px rgba(44,40,41,0.15); display: none; }
+  .douyin-buy-btn:hover:not(:disabled) { box-shadow: 0 5px 14px rgba(44,40,41,0.25); }
 
   .dy-ghost-bag { position: fixed; z-index: 2147483647; width: 22px; height: 22px; background: #FF1493; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; box-shadow: 0 5px 15px rgba(255,20,147,0.3); border: 1.5px solid #FF1493; transition: all 0.9s cubic-bezier(0.34, 1.56, 0.64, 1); pointer-events: none; }
   @keyframes cart-bump { 0% { transform: scale(1); } 50% { transform: scale(1.5); } 100% { transform: scale(1); } }
   .cart-bump-active { animation: cart-bump 0.5s ease-out !important; }
 
-  @media (min-width: 768px) {
-    .douyin-main-container { max-width: 900px; }
-    .douyin-list-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
+  @media screen and (min-width: 750px) {
+    .douyin-main-container { max-width: 960px; padding: 0 20px 24px; }
+    .douyin-list-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .douyin-list-info { padding: 12px 12px 14px; }
+    .douyin-product-title { font-size: 13px; min-height: calc(13px * 1.4 * 2); }
+    .douyin-current-price { font-size: 15px; }
+    .douyin-mini-trust { display: flex; }
+    .douyin-btn { height: 34px; font-size: 11px; }
+    .douyin-buy-btn { display: flex; }
+  }
+
+  @media screen and (min-width: 990px) {
+    .douyin-main-container { max-width: 1280px; padding: 0 24px 32px; }
+    .douyin-list-grid { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .douyin-list-info { padding: 14px 14px 16px; }
+    .douyin-product-title { font-size: 14px; margin-bottom: 8px; min-height: calc(14px * 1.4 * 2); }
+    .douyin-current-price { font-size: 16px; }
+    .douyin-btn { height: 36px; }
   }
 </style>
 
@@ -192,17 +215,19 @@
                 <svg class="heart-filled" width="14" height="14" viewBox="0 0 24 24" fill="url(#pinkGradient)" stroke="none"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
               </button>
 
-              <a href="{{ product.url }}" style="display: block; width: 100%; height: 100%;">
-                <img src="{{ product.featured_image | image_url: width: 400 }}" 
-                     alt="{{ product.title | escape }}" 
-                     loading="lazy" 
+              <a href="{{ product.url }}">
+                <img src="{{ product.featured_image | image_url: width: 600 }}"
+                     alt="{{ product.title | escape }}"
+                     loading="lazy"
+                     width="600"
+                     height="750"
                      class="douyin-list-img">
               </a>
             </div>
                    
             <div class="douyin-list-info">
               <div class="douyin-list-meta">
-                <h3 class="douyin-product-title"><a href="{{ product.url }}">{{ product.title | truncate: 45 }}</a></h3>
+                <h3 class="douyin-product-title"><a href="{{ product.url }}">{{ product.title }}</a></h3>
                 
                 <div class="douyin-price-block">
                   <span class="douyin-current-price">{{ product.price | money }}</span>

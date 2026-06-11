@@ -3610,8 +3610,18 @@ details-disclosure>details {
 
 :root {
   /* Soften the text color (removes harsh contrast) */
-  --color-base-text: 40, 40, 40;
+  --color-base-text: 44, 40, 41;
   --color-base-solid-button-labels: 255, 255, 255;
+
+  /* Douyin palette tokens */
+  --dy-pink: #FF1493;
+  --dy-pink-light: #FF6EB4;
+  --dy-pink-bg: #FFF0F4;
+  --dy-surface: #FAF7F7;
+  --dy-border: #EAE3E3;
+  --dy-text: #2C2829;
+  --dy-text-muted: #8A8485;
+  --dy-text-subtle: #B3ADAE;
 
   /* Elegant, soft-rounded corners for a modern, feminine feel */
   --buttons-radius: 50px;
@@ -3633,10 +3643,10 @@ details-disclosure>details {
   --buttons-shadow-vertical-offset: 4px;
   --buttons-shadow-blur-radius: 15px;
 
-  --card-shadow-opacity: 0.04;
+  --card-shadow-opacity: 0.05;
   --card-shadow-horizontal-offset: 0px;
-  --card-shadow-vertical-offset: 10px;
-  --card-shadow-blur-radius: 30px;
+  --card-shadow-vertical-offset: 8px;
+  --card-shadow-blur-radius: 24px;
 }
 
 /* Force hide any stubborn default borders on images/products */
@@ -3759,9 +3769,10 @@ details-disclosure>details {
   font-size: 11px;
   font-weight: 500;
   margin: 0 0 2px 0;
-  white-space: nowrap;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
@@ -3784,15 +3795,21 @@ details-disclosure>details {
 }
 
 .minimal-card__btn {
-  background: #fff;
-  color: #000;
+  background: linear-gradient(135deg, #FF6EB4 0%, #FF1493 100%);
+  color: #fff;
   padding: 5px 10px;
   border-radius: 20px;
   font-size: 10px;
   font-weight: 700;
   text-transform: uppercase;
   flex-shrink: 0;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 3px 10px rgba(255, 20, 147, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.minimal-card:hover .minimal-card__btn {
+  transform: scale(1.06);
+  box-shadow: 0 5px 14px rgba(255, 20, 147, 0.4);
 }
 
 /* Desktop enhancement at the system breakpoint */

@@ -138,7 +138,7 @@
   .dy-search-item-price { font-size: 14px; font-weight: 600; color: #FF1493; }
   .dy-search-empty-state { text-align: center; padding: 60px 20px; color: #8A8485; font-size: 14px; }
 
-  @media (max-width: 899px) {
+  @media screen and (max-width: 989px) {
     .minimal-header__menu-desktop { display: none; }
     .minimal-header { padding: 1.2rem 1.5rem; gap: 15px; }
     .minimal-header__logo-container { flex-grow: 1; }
@@ -152,13 +152,13 @@
   window.addEventListener('scroll', () => {
     let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
     const header = document.getElementById('MinimalHeader');
-    if (scrollTop > lastScrollTop && scrollTop > 150) { 
-      header.style.transform = 'translateY(-100%)'; 
-    } else { 
-      header.style.transform = 'translateY(0)'; 
+    if (scrollTop > lastScrollTop && scrollTop > 150) {
+      header.style.transform = 'translateY(-100%)';
+    } else {
+      header.style.transform = 'translateY(0)';
     }
     lastScrollTop = scrollTop;
-  });
+  }, { passive: true });
 
   /* --- INSTANT CART SYNC (THE MAGIC FIX) --- */
   window.dySyncCart = function() {
@@ -183,25 +183,22 @@
   };
 
   /* GLOBAL NETWORK INTERCEPTOR */
-  // This watches the browser for ANY add, remove, or change cart requests
-  // and updates the header instantly without needing a page refresh.
+  // Zero-cost passthrough for non-cart fetches; only attaches a side-effect
+  // .then() for cart-mutating URLs so there is no await overhead on the hot path.
+  const _dyCartPaths = ['/cart/add', '/cart/change', '/cart/update', '/cart/clear'];
+  const _dyIsCartUrl = url => typeof url === 'string' && _dyCartPaths.some(p => url.includes(p));
   const origFetch = window.fetch;
-  window.fetch = async function(...args) {
-    const response = await origFetch.apply(this, args);
-    const url = args[0];
-    if (typeof url === 'string' && (url.includes('/cart/add') || url.includes('/cart/change') || url.includes('/cart/update') || url.includes('/cart/clear'))) {
-      window.dySyncCart();
-    }
-    return response;
+  window.fetch = function(...args) {
+    const result = origFetch.apply(this, args);
+    if (_dyIsCartUrl(args[0])) result.then(() => window.dySyncCart());
+    return result;
   };
 
-  // Fallback interceptor for older apps/themes that still use XMLHttpRequest
+  // Fallback for older apps/themes that still use XMLHttpRequest
   const origXHR = XMLHttpRequest.prototype.open;
   XMLHttpRequest.prototype.open = function() {
     this.addEventListener('load', function() {
-      if (this.responseURL && (this.responseURL.includes('/cart/add') || this.responseURL.includes('/cart/change') || this.responseURL.includes('/cart/update') || this.responseURL.includes('/cart/clear'))) {
-        window.dySyncCart();
-      }
+      if (this.responseURL && _dyIsCartUrl(this.responseURL)) window.dySyncCart();
     });
     origXHR.apply(this, arguments);
   };
@@ -249,7 +246,7 @@
           if (prods && prods.length > 0) {
             res.innerHTML = prods.map(p => `
               <a href="${p.url}" class="dy-search-item">
-                <img src="${p.featured_image.url}" alt="${p.title}" class="dy-search-thumb">
+                <img src="${p.featured_image.url}" alt="" width="65" height="80" loading="lazy" class="dy-search-thumb">
                 <div style="display:flex; flex-direction:column;">
                   <span class="dy-search-item-title">${p.title}</span>
                   <span class="dy-search-item-price">${p.price}</span>

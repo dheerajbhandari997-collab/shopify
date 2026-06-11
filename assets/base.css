@@ -3605,7 +3605,7 @@ details-disclosure>details {
 }
 
 /* ==========================================
-   DOUYIN MINIMALIST BEAUTY OVERRIDES 
+   DOUYIN MINIMALIST BEAUTY OVERRIDES
    ========================================== */
 
 :root {
@@ -3614,30 +3614,29 @@ details-disclosure>details {
   --color-base-solid-button-labels: 255, 255, 255;
 
   /* Elegant, soft-rounded corners for a modern, feminine feel */
-  --buttons-radius: 50px !important;
-  /* Pill-shaped buttons */
-  --inputs-radius: 12px !important;
-  --card-corner-radius: 16px !important;
-  --media-radius: 16px !important;
-  --popup-corner-radius: 16px !important;
+  --buttons-radius: 50px;
+  --inputs-radius: 12px;
+  --card-corner-radius: 16px;
+  --media-radius: 16px;
+  --popup-corner-radius: 16px;
 
   /* Remove harsh borders globally */
-  --buttons-border-width: 0px !important;
-  --inputs-border-width: 1px !important;
-  --card-border-width: 0px !important;
-  --media-border-width: 0px !important;
-  --popup-border-width: 0px !important;
+  --buttons-border-width: 0px;
+  --inputs-border-width: 1px;
+  --card-border-width: 0px;
+  --media-border-width: 0px;
+  --popup-border-width: 0px;
 
-  /* Add ethereal, floating shadows instead of flat borders */
-  --buttons-shadow-opacity: 0.1 !important;
-  --buttons-shadow-horizontal-offset: 0px !important;
-  --buttons-shadow-vertical-offset: 4px !important;
-  --buttons-shadow-blur-radius: 15px !important;
+  /* Floating shadows instead of flat borders */
+  --buttons-shadow-opacity: 0.1;
+  --buttons-shadow-horizontal-offset: 0px;
+  --buttons-shadow-vertical-offset: 4px;
+  --buttons-shadow-blur-radius: 15px;
 
-  --card-shadow-opacity: 0.04 !important;
-  --card-shadow-horizontal-offset: 0px !important;
-  --card-shadow-vertical-offset: 10px !important;
-  --card-shadow-blur-radius: 30px !important;
+  --card-shadow-opacity: 0.04;
+  --card-shadow-horizontal-offset: 0px;
+  --card-shadow-vertical-offset: 10px;
+  --card-shadow-blur-radius: 30px;
 }
 
 /* Force hide any stubborn default borders on images/products */
@@ -3677,11 +3676,12 @@ details-disclosure>details {
   display: block;
 }
 
+/* Mobile-first base — portrait ratio and tighter radius for small screens */
 .minimal-card__media {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 5;
-  border-radius: 16px;
+  aspect-ratio: 3 / 4;
+  border-radius: 12px;
   overflow: hidden;
   background: #f0f0f0;
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
@@ -3727,11 +3727,12 @@ details-disclosure>details {
   z-index: 1;
 }
 
+/* Mobile-first glass panel — tighter inset and padding on small screens */
 .minimal-card__glass-panel {
   position: absolute;
-  bottom: 10px;
-  left: 10px;
-  right: 10px;
+  bottom: 6px;
+  left: 6px;
+  right: 6px;
   z-index: 2;
   display: flex;
   align-items: center;
@@ -3741,8 +3742,8 @@ details-disclosure>details {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.15);
-  padding: 10px 12px;
-  border-radius: 12px;
+  padding: 8px;
+  border-radius: 10px;
 }
 
 .minimal-card__info {
@@ -3752,9 +3753,10 @@ details-disclosure>details {
   min-width: 0;
 }
 
+/* Mobile-first type sizes */
 .minimal-card__title {
   color: #fff;
-  font-size: 13px;
+  font-size: 11px;
   font-weight: 500;
   margin: 0 0 2px 0;
   white-space: nowrap;
@@ -3771,7 +3773,7 @@ details-disclosure>details {
 
 .minimal-card__price {
   color: #fff;
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -3784,56 +3786,58 @@ details-disclosure>details {
 .minimal-card__btn {
   background: #fff;
   color: #000;
-  padding: 6px 14px;
+  padding: 5px 10px;
   border-radius: 20px;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 700;
   text-transform: uppercase;
   flex-shrink: 0;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
-@media (max-width: 768px) {
+/* Desktop enhancement at the system breakpoint */
+@media screen and (min-width: 750px) {
   .minimal-card__media {
-    border-radius: 12px;
-    aspect-ratio: 3 / 4;
+    border-radius: 16px;
+    aspect-ratio: 4 / 5;
   }
 
   .minimal-card__glass-panel {
-    bottom: 6px;
-    left: 6px;
-    right: 6px;
-    padding: 8px;
-    border-radius: 10px;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
   }
 
   .minimal-card__title {
-    font-size: 11px;
+    font-size: 13px;
   }
 
   .minimal-card__price {
-    font-size: 12px;
+    font-size: 14px;
   }
 
   .minimal-card__btn {
-    padding: 5px 10px;
-    font-size: 10px;
+    padding: 6px 14px;
+    font-size: 11px;
   }
 }
 
 /* --- THE GRID OVERRIDE --- */
+/* Mobile-first: 2 columns, then 4 on tablet+ */
 .minimal-grid-container {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-  padding: 20px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  padding: 12px;
 }
 
-@media (max-width: 768px) {
+@media screen and (min-width: 750px) {
   .minimal-grid-container {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-    padding: 12px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding: 20px;
   }
 }
 

@@ -47,7 +47,7 @@
     {% endif %}
   }
 
-  @media (min-width: 768px) {
+  @media screen and (min-width: 750px) {
     .douyin-slider--{{ section.id }} {
       width: {{ section.settings.desktop_width }}%;
     }
@@ -92,10 +92,17 @@
           <div class="douyin-banner-inner">
             <div class="douyin-banner__media-wrap">
               {%- if block.settings.image != blank -%}
-                <img 
-                  src="{{ block.settings.image | image_url: width: 2000 }}" 
+                <img
+                  src="{{ block.settings.image | image_url: width: 1440 }}"
+                  srcset="{{ block.settings.image | image_url: width: 600 }} 600w,
+                          {{ block.settings.image | image_url: width: 900 }} 900w,
+                          {{ block.settings.image | image_url: width: 1440 }} 1440w,
+                          {{ block.settings.image | image_url: width: 2000 }} 2000w"
+                  sizes="(min-width: 750px) {{ section.settings.desktop_width }}vw, {{ section.settings.mobile_width }}vw"
                   alt="{{ block.settings.image.alt | default: block.settings.heading | escape }}"
                   class="douyin-banner__img"
+                  width="{{ block.settings.image.width }}"
+                  height="{{ block.settings.image.height }}"
                   fetchpriority="{% if forloop.first %}high{% else %}low{% endif %}"
                   loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
                   draggable="false"
@@ -170,7 +177,6 @@
     top: 0; left: 0;
     width: 100%; height: 100%;
     transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
-    will-change: transform;
   }
 
   .douyin-slide {
@@ -247,11 +253,11 @@
   }
   .douyin-bar.active { background: #111111; }
 
-  /* Mobile */
-  @media (max-width: 767px) {
+  /* Mobile — below the tablet breakpoint */
+  @media screen and (max-width: 749px) {
     .douyin-arrow { display: none; }
     .douyin-banner__overlay {
-      padding: 30px 20px; align-items: flex-end; padding-bottom: 40px; 
+      padding: 30px 20px; align-items: flex-end; padding-bottom: 40px;
       background: linear-gradient(to top, rgba(0,0,0,0.3), transparent 60%);
     }
     .align--left, .align--right { text-align: center; justify-content: center; }
@@ -284,8 +290,10 @@
     if (slideCount <= 1) {
       if(prevBtn) prevBtn.style.display = 'none';
       if(nextBtn) nextBtn.style.display = 'none';
-      return; 
+      return;
     }
+
+    track.style.willChange = 'transform';
 
     function goToSlide(index) {
       currentIndex = index;

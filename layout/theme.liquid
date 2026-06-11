@@ -7,16 +7,12 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="theme-color" content="">
+    <meta name="theme-color" content="#FF1493">
     <link rel="canonical" href="{{ canonical_url }}">
 
     {%- if settings.favicon != blank -%}
       <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
     {%- endif -%}
-
-    {%- unless settings.type_header_font.system? and settings.type_body_font.system? -%}
-      <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
-    {%- endunless -%}
 
     <title>
       {{ page_title }}
@@ -262,11 +258,11 @@
     <link rel="stylesheet" href="{{ 'component-cart-items.css' | asset_url }}" media="print" onload="this.media='all'">
 
     {%- if settings.cart_type == 'drawer' -%}
-      {{ 'component-cart-drawer.css' | asset_url | stylesheet_tag }}
-      {{ 'component-cart.css' | asset_url | stylesheet_tag }}
-      {{ 'component-totals.css' | asset_url | stylesheet_tag }}
-      {{ 'component-price.css' | asset_url | stylesheet_tag }}
-      {{ 'component-discounts.css' | asset_url | stylesheet_tag }}
+      <link rel="stylesheet" href="{{ 'component-cart-drawer.css' | asset_url }}" media="print" onload="this.media='all'">
+      <link rel="stylesheet" href="{{ 'component-cart.css' | asset_url }}" media="print" onload="this.media='all'">
+      <link rel="stylesheet" href="{{ 'component-totals.css' | asset_url }}" media="print" onload="this.media='all'">
+      <link rel="stylesheet" href="{{ 'component-price.css' | asset_url }}" media="print" onload="this.media='all'">
+      <link rel="stylesheet" href="{{ 'component-discounts.css' | asset_url }}" media="print" onload="this.media='all'">
     {%- endif -%}
 
     {%- unless settings.type_body_font.system? -%}
@@ -377,100 +373,5 @@
     {% section 'minimal-cart-drawer' %}
     {% render 'douyin-mobile-nav' %}
     <script src="//instant.page/5.2.0" type="module" integrity="sha384-jnZcgoEq3zzkIdy1aUvN1gB3X200D2x6sA4K8i9/fB2C1eM71M4XJdFfxTzH1Z9I"></script>
-  <div id="DySimpleLoader" style="position: fixed; inset: 0; background: #ffffff; z-index: 2147483647; display: flex; align-items: center; justify-content: center; transition: opacity 0.3s ease;">
-  <div style="width: 32px; height: 32px; border: 3px solid #f0f0f0; border-top: 3px solid #111111; border-radius: 50%; animation: dy-spin 0.8s linear infinite;"></div>
-</div>
-
-<style>
-  @keyframes dy-spin { 
-    0% { transform: rotate(0deg); } 
-    100% { transform: rotate(360deg); } 
-  }
-</style>
-
-<script>
-  function killLoader() {
-    const loader = document.getElementById('DySimpleLoader');
-    if (loader && loader.style.display !== 'none') {
-      loader.style.opacity = '0';
-      setTimeout(() => loader.style.display = 'none', 300);
-    }
-  }
-
-  // 1. Kill it the exact millisecond the basic page structure is readable
-  document.addEventListener('DOMContentLoaded', killLoader);
-  
-  // 2. Absolute Fail-Safe: Kill it after exactly 1 second, no matter what apps are still loading
-  setTimeout(killLoader, 1000);
-</script>
-{%- comment -%}
-  DOUYIN SHOP: GLOBAL SEO MASTER ENGINE
-  - Prevents Duplicate Content (Canonical URLs)
-  - Smart Title Generation (Page + Shop Name)
-  - Open Graph / Twitter Cards (Beautiful links on iMessage, WhatsApp, Insta)
-  - Global JSON-LD (Tells Google your Brand Name, Logo, and Social Links)
-{%- endcomment -%}
-
-<title>
-  {{ page_title }}
-  {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
-  {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
-  {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
-</title>
-
-{% if page_description %}
-  <meta name="description" content="{{ page_description | escape }}">
-{% endif %}
-
-{%- comment -%} CRITICAL: Prevents Shopify duplicate URL penalties {%- endcomment -%}
-<link rel="canonical" href="{{ canonical_url }}">
-
-{%- comment -%} OPEN GRAPH (Social Media Previews) {%- endcomment -%}
-<meta property="og:site_name" content="{{ shop.name }}">
-<meta property="og:url" content="{{ canonical_url }}">
-<meta property="og:title" content="{{ page_title | escape }}">
-<meta property="og:type" content="{% if request.page_type == 'product' %}product{% elsif request.page_type == 'article' %}article{% else %}website{% endif %}">
-<meta property="og:description" content="{{ page_description | default: shop.description | escape }}">
-
-{%- if page_image -%}
-  <meta property="og:image" content="http:{{ page_image | image_url: width: 1200, height: 630, crop: 'center' }}">
-  <meta property="og:image:secure_url" content="https:{{ page_image | image_url: width: 1200, height: 630, crop: 'center' }}">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-{%- endif -%}
-
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{{ page_title | escape }}">
-<meta name="twitter:description" content="{{ page_description | default: shop.description | escape }}">
-
-{%- comment -%} GLOBAL JSON-LD: Knowledge Graph & Search Box {%- endcomment -%}
-<script type="application/ld+json">
-{
-  "@context": "http://schema.org",
-  "@type": "Organization",
-  "name": "{{ shop.name }}",
-  "url": "{{ shop.url }}",
-  "logo": "https:{{ settings.logo | image_url: width: 500 }}",
-  "sameAs": [
-    "{{ settings.social_instagram_link }}",
-    "{{ settings.social_tiktok_link }}",
-    "{{ settings.social_youtube_link }}",
-    "{{ settings.social_facebook_link }}"
-  ]
-}
-</script>
-
-<script type="application/ld+json">
-{
-  "@context": "http://schema.org",
-  "@type": "WebSite",
-  "url": "{{ shop.url }}",
-  "potentialAction": {
-    "@type": "SearchAction",
-    "target": "{{ shop.url }}/search?q={search_term_string}",
-    "query-input": "required name=search_term_string"
-  }
-}
-</script>
   </body>
 </html>

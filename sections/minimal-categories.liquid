@@ -11,9 +11,11 @@
         <a href="{{ block.settings.link }}" class="minimal-category-item" {{ block.shopify_attributes }}>
           <div class="minimal-category-item__image-wrapper">
             {%- if block.settings.image != blank -%}
-              <img src="{{ block.settings.image | image_url: width: 300 }}" 
-                   alt="{{ block.settings.title | escape }}" 
-                   loading="lazy" 
+              <img src="{{ block.settings.image | image_url: width: 300 }}"
+                   alt="{{ block.settings.title | escape }}"
+                   loading="lazy"
+                   width="300"
+                   height="300"
                    class="minimal-category-item__image">
             {%- else -%}
               <div class="minimal-category-item__placeholder"></div>
@@ -48,11 +50,20 @@
     padding: 0 2rem;
   }
 
+  /* Mobile-first: horizontal scroll track on small screens */
   .minimal-categories__track {
     display: flex;
-    justify-content: center;
-    gap: 4rem;
-    flex-wrap: wrap;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 2rem;
+    scroll-snap-type: x mandatory;
+    gap: 2rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .minimal-categories__track::-webkit-scrollbar {
+    display: none;
   }
 
   .minimal-category-item {
@@ -61,6 +72,8 @@
     align-items: center;
     text-decoration: none;
     gap: 1.5rem;
+    flex: 0 0 auto;
+    scroll-snap-align: start;
     transition: transform 0.3s ease;
   }
 
@@ -68,9 +81,10 @@
     transform: translateY(-5px);
   }
 
+  /* Mobile image size */
   .minimal-category-item__image-wrapper {
-    width: 120px;
-    height: 120px;
+    width: 90px;
+    height: 90px;
     border-radius: 50%;
     overflow: hidden;
     background-color: #f8f8f8;
@@ -102,29 +116,25 @@
     letter-spacing: 1px;
   }
 
-  /* Mobile Adjustments - Turns into a horizontal swipe track just like the products */
-  @media (max-width: 768px) {
+  /* Tablet and above: switch to centered wrapping grid */
+  @media screen and (min-width: 750px) {
     .minimal-categories__track {
-      justify-content: flex-start;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      padding-bottom: 2rem;
-      scroll-snap-type: x mandatory;
-      gap: 2rem;
-    }
-    
-    .minimal-categories__track::-webkit-scrollbar {
-      display: none;
+      justify-content: center;
+      flex-wrap: wrap;
+      overflow-x: visible;
+      gap: 4rem;
+      padding-bottom: 0;
+      scroll-snap-type: none;
     }
 
     .minimal-category-item {
-      flex: 0 0 auto;
-      scroll-snap-align: start;
+      flex: initial;
+      scroll-snap-align: none;
     }
 
     .minimal-category-item__image-wrapper {
-      width: 90px;
-      height: 90px;
+      width: 120px;
+      height: 120px;
     }
   }
 </style>

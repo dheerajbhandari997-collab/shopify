@@ -48,6 +48,10 @@
 
   </div>
 
+  <div class="minimal-footer__payments">
+    {%- render 'ds-payment-badges' -%}
+  </div>
+
   <div class="minimal-footer__bottom">
     <p>&copy; {{ 'now' | date: "%Y" }} {{ shop.name }}. All rights reserved.</p>
     <div class="minimal-footer__payment-icons">
@@ -180,6 +184,14 @@
   .minimal-footer__link:hover {
     color: var(--candy-pink, #FF4FA3);
     padding-left: 4px;
+  }
+
+  /* Payment badges row */
+  .minimal-footer__payments {
+    max-width: 1400px;
+    margin: 0 auto 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(0,0,0,0.05);
   }
 
   /* Bottom Bar */

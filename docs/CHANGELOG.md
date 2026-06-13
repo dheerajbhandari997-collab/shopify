@@ -149,3 +149,40 @@ Running log of what changed per phase. Newest at bottom.
 - Note: `ds-motion.js` is wired + ready (IntersectionObserver reveal honoring reduced-motion); not
   retrofitted into the dense legacy custom sections (which already carry abundant motion) to avoid
   invisible-content edge cases — available for new `ds-` sections via `data-ds-reveal`.
+
+## Upsell + SEO revamp (2026-06-13) — branch `feature/upsell-seo-revamp`
+
+### SEO (structured data — "SEO first")
+- **`snippets/ds-product-schema.liquid`** (new) rendered on the active PDP: **Product JSON-LD**
+  (name, brand, images, sku, INR offers/AggregateOffer, real availability) + **BreadcrumbList**.
+  `aggregateRating` emitted ONLY from real Doran data — never fabricated. This was the #1 SEO gap
+  (the active PDP `main-product-minimal` previously had no structured data).
+- **`main-collection-minimal.liquid`**: added **CollectionPage + BreadcrumbList** JSON-LD.
+- **`ds-faq.liquid`** emits **FAQPage JSON-LD** (rich-result eligible).
+- (Organization + WebSite + sitelinks SearchAction already shipped globally via `meta-tags.liquid`.)
+
+### Upsells
+- **`minimal-recommendations.liquid`**: new customizer settings — **Related vs Complementary**
+  intent + **product count** (2–10). Flip to Complementary for true "bought together" (needs
+  Search & Discovery product relationships).
+- **`sections/ds-fbt.liquid`** (new): "Frequently Bought Together" on the PDP — anchor product +
+  complementary picks, per-item checkboxes, live running total, single **Add selected to bag**
+  (`/cart/add.js` items[]), then opens the cart drawer. Added to `templates/product.json`.
+- **In-drawer upsell** (`minimal-cart-drawer.liquid`): sync-aware "Complete your routine" strip
+  hydrated from `/recommendations/products.json`, excludes items already in bag, quick-add `+`,
+  re-hydrates after the drawer's HTML refresh.
+
+### Cart revamp
+- **Drawer**: truthful **savings line** (real compare-at), upsell strip, **trust microcopy**
+  (secure prepaid · authentic · pan-India). No COD/free-ship claims.
+- **Cart page** (`main-cart-footer`): **savings banner** + 4-item **trust strip**.
+
+### New homepage sections
+- **`ds-trust-strip.liquid`** (new): editable USP row (authentic / secure prepaid / pan-India /
+  easy returns), semantic `<ul>`. Added after the hero.
+- **`ds-faq.liquid`** (new): accordion (`<details>`, zero-JS, a11y) + FAQPage schema. Added to homepage footer.
+
+### Compliance
+- No COD UI (FAQ only *answers* "do you offer COD?" with prepaid-only — honest + long-tail SEO),
+  no free-shipping messaging (switch-ready bar still off), no Shop Pay/Apple/Google Pay, no
+  fabricated ratings, all section schemas + templates valid.

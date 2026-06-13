@@ -307,9 +307,49 @@
         document.documentElement.classList.add('shopify-design-mode');
       }
     </script>
+
+    {%- comment -%} Critical CSS: kill FOUC (blue alt-text flash) + brand preloader (must be inline so it paints first) {%- endcomment -%}
+    <style>
+      img { font-size: 0; }
+      #ds-preloader { position: fixed; inset: 0; z-index: 2147483647; background: #FFF6FB; display: flex; align-items: center; justify-content: center; transition: opacity .45s ease, visibility .45s ease; }
+      #ds-preloader.ds-hide { opacity: 0; visibility: hidden; pointer-events: none; }
+      .ds-pre__box { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+      .ds-pre__spin { width: 46px; height: 46px; border-radius: 50%; border: 4px solid #FFE3F1; border-top-color: #FF4FA3; animation: ds-pre-spin .8s linear infinite; }
+      .ds-pre__name { font-family: 'Fredoka', ui-rounded, 'Segoe UI', system-ui, sans-serif; font-weight: 700; color: #2B1A2E; letter-spacing: .3px; font-size: 16px; }
+      @keyframes ds-pre-spin { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) { .ds-pre__spin { animation: none; } #ds-preloader { transition: opacity .2s ease; } }
+    </style>
   </head>
 
   <body class="gradient template-{{ request.page_type | handle }}{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
+    {%- comment -%} Brand preloader — covers the page until styles settle (hides FOUC / blue-link flash). Off in the theme editor. {%- endcomment -%}
+    {%- unless request.design_mode -%}
+      <div id="ds-preloader" aria-hidden="true">
+        <div class="ds-pre__box">
+          <div class="ds-pre__spin"></div>
+          <span class="ds-pre__name">{{ shop.name }}</span>
+        </div>
+      </div>
+      <script>
+        (function () {
+          var p = document.getElementById('ds-preloader'); if (!p) return;
+          var shown = Date.now(), MIN = 300, MAX = 4000, hidden = false;
+          function hide() {
+            if (hidden) return; hidden = true;
+            var wait = Math.max(0, MIN - (Date.now() - shown));
+            setTimeout(function () {
+              p.classList.add('ds-hide');
+              setTimeout(function () { if (p && p.parentNode) p.parentNode.removeChild(p); }, 520);
+            }, wait);
+          }
+          if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hide);
+          else hide();
+          setTimeout(hide, MAX); // safety: never get stuck
+          window.addEventListener('pageshow', function (e) { if (e.persisted && p) p.classList.add('ds-hide'); });
+        })();
+      </script>
+    {%- endunless -%}
+
     <a class="skip-to-content-link button visually-hidden" href="#MainContent">
       {{ 'accessibility.skip_to_text' | t }}
     </a>

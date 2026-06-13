@@ -9,115 +9,6 @@
  */
 {
   "sections": {
-    "multicolumn": {
-      "type": "multicolumn",
-      "blocks": {
-        "column1": {
-          "type": "column",
-          "settings": {
-            "title": "Column",
-            "text": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p>",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "column2": {
-          "type": "column",
-          "settings": {
-            "title": "Column",
-            "text": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p>",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "column3": {
-          "type": "column",
-          "settings": {
-            "title": "Column",
-            "text": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p>",
-            "link_label": "",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "column1",
-        "column2",
-        "column3"
-      ],
-      "disabled": true,
-      "settings": {
-        "title": "",
-        "heading_size": "h1",
-        "image_width": "third",
-        "image_ratio": "adapt",
-        "button_label": "",
-        "button_link": "",
-        "columns_desktop": 3,
-        "column_alignment": "center",
-        "background_style": "none",
-        "color_scheme": "scheme-1",
-        "columns_mobile": "1",
-        "swipe_on_mobile": false,
-        "padding_top": 36,
-        "padding_bottom": 36
-      }
-    },
-    "minimal_hero_Fd6Hmx": {
-      "type": "minimal-hero",
-      "blocks": {
-        "slide_cPUztq": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/file_00000000bcb07208b8dea5d8964d5114.png",
-            "banner_link": "shopify://products/lucky-scoop",
-            "cta_label": "",
-            "heading": "",
-            "subheading": "",
-            "content_alignment": "left",
-            "text_style": "dark",
-            "overlay_color": "#000000",
-            "overlay_opacity": 0,
-            "show_sizes": false,
-            "size_list": "30ml, 50ml, 100ml"
-          }
-        },
-        "slide_b6CzaJ": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/file_000000008ce071fa9373279e7bf1f00b.png",
-            "banner_link": "shopify://products/uno-keychain-with-playable-cards-inside-random-colour",
-            "cta_label": "",
-            "heading": "",
-            "subheading": "",
-            "content_alignment": "left",
-            "text_style": "dark",
-            "overlay_color": "#000000",
-            "overlay_opacity": 0,
-            "show_sizes": false,
-            "size_list": "30ml, 50ml, 100ml"
-          }
-        }
-      },
-      "block_order": [
-        "slide_cPUztq",
-        "slide_b6CzaJ"
-      ],
-      "disabled": true,
-      "name": "Minimal Hero",
-      "settings": {
-        "desktop_sizing_mode": "custom",
-        "desktop_width": 89,
-        "desktop_height": 610,
-        "mobile_sizing_mode": "auto_2",
-        "mobile_width": 100,
-        "mobile_height": 400,
-        "bg_color": "#ffffff",
-        "autoplay_delay": 5,
-        "margin_top": 0,
-        "margin_bottom": 0
-      }
-    },
     "ds_hero_banner_AGVRMx": {
       "type": "ds-hero-banner",
       "blocks": {
@@ -180,6 +71,16 @@
         "side_padding": 12
       }
     },
+    "divider_6FLLw3": {
+      "type": "divider",
+      "name": "Douyin Section Divider",
+      "settings": {
+        "thickness": 1,
+        "line_color": "#f3f3f3",
+        "margin_top": 0,
+        "margin_bottom": 0
+      }
+    },
     "ds_bundle": {
       "type": "ds-bundle",
       "settings": {
@@ -187,22 +88,22 @@
         "title": "Beauty Starter Bundle",
         "subtitle": "Your perfect K-beauty routine — one tap, done.",
         "product_1": "original-rice-milk-soap",
-        "product_2": "anua-peach-77-niacin-essence-toner",
+        "product_2": "bbia-lilac-l-eau-tint-03-korean-authentic-💯",
         "product_3": "skin1004-centella-toning-toner",
         "product_4": "gege-bear-lip-glaze",
-        "product_5": "herorange-glasting-melting-balm",
-        "discount_amount": 100,
+        "product_5": "bioaqua-rice-face-mask",
+        "discount_amount": 50,
         "discount_code": "STARTER100",
-        "bg_color": "#FFF6FB",
+        "bg_color": "#fff6fb",
         "padding_y": 36
       }
     },
-    "divider_6FLLw3": {
+    "divider_JgJAbk": {
       "type": "divider",
       "name": "Douyin Section Divider",
       "settings": {
         "thickness": 1,
-        "line_color": "#f3f3f3",
+        "line_color": "#f4f4f4",
         "margin_top": 0,
         "margin_bottom": 0
       }
@@ -215,16 +116,6 @@
         "collection": "new-arrivals",
         "bg_color": "#ffffff",
         "padding_y": 25
-      }
-    },
-    "divider_JgJAbk": {
-      "type": "divider",
-      "name": "Douyin Section Divider",
-      "settings": {
-        "thickness": 1,
-        "line_color": "#f4f4f4",
-        "margin_top": 0,
-        "margin_bottom": 0
       }
     },
     "douyin_brands_cGwfr9": {
@@ -424,13 +315,11 @@
     }
   },
   "order": [
-    "multicolumn",
-    "minimal_hero_Fd6Hmx",
     "ds_hero_banner_AGVRMx",
     "divider_6FLLw3",
-    "product_minimal_car2_nD8WiE",
-    "divider_JgJAbk",
     "ds_bundle",
+    "divider_JgJAbk",
+    "product_minimal_car2_nD8WiE",
     "douyin_brands_cGwfr9",
     "divider_RJCNdM",
     "minimal_product_carousel_4daMr8",

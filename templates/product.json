@@ -23,14 +23,31 @@
             "form": "",
             "isStatic": false
           }
+        },
+        "doran_product_reviews_product_widget_dhVKtK": {
+          "type": "shopify://apps/doran-product-reviews/blocks/product-widget/ca90c3ee-bc39-4c25-90cd-fdf0519c6d11",
+          "settings": {
+            "topPadding": 36,
+            "bottomPadding": 36,
+            "is_hide_if_no_reviews": false,
+            "is_use_shopify_font": false,
+            "shopify_font": "sans_serif_n4"
+          }
         }
       },
       "block_order": [
         "google_youtube_automated_discounts_price_X3jerq",
-        "koin_promotion_widget_x3FcJP"
+        "koin_promotion_widget_x3FcJP",
+        "doran_product_reviews_product_widget_dhVKtK"
       ],
       "custom_css": [],
       "settings": {}
+    },
+    "17813629933d20bb23": {
+      "type": "apps",
+      "settings": {
+        "include_margins": true
+      }
     },
     "ds_fbt": {
       "type": "ds-fbt",
@@ -56,6 +73,7 @@
   },
   "order": [
     "main",
+    "17813629933d20bb23",
     "ds_fbt",
     "recommendations"
   ]

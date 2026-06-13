@@ -134,6 +134,11 @@
                     {% endfor %}
                   </div>
                 {%- endif -%}
+
+                {%- if block.settings.cta_label != blank -%}
+                  {%- comment -%} Visual CTA only — the whole slide is already a link, so we avoid nesting <a>. {%- endcomment -%}
+                  <span class="douyin-banner__cta">{{ block.settings.cta_label }}</span>
+                {%- endif -%}
               </div>
             </div>
           </div>
@@ -219,11 +224,20 @@
   .theme--dark { color: #111111; }
 
   .douyin-banner__content { max-width: 600px; width: 100%; }
-  .douyin-banner__heading { font-size: clamp(2.4rem, 4vw, 4.2rem); font-weight: 800; line-height: 1.1; margin: 0 0 1.2rem 0; letter-spacing: -1.5px; text-transform: capitalize; }
+  .douyin-banner__heading { font-family: var(--ds-font-display, inherit); font-size: clamp(2.4rem, 4vw, 4.2rem); font-weight: 700; line-height: 1.05; margin: 0 0 1.2rem 0; letter-spacing: -1px; text-transform: capitalize; }
   .douyin-banner__subheading { font-size: clamp(1.3rem, 1.5vw, 1.6rem); line-height: 1.4; margin: 0; opacity: 0.9; }
   .douyin-banner__pills { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 25px; }
   .align--center .douyin-banner__pills { justify-content: center; }
   .douyin-pill { font-size: 11px; font-weight: 700; border: 1px solid currentColor; padding: 6px 15px; border-radius: 50px; text-transform: uppercase; letter-spacing: 1px; }
+  /* Visual CTA chip (slide itself is the link) */
+  .douyin-banner__cta {
+    display: inline-flex; align-items: center; margin-top: 22px;
+    font-family: var(--ds-font-display, inherit); font-weight: 600; font-size: 14px; letter-spacing: 0.2px;
+    color: #fff; background: var(--grad-cta); border-radius: var(--r-pill, 999px);
+    padding: 13px 28px; box-shadow: var(--shadow-cta, 0 8px 20px rgba(255,79,163,.32));
+    transition: transform var(--dur-fast, .18s) var(--ease-bounce, ease);
+  }
+  .douyin-banner__global-link:hover .douyin-banner__cta { transform: translateY(-2px) scale(1.03); }
 
   /* Arrows */
   .douyin-arrow {
@@ -251,7 +265,7 @@
     border: none; cursor: pointer; padding: 0;
     transition: background 0.3s ease;
   }
-  .douyin-bar.active { background: #111111; }
+  .douyin-bar.active { background: var(--grad-cta, #111111); }
 
   /* Mobile — below the tablet breakpoint */
   @media screen and (max-width: 749px) {
@@ -523,6 +537,12 @@
         {
           "type": "header",
           "content": "Content Settings"
+        },
+        {
+          "type": "text",
+          "id": "cta_label",
+          "label": "Button Label (optional)",
+          "info": "Shows a candy CTA chip. The whole slide stays clickable via the Click URL above."
         },
         {
           "type": "text",

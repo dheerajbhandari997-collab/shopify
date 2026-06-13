@@ -1,0 +1,44 @@
+{%- comment -%}
+  ds-doran-rating — renders a product's star rating from REAL Doran data only.
+
+  CLAUDE.md hard rule: real per-product Doran ratings — never hardcode or
+  generate placeholder counts. Source = Doran metafields:
+    product.metafields.doran.prAvgRating
+    product.metafields.doran.prReviewCount
+  If there is no real review data, this renders NOTHING (no fake stars/counts).
+
+  Params:
+    product (required)
+    style   'card' (default) — compact, matches .douyin-rating card CSS
+            'pdp'            — larger, tappable to #reviews
+  Usage:
+    {%- render 'ds-doran-rating', product: card_product -%}
+    {%- render 'ds-doran-rating', product: product, style: 'pdp' -%}
+{%- endcomment -%}
+{%- liquid
+  assign r = product.metafields.doran.prAvgRating
+  assign c = product.metafields.doran.prReviewCount
+  assign has_reviews = false
+  if c != blank and c > 0
+    assign has_reviews = true
+  endif
+-%}
+{%- if has_reviews -%}
+  {%- assign r_num = r | times: 1.0 -%}
+  {%- if style == 'pdp' -%}
+    <a href="#reviews" class="ds-rating ds-rating--pdp" aria-label="{{ r }} out of 5 stars, {{ c }} reviews">
+      <span class="ds-rating__stars" aria-hidden="true">
+        {%- for i in (1..5) -%}
+          {%- if i <= r_num -%}★{%- else -%}<span class="ds-rating__star-empty">★</span>{%- endif -%}
+        {%- endfor -%}
+      </span>
+      <span class="ds-rating__num">{{ r }}</span>
+      <span class="ds-rating__count">({{ c }} reviews)</span>
+    </a>
+  {%- else -%}
+    <div class="douyin-rating ds-rating ds-rating--card">
+      <span class="douyin-star ds-rating__star">★</span> {{ r }}
+      <span class="douyin-review-count ds-rating__count">({{ c }})</span>
+    </div>
+  {%- endif -%}
+{%- endif -%}

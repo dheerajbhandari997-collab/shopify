@@ -37,11 +37,12 @@
   }
 
   .minimal-categories__title {
-    font-size: 2.2rem;
-    font-weight: 400;
-    color: #282828;
+    font-family: var(--ds-font-display, inherit);
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--grape-ink, #282828);
     margin-bottom: 3rem;
-    letter-spacing: 1px;
+    letter-spacing: -0.3px;
   }
 
   .minimal-categories__wrapper {
@@ -87,13 +88,23 @@
     height: 90px;
     border-radius: 50%;
     overflow: hidden;
-    background-color: #f8f8f8;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.04);
-    transition: box-shadow 0.3s ease;
+    background-color: var(--cream, #f8f8f8);
+    box-shadow: var(--shadow-sm, 0 8px 20px rgba(0,0,0,0.04));
+    transition: box-shadow 0.3s ease, transform 0.3s var(--ease-bounce, ease);
+    padding: 3px;
+    background-image: var(--grad-candy);
+    background-origin: border-box;
+  }
+  /* inner image sits on a white plate so the gradient reads as a ring */
+  .minimal-category-item__image,
+  .minimal-category-item__placeholder {
+    border-radius: 50%;
+    border: 2px solid #fff;
   }
 
   .minimal-category-item:hover .minimal-category-item__image-wrapper {
-    box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+    box-shadow: var(--shadow-md, 0 12px 25px rgba(255,79,163,0.18));
+    transform: scale(1.05);
   }
 
   .minimal-category-item__image {
@@ -110,11 +121,13 @@
 
   .minimal-category-item__title {
     font-size: 1.4rem;
-    color: #282828;
-    font-weight: 500;
+    color: var(--grape-ink, #282828);
+    font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 1px;
+    transition: color 0.2s ease;
   }
+  .minimal-category-item:hover .minimal-category-item__title { color: var(--candy-pink, #FF4FA3); }
 
   /* Tablet and above: switch to centered wrapping grid */
   @media screen and (min-width: 750px) {

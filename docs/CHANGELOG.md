@@ -47,3 +47,20 @@ Running log of what changed per phase. Newest at bottom.
   wired to `ds-wishlist.js`. Cart-sync JS untouched.
 - Self-check: no Shop Pay/COD/free-ship copy ✓; sticky header + drawer behavior intact ✓;
   wishlist badge driven by central engine ✓; reduced-motion honored via tokens ✓.
+
+## Phase 2 — Homepage (2026-06-13)
+- **CONSTRAINT FIX — fake ratings removed.** New shared `snippets/ds-doran-rating.liquid`
+  renders stars ONLY from real Doran metafields (`doran.prAvgRating` / `prReviewCount`);
+  renders nothing when there's no real data. Deleted the "SMART RATING ENGINE" (which read
+  `custom.fake_rating` and generated `"4.x"` ratings + `seed*17+34` counts) from both
+  `minimal-product-carousel.liquid` and `product-minimal-car2.liquid`.
+- Removed duplicated inline wishlist scripts from both carousels (now handled by `ds-wishlist.js`).
+- Recolored both carousels + cards to candy tokens; Buy-Now CTA → `--grad-cta` gradient pill.
+- **`douyin-brands.liquid`**: title → display font + grape-ink; body font tokenized.
+- **`minimal-categories.liquid`**: category bubbles get a candy gradient ring + bounce hover;
+  title → display font; label hover → candy-pink.
+- **`minimal-hero.liquid`**: heading → display font; segmented active bar → gradient; added an
+  optional **CTA chip** (`cta_label` setting, visual-only to avoid nested `<a>`). Poster-first
+  LCP (eager first slide + `fetchpriority=high` + srcset) left intact.
+- Self-check: all section schema JSON valid ✓; ratings real-data-only ✓; no fake counts remain
+  in homepage sections ✓; carousel/hero JS behavior untouched ✓.

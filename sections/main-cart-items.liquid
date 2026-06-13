@@ -2,7 +2,7 @@
   DOUYIN SHOP: CART MASTER (V54.0 - APP CONSISTENCY)
   - UI Upgrade: Ported precise grid dy-nav from PDP & Search.
   - UI Upgrade: Slide-down predictive search tray included.
-  - UI Upgrade: Softened native Shopify tables & forced #FF1493 pill buttons.
+  - UI Upgrade: Softened native Shopify tables & forced var(--candy-pink, #FF4FA3) pill buttons.
   - Vibe: Universal Asian Soft Neutral System.
 {%- endcomment -%}
 
@@ -16,7 +16,7 @@
 {%- style -%}
   /* --- ASIAN SOFT NEUTRAL SYSTEM (GLOBAL OVERRIDES) --- */
   #shopify-section-header, header, sticky-header, #shopify-section-announcement-bar { display: none !important; }
-  body { font-family: 'Inter', sans-serif; background: #fff; -webkit-font-smoothing: antialiased; }
+  body { font-family: var(--ds-font-body, 'Inter', sans-serif); background: #fff; -webkit-font-smoothing: antialiased; }
   
   .section-{{ section.id }}-padding {
     padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
@@ -35,13 +35,15 @@
   .cart-item:last-child { border-bottom: none; }
   .cart-item__media img { border-radius: 12px; border: 0.5px solid #EAE3E3; background: #FAF7F7; }
   .cart-item__name { font-weight: 600 !important; color: #2C2829 !important; text-decoration: none !important; font-size: 14px; }
-  .cart-item__name:hover { color: #FF1493 !important; }
-  .cart-item__final-price { color: #FF1493; font-weight: 700; font-size: 15px; }
+  .cart-item__name:hover { color: var(--candy-pink, #FF4FA3) !important; }
+  .cart-item__final-price { color: var(--candy-pink, #FF4FA3); font-weight: 700; font-size: 15px; }
   
   /* Force Douyin Buttons */
-  .button { background-color: #FF1493 !important; color: #fff !important; border-radius: 50px !important; border: none !important; text-transform: uppercase; font-size: 12px !important; font-weight: 700 !important; letter-spacing: 0.5px !important; box-shadow: 0 4px 15px rgba(255, 20, 147, 0.2) !important; transition: 0.2s; }
+  .button { background: var(--grad-cta) !important; background-color: var(--candy-pink, #FF4FA3) !important; color: #fff !important; border-radius: 999px !important; border: none !important; text-transform: uppercase; font-size: 12px !important; font-weight: 700 !important; letter-spacing: 0.5px !important; box-shadow: var(--shadow-cta, 0 4px 15px rgba(255, 20, 147, 0.2)) !important; transition: 0.2s; }
   .button::after { display: none !important; }
   .button:active { transform: scale(0.96); }
+  /* keep tertiary (remove/info) buttons ghosted, not gradient */
+  .button--tertiary { background: transparent !important; box-shadow: none !important; color: #8A8485 !important; }
 
   /* Quantity Selectors */
   .quantity { border-radius: 50px !important; border: 1px solid #EAE3E3 !important; height: 38px !important; background: #FAF7F7; }
@@ -65,8 +67,8 @@
   .dy-nav-right { display: flex; justify-content: flex-end; gap: 16px; align-items: center; }
   .dy-nav-title { font-size: 14px; font-weight: 600; color: #4A4445; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.1px; }
   .dy-nav-icon { color: #2C2829; text-decoration: none; display: flex; position: relative; background: none; border: none; padding: 0; cursor: pointer; transition: 0.3s; align-items: center; justify-content: center; }
-  .dy-nav-icon:hover { color: #FF1493; }
-  .dy-badge { position: absolute; top: -6px; right: -8px; background: #FF1493; color: #fff; font-size: 9px; font-weight: 800; min-width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1.5px solid #fff; transition: 0.2s cubic-bezier(0.17, 0.89, 0.32, 1.49); }
+  .dy-nav-icon:hover { color: var(--candy-pink, #FF4FA3); }
+  .dy-badge { position: absolute; top: -6px; right: -8px; background: var(--candy-pink, #FF4FA3); color: #fff; font-size: 9px; font-weight: 800; min-width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1.5px solid #fff; transition: 0.2s cubic-bezier(0.17, 0.89, 0.32, 1.49); }
 
   /* --- SLIDE-DOWN SEARCH TRAY --- */
   .dy-search-backdrop { position: fixed; inset: 0; background: rgba(44, 40, 41, 0.4); backdrop-filter: blur(2px); z-index: 998; visibility: hidden; opacity: 0; transition: 0.3s; }
@@ -76,20 +78,20 @@
   .dy-search-tray.is-active { transform: translateY(0); visibility: visible; }
   
   .dy-search-tray-inner { max-width: 600px; margin: 0 auto; display: flex; align-items: center; gap: 12px; padding: 10px 20px; border-bottom: 1.5px solid #EAE3E3; transition: 0.3s; }
-  .dy-search-tray-inner:focus-within { border-color: #FF1493; }
+  .dy-search-tray-inner:focus-within { border-color: var(--candy-pink, #FF4FA3); }
   
   .dy-search-input { flex: 1; border: none; outline: none; font-size: 16px; color: #2C2829; font-family: inherit; font-weight: 500; padding: 8px 0; background: transparent; }
   .dy-search-input::placeholder { color: #B3ADAE; }
   .dy-search-close { background: none; border: none; color: #2C2829; padding: 4px; cursor: pointer; display: flex; align-items: center; transition: 0.2s; }
-  .dy-search-close:hover { color: #FF1493; transform: scale(1.1); }
+  .dy-search-close:hover { color: var(--candy-pink, #FF4FA3); transform: scale(1.1); }
   
   .dy-search-results { max-width: 600px; margin: 0 auto; padding: 15px 20px 0; display: grid; grid-template-columns: 1fr; gap: 12px; max-height: 60vh; overflow-y: auto; scrollbar-width: none; }
   .dy-search-card { display: flex; gap: 15px; text-decoration: none; align-items: center; background: #fff; padding: 10px; border-radius: 10px; transition: 0.2s; border: 1px solid transparent; }
-  .dy-search-card:hover { background: #FFF0F4; border-color: rgba(255,20,147,0.15); }
+  .dy-search-card:hover { background: var(--candy-pink-soft, #FFE3F1); border-color: rgba(255,20,147,0.15); }
   .dy-search-img { width: 55px; height: 55px; border-radius: 6px; object-fit: cover; background: #FAF7F7; mix-blend-mode: multiply; border: 0.5px solid #EAE3E3; text-indent: -9999px; color: transparent; }
   .dy-search-info { display: flex; flex-direction: column; gap: 4px; }
   .dy-search-title { font-size: 13px; color: #2C2829; font-weight: 500; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.4; }
-  .dy-search-price { font-size: 14px; font-weight: 700; color: #FF1493; }
+  .dy-search-price { font-size: 14px; font-weight: 700; color: var(--candy-pink, #FF4FA3); }
   .dy-search-empty { text-align: center; color: #8A8485; font-size: 14px; padding: 30px 20px; font-weight: 500; }
 {%- endstyle -%}
 
@@ -284,7 +286,7 @@
 
                       <ul class="discounts list-unstyled" role="list" aria-label="{{ 'customer.order.discount' | t }}">
                         {%- for discount in item.line_level_discount_allocations -%}
-                          <li class="discounts__discount" style="color: #FF1493; background: #FFF0F4; display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 11px; margin-top: 5px;">
+                          <li class="discounts__discount" style="color: var(--candy-pink, #FF4FA3); background: var(--candy-pink-soft, #FFE3F1); display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 11px; margin-top: 5px;">
                             {{- 'icon-discount.svg' | inline_asset_content -}}
                             {{ discount.discount_application.title | escape }}
                           </li>
@@ -515,7 +517,7 @@
                           </div>
                         {%- endif -%}
                         <div class="cart-item__error" id="Line-item-error-{{ item.index | plus: 1 }}" role="alert">
-                          <small class="cart-item__error-text" style="color: #FF1493;"></small>
+                          <small class="cart-item__error-text" style="color: var(--candy-pink, #FF4FA3);"></small>
                           <span class="svg-wrapper">
                             {{- 'icon-error.svg' | inline_asset_content -}}
                           </span>

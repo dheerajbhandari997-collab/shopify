@@ -15,6 +15,8 @@ external asset. Each has a sensible stub + `TODO(ds-open)` marker in code.
 | 8 | **Dynamic checkout ("Buy it now")** | Enabled via `show_dynamic_checkout` in buy-buttons (Razorpay prepaid). No Shop Pay assumptions. | `main-product-minimal.liquid` | Confirm dynamic checkout enabled in theme settings (live). |
 | 9 | **"Playground" / games tab** | `douyin-*-game` sections exist but are orphan; not wired into nav for v1. | — | Decide v1 vs later for Playground. |
 | 10 | **GST display rule** | Prices shown as Shopify `money` (INR, store taxes config). No custom GST line added. | global | Confirm exact GST-inclusive display copy. |
+| 11 | **In-drawer cart upsell** | Deferred. The cart **page** already shows an upsell rail (`minimal-product-carousel`). Adding an upsell strip inside `minimal-cart-drawer` is risky because the drawer rebuilds its panel via `innerHTML` on refresh (would wipe injected markup). Needs a sync-aware integration. | `minimal-cart-drawer.liquid` | Approve a drawer-upsell approach (or keep page-only). |
+| 12 | **Dedicated FBT ("frequently bought together")** | Deferred. PDP shows Recommendations-API "You May Also Like" (`minimal-recommendations`) which covers related/cross-sell. A combined-ATC FBT bundle is a larger build. | PDP | Decide if combined-ATC FBT is wanted for v1. |
 
 ## Hard rules being enforced (from CLAUDE.md)
 - Razorpay **prepaid only** — no COD messaging anywhere.

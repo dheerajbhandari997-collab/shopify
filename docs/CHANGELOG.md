@@ -114,3 +114,19 @@ Running log of what changed per phase. Newest at bottom.
   page-scoped rules can target reliably.
 - Self-check: scoped to `.customer`/`.shopify-policy__`/`.template-page` (no bleed) ✓;
   loaded only on relevant templates ✓; no Shop Pay/COD ✓.
+
+## Phase 6 — Conversion + Wishlist (2026-06-13)
+- **`douyin-wishlist.liquid`** (wishlist page): removed Google Fonts link; **removed JS fake-rating
+  generator** (`product.id % 5` → "4.x") and the rating row — `/products/{handle}.js` has no Doran
+  data, so no rating is shown here (cards link to PDP for real reviews); `removeWishlistItem` now uses
+  `DSWishlist.remove` so header/bottom-nav counts stay in sync; tokens throughout. **This was the last
+  fake-ratings offender — zero remain theme-wide.**
+- **`main-cart-footer.liquid`** (cart page): removed Google Fonts link; checkout button → `--grad-cta`
+  pill; totals/notes/discounts → candy tokens. Native dynamic-checkout buttons block left intact
+  (Razorpay; no Shop Pay markup added).
+- **`main-cart-items.liquid`** (cart page): primary `.button` → gradient pill (tertiary remove/info
+  kept ghosted); line items, name/price hovers, qty selectors, search tray → candy tokens; body font tokenized.
+- Cart-page upsell rail (`minimal-product-carousel`) + PDP Recommendations cover upsell/FBT intent;
+  in-drawer upsell + combined-ATC FBT deferred (OPEN-ITEMS #11, #12).
+- Self-check: 0 fake ratings theme-wide ✓; no Google Fonts on active surfaces ✓; cart sync JS intact ✓;
+  no free-ship/COD/Shop Pay ✓; schemas valid ✓.

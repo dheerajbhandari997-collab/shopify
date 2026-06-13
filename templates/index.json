@@ -71,6 +71,7 @@
           "settings": {
             "image": "shopify://shop_images/file_00000000bcb07208b8dea5d8964d5114.png",
             "banner_link": "shopify://products/lucky-scoop",
+            "cta_label": "",
             "heading": "",
             "subheading": "",
             "content_alignment": "left",
@@ -86,6 +87,7 @@
           "settings": {
             "image": "shopify://shop_images/file_000000008ce071fa9373279e7bf1f00b.png",
             "banner_link": "shopify://products/uno-keychain-with-playable-cards-inside-random-colour",
+            "cta_label": "",
             "heading": "",
             "subheading": "",
             "content_alignment": "left",
@@ -152,28 +154,32 @@
           "type": "brand",
           "settings": {
             "image": "shopify://shop_images/gege-bear-minimal-logo_-_Edited.png",
-            "title": "GEGE BEAR"
+            "title": "Gege bear",
+            "link": ""
           }
         },
         "brand_xxBt8z": {
           "type": "brand",
           "settings": {
             "image": "shopify://shop_images/Untitled_design.png",
-            "title": "CAPPUVINI"
+            "title": "Cappuvini",
+            "link": ""
           }
         },
         "brand_jibbJE": {
           "type": "brand",
           "settings": {
             "image": "shopify://shop_images/Untitled_design_1.png",
-            "title": "HERORANGE"
+            "title": "Herorange",
+            "link": ""
           }
         },
         "brand_iEaCeT": {
           "type": "brand",
           "settings": {
             "image": "shopify://shop_images/Untitled_design_2.png",
-            "title": "YSL"
+            "title": "Ysl",
+            "link": ""
           }
         }
       },
@@ -183,13 +189,13 @@
         "brand_jibbJE",
         "brand_iEaCeT"
       ],
-      "name": "Shop by Brand",
+      "name": "Douyin Brands",
       "settings": {
-        "title": "Shop by Brand",
+        "title": "Shop by brand",
         "view_all_link": "",
         "show_names": true,
         "bg_color": "#fcfafa",
-        "padding_y": 24
+        "padding_y": 10
       }
     },
     "divider_RJCNdM": {
@@ -281,62 +287,65 @@
         "margin_bottom": 0
       }
     },
-    "ds_trust": {
-      "type": "ds-trust-strip",
-      "settings": {
-        "title": "",
-        "bg_color": "#FFF6FB",
-        "padding_y": 28
-      },
-      "blocks": {
-        "t1": { "type": "item", "settings": { "icon": "✅", "heading": "100% Authentic", "text": "Sourced direct, never fake" } },
-        "t2": { "type": "item", "settings": { "icon": "🔒", "heading": "Secure Prepaid", "text": "Razorpay protected checkout" } },
-        "t3": { "type": "item", "settings": { "icon": "🚚", "heading": "Pan-India Delivery", "text": "Delhivery & Speed Post" } },
-        "t4": { "type": "item", "settings": { "icon": "↩️", "heading": "Easy Returns", "text": "Hassle-free support" } }
-      },
-      "block_order": ["t1", "t2", "t3", "t4"]
-    },
-    "ds_faq": {
+    "ds_faq_PBjGQB": {
       "type": "ds-faq",
+      "blocks": {
+        "qa_a7Qmfj": {
+          "type": "qa",
+          "settings": {
+            "question": "Are your products 100% authentic?",
+            "answer": "<p>Absolutely. Every K/J/C-beauty product is genuine and sourced directly from authorised channels — never fakes or testers.</p>"
+          }
+        },
+        "qa_Q83kAn": {
+          "type": "qa",
+          "settings": {
+            "question": "How long does delivery take?",
+            "answer": "<p>Orders are dispatched within 48 hours and delivered pan-India via Delhivery and Speed Post, typically in 5–7 business days.</p>"
+          }
+        },
+        "qa_yG8VBh": {
+          "type": "qa",
+          "settings": {
+            "question": "Do you offer Cash on Delivery (COD)?",
+            "answer": "<p>We're prepaid-only for now, with secure Razorpay checkout. This keeps orders fast, safe, and helps us pass on better prices.</p>"
+          }
+        },
+        "qa_iE4Nfk": {
+          "type": "qa",
+          "settings": {
+            "question": "Is checkout secure?",
+            "answer": "<p>Yes. Payments are processed through Razorpay with bank-grade encryption. Your card details never touch our servers.</p>"
+          }
+        },
+        "qa_3dcQrd": {
+          "type": "qa",
+          "settings": {
+            "question": "What is your return policy?",
+            "answer": "<p>Unopened products can be returned per our returns policy. Reach out to our support team and we'll make it easy.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "qa_a7Qmfj",
+        "qa_Q83kAn",
+        "qa_yG8VBh",
+        "qa_iE4Nfk",
+        "qa_3dcQrd"
+      ],
+      "name": "FAQ (SEO)",
       "settings": {
         "title": "Frequently asked questions",
         "subtitle": "Everything you need to know before you order",
         "open_first": true,
         "bg_color": "#ffffff",
         "padding_y": 48
-      },
-      "blocks": {
-        "q1": { "type": "qa", "settings": { "question": "Are your products 100% authentic?", "answer": "<p>Absolutely. Every K/J/C-beauty product is genuine and sourced directly from authorised channels — never fakes or testers.</p>" } },
-        "q2": { "type": "qa", "settings": { "question": "How long does delivery take?", "answer": "<p>Orders are dispatched within 48 hours and delivered pan-India via Delhivery and Speed Post, typically in 5–7 business days.</p>" } },
-        "q3": { "type": "qa", "settings": { "question": "Do you offer Cash on Delivery (COD)?", "answer": "<p>We're prepaid-only for now, with secure Razorpay checkout. This keeps orders fast, safe, and helps us pass on better prices.</p>" } },
-        "q4": { "type": "qa", "settings": { "question": "Is checkout secure?", "answer": "<p>Yes. Payments are processed through Razorpay with bank-grade encryption.</p>" } },
-        "q5": { "type": "qa", "settings": { "question": "What is your return policy?", "answer": "<p>Unopened products can be returned per our returns policy. Reach out to our support team and we'll make it easy.</p>" } }
-      },
-      "block_order": ["q1", "q2", "q3", "q4", "q5"]
-    },
-    "ds_concern": {
-      "type": "ds-collection-tiles",
-      "settings": {
-        "title": "Shop by Category",
-        "subtitle": "Find your faves",
-        "layout": "4",
-        "bg_color": "#ffffff",
-        "padding_y": 40
-      },
-      "blocks": {
-        "c1": { "type": "tile", "settings": { "collection": "skin-care", "image": "shopify://shop_images/need-a-minimalist-image-for-skincare-asian-style.png", "label": "Skincare", "subtitle": "Glass-skin glow" } },
-        "c2": { "type": "tile", "settings": { "collection": "face-makeup", "image": "shopify://shop_images/need-product-type-minimalist-and-asian.png", "label": "Face", "subtitle": "Flawless base" } },
-        "c3": { "type": "tile", "settings": { "collection": "eye-make-up", "image": "shopify://shop_images/minimalist-eye-makeup-products-asian-style.png", "label": "Eyes", "subtitle": "Liner & shadow" } },
-        "c4": { "type": "tile", "settings": { "collection": "lip-makeup-1", "image": "shopify://shop_images/minimalist-lip-makeup-products-asian-style.png", "label": "Lips", "subtitle": "Tints & glosses" } }
-      },
-      "block_order": ["c1", "c2", "c3", "c4"]
+      }
     }
   },
   "order": [
     "multicolumn",
     "minimal_hero_Fd6Hmx",
-    "ds_trust",
-    "ds_concern",
     "divider_6FLLw3",
     "product_minimal_car2_nD8WiE",
     "divider_JgJAbk",
@@ -344,6 +353,8 @@
     "divider_RJCNdM",
     "minimal_product_carousel_4daMr8",
     "divider_tghQQi",
-    "ds_faq"
+    "minimal_categories_RhN8Pp",
+    "divider_W4cWCL",
+    "ds_faq_PBjGQB"
   ]
 }

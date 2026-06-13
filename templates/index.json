@@ -86,7 +86,7 @@
       "name": "Douyin Section Divider",
       "settings": {
         "thickness": 8,
-        "line_color": "#EAEAEA",
+        "line_color": "#eaeaea",
         "margin_top": 0,
         "margin_bottom": 0
       }
@@ -98,14 +98,14 @@
         "title": "Beauty Starter Bundle",
         "subtitle": "Your perfect K-beauty routine — one tap, done.",
         "product_1": "original-rice-milk-soap",
-        "product_2": "bbia-lilac-l-eau-tint-03-korean-authentic-💯",
-        "product_3": "skin1004-centella-toning-toner",
+        "product_2": "crazy-girl-peptide-lip-tint",
+        "product_3": "lucky-scoop",
         "product_4": "gege-bear-lip-glaze",
-        "product_5": "bioaqua-rice-face-mask",
-        "discount_amount": 0,
+        "product_5": "sheet-mask-set-of-10",
+        "discount_amount": 60,
         "discount_code": "",
         "bg_color": "#fff6fb",
-        "padding_y": 36
+        "padding_y": 16
       }
     },
     "divider_JgJAbk": {
@@ -133,7 +133,7 @@
       "name": "Douyin Section Divider",
       "settings": {
         "thickness": 8,
-        "line_color": "#EAEAEA",
+        "line_color": "#eaeaea",
         "margin_top": 0,
         "margin_bottom": 0
       }
@@ -285,7 +285,7 @@
           "type": "qa",
           "settings": {
             "question": "Are your products 100% authentic?",
-            "answer": "<p>Absolutely. Every K/J/C-beauty product is genuine and sourced directly from authorised channels — never fakes or testers.</p>"
+            "answer": "<p>All the K/J/C-beauty product is genuine and sourced directly from authorised channels.</p>"
           }
         },
         "qa_Q83kAn": {
@@ -338,7 +338,7 @@
       "name": "Douyin Section Divider",
       "settings": {
         "thickness": 8,
-        "line_color": "#EAEAEA",
+        "line_color": "#eaeaea",
         "margin_top": 0,
         "margin_bottom": 0
       }

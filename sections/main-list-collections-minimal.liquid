@@ -45,10 +45,11 @@
   }
 
   .minimal-list-title {
+    font-family: var(--ds-font-display, inherit);
     font-size: 3.2rem;
-    font-weight: 300;
-    color: #282828;
-    letter-spacing: 1px;
+    font-weight: 700;
+    color: var(--grape-ink, #282828);
+    letter-spacing: -0.5px;
     margin: 0;
   }
 
@@ -78,12 +79,14 @@
   .minimal-list-image-wrapper {
     width: 100%;
     aspect-ratio: 4 / 5; /* Elegant portrait ratio for beauty categories */
-    border-radius: var(--card-corner-radius, 16px);
+    border-radius: var(--r-lg, 20px);
     overflow: hidden;
-    background-color: #f8f8f8;
+    background-color: var(--cream, #f8f8f8);
     margin-bottom: 1.5rem;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+    box-shadow: var(--shadow-sm, 0 10px 30px rgba(0,0,0,0.04));
+    transition: box-shadow 0.3s ease;
   }
+  .minimal-list-card:hover .minimal-list-image-wrapper { box-shadow: var(--shadow-md, 0 12px 28px rgba(255,79,163,.16)); }
 
   .minimal-list-image {
     width: 100%;
@@ -103,11 +106,14 @@
   }
 
   .minimal-list-card-title {
+    font-family: var(--ds-font-display, inherit);
     font-size: 1.8rem;
-    font-weight: 400;
-    color: #282828;
+    font-weight: 600;
+    color: var(--grape-ink, #282828);
     margin: 0 0 0.5rem 0;
+    transition: color 0.2s ease;
   }
+  .minimal-list-card:hover .minimal-list-card-title { color: var(--candy-pink, #FF4FA3); }
 
   .minimal-list-item-count {
     font-size: 1.2rem;

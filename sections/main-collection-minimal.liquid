@@ -6,12 +6,12 @@
   - Vibe: Universal Asian Soft Neutral System.
 {%- endcomment -%}
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+{%- comment -%} Brand fonts via ds-fonts.css/ds-tokens.css — no external Google Fonts fetch. {%- endcomment -%}
 
 <style>
   /* --- ASIAN SOFT NEUTRAL SYSTEM --- */
   #shopify-section-header, header, sticky-header, #shopify-section-announcement-bar { display: none !important; }
-  .douyin-collection-page { font-family: 'Inter', sans-serif; background: {{ section.settings.bg_color | default: '#fff' }}; min-height: 100vh; color: #2C2829; -webkit-font-smoothing: antialiased; padding-bottom: 80px; overflow-x: hidden; }
+  .douyin-collection-page { font-family: var(--ds-font-body, var(--ds-font-body, 'Inter', sans-serif)); background: {{ section.settings.bg_color | default: '#fff' }}; min-height: 100vh; color: #2C2829; -webkit-font-smoothing: antialiased; padding-bottom: 80px; overflow-x: hidden; }
 
   /* --- PRECISION GRID NAV --- */
   .dy-nav-wrapper { position: sticky; top: 0; z-index: 1000; background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 0.5px solid #EAE3E3; }
@@ -23,15 +23,15 @@
   
   .dy-nav-title { font-size: 14px; font-weight: 600; color: #4A4445; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.1px; }
   .dy-nav-icon { color: #2C2829; text-decoration: none; display: flex; position: relative; background: none; border: none; padding: 0; cursor: pointer; transition: 0.3s; align-items: center; justify-content: center; }
-  .dy-nav-icon:hover { color: #FF1493; }
+  .dy-nav-icon:hover { color: var(--candy-pink, #FF4FA3); }
   
-  .dy-badge { position: absolute; top: -6px; right: -8px; background: #FF1493; color: #fff; font-size: 9px; font-weight: 800; min-width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1.5px solid #fff; transition: 0.2s cubic-bezier(0.17, 0.89, 0.32, 1.49); }
+  .dy-badge { position: absolute; top: -6px; right: -8px; background: var(--candy-pink, #FF4FA3); color: #fff; font-size: 9px; font-weight: 800; min-width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1.5px solid #fff; transition: 0.2s cubic-bezier(0.17, 0.89, 0.32, 1.49); }
 
   /* TAG PILL SLIDER */
   .douyin-pill-slider { display: flex; gap: 10px; overflow-x: auto; padding: 8px 16px 14px; scrollbar-width: none; border-top: 1px solid rgba(0,0,0,0.02); }
   .douyin-pill-slider::-webkit-scrollbar { display: none; }
   .douyin-pill { white-space: nowrap; font-size: 12px; font-weight: 500; padding: 8px 18px; border-radius: 50px; background: #FAF7F7; color: #8A8485; text-decoration: none; border: 0.5px solid #EAE3E3; transition: 0.2s; }
-  .douyin-pill.active { background: #FFF0F4; color: #FF1493; border-color: #FF1493; font-weight: 600; box-shadow: 0 2px 8px rgba(255, 20, 147, 0.1); }
+  .douyin-pill.active { background: var(--candy-pink-soft, #FFE3F1); color: var(--candy-pink, #FF4FA3); border-color: var(--candy-pink, #FF4FA3); font-weight: 600; box-shadow: 0 2px 8px rgba(255, 20, 147, 0.1); }
 
   /* --- PRODUCT GRID (2-COL MOBILE-FIRST CARD LAYOUT) --- */
   .douyin-main-container { padding: 0 12px 16px; max-width: 100%; margin: 0 auto; }
@@ -57,11 +57,11 @@
 
   .douyin-product-title { font-size: 12px; font-weight: 500; color: #2C2829; line-height: 1.4; margin: 0 0 6px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: calc(12px * 1.4 * 2); }
   .douyin-product-title a { text-decoration: none; color: inherit; transition: 0.2s; }
-  .douyin-product-title a:hover { color: #FF1493; }
+  .douyin-product-title a:hover { color: var(--candy-pink, #FF4FA3); }
 
   .douyin-price-block { display: flex; align-items: center; gap: 4px; margin-bottom: 4px; flex-wrap: wrap; }
-  .douyin-current-price { font-size: 14px; font-weight: 700; color: #FF1493; }
-  .douyin-discount-percent { font-size: 10px; font-weight: 700; color: #FF1493; background: #FFF0F4; padding: 1px 5px; border-radius: 4px; }
+  .douyin-current-price { font-size: 14px; font-weight: 700; color: var(--candy-pink, #FF4FA3); }
+  .douyin-discount-percent { font-size: 10px; font-weight: 700; color: var(--candy-pink, #FF4FA3); background: var(--candy-pink-soft, #FFE3F1); padding: 1px 5px; border-radius: 4px; }
   .douyin-old-price { font-size: 11px; font-weight: 400; color: #B3ADAE; text-decoration: line-through; margin-left: 1px; }
 
   .douyin-rating { font-size: 11px; font-weight: 600; color: #4A4445; display: flex; align-items: center; gap: 3px; margin-bottom: 8px; }
@@ -70,7 +70,7 @@
 
   .douyin-mini-trust { display: none; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
   .douyin-trust-pill { display: flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 700; color: #8A8485; letter-spacing: 0.2px; text-transform: uppercase; }
-  .dy-icon-svg { color: #FF1493; display: flex; align-items: center; justify-content: center; }
+  .dy-icon-svg { color: var(--candy-pink, #FF4FA3); display: flex; align-items: center; justify-content: center; }
   .dy-icon-svg svg { width: 12px; height: 12px; stroke-width: 2; }
 
   .douyin-btn-group { display: flex; gap: 6px; width: 100%; margin-top: auto; }
@@ -79,14 +79,14 @@
 
   @keyframes dy-btn-bounce { 0%, 100% { transform: scale(1); } 35% { transform: scale(1.06); } 70% { transform: scale(0.97); } }
 
-  .douyin-add-btn { background: linear-gradient(135deg, #FF6EB4 0%, #FF1493 100%); color: #fff; box-shadow: 0 3px 10px rgba(255, 20, 147, 0.25); }
+  .douyin-add-btn { background: var(--grad-cta); color: #fff; box-shadow: 0 3px 10px rgba(255, 20, 147, 0.25); }
   .douyin-add-btn:hover:not(:disabled):not(.sold-out) { animation: dy-btn-bounce 0.4s ease; box-shadow: 0 5px 14px rgba(255, 20, 147, 0.35); }
   .douyin-add-btn.success { background: #2C2829 !important; color: #fff !important; box-shadow: none !important; }
   .douyin-add-btn.sold-out { background: #FAF7F7; color: #B3ADAE; box-shadow: none; cursor: not-allowed; }
   .douyin-buy-btn { background: #2C2829; color: #fff; box-shadow: 0 3px 10px rgba(44,40,41,0.15); display: none; }
   .douyin-buy-btn:hover:not(:disabled) { box-shadow: 0 5px 14px rgba(44,40,41,0.25); }
 
-  .dy-ghost-bag { position: fixed; z-index: 2147483647; width: 22px; height: 22px; background: #FF1493; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; box-shadow: 0 5px 15px rgba(255,20,147,0.3); border: 1.5px solid #FF1493; transition: all 0.9s cubic-bezier(0.34, 1.56, 0.64, 1); pointer-events: none; }
+  .dy-ghost-bag { position: fixed; z-index: 2147483647; width: 22px; height: 22px; background: var(--candy-pink, #FF4FA3); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; box-shadow: 0 5px 15px rgba(255,20,147,0.3); border: 1.5px solid var(--candy-pink, #FF4FA3); transition: all 0.9s cubic-bezier(0.34, 1.56, 0.64, 1); pointer-events: none; }
   @keyframes cart-bump { 0% { transform: scale(1); } 50% { transform: scale(1.5); } 100% { transform: scale(1); } }
   .cart-bump-active { animation: cart-bump 0.5s ease-out !important; }
 
@@ -162,23 +162,7 @@
             {%- assign math_seed = forloop.index -%}
           {%- endif -%}
 
-          {%- comment -%} SMART RATING ENGINE {%- endcomment -%}
-          {%- assign doran_rating = product.metafields.doran.prAvgRating -%}
-          {%- assign doran_count = product.metafields.doran.prReviewCount -%}
-          {%- assign manual_rating = product.metafields.custom.fake_rating -%}
-          {%- assign manual_count = product.metafields.custom.fake_review_count -%}
-
-          {%- if doran_count != blank and doran_count > 0 -%}
-            {%- assign display_rating = doran_rating -%}
-            {%- assign display_count = doran_count -%}
-          {%- elsif manual_count != blank and manual_count > 0 or manual_rating != blank -%}
-            {%- assign display_rating = manual_rating | default: '5.0' -%}
-            {%- assign display_count = manual_count | default: 1 -%}
-          {%- else -%}
-            {%- assign fake_decimal = math_seed | modulo: 5 | plus: 5 -%}
-            {%- assign display_rating = "4." | append: fake_decimal -%}
-            {%- assign display_count = math_seed | times: 17 | plus: 34 -%}
-          {%- endif -%}
+          {%- comment -%} Ratings come ONLY from real Doran data via ds-doran-rating (CLAUDE.md). {%- endcomment -%}
 
           {%- comment -%} SAFE DYNAMIC TRUST TAG ENGINE {%- endcomment -%}
           {%- assign trust_idx = math_seed | modulo: 4 -%}
@@ -240,11 +224,8 @@
                   {%- endif -%}
                 </div>
 
-                <div class="douyin-rating">
-                  <span class="douyin-star">★</span> {{ display_rating }} 
-                  <span class="douyin-review-count">({{ display_count }})</span>
-                </div>
-                
+                {%- render 'ds-doran-rating', product: product -%}
+
                 <div class="douyin-mini-trust">
                   <div class="douyin-trust-pill"><span class="dy-icon-svg">{{ t1_icon }}</span> {{ t1_label }}</div>
                   <div class="douyin-trust-pill"><span class="dy-icon-svg">{{ t2_icon }}</span> {{ t2_label }}</div>
@@ -271,7 +252,7 @@
       
       <div id="DouyinInfiniteTrigger" style="height: 10px;"></div>
       <div id="DouyinLoader" style="display:none; text-align: center; padding: 20px 0;">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF1493" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="animation: spin 1s linear infinite;"><line x1="12" y1="2" x2="12" y2="6"></line><line x1="12" y1="18" x2="12" y2="22"></line><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"></line><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"></line><line x1="2" y1="12" x2="6" y2="12"></line><line x1="18" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"></line><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"></line></svg>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF4FA3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="animation: spin 1s linear infinite;"><line x1="12" y1="2" x2="12" y2="6"></line><line x1="12" y1="18" x2="12" y2="22"></line><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"></line><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"></line><line x1="2" y1="12" x2="6" y2="12"></line><line x1="18" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"></line><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"></line></svg>
       </div>
       {%- if paginate.next -%}<input type="hidden" id="NextPageUrl" value="{{ paginate.next.url }}">{%- endif -%}
     {%- endpaginate -%}
@@ -280,7 +261,7 @@
   <svg style="width:0;height:0;position:absolute;" aria-hidden="true" focusable="false">
     <linearGradient id="pinkGradient" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#FF69B4" />
-      <stop offset="100%" stop-color="#FF1493" />
+      <stop offset="100%" stop-color="var(--candy-pink, #FF4FA3)" />
     </linearGradient>
   </svg>
 </div>
@@ -303,20 +284,8 @@
     });
   }
 
-  function syncHearts() {
-    let wishlist = JSON.parse(localStorage.getItem('douyin_wishlist') || '[]');
-    document.querySelectorAll('.douyin-heart-toggle').forEach(btn => {
-      if (wishlist.includes(btn.dataset.productHandle)) btn.classList.add('is-active');
-    });
-  }
-
-  window.toggleDouyinHeart = function(button, handle) {
-    button.classList.toggle('is-active');
-    let wishlist = JSON.parse(localStorage.getItem('douyin_wishlist') || '[]');
-    if (button.classList.contains('is-active')) { if(!wishlist.includes(handle)) wishlist.push(handle); }
-    else { wishlist = wishlist.filter(item => item !== handle); }
-    localStorage.setItem('douyin_wishlist', JSON.stringify(wishlist));
-  };
+  // Wishlist hearts + toggle handled globally by ds-wishlist.js.
+  function syncHearts() { if (window.dsWishlistRescan) window.dsWishlistRescan(); }
 
   window.listFastBuy = function(variantId) {
     const form = document.createElement('form');

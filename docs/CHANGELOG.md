@@ -90,3 +90,17 @@ Running log of what changed per phase. Newest at bottom.
   renders correctly in any section.
 - Self-check: no external fonts ✓; no fabricated ratings/sold-counts ✓; sticky ATC + variant/stock
   JS intact ✓; no Shop Pay/COD ✓; schemas valid ✓.
+
+## Phase 4 — Collection + Search (2026-06-13)
+- **`main-collection-minimal.liquid`** (active collection): removed Google Fonts link; fake-rating
+  engine → `ds-doran-rating`; wishlist delegated to `ds-wishlist.js` (rescan after infinite-scroll
+  append); Add CTA → `--grad-cta`; all pink → tokens; spinner SVG stroke set to concrete hex.
+  Tag-pill filter retained (functional, mobile-friendly); richer Search & Discovery facets noted
+  as OPEN-ITEM #7.
+- **`main-search.liquid`** (active search): removed Google Fonts link; fake-rating engine →
+  `ds-doran-rating`; wishlist delegated to global engine; search submit/Buy/empty-state CTAs →
+  gradient; tokens throughout.
+- **`main-list-collections-minimal.liquid`** (all collections): display-font titles, candy radius +
+  shadow, card-title hover → candy-pink.
+- Self-check: schemas valid ✓; ratings real-only ✓; no Google Fonts on these surfaces ✓;
+  infinite scroll + cart sync intact ✓.

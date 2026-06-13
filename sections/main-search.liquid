@@ -6,12 +6,12 @@
   - Vibe: Universal Asian Soft Neutral System.
 {%- endcomment -%}
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+{%- comment -%} Brand fonts via ds-fonts.css/ds-tokens.css — no external Google Fonts fetch. {%- endcomment -%}
 
 <style>
   /* --- ASIAN SOFT NEUTRAL SYSTEM --- */
   #shopify-section-header, header, sticky-header, #shopify-section-announcement-bar { display: none !important; }
-  .douyin-search-page { font-family: 'Inter', sans-serif; background: #fff; min-height: 100vh; color: #2C2829; -webkit-font-smoothing: antialiased; padding-bottom: 80px; overflow-x: hidden; }
+  .douyin-search-page { font-family: var(--ds-font-body, var(--ds-font-body, 'Inter', sans-serif)); background: #fff; min-height: 100vh; color: #2C2829; -webkit-font-smoothing: antialiased; padding-bottom: 80px; overflow-x: hidden; }
 
   /* --- PRECISION GRID NAV --- */
   .dy-nav-wrapper { position: sticky; top: 0; z-index: 1000; background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 0.5px solid #EAE3E3; }
@@ -23,9 +23,9 @@
   
   .dy-nav-title { font-size: 14px; font-weight: 600; color: #4A4445; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.1px; }
   .dy-nav-icon { color: #2C2829; text-decoration: none; display: flex; position: relative; background: none; border: none; padding: 0; cursor: pointer; transition: 0.3s; align-items: center; justify-content: center; }
-  .dy-nav-icon:hover { color: #FF1493; }
+  .dy-nav-icon:hover { color: var(--candy-pink, #FF4FA3); }
   
-  .dy-badge { position: absolute; top: -6px; right: -8px; background: #FF1493; color: #fff; font-size: 9px; font-weight: 800; min-width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1.5px solid #fff; transition: 0.2s cubic-bezier(0.17, 0.89, 0.32, 1.49); }
+  .dy-badge { position: absolute; top: -6px; right: -8px; background: var(--candy-pink, #FF4FA3); color: #fff; font-size: 9px; font-weight: 800; min-width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1.5px solid #fff; transition: 0.2s cubic-bezier(0.17, 0.89, 0.32, 1.49); }
 
   /* --- SEARCH BAR BODY --- */
   .douyin-search-container { max-width: 600px; margin: 0 auto; padding: 0 16px; }
@@ -33,8 +33,8 @@
   .douyin-search-title { font-size: 24px; font-weight: 700; color: #2C2829; letter-spacing: -0.5px; margin-bottom: 20px; }
   .douyin-search-page-form { position: relative; margin-bottom: 12px; }
   .douyin-search-page-input { width: 100%; padding: 15px 25px; border: 0.5px solid #EAE3E3; border-radius: 50px; font-size: 15px; outline: none; background: #FAF7F7; color: #2C2829; transition: 0.3s; }
-  .douyin-search-page-input:focus { border-color: #FF1493; background: #fff; box-shadow: 0 0 0 3px rgba(255, 20, 147, 0.05); }
-  .douyin-search-page-btn { position: absolute; right: 6px; top: 6px; background: #FF1493; color: #fff; border: none; border-radius: 50px; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.3s; box-shadow: 0 4px 10px rgba(255, 20, 147, 0.2); }
+  .douyin-search-page-input:focus { border-color: var(--candy-pink, #FF4FA3); background: #fff; box-shadow: 0 0 0 3px rgba(255, 20, 147, 0.05); }
+  .douyin-search-page-btn { position: absolute; right: 6px; top: 6px; background: var(--candy-pink, #FF4FA3); color: #fff; border: none; border-radius: 50px; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.3s; box-shadow: 0 4px 10px rgba(255, 20, 147, 0.2); }
   .douyin-search-page-btn:active { transform: scale(0.95); }
   .douyin-search-count { font-size: 13px; color: #8A8485; font-weight: 500; }
 
@@ -60,11 +60,11 @@
   .douyin-list-info { flex: 1; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; padding-right: 5px; }
   .douyin-product-title { font-size: 14px; font-weight: 500; color: #2C2829; line-height: 1.4; margin: 0 0 8px 0; }
   .douyin-product-title a { text-decoration: none; color: inherit; transition: 0.2s; }
-  .douyin-product-title a:hover { color: #FF1493; }
+  .douyin-product-title a:hover { color: var(--candy-pink, #FF4FA3); }
   
   .douyin-price-block { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; flex-wrap: wrap; }
-  .douyin-current-price { font-size: 16px; font-weight: 700; color: #FF1493; }
-  .douyin-discount-percent { font-size: 11px; font-weight: 700; color: #FF1493; background: #FFF0F4; padding: 2px 6px; border-radius: 4px; }
+  .douyin-current-price { font-size: 16px; font-weight: 700; color: var(--candy-pink, #FF4FA3); }
+  .douyin-discount-percent { font-size: 11px; font-weight: 700; color: var(--candy-pink, #FF4FA3); background: var(--candy-pink-soft, #FFE3F1); padding: 2px 6px; border-radius: 4px; }
   .douyin-old-price { font-size: 13px; font-weight: 400; color: #B3ADAE; text-decoration: line-through; margin-left: 2px; }
   
   .douyin-rating { font-size: 11px; font-weight: 600; color: #4A4445; display: flex; align-items: center; gap: 3px; margin-bottom: 10px; }
@@ -74,7 +74,7 @@
   /* DYNAMIC MINI TRUST CSS */
   .douyin-mini-trust { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 12px; }
   .douyin-trust-pill { display: flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 700; color: #8A8485; letter-spacing: 0.2px; text-transform: uppercase; }
-  .dy-icon-svg { color: #FF1493; display: flex; align-items: center; justify-content: center; }
+  .dy-icon-svg { color: var(--candy-pink, #FF4FA3); display: flex; align-items: center; justify-content: center; }
   .dy-icon-svg svg { width: 13px; height: 13px; stroke-width: 2; }
 
   /* SLEEK BUTTONS */
@@ -82,21 +82,21 @@
   .douyin-btn { flex: 1; height: 34px; border-radius: 50px; font-size: 11px; font-weight: 700; cursor: pointer; transition: 0.2s; display: flex; align-items: center; justify-content: center; text-transform: uppercase; letter-spacing: 0.5px; }
   .douyin-btn:active { transform: scale(0.96); }
   
-  .douyin-add-btn { background: #fff; border: 1px solid #FF1493; color: #FF1493; }
+  .douyin-add-btn { background: #fff; border: 1px solid var(--candy-pink, #FF4FA3); color: var(--candy-pink, #FF4FA3); }
   .douyin-add-btn.success { background: #2C2829 !important; border-color: #2C2829 !important; color: #fff !important; }
   .douyin-add-btn.sold-out { border-color: #EAE3E3; color: #B3ADAE; background: #FAF7F7; cursor: not-allowed; }
-  .douyin-buy-btn { background: #FF1493; border: none; color: #fff; box-shadow: 0 4px 10px rgba(255, 20, 147, 0.2); }
+  .douyin-buy-btn { background: var(--grad-cta, #FF4FA3); border: none; color: #fff; box-shadow: var(--shadow-cta, 0 4px 10px rgba(255, 20, 147, 0.2)); }
 
   /* EMPTY & PAGINATION */
   .douyin-search-empty { text-align: center; padding: 60px 0; }
-  .douyin-btn-solid { display: inline-block; background: #FF1493; color: #fff; text-decoration: none; padding: 15px 30px; border-radius: 50px; font-weight: 600; font-size: 13px; margin-top: 10px; box-shadow: 0 4px 15px rgba(255, 20, 147, 0.2); transition: 0.3s; }
+  .douyin-btn-solid { display: inline-block; background: var(--grad-cta, #FF4FA3); color: #fff; text-decoration: none; padding: 15px 30px; border-radius: 50px; font-weight: 700; font-size: 13px; margin-top: 10px; box-shadow: var(--shadow-cta, 0 4px 15px rgba(255, 20, 147, 0.2)); transition: 0.3s; }
   .douyin-btn-solid:active { transform: scale(0.95); }
   .douyin-pagination { margin-top: 40px; text-align: center; font-size: 14px; }
   .douyin-pagination a, .douyin-pagination span { padding: 10px; color: #8A8485; text-decoration: none; font-weight: 500; }
-  .douyin-pagination .current { font-weight: 700; color: #FF1493; }
+  .douyin-pagination .current { font-weight: 700; color: var(--candy-pink, #FF4FA3); }
 
   /* QUIRKY FLYING BAG */
-  .dy-ghost-bag { position: fixed; z-index: 2147483647; width: 22px; height: 22px; background: #FF1493; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; box-shadow: 0 5px 15px rgba(255,20,147,0.3); border: 1.5px solid #FF1493; transition: all 0.9s cubic-bezier(0.34, 1.56, 0.64, 1); pointer-events: none; }
+  .dy-ghost-bag { position: fixed; z-index: 2147483647; width: 22px; height: 22px; background: var(--candy-pink, #FF4FA3); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; box-shadow: 0 5px 15px rgba(255,20,147,0.3); border: 1.5px solid var(--candy-pink, #FF4FA3); transition: all 0.9s cubic-bezier(0.34, 1.56, 0.64, 1); pointer-events: none; }
   @keyframes cart-bump { 0% { transform: scale(1); } 50% { transform: scale(1.5); } 100% { transform: scale(1); } }
   .cart-bump-active { animation: cart-bump 0.5s ease-out !important; }
 
@@ -186,23 +186,7 @@
                   {%- assign math_seed = forloop.index -%}
                 {%- endif -%}
 
-                {%- comment -%} SMART RATING ENGINE {%- endcomment -%}
-                {%- assign doran_rating = item.metafields.doran.prAvgRating -%}
-                {%- assign doran_count = item.metafields.doran.prReviewCount -%}
-                {%- assign manual_rating = item.metafields.custom.fake_rating -%}
-                {%- assign manual_count = item.metafields.custom.fake_review_count -%}
-
-                {%- if doran_count != blank and doran_count > 0 -%}
-                  {%- assign display_rating = doran_rating -%}
-                  {%- assign display_count = doran_count -%}
-                {%- elsif manual_count != blank and manual_count > 0 or manual_rating != blank -%}
-                  {%- assign display_rating = manual_rating | default: '5.0' -%}
-                  {%- assign display_count = manual_count | default: 1 -%}
-                {%- else -%}
-                  {%- assign fake_decimal = math_seed | modulo: 5 | plus: 5 -%}
-                  {%- assign display_rating = "4." | append: fake_decimal -%}
-                  {%- assign display_count = math_seed | times: 17 | plus: 34 -%}
-                {%- endif -%}
+                {%- comment -%} Ratings come ONLY from real Doran data via ds-doran-rating (CLAUDE.md). {%- endcomment -%}
 
                 {%- comment -%} SAFE DYNAMIC TRUST TAG ENGINE {%- endcomment -%}
                 {%- assign trust_idx = math_seed | modulo: 4 -%}
@@ -259,9 +243,7 @@
                         {%- endif -%}
                       </div>
 
-                      <div class="douyin-rating">
-                        <span class="douyin-star">★</span> {{ display_rating }} <span class="douyin-review-count">({{ display_count }})</span>
-                      </div>
+                      {%- render 'ds-doran-rating', product: item -%}
 
                       <div class="douyin-mini-trust">
                         <div class="douyin-trust-pill"><span class="dy-icon-svg">{{ t1_icon }}</span> {{ t1_label }}</div>
@@ -301,28 +283,14 @@
     <svg style="width:0;height:0;position:absolute;" aria-hidden="true" focusable="false">
       <linearGradient id="pinkGradient" x1="0%" y1="0%" x2="100%" y2="100%">
         <stop offset="0%" stop-color="#FF69B4" />
-        <stop offset="100%" stop-color="#FF1493" />
+        <stop offset="100%" stop-color="var(--candy-pink, #FF4FA3)" />
       </linearGradient>
     </svg>
   </div>
 </div>
 
 <script>
-  /* --- HEART SYNC --- */
-  document.addEventListener('DOMContentLoaded', () => {
-    let wishlist = JSON.parse(localStorage.getItem('douyin_wishlist') || '[]');
-    document.querySelectorAll('.douyin-heart-toggle').forEach(btn => {
-      if (wishlist.includes(btn.dataset.productHandle)) btn.classList.add('is-active');
-    });
-  });
-
-  window.toggleDouyinHeart = function(button, handle) {
-    button.classList.toggle('is-active');
-    let wishlist = JSON.parse(localStorage.getItem('douyin_wishlist') || '[]');
-    if (button.classList.contains('is-active')) { if(!wishlist.includes(handle)) wishlist.push(handle); }
-    else { wishlist = wishlist.filter(item => item !== handle); }
-    localStorage.setItem('douyin_wishlist', JSON.stringify(wishlist));
-  };
+  /* Wishlist hearts + toggle handled globally by ds-wishlist.js. */
 
   /* --- FAST BUY --- */
   window.listFastBuy = function(variantId) {

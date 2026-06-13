@@ -56,7 +56,8 @@
 
   /* --- PRODUCT GRID (2-COL MOBILE-FIRST CARD LAYOUT) --- */
   .douyin-main-container { padding: 0 12px 16px; max-width: 100%; margin: 0 auto; }
-  .douyin-list-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding-top: 16px; }
+  .douyin-list-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding-top: 16px; transition: opacity 0.2s ease; }
+  .douyin-pill { cursor: pointer; }
 
   .douyin-list-card { display: flex; flex-direction: column; padding: 0; border-bottom: none; position: relative; background: #fff; border-radius: 16px; box-shadow: 0 2px 14px rgba(0,0,0,0.07); overflow: hidden; transition: box-shadow 0.3s ease, transform 0.3s ease; }
   .douyin-list-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.12); transform: translateY(-2px); }
@@ -370,6 +371,56 @@
     const trigger = document.getElementById('DouyinInfiniteTrigger');
     if (trigger) scrollObserver.observe(trigger);
   });
+
+  /* --- INSTANT TAG FILTERING (no full page reload) --- */
+  function dyc_setActivePill(el) {
+    document.querySelectorAll('.douyin-pill').forEach(p => p.classList.remove('active'));
+    if (el) el.classList.add('active');
+  }
+  function dyc_setActiveByUrl() {
+    var path = location.pathname;
+    var match = null;
+    document.querySelectorAll('.douyin-pill[data-ajax-filter]').forEach(function (a) {
+      try { if (new URL(a.href).pathname === path) match = a; } catch (e) {}
+    });
+    dyc_setActivePill(match || document.querySelector('.douyin-pill[data-ajax-filter]'));
+  }
+  function dyc_ajaxLoad(url, push) {
+    var grid = document.getElementById('DouyinInfiniteGrid');
+    var loader = document.getElementById('DouyinLoader');
+    if (!grid) { window.location.href = url; return; }
+    if (loader) loader.style.display = 'block';
+    grid.style.opacity = '0.35';
+    fetch(url, { headers: { 'X-Requested-With': 'fetch' } }).then(function (r) { return r.text(); }).then(function (text) {
+      var doc = new DOMParser().parseFromString(text, 'text/html');
+      var newGrid = doc.getElementById('DouyinInfiniteGrid');
+      if (newGrid) grid.innerHTML = newGrid.innerHTML;
+      var curNext = document.getElementById('NextPageUrl');
+      var newNext = doc.getElementById('NextPageUrl');
+      if (newNext) {
+        if (curNext) { curNext.value = newNext.value; }
+        else { var inp = document.createElement('input'); inp.type = 'hidden'; inp.id = 'NextPageUrl'; inp.value = newNext.value; grid.parentNode.appendChild(inp); }
+      } else if (curNext) { curNext.remove(); }
+      grid.style.opacity = '1';
+      if (loader) loader.style.display = 'none';
+      syncHearts();
+      if (window.dsMotionRescan) window.dsMotionRescan();
+      if (push) history.pushState({ dyc: 1 }, '', url);
+      var cont = document.querySelector('.douyin-main-container');
+      if (cont) { var top = cont.getBoundingClientRect().top + window.pageYOffset - 110; window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' }); }
+    }).catch(function () { grid.style.opacity = '1'; if (loader) loader.style.display = 'none'; window.location.href = url; });
+  }
+  var pillSlider = document.querySelector('.douyin-pill-slider');
+  if (pillSlider) {
+    pillSlider.addEventListener('click', function (e) {
+      var a = e.target.closest('a[data-ajax-filter]');
+      if (!a) return;
+      e.preventDefault();
+      dyc_setActivePill(a);
+      dyc_ajaxLoad(a.href, true);
+    });
+  }
+  window.addEventListener('popstate', function () { dyc_setActiveByUrl(); dyc_ajaxLoad(location.href, false); });
 </script>
 
 {% schema %}

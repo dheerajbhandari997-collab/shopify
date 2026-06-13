@@ -1,36 +1,67 @@
 <footer class="minimal-footer" style="background-color: {{ section.settings.bg_color }};">
+
+  <ul class="minimal-footer__trust" aria-label="Why shop with us">
+    <li><span aria-hidden="true">✅</span> 100% Authentic</li>
+    <li><span aria-hidden="true">🔒</span> Secure Prepaid</li>
+    <li><span aria-hidden="true">🚚</span> Pan-India Delivery</li>
+    <li><span aria-hidden="true">↩️</span> Easy Returns</li>
+  </ul>
+
   <div class="minimal-footer__container">
-    
+
     <div class="minimal-footer__brand">
       <div class="minimal-footer__logo-wrapper">
         {%- if section.settings.logo != blank -%}
           <a href="{{ routes.root_url }}">
-            {{ section.settings.logo | image_url: width: section.settings.logo_width | image_tag: 
+            {{ section.settings.logo | image_url: width: section.settings.logo_width | image_tag:
               class: 'minimal-footer__logo-img',
               loading: 'lazy',
-              alt: shop.name 
+              alt: shop.name
             }}
           </a>
         {%- else -%}
           <h3 class="minimal-footer__logo">{{ shop.name }}</h3>
         {%- endif -%}
       </div>
-      
+
       <p class="minimal-footer__text">{{ section.settings.newsletter_text }}</p>
-      
+
       {%- form 'customer', id: 'ContactFooter', class: 'minimal-footer__form' -%}
         <input type="hidden" name="contact[tags]" value="newsletter">
         <div class="minimal-footer__input-group">
-          <input type="email" 
-                 name="contact[email]" 
-                 class="minimal-footer__input" 
-                 placeholder="Enter your email" 
+          <input type="email"
+                 name="contact[email]"
+                 class="minimal-footer__input"
+                 placeholder="Enter your email"
                  required>
           <button type="submit" class="minimal-footer__submit-btn" aria-label="Subscribe">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
         </div>
       {%- endform -%}
+
+      {%- liquid
+        assign has_social = false
+        if settings.social_instagram_link != blank or settings.social_tiktok_link != blank or settings.social_youtube_link != blank or settings.social_facebook_link != blank
+          assign has_social = true
+        endif
+      -%}
+      {%- if has_social -%}
+        <div class="minimal-footer__social">
+          {%- if settings.social_instagram_link != blank -%}
+            <a href="{{ settings.social_instagram_link }}" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          {%- endif -%}
+          {%- if settings.social_tiktok_link != blank -%}
+            <a href="{{ settings.social_tiktok_link }}" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M16 8.2a5.6 5.6 0 0 0 3.3 1.1V6.6a3 3 0 0 1-2-1 3 3 0 0 1-1-2.1H13.6v10.9a2.1 2.1 0 1 1-1.6-2v-2.8a4.9 4.9 0 1 0 4 4.8V8.2Z"/></svg></a>
+          {%- endif -%}
+          {%- if settings.social_youtube_link != blank -%}
+            <a href="{{ settings.social_youtube_link }}" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M23 12s0-3.2-.4-4.7a2.4 2.4 0 0 0-1.7-1.7C19.4 5.2 12 5.2 12 5.2s-7.4 0-8.9.4A2.4 2.4 0 0 0 1.4 7.3C1 8.8 1 12 1 12s0 3.2.4 4.7a2.4 2.4 0 0 0 1.7 1.7c1.5.4 8.9.4 8.9.4s7.4 0 8.9-.4a2.4 2.4 0 0 0 1.7-1.7C23 15.2 23 12 23 12ZM9.8 15.3V8.7l5.7 3.3-5.7 3.3Z"/></svg></a>
+          {%- endif -%}
+          {%- if settings.social_facebook_link != blank -%}
+            <a href="{{ settings.social_facebook_link }}" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M14 9h2.5l.5-3H14V4.3c0-.9.3-1.5 1.6-1.5H17V.1A22 22 0 0 0 14.7 0C12.4 0 11 1.4 11 3.9V6H8.5v3H11v9h3V9Z"/></svg></a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
     </div>
 
     <div class="minimal-footer__links-wrapper">
@@ -64,10 +95,28 @@
 
 <style>
   .minimal-footer {
-    padding: 6rem 2rem 2rem;
+    padding: 0 2rem 2rem;
     border-top: 1px solid rgba(0,0,0,0.05);
     color: #282828;
   }
+
+  /* Trust bar */
+  .minimal-footer__trust {
+    list-style: none; display: flex; flex-wrap: wrap; justify-content: center;
+    gap: 10px 30px; margin: 0 -2rem 0; padding: 18px 20px;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+  }
+  .minimal-footer__trust li { display: flex; align-items: center; gap: 6px; font-size: 1.2rem; font-weight: 600; color: var(--ink-60, #6b6168); white-space: nowrap; }
+  .minimal-footer__container { padding-top: 5rem; }
+
+  /* Social icons */
+  .minimal-footer__social { display: flex; gap: 10px; margin-top: 22px; }
+  .minimal-footer__social a {
+    width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    color: var(--grape-ink, #2C2829); background: #fff; border: 1.5px solid var(--hairline, rgba(43,26,46,.08));
+    transition: transform .2s var(--ease-bounce, ease), background .2s ease, color .2s ease, border-color .2s ease;
+  }
+  .minimal-footer__social a:hover { background: var(--grad-cta); color: #fff; border-color: transparent; transform: translateY(-2px) scale(1.05); }
 
   .minimal-footer__container {
     max-width: 1400px;

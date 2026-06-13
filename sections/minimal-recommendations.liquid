@@ -3,7 +3,7 @@
   - Fix: Ghost Bag target is now visibility-aware. Won't fly to hidden headers at 0,0.
   - Fix: Slices product ID last digit to prevent 32-bit Integer Overflow (Tag repetition fix).
   - Logic: Deterministic Trust Tags synced with PDP and Product List.
-  - UI: High-Contrast CTAs (Deep Espresso #2C2829 and Vibrant Pink #FF1493).
+  - UI: High-Contrast CTAs (Deep Espresso #2C2829 and Vibrant Pink var(--candy-pink, #FF4FA3)).
   - Fix: Alt-text hidden on images to prevent blue link artifacts.
 {%- endcomment -%}
 
@@ -28,23 +28,7 @@
             {%- assign math_seed = forloop.index -%}
           {%- endif -%}
 
-          {%- comment -%} SMART RATING ENGINE {%- endcomment -%}
-          {%- assign doran_rating = product.metafields.doran.prAvgRating -%}
-          {%- assign doran_count = product.metafields.doran.prReviewCount -%}
-          {%- assign manual_rating = product.metafields.custom.fake_rating -%}
-          {%- assign manual_count = product.metafields.custom.fake_review_count -%}
-
-          {%- if doran_count != blank and doran_count > 0 -%}
-            {%- assign display_rating = doran_rating -%}
-            {%- assign display_count = doran_count -%}
-          {%- elsif manual_count != blank and manual_count > 0 or manual_rating != blank -%}
-            {%- assign display_rating = manual_rating | default: '5.0' -%}
-            {%- assign display_count = manual_count | default: 1 -%}
-          {%- else -%}
-            {%- assign fake_decimal = math_seed | modulo: 5 | plus: 5 -%}
-            {%- assign display_rating = "4." | append: fake_decimal -%}
-            {%- assign display_count = math_seed | times: 17 | plus: 34 -%}
-          {%- endif -%}
+          {%- comment -%} Ratings come ONLY from real Doran data via ds-doran-rating (CLAUDE.md). {%- endcomment -%}
 
           {%- comment -%} SAFE DYNAMIC TRUST TAG ENGINE {%- endcomment -%}
           {%- assign trust_idx = math_seed | modulo: 4 -%}
@@ -107,9 +91,7 @@
                   {%- endif -%}
                 </div>
 
-                <div class="dy-rating">
-                  <span class="dy-star">★</span> {{ display_rating }} <span class="dy-rev-count">({{ display_count }})</span>
-                </div>
+                {%- render 'ds-doran-rating', product: product -%}
 
                 <div class="douyin-mini-trust">
                   <div class="douyin-trust-pill"><span class="dy-icon-svg">{{ t1_icon }}</span> {{ t1_label }}</div>
@@ -138,14 +120,14 @@
 
   <svg style="width:0;height:0;position:absolute;" aria-hidden="true">
     <linearGradient id="pinkGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FF69B4" /><stop offset="100%" stop-color="#FF1493" />
+      <stop offset="0%" stop-color="#FF69B4" /><stop offset="100%" stop-color="var(--candy-pink, #FF4FA3)" />
     </linearGradient>
   </svg>
 </div>
 
 <style>
   /* --- RECS SPECIFIC CLEAN UI --- */
-  .dy-recs { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+  .dy-recs { font-family: var(--ds-font-body, 'Inter', sans-serif); -webkit-font-smoothing: antialiased; }
   .dy-recs .dy-main { max-width: 600px; margin: 0 auto; padding: 0 16px; }
   
   .dy-list-grid { display: flex; flex-direction: column; }
@@ -173,12 +155,12 @@
   .dy-list-info { flex: 1; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; padding-right: 5px; }
   .dy-product-title { font-size: 14px !important; font-weight: 500 !important; color: #2C2829 !important; line-height: 1.4 !important; margin: 0 0 8px !important; }
   .dy-product-title a { text-decoration: none !important; color: inherit !important; transition: 0.2s; }
-  .dy-product-title a:hover { color: #FF1493 !important; }
+  .dy-product-title a:hover { color: var(--candy-pink, #FF4FA3) !important; }
 
   /* PRICE & RATINGS */
   .dy-price-block { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; flex-wrap: wrap; }
-  .dy-current-price { font-size: 16px; font-weight: 700; color: #FF1493; }
-  .dy-discount-percent { font-size: 11px; font-weight: 700; color: #FF1493; background: #FFF0F4; padding: 2px 6px; border-radius: 4px; }
+  .dy-current-price { font-size: 16px; font-weight: 700; color: var(--candy-pink, #FF4FA3); }
+  .dy-discount-percent { font-size: 11px; font-weight: 700; color: var(--candy-pink, #FF4FA3); background: var(--candy-pink-soft, #FFE3F1); padding: 2px 6px; border-radius: 4px; }
   .dy-old-price { font-size: 13px; color: #B3ADAE; text-decoration: line-through; margin-left: 2px; }
   
   .dy-rating { font-size: 11px; font-weight: 600; color: #4A4445; display: flex; align-items: center; gap: 3px; margin-bottom: 10px; }
@@ -188,7 +170,7 @@
   /* DYNAMIC MINI TRUST CSS */
   .douyin-mini-trust { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 12px; }
   .douyin-trust-pill { display: flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 700; color: #8A8485; letter-spacing: 0.2px; text-transform: uppercase; }
-  .dy-icon-svg { color: #FF1493; display: flex; align-items: center; justify-content: center; }
+  .dy-icon-svg { color: var(--candy-pink, #FF4FA3); display: flex; align-items: center; justify-content: center; }
   .dy-icon-svg svg { width: 13px; height: 13px; stroke-width: 2; }
 
   /* SLEEK BUTTONS */
@@ -196,13 +178,13 @@
   .douyin-btn { flex: 1; height: 34px; border-radius: 50px; font-size: 11px; font-weight: 700; cursor: pointer; transition: 0.2s; display: flex; align-items: center; justify-content: center; text-transform: uppercase; letter-spacing: 0.5px; }
   .douyin-btn:active { transform: scale(0.96); }
   
-  .douyin-add-btn { background: #fff; border: 1px solid #FF1493; color: #FF1493; }
+  .douyin-add-btn { background: #fff; border: 1px solid var(--candy-pink, #FF4FA3); color: var(--candy-pink, #FF4FA3); }
   .douyin-add-btn.success { background: #2C2829 !important; border-color: #2C2829 !important; color: #fff !important; }
   .douyin-add-btn.sold-out { border-color: #EAE3E3; color: #B3ADAE; background: #FAF7F7; cursor: not-allowed; }
-  .douyin-buy-btn { background: #FF1493; border: none; color: #fff; box-shadow: 0 4px 10px rgba(255, 20, 147, 0.2); }
+  .douyin-buy-btn { background: var(--grad-cta, #FF4FA3); border: none; color: #fff; box-shadow: var(--shadow-cta, 0 4px 10px rgba(255, 20, 147, 0.2)); }
 
   /* QUIRKY ANIMATION */
-  .douyin-ghost-bag { position: fixed; z-index: 2147483647; width: 22px; height: 22px; background: #FF1493; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; box-shadow: 0 5px 15px rgba(255,20,147,0.3); border: 1.5px solid #FF1493; transition: all 0.9s cubic-bezier(0.34, 1.56, 0.64, 1); pointer-events: none; }
+  .douyin-ghost-bag { position: fixed; z-index: 2147483647; width: 22px; height: 22px; background: var(--candy-pink, #FF4FA3); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; box-shadow: 0 5px 15px rgba(255,20,147,0.3); border: 1.5px solid var(--candy-pink, #FF4FA3); transition: all 0.9s cubic-bezier(0.34, 1.56, 0.64, 1); pointer-events: none; }
   @keyframes cart-bump { 0% { transform: scale(1); } 50% { transform: scale(1.5); } 100% { transform: scale(1); } }
   .cart-bump-active { animation: cart-bump 0.5s ease-out !important; }
 
@@ -228,26 +210,14 @@
 
       if (newContent.trim().length > 0) {
         container.innerHTML = newContent;
-        
-        // Post-load: Sync hearts correctly
-        let wishlist = JSON.parse(localStorage.getItem('douyin_wishlist') || '[]');
-        document.querySelectorAll('.dy-recs .douyin-heart-toggle').forEach(btn => {
-          if (wishlist.includes(btn.dataset.productHandle)) btn.classList.add('is-active');
-        });
+        // Re-sync hearts via the global wishlist engine (handles .is-active state).
+        if (window.dsWishlistRescan) window.dsWishlistRescan();
+        if (window.dsMotionRescan) window.dsMotionRescan();
       }
     } catch (e) { console.error('Recs Error:', e); }
   };
 
-  // Define Global Interactions (if not loaded by list/search already)
-  if (typeof window.toggleDouyinHeart !== 'function') {
-    window.toggleDouyinHeart = function(button, handle) {
-      button.classList.toggle('is-active');
-      let wishlist = JSON.parse(localStorage.getItem('douyin_wishlist') || '[]');
-      if (button.classList.contains('is-active')) { if(!wishlist.includes(handle)) wishlist.push(handle); }
-      else { wishlist = wishlist.filter(item => item !== handle); }
-      localStorage.setItem('douyin_wishlist', JSON.stringify(wishlist));
-    };
-  }
+  // Wishlist toggle is provided globally by ds-wishlist.js.
 
   if (typeof window.listFastBuy !== 'function') {
     window.listFastBuy = function(variantId) {

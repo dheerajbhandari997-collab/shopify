@@ -64,3 +64,29 @@ Running log of what changed per phase. Newest at bottom.
   LCP (eager first slide + `fetchpriority=high` + srcset) left intact.
 - Self-check: all section schema JSON valid ✓; ratings real-data-only ✓; no fake counts remain
   in homepage sections ✓; carousel/hero JS behavior untouched ✓.
+
+## Phase 3 — PDP (2026-06-13)
+- **`main-product-minimal.liquid`** (active PDP):
+  - **CONSTRAINT FIX — removed Google Fonts `<link>`** (external font fetch hurts LCP + violates
+    self-host rule). Body now uses `--ds-font-body`.
+  - **CONSTRAINT FIX — fake ratings gone.** Rating engine now reads ONLY `doran.prAvgRating` /
+    `prReviewCount`; the rating row, review badge, and reviews count are gated behind `has_reviews`
+    and render nothing without real data. Removed `custom.fake_rating` + generated fallback.
+  - **CONSTRAINT FIX — fabricated "X items sold in last 2 hours" removed.** Replaced with truthful
+    urgency: real low-stock ("Only N left", only when inventory is tracked + deny + ≤10) else a
+    neutral "Secure prepaid checkout · dispatched in 48h" line. Deleted the JS sold-count generator.
+    Added `countdown.end` metafield read for switch-ready countdown.
+  - Replaced pseudo-random marketing trust pills (Top Rated/Trending) with **fixed honest pills**:
+    "Secure Prepaid" + "100% Authentic".
+  - **Buy Now** recolored from off-brand green (#00A859) → `--grad-cta` candy gradient pill. Keeps
+    add-to-cart → /checkout flow (Razorpay prepaid, no Shop Pay). All pink → candy tokens.
+  - **Perf:** gallery now loads only the first media `eager`+`fetchpriority=high` with `srcset`/`sizes`;
+    rest `lazy` (was all-eager).
+  - Wishlist heart delegated to global `ds-wishlist.js` (`data-ds-heart`); removed local toggle dup.
+- **`minimal-recommendations.liquid`** (Product Recommendations API, real): removed fake-rating engine
+  → `ds-doran-rating` snippet; Buy CTA → gradient; tokens; post-API-render hearts now re-synced via
+  `dsWishlistRescan` (+ `dsMotionRescan`); removed duplicate wishlist toggle.
+- Added shared `.ds-rating--card` / `.ds-rating--pdp` styles to `ds-tokens.css` so the rating snippet
+  renders correctly in any section.
+- Self-check: no external fonts ✓; no fabricated ratings/sold-counts ✓; sticky ATC + variant/stock
+  JS intact ✓; no Shop Pay/COD ✓; schemas valid ✓.

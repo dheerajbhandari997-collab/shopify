@@ -220,3 +220,16 @@ Running log of what changed per phase. Newest at bottom.
 - **Homepage (`index.json`):** added 4 more brand slots (Florasis, Judydoll, INTO YOU, Joocyee — rename/
   replace with your real brands + upload logos) with brand names on; added **Shop by Concern** section after
   brands; **reordered** so Shop by Category sits right after the trust strip (fastest browse path).
+
+## Fine-tune to real catalog (2026-06-13)
+- Store has no bestsellers/concern/brand collections — retuned the homepage to use ONLY collections
+  that exist so nothing links to a dead/empty page:
+  - **Reverted** the 4 speculative brands (Florasis/Judydoll/INTO YOU/Joocyee) → kept the real four
+    (Gege Bear, Cappuvini, Herorange, YSL). Brands use the search-by-name fallback (no brand collections needed).
+  - **Repurposed "Shop by Concern" → "Shop by Category"** pointing at the real collections
+    (skin-care / face-makeup / eye-make-up / lip-makeup-1) reusing the existing curated category images,
+    as premium image tiles. Removed the small category circles from the homepage order (kept the section
+    available) so categories aren't shown twice.
+- Homepage order now: Hero → Trust → Shop by Category (tiles) → New Arrivals rail → Shop by Brand →
+  Trending rail → FAQ. The `ds-collection-tiles` / `ds-faq` / `ds-trust-strip` sections remain reusable
+  for when concern/bestseller collections are created later.

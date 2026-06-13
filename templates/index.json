@@ -279,11 +279,45 @@
         "margin_top": 0,
         "margin_bottom": 0
       }
+    },
+    "ds_trust": {
+      "type": "ds-trust-strip",
+      "settings": {
+        "title": "",
+        "bg_color": "#FFF6FB",
+        "padding_y": 28
+      },
+      "blocks": {
+        "t1": { "type": "item", "settings": { "icon": "✅", "heading": "100% Authentic", "text": "Sourced direct, never fake" } },
+        "t2": { "type": "item", "settings": { "icon": "🔒", "heading": "Secure Prepaid", "text": "Razorpay protected checkout" } },
+        "t3": { "type": "item", "settings": { "icon": "🚚", "heading": "Pan-India Delivery", "text": "Delhivery & Speed Post" } },
+        "t4": { "type": "item", "settings": { "icon": "↩️", "heading": "Easy Returns", "text": "Hassle-free support" } }
+      },
+      "block_order": ["t1", "t2", "t3", "t4"]
+    },
+    "ds_faq": {
+      "type": "ds-faq",
+      "settings": {
+        "title": "Frequently asked questions",
+        "subtitle": "Everything you need to know before you order",
+        "open_first": true,
+        "bg_color": "#ffffff",
+        "padding_y": 48
+      },
+      "blocks": {
+        "q1": { "type": "qa", "settings": { "question": "Are your products 100% authentic?", "answer": "<p>Absolutely. Every K/J/C-beauty product is genuine and sourced directly from authorised channels — never fakes or testers.</p>" } },
+        "q2": { "type": "qa", "settings": { "question": "How long does delivery take?", "answer": "<p>Orders are dispatched within 48 hours and delivered pan-India via Delhivery and Speed Post, typically in 5–7 business days.</p>" } },
+        "q3": { "type": "qa", "settings": { "question": "Do you offer Cash on Delivery (COD)?", "answer": "<p>We're prepaid-only for now, with secure Razorpay checkout. This keeps orders fast, safe, and helps us pass on better prices.</p>" } },
+        "q4": { "type": "qa", "settings": { "question": "Is checkout secure?", "answer": "<p>Yes. Payments are processed through Razorpay with bank-grade encryption.</p>" } },
+        "q5": { "type": "qa", "settings": { "question": "What is your return policy?", "answer": "<p>Unopened products can be returned per our returns policy. Reach out to our support team and we'll make it easy.</p>" } }
+      },
+      "block_order": ["q1", "q2", "q3", "q4", "q5"]
     }
   },
   "order": [
     "multicolumn",
     "minimal_hero_Fd6Hmx",
+    "ds_trust",
     "divider_6FLLw3",
     "product_minimal_car2_nD8WiE",
     "divider_JgJAbk",
@@ -292,6 +326,7 @@
     "minimal_product_carousel_4daMr8",
     "divider_tghQQi",
     "minimal_categories_RhN8Pp",
-    "divider_W4cWCL"
+    "divider_W4cWCL",
+    "ds_faq"
   ]
 }

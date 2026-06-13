@@ -1,0 +1,107 @@
+{%- comment -%}
+  ds-faq — accordion FAQ + FAQPage structured data (Google rich results).
+  - Native <details>/<summary> = accessible, zero JS, SEO-friendly.
+  - JSON-LD FAQPage is generated from the same blocks (single source of truth).
+  - Great for beauty stores: "Is this authentic?", "How fast is delivery?",
+    "Do you offer COD?" (answer: prepaid only) — captures long-tail search.
+{%- endcomment -%}
+<section class="ds-faq" style="padding: {{ section.settings.padding_y | default: 48 }}px 0; background: {{ section.settings.bg_color | default: '#ffffff' }};">
+  <div class="ds-faq__inner">
+    {%- if section.settings.title != blank -%}
+      <h2 class="ds-faq__heading">{{ section.settings.title }}</h2>
+    {%- endif -%}
+    {%- if section.settings.subtitle != blank -%}
+      <p class="ds-faq__sub">{{ section.settings.subtitle }}</p>
+    {%- endif -%}
+
+    <div class="ds-faq__list">
+      {%- for block in section.blocks -%}
+        {%- if block.settings.question != blank -%}
+          <details class="ds-faq__item" {{ block.shopify_attributes }}{% if forloop.first and section.settings.open_first %} open{% endif %}>
+            <summary class="ds-faq__q">
+              <span>{{ block.settings.question }}</span>
+              <span class="ds-faq__chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="ds-faq__a rte">{{ block.settings.answer }}</div>
+          </details>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{%- comment -%} FAQPage structured data — built from the same blocks {%- endcomment -%}
+{%- capture faq_ld -%}
+  {%- assign q_comma = '' -%}
+  {%- for block in section.blocks -%}
+    {%- if block.settings.question != blank and block.settings.answer != blank -%}
+      {{ q_comma }}{
+        "@type": "Question",
+        "name": {{ block.settings.question | strip_html | json }},
+        "acceptedAnswer": { "@type": "Answer", "text": {{ block.settings.answer | strip_html | json }} }
+      }
+      {%- assign q_comma = ',' -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign faq_ld_trimmed = faq_ld | strip -%}
+{%- if faq_ld_trimmed != '' -%}
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{{ faq_ld }}] }
+</script>
+{%- endif -%}
+
+<style>
+  .ds-faq { font-family: var(--ds-font-body, sans-serif); }
+  .ds-faq__inner { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+  .ds-faq__heading { font-family: var(--ds-font-display, inherit); text-align: center; font-size: 26px; font-weight: 700; color: var(--grape-ink, #2C2829); margin: 0 0 6px; letter-spacing: -0.4px; }
+  .ds-faq__sub { text-align: center; color: var(--ink-60, #8A8485); font-size: 14px; margin: 0 0 28px; }
+  .ds-faq__list { display: flex; flex-direction: column; gap: 12px; }
+  .ds-faq__item { background: var(--cream, #FFF6FB); border: 1.5px solid transparent; border-radius: var(--r-md, 16px); overflow: hidden; transition: border-color .2s ease, background .2s ease; }
+  .ds-faq__item[open] { background: #fff; border-color: var(--candy-pink-soft, #FFE3F1); box-shadow: var(--shadow-sm, 0 4px 14px rgba(166,108,255,.10)); }
+  .ds-faq__q { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 20px; font-family: var(--ds-font-display, inherit); font-weight: 600; font-size: 15px; color: var(--grape-ink, #2C2829); }
+  .ds-faq__q::-webkit-details-marker { display: none; }
+  .ds-faq__chevron { flex-shrink: 0; width: 12px; height: 12px; border-right: 2px solid var(--candy-pink, #FF4FA3); border-bottom: 2px solid var(--candy-pink, #FF4FA3); transform: rotate(45deg); transition: transform .25s var(--ease-out-soft, ease); margin-top: -4px; }
+  .ds-faq__item[open] .ds-faq__chevron { transform: rotate(-135deg); margin-top: 2px; }
+  .ds-faq__a { padding: 0 20px 20px; color: var(--ink-60, #554F50); font-size: 14px; line-height: 1.7; }
+  .ds-faq__a p { margin: 0 0 10px; }
+  .ds-faq__a a { color: var(--candy-pink, #FF4FA3); }
+  @media (prefers-reduced-motion: reduce) { .ds-faq__chevron { transition: none; } }
+</style>
+
+{% schema %}
+{
+  "name": "FAQ (SEO)",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Heading", "default": "Frequently asked questions" },
+    { "type": "text", "id": "subtitle", "label": "Subheading", "default": "Everything you need to know before you order" },
+    { "type": "checkbox", "id": "open_first", "label": "Open first item by default", "default": true },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#ffffff" },
+    { "type": "range", "id": "padding_y", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Vertical padding", "default": 48 }
+  ],
+  "blocks": [
+    {
+      "type": "qa",
+      "name": "Q&A",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "Are your products authentic?" },
+        { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Yes — every product is 100% authentic and sourced directly. We never sell fakes or testers.</p>" }
+      ]
+    }
+  ],
+  "max_blocks": 20,
+  "presets": [
+    {
+      "name": "FAQ (SEO)",
+      "blocks": [
+        { "type": "qa", "settings": { "question": "Are your products 100% authentic?", "answer": "<p>Absolutely. Every K/J/C-beauty product is genuine and sourced directly from authorised channels — never fakes or testers.</p>" } },
+        { "type": "qa", "settings": { "question": "How long does delivery take?", "answer": "<p>Orders are dispatched within 48 hours and delivered pan-India via Delhivery and Speed Post, typically in 5–7 business days.</p>" } },
+        { "type": "qa", "settings": { "question": "Do you offer Cash on Delivery (COD)?", "answer": "<p>We're prepaid-only for now, with secure Razorpay checkout. This keeps orders fast, safe, and helps us pass on better prices.</p>" } },
+        { "type": "qa", "settings": { "question": "Is checkout secure?", "answer": "<p>Yes. Payments are processed through Razorpay with bank-grade encryption. Your card details never touch our servers.</p>" } },
+        { "type": "qa", "settings": { "question": "What is your return policy?", "answer": "<p>Unopened products can be returned per our returns policy. Reach out to our support team and we'll make it easy.</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

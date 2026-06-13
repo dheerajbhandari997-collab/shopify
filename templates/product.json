@@ -37,9 +37,7 @@
       "settings": {
         "title": "Frequently bought together",
         "complement_count": 2,
-        "discount_amount": 20,
-        "discount_code": "BUNDLE20",
-        "bg_color": "#FFF6FB",
+        "bg_color": "#fff6fb",
         "padding_y": 30
       }
     },
@@ -47,6 +45,8 @@
       "type": "minimal-recommendations",
       "settings": {
         "title": "You May Also Like",
+        "intent": "related",
+        "products_count": 8,
         "bg_color": "#ffffff",
         "padding_y": 25
       }

@@ -104,3 +104,13 @@ Running log of what changed per phase. Newest at bottom.
   shadow, card-title hover → candy-pink.
 - Self-check: schemas valid ✓; ratings real-only ✓; no Google Fonts on these surfaces ✓;
   infinite scroll + cart sync intact ✓.
+
+## Phase 5 — Account + policies (2026-06-13)
+- New **`assets/ds-account.css`**: candy restyle for Dawn customer/policy/page templates —
+  display-font headings, rounded candy inputs with focus ring, glossy gradient pill buttons,
+  candy links, rounded order-history table, readable policy container. No structural changes.
+- **`layout/theme.liquid`**: loads `ds-account.css` only when `request.page_type` is
+  customers/policy/page; added `template-{{ request.page_type | handle }}` body class so
+  page-scoped rules can target reliably.
+- Self-check: scoped to `.customer`/`.shopify-policy__`/`.template-page` (no bleed) ✓;
+  loaded only on relevant templates ✓; no Shop Pay/COD ✓.

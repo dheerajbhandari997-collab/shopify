@@ -1,0 +1,109 @@
+/* ============================================================
+   ds-account.css — candy/kawaii restyle for Dawn customer +
+   policy + page templates. Loaded ONLY on those templates
+   (see theme.liquid), and scoped to their wrapper classes so
+   it can't bleed into custom sections elsewhere.
+   No structural changes — pure restyle (BUILD-PLAN §6).
+   ============================================================ */
+
+/* --- Headings → display font + brand ink --- */
+.customer h1,
+.customer h2,
+.customer legend,
+.shopify-policy__title,
+.template-page .title,
+.template-page .rte h1,
+.template-page .rte h2,
+.template-page .rte h3 {
+  font-family: var(--ds-font-display, inherit);
+  color: var(--grape-ink, #2B1A2E);
+  letter-spacing: -0.3px;
+}
+
+.customer {
+  --ds-acct-pad: clamp(16px, 4vw, 40px);
+}
+
+/* --- Cards / panels: soft rounded surfaces --- */
+.customer .account-inner,
+.customer .login,
+.customer form,
+.shopify-policy__container {
+  border-radius: var(--r-lg, 20px);
+}
+
+/* Login/register/recover forms get a candy card on tablet+ */
+@media (min-width: 750px) {
+  .customer.login form,
+  .customer.register form,
+  .customer.reset-password form,
+  .customer.activate form {
+    background: var(--surface, #fff);
+    border: 1px solid var(--hairline, rgba(43,26,46,.08));
+    border-radius: var(--r-xl, 24px);
+    box-shadow: var(--shadow-sm, 0 4px 14px rgba(166,108,255,.10));
+    padding: clamp(20px, 4vw, 36px);
+  }
+}
+
+/* --- Inputs: rounded, candy focus ring --- */
+.customer input[type="email"],
+.customer input[type="password"],
+.customer input[type="text"],
+.customer input[type="tel"],
+.customer .field__input,
+.customer select {
+  border-radius: var(--r-md, 16px) !important;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+.customer input:focus,
+.customer .field__input:focus,
+.customer select:focus {
+  border-color: var(--candy-pink, #FF4FA3) !important;
+  box-shadow: 0 0 0 3px rgba(255, 79, 163, 0.12) !important;
+}
+
+/* --- Buttons → glossy candy gradient pill --- */
+.customer .button:not(.button--tertiary),
+.customer button[type="submit"],
+.shopify-policy__container .button {
+  background: var(--grad-cta) !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: var(--r-pill, 999px) !important;
+  box-shadow: var(--shadow-cta, 0 8px 20px rgba(255,79,163,.32)) !important;
+  font-family: var(--ds-font-display, inherit);
+  font-weight: 600;
+  transition: transform .18s var(--ease-bounce, ease), box-shadow .18s ease !important;
+}
+.customer .button:not(.button--tertiary)::after,
+.customer button[type="submit"]::after { display: none !important; }
+.customer .button:not(.button--tertiary):hover,
+.customer button[type="submit"]:hover { transform: translateY(-1px) scale(1.01); }
+.customer .button:not(.button--tertiary):active,
+.customer button[type="submit"]:active { transform: scale(0.98); }
+
+/* --- Links → candy --- */
+.customer a:not(.button),
+.shopify-policy__container a,
+.template-page .rte a {
+  color: var(--candy-pink, #FF4FA3);
+  text-underline-offset: 2px;
+}
+
+/* --- Order-history table: rounded, soft rows --- */
+.customer table {
+  border-radius: var(--r-md, 16px);
+  overflow: hidden;
+}
+.customer table thead th {
+  background: var(--cream, #FFF6FB);
+  color: var(--grape-ink, #2B1A2E);
+  font-family: var(--ds-font-display, inherit);
+}
+
+/* --- Policy / page readable container --- */
+.shopify-policy__container,
+.template-page .page-width--narrow {
+  max-width: 760px;
+}

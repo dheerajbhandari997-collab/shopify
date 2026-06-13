@@ -297,6 +297,11 @@
       >
     {%- endif -%}
 
+    {%- comment -%} Candy restyle for Dawn account/policy/page templates (scoped) {%- endcomment -%}
+    {%- if request.page_type contains 'customers' or request.page_type == 'policy' or request.page_type == 'page' -%}
+      {{ 'ds-account.css' | asset_url | stylesheet_tag }}
+    {%- endif -%}
+
     <script>
       if (Shopify.designMode) {
         document.documentElement.classList.add('shopify-design-mode');
@@ -304,7 +309,7 @@
     </script>
   </head>
 
-  <body class="gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
+  <body class="gradient template-{{ request.page_type | handle }}{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
     <a class="skip-to-content-link button visually-hidden" href="#MainContent">
       {{ 'accessibility.skip_to_text' | t }}
     </a>

@@ -45,8 +45,6 @@
       "type": "minimal-recommendations",
       "settings": {
         "title": "You May Also Like",
-        "intent": "related",
-        "products_count": 4,
         "bg_color": "#ffffff",
         "padding_y": 25
       }

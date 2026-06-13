@@ -34,6 +34,14 @@
       no stale-HTML). Server prints the initial state below for first paint / no-JS. {%- endcomment -%}
     <div class="dy-drawer__body">
       <div class="dy-drawer__items" id="DyDrawerItems"></div>
+
+      {%- comment -%} Upsell lives INSIDE the scrollable body (after items) so the bag is always
+        visible first and the recommendations scroll into view — they don't squeeze the items. {%- endcomment -%}
+      <div class="dy-drawer__upsell" id="DyDrawerUpsell" hidden>
+        <p class="dy-drawer__upsell-title">✨ Complete your routine</p>
+        <div class="dy-drawer__upsell-row" id="DyDrawerUpsellRow"></div>
+      </div>
+
       <div class="dy-drawer__empty" id="DyDrawerEmpty" hidden>
         <div class="dy-drawer__empty-icon">
           <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#FF4FA3" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
@@ -44,11 +52,6 @@
     </div>
 
     <div class="dy-drawer__foot-wrap" id="DyDrawerFoot" hidden>
-      <div class="dy-drawer__upsell" id="DyDrawerUpsell" hidden>
-        <p class="dy-drawer__upsell-title">✨ Complete your routine</p>
-        <div class="dy-drawer__upsell-row" id="DyDrawerUpsellRow"></div>
-      </div>
-
       <div class="dy-drawer__footer">
         <div class="dy-drawer__savings" id="DyDrawerSavings" hidden></div>
         <div class="dy-drawer__subtotal">
@@ -154,17 +157,17 @@
   .dy-drawer__foot-wrap { flex-shrink: 0; }
   .dy-drawer__foot-wrap[hidden], .dy-drawer__empty[hidden] { display: none; }
 
-  /* --- IN-DRAWER UPSELL --- */
-  .dy-drawer__upsell { padding: 14px 24px 4px; border-top: 1px dashed var(--candy-pink-soft, #FFE3F1); }
-  .dy-drawer__upsell-title { font-family: var(--ds-font-display, inherit); font-size: 13px; font-weight: 700; color: var(--grape-ink, #2C2829); margin: 0 0 12px; }
+  /* --- IN-DRAWER UPSELL (compact, scrolls with items) --- */
+  .dy-drawer__upsell { margin: 6px 0 4px; padding: 16px 0 4px; border-top: 1px dashed var(--candy-pink-soft, #FFE3F1); }
+  .dy-drawer__upsell-title { font-family: var(--ds-font-display, inherit); font-size: 12px; font-weight: 700; color: var(--grape-ink, #2C2829); margin: 0 0 10px; }
   .dy-drawer__upsell-row { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
   .dy-drawer__upsell-row::-webkit-scrollbar { display: none; }
-  .dy-drawer__up-card { flex: 0 0 116px; position: relative; }
-  .dy-drawer__up-thumb { width: 116px; height: 116px; border-radius: 12px; overflow: hidden; background: var(--cream, #FAF7F7); display: block; }
+  .dy-drawer__up-card { flex: 0 0 84px; position: relative; }
+  .dy-drawer__up-thumb { width: 84px; height: 84px; border-radius: 10px; overflow: hidden; background: var(--cream, #FAF7F7); display: block; }
   .dy-drawer__up-thumb img { width: 100%; height: 100%; object-fit: cover; }
-  .dy-drawer__up-name { font-size: 11px; color: #2C2829; line-height: 1.3; margin: 6px 0 2px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .dy-drawer__up-price { font-size: 12px; font-weight: 700; color: var(--candy-pink, #FF4FA3); }
-  .dy-drawer__up-add { position: absolute; top: 6px; right: 6px; width: 26px; height: 26px; border-radius: 50%; border: none; background: var(--grad-cta); color: #fff; font-size: 17px; line-height: 1; cursor: pointer; box-shadow: var(--shadow-cta, 0 2px 8px rgba(255,79,163,.35)); display: flex; align-items: center; justify-content: center; transition: transform .15s var(--ease-bounce, ease); }
+  .dy-drawer__up-name { font-size: 10px; color: #6b6168; line-height: 1.25; margin: 5px 0 1px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .dy-drawer__up-price { font-size: 11px; font-weight: 800; color: var(--candy-pink, #FF4FA3); }
+  .dy-drawer__up-add { position: absolute; top: 5px; right: 5px; width: 22px; height: 22px; border-radius: 50%; border: none; background: var(--grad-cta); color: #fff; font-size: 14px; line-height: 1; cursor: pointer; box-shadow: var(--shadow-cta, 0 2px 8px rgba(255,79,163,.35)); display: flex; align-items: center; justify-content: center; transition: transform .15s var(--ease-bounce, ease); }
   .dy-drawer__up-add:active { transform: scale(.85); }
 
   /* --- Savings line --- */

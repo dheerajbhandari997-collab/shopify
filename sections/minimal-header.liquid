@@ -59,21 +59,23 @@
 {%- comment -%} Search overlay must live OUTSIDE the header wrapper: the wrapper's
   backdrop-filter creates a containing block that would trap this position:fixed
   overlay inside the header box. As a sibling, inset:0 = full viewport. {%- endcomment -%}
-<div id="DySearchOverlay" class="dy-search-overlay">
-  <div class="dy-search-header">
-    <button type="button" class="dy-search-close" onclick="closeDySearch()">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 18-6-6 6-6"/></svg>
-    </button>
-    <form class="dy-search-input-wrap" action="{{ routes.search_url }}" method="get" role="search">
-      <input type="hidden" name="type" value="product">
-      <input type="search" name="q" id="DySearchInput" class="dy-search-input" placeholder="Search skincare, makeup, brands..." autocomplete="off">
-      <button type="button" id="DySearchClear" class="dy-search-clear" onclick="clearDySearch()" style="display:none;">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+<div id="DySearchOverlay" class="dy-search-overlay" onclick="if(event.target===this)closeDySearch()">
+  <div class="dy-search-panel">
+    <div class="dy-search-header">
+      <button type="button" class="dy-search-close" onclick="closeDySearch()" aria-label="Close search">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
-    </form>
-  </div>
-  <div id="DySearchResults" class="dy-search-results">
-    <div class="dy-search-empty-state">Type to find your beauty routine...</div>
+      <form class="dy-search-input-wrap" action="{{ routes.search_url }}" method="get" role="search">
+        <input type="hidden" name="type" value="product">
+        <input type="search" name="q" id="DySearchInput" class="dy-search-input" placeholder="Search skincare, makeup, brands..." autocomplete="off">
+        <button type="button" id="DySearchClear" class="dy-search-clear" onclick="clearDySearch()" style="display:none;" aria-label="Clear">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </form>
+    </div>
+    <div id="DySearchResults" class="dy-search-results">
+      <div class="dy-search-empty-state">Type to find your beauty routine...</div>
+    </div>
   </div>
 </div>
 
@@ -119,24 +121,33 @@
     transition: transform 0.2s cubic-bezier(0.17, 0.89, 0.32, 1.49);
   }
 
-  /* --- SEARCH OVERLAY --- */
-  .dy-search-overlay { 
-    position: fixed; inset: 0; background: #ffffff !important; 
-    z-index: 100000; transform: translateY(100%); 
-    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); 
-    display: flex; flex-direction: column; visibility: hidden; 
+  /* --- SEARCH (dropdown panel; page dims behind, never blanked) --- */
+  .dy-search-overlay {
+    position: fixed; inset: 0; z-index: 100000;
+    background: rgba(43, 26, 46, 0.42);
+    -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+    visibility: hidden; opacity: 0;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
   }
-  .dy-search-overlay.is-active { transform: translateY(0); visibility: visible; }
-  
-  .dy-search-header { display: flex; align-items: center; padding: 12px 16px; border-bottom: 0.5px solid #F0E9E9; gap: 12px; background: #fff; }
-  .dy-search-close { background: none; border: none; color: #2C2829; cursor: pointer; display: flex; align-items: center; padding: 5px; }
-  
-  .dy-search-input-wrap { flex: 1; position: relative; display: flex; align-items: center; }
-  .dy-search-input { width: 100%; background: var(--cream, #FAF7F7); border: 1.5px solid var(--candy-pink-soft, #EAE3E3); border-radius: 50px; padding: 12px 40px 12px 20px; font-size: 14px; outline: none; font-family: inherit; color: var(--grape-ink, #2C2829); transition: border-color var(--dur-fast,.18s) ease; }
+  .dy-search-overlay.is-active { visibility: visible; opacity: 1; }
+
+  .dy-search-panel {
+    background: #fff; width: 100%; max-width: 720px; margin: 0 auto;
+    max-height: 82vh; min-height: 84px; display: flex; flex-direction: column; overflow: hidden;
+    border-radius: 0 0 22px 22px; box-shadow: 0 24px 60px rgba(43,26,46,0.22);
+    transform: translateY(-16px); transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .dy-search-overlay.is-active .dy-search-panel { transform: translateY(0); }
+
+  .dy-search-header { display: flex; align-items: center; padding: 14px 16px; gap: 12px; background: #fff; border-bottom: 0.5px solid #F0E9E9; flex-shrink: 0; }
+  .dy-search-close { background: none; border: none; color: #2C2829; cursor: pointer; display: flex; align-items: center; padding: 5px; flex-shrink: 0; }
+
+  .dy-search-input-wrap { flex: 1; position: relative; display: flex; align-items: center; margin: 0; }
+  .dy-search-input { width: 100%; background: var(--cream, #FFF6FB); border: 1.5px solid var(--candy-pink-soft, #FFE3F1); border-radius: 50px; padding: 12px 40px 12px 20px; font-size: 15px; outline: none; font-family: inherit; color: var(--grape-ink, #2C2829); transition: border-color var(--dur-fast,.18s) ease; }
   .dy-search-input:focus { border-color: var(--candy-pink, #FF4FA3); }
   .dy-search-clear { position: absolute; right: 12px; background: none; border: none; color: #B3ADAE; padding: 4px; cursor: pointer; }
 
-  .dy-search-results { flex: 1; overflow-y: auto; padding: 10px 16px 100px; background: #ffffff !important; }
+  .dy-search-results { overflow-y: auto; padding: 8px 16px 16px; background: #fff; }
   .dy-search-item { display: flex; align-items: center; padding: 16px 0; border-bottom: 0.5px solid #F0E9E9; text-decoration: none; gap: 15px; }
   
   .dy-search-thumb { 

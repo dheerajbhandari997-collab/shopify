@@ -85,16 +85,17 @@
   }
 
   .minimal-footer__logo {
-    font-size: 2rem;
-    font-weight: 400;
-    letter-spacing: 2px;
-    text-transform: uppercase;
+    font-family: var(--ds-font-display, inherit);
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: -0.3px;
     margin: 0;
+    color: var(--grape-ink, #282828);
   }
 
   .minimal-footer__text {
     font-size: 1.4rem;
-    color: #666;
+    color: var(--ink-60, #666);
     margin-bottom: 2.5rem;
     line-height: 1.6;
   }
@@ -102,13 +103,17 @@
   .minimal-footer__input-group {
     display: flex;
     align-items: center;
-    border-bottom: 1px solid #ccc;
-    padding-bottom: 0.5rem;
-    transition: border-color 0.3s ease;
+    gap: 8px;
+    background: #fff;
+    border: 1.5px solid var(--candy-pink-soft, #ccc);
+    border-radius: var(--r-pill, 999px);
+    padding: 4px 4px 4px 18px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
   }
 
   .minimal-footer__input-group:focus-within {
-    border-color: #000;
+    border-color: var(--candy-pink, #FF4FA3);
+    box-shadow: var(--shadow-sm, 0 4px 14px rgba(166,108,255,.1));
   }
 
   .minimal-footer__input {
@@ -118,20 +123,26 @@
     padding: 1rem 0;
     font-size: 1.4rem;
     outline: none;
+    color: var(--grape-ink, #282828);
   }
 
   .minimal-footer__submit-btn {
-    background: none;
+    flex-shrink: 0;
+    background: var(--grad-cta);
     border: none;
     cursor: pointer;
-    color: #000;
-    padding: 0 1rem;
-    transition: transform 0.2s;
+    color: #fff;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: var(--shadow-cta, 0 4px 12px rgba(255,79,163,.3));
+    transition: transform 0.2s var(--ease-bounce, ease);
   }
 
   .minimal-footer__submit-btn:hover {
-    transform: translateX(4px);
+    transform: scale(1.08);
   }
+  .minimal-footer__submit-btn:active { transform: scale(0.94); }
 
   /* Menus */
   .minimal-footer__links-wrapper {
@@ -141,11 +152,13 @@
   }
 
   .minimal-footer__heading {
-    font-size: 1.3rem;
+    font-family: var(--ds-font-display, inherit);
+    font-size: 1.4rem;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 1px;
     margin-bottom: 2rem;
+    color: var(--grape-ink, #282828);
   }
 
   .minimal-footer__list {
@@ -159,13 +172,14 @@
 
   .minimal-footer__link {
     text-decoration: none;
-    color: #666;
+    color: var(--ink-60, #666);
     font-size: 1.4rem;
-    transition: color 0.2s;
+    transition: color 0.2s, padding-left 0.2s var(--ease-out-soft, ease);
   }
 
   .minimal-footer__link:hover {
-    color: #000;
+    color: var(--candy-pink, #FF4FA3);
+    padding-left: 4px;
   }
 
   /* Bottom Bar */

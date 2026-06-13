@@ -76,8 +76,9 @@
 <style>
   /* --- BASE & STICKY --- */
   .minimal-header-wrapper {
-    position: sticky; top: 0; width: 100%; z-index: 2147483647 !important; 
-    background: #fff; border-bottom: 1px solid #f2f2f2; 
+    position: sticky; top: 0; width: 100%; z-index: 2147483647 !important;
+    background: rgba(255,255,255,0.86); -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px);
+    border-bottom: 1px solid var(--hairline, #f2f2f2);
     transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   }
   
@@ -89,11 +90,14 @@
 
   .minimal-header__logo-container { flex-shrink: 0; display: flex; align-items: center; }
   .minimal-header__logo-img { height: auto; display: block; }
-  .minimal-header__logo-text { font-weight: 800; font-size: 1.8rem; color: #2C2829; }
+  .minimal-header__logo-text { font-family: var(--ds-font-display, inherit); font-weight: 700; font-size: 2rem; color: var(--grape-ink, #2C2829); letter-spacing: -0.3px; }
 
   .minimal-header__nav { flex-grow: 1; display: flex; align-items: center; }
   .minimal-header__menu-desktop { display: flex; gap: 3rem; list-style: none; margin: 0; padding: 0; }
-  .minimal-header__link { text-decoration: none; color: #2C2829; font-size: 1.2rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; }
+  .minimal-header__link { position: relative; text-decoration: none; color: var(--grape-ink, #2C2829); font-size: 1.2rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; transition: color var(--dur-fast, .18s) ease; }
+  .minimal-header__link::after { content: ""; position: absolute; left: 0; right: 100%; bottom: -6px; height: 2px; border-radius: 2px; background: var(--grad-cta); transition: right var(--dur-mid, .32s) var(--ease-out-soft, ease); }
+  .minimal-header__link:hover { color: var(--candy-pink, #FF1493); }
+  .minimal-header__link:hover::after { right: 0; }
 
   .minimal-header__icons { display: flex; gap: 2.2rem; align-items: center; flex-shrink: 0; }
   .minimal-header__icon { 
@@ -102,10 +106,12 @@
   }
   .minimal-header__icon svg { width: 100%; height: 100%; transition: transform 0.2s ease; }
   
-  .minimal-header__cart-count { 
-    position: absolute; top: -5px; right: -8px; 
-    background: #FF1493; color: #fff; font-size: 10px; font-weight: 800; 
+  .minimal-header__icon:hover svg { transform: scale(1.12); color: var(--candy-pink, #FF1493); }
+  .minimal-header__cart-count {
+    position: absolute; top: -5px; right: -8px;
+    background: var(--grad-cta); color: #fff; font-size: 10px; font-weight: 800;
     width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 1.5px solid #fff;
+    box-shadow: var(--shadow-cta, 0 2px 6px rgba(255,79,163,.4));
     transition: transform 0.2s cubic-bezier(0.17, 0.89, 0.32, 1.49);
   }
 
@@ -122,7 +128,8 @@
   .dy-search-close { background: none; border: none; color: #2C2829; cursor: pointer; display: flex; align-items: center; padding: 5px; }
   
   .dy-search-input-wrap { flex: 1; position: relative; display: flex; align-items: center; }
-  .dy-search-input { width: 100%; background: #FAF7F7; border: 0.5px solid #EAE3E3; border-radius: 50px; padding: 12px 40px 12px 20px; font-size: 14px; outline: none; font-family: inherit; color: #2C2829; }
+  .dy-search-input { width: 100%; background: var(--cream, #FAF7F7); border: 1.5px solid var(--candy-pink-soft, #EAE3E3); border-radius: 50px; padding: 12px 40px 12px 20px; font-size: 14px; outline: none; font-family: inherit; color: var(--grape-ink, #2C2829); transition: border-color var(--dur-fast,.18s) ease; }
+  .dy-search-input:focus { border-color: var(--candy-pink, #FF4FA3); }
   .dy-search-clear { position: absolute; right: 12px; background: none; border: none; color: #B3ADAE; padding: 4px; cursor: pointer; }
 
   .dy-search-results { flex: 1; overflow-y: auto; padding: 10px 16px 100px; background: #ffffff !important; }
@@ -135,7 +142,7 @@
   }
   
   .dy-search-item-title { font-size: 14px; font-weight: 400; color: #2C2829; margin-bottom: 4px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .dy-search-item-price { font-size: 14px; font-weight: 600; color: #FF1493; }
+  .dy-search-item-price { font-size: 14px; font-weight: 700; color: var(--candy-pink, #FF1493); }
   .dy-search-empty-state { text-align: center; padding: 60px 20px; color: #8A8485; font-size: 14px; }
 
   @media screen and (max-width: 989px) {

@@ -31,3 +31,19 @@ Running log of what changed per phase. Newest at bottom.
   defer `ds-motion.js` + `ds-wishlist.js` in head.
 - Self-check: tokens load before component CSS ✓; no external font fetch ✓; motion
   transform/opacity-only + reduced-motion ✓; localStorage wishlist-only ✓.
+
+## Phase 1 — Global elements (2026-06-13)
+- **`minimal-header.liquid`**: frosted translucent sticky bar; nav links get a candy
+  gradient underline-on-hover + pink hover; logo uses display font; cart badge → `--grad-cta`
+  pill with candy shadow; search overlay input → pill with candy focus ring; result price → candy-pink.
+  JS (sticky reveal, cart sync, search) untouched.
+- **`minimal-footer.liquid`**: newsletter input → rounded pill + gradient circular submit CTA
+  (bounce); headings/logo → display font + grape-ink; links hover candy-pink with slide.
+- **`minimal-cart-drawer.liquid`**: recolored deep-pink → candy tokens; checkout CTA → `--grad-cta`
+  gradient pill; added **switch-ready free-ship progress bar (OFF, hidden, no free-ship copy shown)**
+  per constraint. All AJAX sync JS untouched. Empty-state SVG uses concrete hex (SVG attr-safe).
+- **`douyin-mobile-nav.liquid`** (bottom nav snippet): recolored to candy tokens; category mega-CTA
+  → gradient pill; **added Wishlist count badge** (`#DouyinWishlistCount`, `data-ds-wishlist-count`)
+  wired to `ds-wishlist.js`. Cart-sync JS untouched.
+- Self-check: no Shop Pay/COD/free-ship copy ✓; sticky header + drawer behavior intact ✓;
+  wishlist badge driven by central engine ✓; reduced-motion honored via tokens ✓.

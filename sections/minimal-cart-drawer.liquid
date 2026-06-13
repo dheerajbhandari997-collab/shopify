@@ -20,6 +20,16 @@
       </button>
     </div>
 
+    {%- comment -%}
+      Free-shipping progress bar — OFF in v1 (no free-shipping messaging allowed),
+      but switch-ready. To enable later: set data-ds-freeship="on" here, set the
+      threshold in paise via data-threshold, and unhide via CSS. No COD / no free-ship copy is shown while off.
+    {%- endcomment -%}
+    <div class="dy-drawer__freeship" data-ds-freeship="off" data-threshold="0" hidden>
+      <div class="dy-drawer__freeship-bar"><span class="dy-drawer__freeship-fill"></span></div>
+      <p class="dy-drawer__freeship-text"></p>
+    </div>
+
     <div class="dy-drawer__body">
       {%- if cart.item_count > 0 -%}
         <div class="dy-drawer__items">
@@ -57,7 +67,7 @@
       {%- else -%}
         <div class="dy-drawer__empty">
           <div class="dy-drawer__empty-icon">
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#FF1493" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#FF4FA3" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
           </div>
           <p class="dy-drawer__empty-text">Your bag is looking a little empty.</p>
           <button onclick="closeCartDrawer()" class="dy-drawer__empty-btn">Discover Products</button>
@@ -88,7 +98,7 @@
 
 <style>
   /* --- SYSTEM & VISIBILITY --- */
-  .dy-drawer { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; color: #4A4445; }
+  .dy-drawer { font-family: var(--ds-font-body, 'Inter', sans-serif); -webkit-font-smoothing: antialiased; color: #4A4445; }
   .dy-drawer[aria-hidden="true"] { visibility: hidden; pointer-events: none; }
   .dy-drawer[aria-hidden="false"] { visibility: visible; pointer-events: auto; }
 
@@ -117,9 +127,16 @@
     flex-shrink: 0;
   }
   .dy-drawer__title { font-size: 16px; font-weight: 700; color: #2C2829; margin: 0; letter-spacing: -0.2px; }
-  .dy-drawer__count-pill { background: #FFF0F4; color: #FF1493; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 50px; margin-left: 10px; border: 1px solid rgba(255,20,147,0.1); }
+  .dy-drawer__count-pill { background: var(--candy-pink-soft, #FFE3F1); color: var(--candy-pink, #FF4FA3); font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 50px; margin-left: 10px; border: 1px solid rgba(255,20,147,0.1); }
   .dy-drawer__close { background: none; border: none; cursor: pointer; color: #2C2829; padding: 5px; display: flex; align-items: center; transition: 0.2s; margin-left: auto; margin-right: -5px; }
-  .dy-drawer__close:hover { color: #FF1493; transform: scale(1.1); }
+  .dy-drawer__close:hover { color: var(--candy-pink, #FF4FA3); transform: scale(1.1); }
+
+  /* --- Switch-ready free-ship bar (hidden in v1) --- */
+  .dy-drawer__freeship[data-ds-freeship="off"] { display: none !important; }
+  .dy-drawer__freeship { padding: 14px 24px 0; }
+  .dy-drawer__freeship-bar { height: 6px; border-radius: 999px; background: var(--candy-pink-soft, #FFE3F1); overflow: hidden; }
+  .dy-drawer__freeship-fill { display: block; height: 100%; width: 0; background: var(--grad-cta); transition: width var(--dur-mid, .32s) var(--ease-out-soft, ease); }
+  .dy-drawer__freeship-text { font-size: 12px; color: var(--ink-60, #8A8485); margin: 8px 0 0; }
 
   /* --- BODY & ITEMS --- */
   .dy-drawer__body { flex-grow: 1; overflow-y: auto; padding: 0 24px; scrollbar-width: none; }
@@ -143,21 +160,21 @@
   
   .dy-drawer__item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 4px; }
   .dy-drawer__item-title { font-size: 14px; font-weight: 500; color: #2C2829; text-decoration: none; line-height: 1.4; transition: 0.2s; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .dy-drawer__item-title:hover { color: #FF1493; }
+  .dy-drawer__item-title:hover { color: var(--candy-pink, #FF4FA3); }
   
-  .dy-drawer__item-price { font-size: 15px; font-weight: 700; color: #FF1493; }
+  .dy-drawer__item-price { font-size: 15px; font-weight: 700; color: var(--candy-pink, #FF4FA3); }
   .dy-drawer__item-meta { font-size: 11px; color: #8A8485; margin-bottom: 12px; display: block; font-weight: 500; background: #FAF7F7; width: fit-content; padding: 2px 8px; border-radius: 4px; border: 0.5px solid #EAE3E3; }
 
   /* --- VIBRANT QTY PILL & REMOVE --- */
   .dy-drawer__item-bottom { display: flex; justify-content: space-between; align-items: flex-end; margin-top: auto; }
   
-  .dy-drawer__qty-pill { display: flex; align-items: center; border: 1px solid rgba(255,20,147,0.15); border-radius: 50px; padding: 2px; background: #FFF0F4; }
-  .dy-drawer__qty-btn { width: 28px; height: 28px; border: none; background: transparent; font-size: 18px; font-weight: 500; color: #FF1493; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.2s; }
+  .dy-drawer__qty-pill { display: flex; align-items: center; border: 1px solid rgba(255,20,147,0.15); border-radius: 50px; padding: 2px; background: var(--candy-pink-soft, #FFE3F1); }
+  .dy-drawer__qty-btn { width: 28px; height: 28px; border: none; background: transparent; font-size: 18px; font-weight: 500; color: var(--candy-pink, #FF4FA3); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.2s; }
   .dy-drawer__qty-btn:active { transform: scale(0.9); }
-  .dy-drawer__qty-val { width: 24px; text-align: center; font-size: 13px; font-weight: 700; color: #FF1493; }
+  .dy-drawer__qty-val { width: 24px; text-align: center; font-size: 13px; font-weight: 700; color: var(--candy-pink, #FF4FA3); }
   
   .dy-drawer__item-remove { background: none; border: none; padding: 0; font-size: 11px; font-weight: 600; color: #B3ADAE; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; transition: 0.2s; margin-bottom: 6px; }
-  .dy-drawer__item-remove:hover { color: #FF1493; }
+  .dy-drawer__item-remove:hover { color: var(--candy-pink, #FF4FA3); }
 
   /* --- FOOTER & GLOWING CTAs --- */
   .dy-drawer__footer { 
@@ -167,35 +184,36 @@
   }
   .dy-drawer__subtotal { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
   .dy-drawer__sub-label { font-size: 14px; font-weight: 600; color: #2C2829; text-transform: uppercase; letter-spacing: 0.5px; }
-  .dy-drawer__sub-price { font-size: 20px; font-weight: 700; color: #FF1493; }
+  .dy-drawer__sub-price { font-size: 20px; font-weight: 700; color: var(--candy-pink, #FF4FA3); }
 
   .dy-drawer__actions { display: flex; flex-direction: column; gap: 10px; }
   .dy-drawer__form { width: 100%; margin: 0; }
   
   /* Primary Action - Vibrant Glowing Pink */
-  .dy-drawer__btn-primary { 
-    width: 100%; height: 56px; 
-    background: #FF1493; color: #fff; 
+  .dy-drawer__btn-primary {
+    width: 100%; height: 56px;
+    background: var(--grad-cta); color: #fff;
     border: none; border-radius: 50px; font-size: 15px; font-weight: 700;
-    cursor: pointer; transition: 0.2s; box-shadow: 0 6px 20px rgba(255, 20, 147, 0.25);
+    font-family: var(--ds-font-display, inherit);
+    cursor: pointer; transition: 0.2s; box-shadow: var(--shadow-cta, 0 6px 20px rgba(255, 20, 147, 0.25));
   }
   .dy-drawer__btn-primary:active { transform: scale(0.97); }
   
   /* Secondary Action - Soft Pink Outline */
   .dy-drawer__btn-secondary {
-    width: 100%; height: 56px; background: #FFF0F4; color: #FF1493;
+    width: 100%; height: 56px; background: var(--candy-pink-soft, #FFE3F1); color: var(--candy-pink, #FF4FA3);
     border: 1.5px solid rgba(255,20,147,0.2); border-radius: 50px; font-size: 14px; font-weight: 700;
     display: flex; align-items: center; justify-content: center; text-decoration: none; transition: 0.2s;
   }
-  .dy-drawer__btn-secondary:hover { border-color: #FF1493; }
+  .dy-drawer__btn-secondary:hover { border-color: var(--candy-pink, #FF4FA3); }
   .dy-drawer__btn-secondary:active { transform: scale(0.97); }
 
   /* Empty State */
   .dy-drawer__empty { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; }
-  .dy-drawer__empty-icon { width: 90px; height: 90px; background: #FFF0F4; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 24px; border: 1px solid rgba(255,20,147,0.1); }
+  .dy-drawer__empty-icon { width: 90px; height: 90px; background: var(--candy-pink-soft, #FFE3F1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 24px; border: 1px solid rgba(255,20,147,0.1); }
   .dy-drawer__empty-text { color: #8A8485; font-size: 15px; font-weight: 500; margin: 0; }
   .dy-drawer__empty-btn { 
-    margin-top: 24px; background: #FF1493; color: #fff; border: none; 
+    margin-top: 24px; background: var(--candy-pink, #FF4FA3); color: #fff; border: none; 
     padding: 16px 36px; border-radius: 50px; font-size: 14px; font-weight: 700; cursor: pointer; transition: 0.2s;
     box-shadow: 0 6px 20px rgba(255, 20, 147, 0.25);
   }

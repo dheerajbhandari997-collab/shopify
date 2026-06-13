@@ -156,15 +156,65 @@
   .dy-strip.active svg { transform: rotate(180deg); color: var(--candy-pink, #FF4FA3); }
   
   /* REVIEWS CONTAINER */
-  .dy-section-divider { height: 8px; background: #FAF7F7; width: 100%; border-top: 1px solid #F0E9E9; border-bottom: 1px solid #F0E9E9; }
+  .dy-section-divider { height: 8px; background: var(--cream, #FFF6FB); width: 100%; border-top: 1px solid #F0E9E9; border-bottom: 1px solid #F0E9E9; }
   .dy-review-container { padding: 30px 22px; max-width: 600px; margin: 0 auto; }
-  .dy-review-strip { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
-  .dy-review-strip h2 { font-size: 16px; font-weight: 700; color: #2C2829; margin: 0; letter-spacing: -0.2px; }
-  .dy-badge-inline { background: var(--candy-pink-soft, #FFE3F1); color: var(--candy-pink, #FF4FA3); font-size: 11px; padding: 4px 10px; border-radius: 50px; font-weight: 700; }
+  .dy-review-strip { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+  .dy-review-title { font-family: var(--ds-font-display, inherit); font-size: 19px; font-weight: 700; color: var(--grape-ink, #2C2829); margin: 0; letter-spacing: -0.3px; display: inline-flex; align-items: center; gap: 8px; }
+  .dy-badge-inline { background: var(--candy-pink-soft, #FFE3F1); color: var(--candy-pink, #FF4FA3); font-size: 11px; padding: 3px 9px; border-radius: 50px; font-weight: 800; }
+
+  /* --- Candy rating summary (from real Doran data) --- */
+  .dy-rating-summary { display: flex; align-items: center; gap: 18px; background: var(--cream, #FFF6FB); border: 1.5px solid var(--candy-pink-soft, #FFE3F1); border-radius: var(--r-lg, 20px); padding: 18px 20px; margin-bottom: 24px; }
+  .dy-rs-score { display: flex; flex-direction: column; align-items: center; line-height: 1; padding-right: 18px; border-right: 1px solid var(--candy-pink-soft, #FFE3F1); }
+  .dy-rs-num { font-family: var(--ds-font-display, inherit); font-size: 38px; font-weight: 800; color: var(--grape-ink, #2C2829); }
+  .dy-rs-outof { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: var(--ink-45, #B3ADAE); margin-top: 4px; }
+  .dy-rs-meta { display: flex; flex-direction: column; gap: 6px; }
+  .dy-rs-stars { font-size: 20px; letter-spacing: 2px; color: var(--pop-yellow, #FFD93D); line-height: 1; }
+  .dy-rs-empty { color: var(--ink-12, #e7dfe7); }
+  .dy-rs-count { font-size: 12.5px; color: var(--ink-60, #8A8485); font-weight: 500; }
   
   /* NATIVE WRITE REVIEW BUTTON */
-  .dy-write-btn { background: #fff; border: 1px solid #EAE3E3; padding: 6px 14px; border-radius: 50px; font-size: 12px; font-weight: 600; color: #2C2829; cursor: pointer; transition: 0.2s; }
-  .dy-write-btn:hover { border-color: var(--candy-pink, #FF4FA3); color: var(--candy-pink, #FF4FA3); }
+  .dy-write-btn { background: var(--grad-cta); border: none; padding: 9px 18px; border-radius: 999px; font-size: 12.5px; font-weight: 700; font-family: var(--ds-font-display, inherit); color: #fff; cursor: pointer; transition: transform .18s var(--ease-bounce, ease), box-shadow .18s ease; box-shadow: var(--shadow-cta, 0 6px 16px rgba(255,79,163,.28)); }
+  .dy-write-btn:hover { transform: translateY(-1px); }
+  .dy-write-btn:active { transform: scale(0.97); }
+
+  /* ============================================================
+     DORAN WIDGET — restyle the app's reviews to match the theme.
+     Scoped to .dy-doran-wrapper so it never bleeds. Uses broad
+     attribute selectors because Doran's exact class names vary;
+     if a piece doesn't pick up, send me a screenshot + the element's
+     class and I'll target it precisely.
+     ============================================================ */
+  .dy-doran-wrapper { font-family: var(--ds-font-body, sans-serif); color: var(--grape-ink, #2C2829); }
+  /* Stars → pop-yellow */
+  .dy-doran-wrapper [class*="star" i],
+  .dy-doran-wrapper [class*="rating" i] svg,
+  .dy-doran-wrapper svg[class*="star" i] { color: var(--pop-yellow, #FFD93D) !important; fill: var(--pop-yellow, #FFD93D) !important; }
+  /* Primary buttons (submit/write) → candy gradient pill */
+  .dy-doran-wrapper button[type="submit"],
+  .dy-doran-wrapper [class*="submit" i],
+  .dy-doran-wrapper [class*="btn-primary" i],
+  .dy-doran-wrapper [class*="primary-button" i] {
+    background: var(--grad-cta) !important; color: #fff !important; border: none !important;
+    border-radius: 999px !important; box-shadow: var(--shadow-cta, 0 6px 16px rgba(255,79,163,.28)) !important;
+    font-family: var(--ds-font-display, inherit) !important;
+  }
+  /* Distribution bars → candy fill */
+  .dy-doran-wrapper [class*="progress" i] > *,
+  .dy-doran-wrapper [class*="bar-fill" i],
+  .dy-doran-wrapper [class*="histogram" i] span { background: var(--grad-cta) !important; }
+  /* Review cards → soft rounded */
+  .dy-doran-wrapper [class*="review-item" i],
+  .dy-doran-wrapper [class*="review-card" i],
+  .dy-doran-wrapper li[class*="review" i] {
+    border-radius: var(--r-md, 16px) !important; border: 1px solid var(--hairline, rgba(43,26,46,.08)) !important;
+    background: #fff !important; box-shadow: var(--shadow-xs, 0 1px 3px rgba(43,26,46,.06)) !important;
+  }
+  /* Verified / tag chips → candy soft */
+  .dy-doran-wrapper [class*="badge" i], .dy-doran-wrapper [class*="verified" i] { color: var(--candy-pink, #FF4FA3) !important; }
+  .dy-doran-wrapper a { color: var(--candy-pink, #FF4FA3) !important; }
+  /* Inputs / textareas → rounded candy focus */
+  .dy-doran-wrapper input, .dy-doran-wrapper textarea, .dy-doran-wrapper select { border-radius: 12px !important; }
+  .dy-doran-wrapper input:focus, .dy-doran-wrapper textarea:focus { border-color: var(--candy-pink, #FF4FA3) !important; box-shadow: 0 0 0 3px rgba(255,79,163,.12) !important; }
 
   /* STICKY FOOTER */
   .dy-sticky { position: fixed; bottom: 25px; left: 50%; transform: translateX(-50%) translateY(150%); width: calc(100% - 30px); max-width: 480px; background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); border-radius: 16px; padding: 12px; display: flex; gap: 10px; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); z-index: 2000; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border: 1px solid #EAE3E3; align-items: stretch; }
@@ -440,13 +490,26 @@
   <div class="dy-section-divider"></div>
   <div class="dy-review-container" id="ReviewTrigger">
     <div class="dy-review-strip">
-       <div style="display: flex; align-items: center; gap: 10px;">
-         <h2>Customer Reviews</h2>
-         {%- if has_reviews -%}<div class="dy-badge-inline">{{ display_count }}</div>{%- endif -%}
-       </div>
-       <button type="button" class="dy-write-btn" onclick="forceDoranWriteReview()">✎ Write Review</button>
+      <h2 class="dy-review-title">Customer Reviews{%- if has_reviews -%} <span class="dy-badge-inline">{{ display_count }}</span>{%- endif -%}</h2>
+      <button type="button" class="dy-write-btn" onclick="forceDoranWriteReview()">✎ Write a review</button>
     </div>
-    
+
+    {%- if has_reviews -%}
+      {%- assign rs_full = display_rating | times: 1.0 | floor -%}
+      <div class="dy-rating-summary">
+        <div class="dy-rs-score">
+          <span class="dy-rs-num">{{ display_rating }}</span>
+          <span class="dy-rs-outof">out of 5</span>
+        </div>
+        <div class="dy-rs-meta">
+          <div class="dy-rs-stars" aria-hidden="true">
+            {%- for i in (1..5) -%}{% if i <= rs_full %}★{% else %}<span class="dy-rs-empty">★</span>{% endif %}{%- endfor -%}
+          </div>
+          <span class="dy-rs-count">Based on {{ display_count }} verified review{% if display_count != 1 %}s{% endif %}</span>
+        </div>
+      </div>
+    {%- endif -%}
+
     <div class="dy-doran-wrapper">
        {%- for block in section.blocks -%}{%- case block.type -%}{%- when '@app' -%}{% render block %}{%- endcase -%}{%- endfor -%}
     </div>

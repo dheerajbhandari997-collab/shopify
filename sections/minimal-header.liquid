@@ -54,23 +54,26 @@
     </div>
 
   </header>
+</div>
 
-  <div id="DySearchOverlay" class="dy-search-overlay">
-    <div class="dy-search-header">
-      <button type="button" class="dy-search-close" onclick="closeDySearch()">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 18-6-6 6-6"/></svg>
+{%- comment -%} Search overlay must live OUTSIDE the header wrapper: the wrapper's
+  backdrop-filter creates a containing block that would trap this position:fixed
+  overlay inside the header box. As a sibling, inset:0 = full viewport. {%- endcomment -%}
+<div id="DySearchOverlay" class="dy-search-overlay">
+  <div class="dy-search-header">
+    <button type="button" class="dy-search-close" onclick="closeDySearch()">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+    <form class="dy-search-input-wrap" action="{{ routes.search_url }}" method="get" role="search">
+      <input type="hidden" name="type" value="product">
+      <input type="search" name="q" id="DySearchInput" class="dy-search-input" placeholder="Search skincare, makeup, brands..." autocomplete="off">
+      <button type="button" id="DySearchClear" class="dy-search-clear" onclick="clearDySearch()" style="display:none;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
-      <form class="dy-search-input-wrap" action="{{ routes.search_url }}" method="get" role="search">
-        <input type="hidden" name="type" value="product">
-        <input type="search" name="q" id="DySearchInput" class="dy-search-input" placeholder="Search skincare, makeup, brands..." autocomplete="off">
-        <button type="button" id="DySearchClear" class="dy-search-clear" onclick="clearDySearch()" style="display:none;">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        </button>
-      </form>
-    </div>
-    <div id="DySearchResults" class="dy-search-results">
-      <div class="dy-search-empty-state">Type to find your beauty routine...</div>
-    </div>
+    </form>
+  </div>
+  <div id="DySearchResults" class="dy-search-results">
+    <div class="dy-search-empty-state">Type to find your beauty routine...</div>
   </div>
 </div>
 

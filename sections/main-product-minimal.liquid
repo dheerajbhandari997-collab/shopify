@@ -54,6 +54,7 @@
   .pdp-search-card { display: flex; gap: 15px; text-decoration: none; align-items: center; background: #fff; padding: 10px; border-radius: 10px; transition: 0.2s; border: 1px solid transparent; }
   .pdp-search-card:hover { background: var(--candy-pink-soft, #FFE3F1); border-color: rgba(255,20,147,0.15); }
   .pdp-search-img { width: 55px; height: 55px; border-radius: 6px; object-fit: cover; background: #FAF7F7; mix-blend-mode: multiply; border: 0.5px solid #EAE3E3; text-indent: -9999px; color: transparent; }
+  .pdp-search-all { display: block; padding: 11px 14px; margin-bottom: 6px; background: var(--candy-pink-soft, #FFE3F1); color: var(--candy-pink, #FF4FA3); font-weight: 700; font-size: 13px; border-radius: 12px; text-decoration: none; }
   .pdp-search-info { display: flex; flex-direction: column; gap: 4px; }
   .pdp-search-title { font-size: 13px; color: #2C2829; font-weight: 500; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.4; }
   .pdp-search-price { font-size: 14px; font-weight: 700; color: var(--candy-pink, #FF4FA3); }
@@ -287,13 +288,14 @@
 
 <div id="PdpSearchBackdrop" class="pdp-search-backdrop" onclick="togglePdpSearch()"></div>
 <div id="PdpSearchTray" class="pdp-search-tray">
-  <div class="pdp-search-tray-inner">
+  <form class="pdp-search-tray-inner" action="{{ routes.search_url }}" method="get" role="search" onsubmit="return document.getElementById('PdpSearchInput').value.trim() !== ''">
+    <input type="hidden" name="type" value="product">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A09D9D" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-    <input type="search" id="PdpSearchInput" class="pdp-search-input" placeholder="Search skincare, makeup..." autocomplete="off">
+    <input type="search" name="q" id="PdpSearchInput" class="pdp-search-input" placeholder="Search skincare, makeup..." autocomplete="off">
     <button type="button" class="pdp-search-close" onclick="togglePdpSearch()">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
     </button>
-  </div>
+  </form>
   <div id="PdpSearchResults" class="pdp-search-results"></div>
 </div>
 
@@ -541,10 +543,12 @@
         .then(response => response.json())
         .then(data => {
           const prods = data.resources.results.products;
+          const allUrl = `/search?q=${encodeURIComponent(q)}&type=product`;
+          const seeAll = `<a href="${allUrl}" class="pdp-search-all">Search for “${q}” →</a>`;
           if (prods && prods.length > 0) {
-            res.innerHTML = prods.map(p => `
+            res.innerHTML = seeAll + prods.map(p => `
               <a href="${p.url}" class="pdp-search-card">
-                <img src="${p.featured_image.url}" alt="${p.title}" class="pdp-search-img">
+                <img src="${p.featured_image ? p.featured_image.url : ''}" alt="${p.title}" class="pdp-search-img">
                 <div class="pdp-search-info">
                   <span class="pdp-search-title">${p.title}</span>
                   <span class="pdp-search-price">${p.price}</span>
@@ -552,7 +556,7 @@
               </a>
             `).join('');
           } else {
-            res.innerHTML = '<div class="pdp-search-empty">No products found for "' + q + '"</div>';
+            res.innerHTML = '<div class="pdp-search-empty">No matches — <a href="' + allUrl + '" style="color:var(--candy-pink,#FF4FA3);font-weight:700;">see all results</a></div>';
           }
         })
         .catch(() => {

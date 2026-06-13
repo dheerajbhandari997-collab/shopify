@@ -22,7 +22,8 @@
           if block.settings.link != blank
             assign brand_url = block.settings.link
           else
-            assign brand_url = routes.search_url | append: '?q=' | append: block.settings.title | url_encode
+            assign brand_q = block.settings.title | url_encode
+            assign brand_url = routes.search_url | append: '?q=' | append: brand_q | append: '&type=product'
           endif
         -%}
         <a href="{{ brand_url }}" class="douyin-brand-item" {{ block.shopify_attributes }} aria-label="{{ block.settings.title | escape }}">

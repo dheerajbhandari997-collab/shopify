@@ -63,24 +63,6 @@
         "padding_bottom": 36
       }
     },
-    "ds_hero": {
-      "type": "ds-hero-banner",
-      "settings": {
-        "mobile_ratio": "1/1",
-        "desktop_ratio": "16/9",
-        "corner_radius": 24,
-        "autoplay_delay": 5,
-        "show_counter": true,
-        "show_dots": true,
-        "padding_y": 8,
-        "side_padding": 12
-      },
-      "blocks": {
-        "s1": { "type": "slide", "settings": { "image": "shopify://shop_images/file_00000000bcb07208b8dea5d8964d5114.png", "link": "shopify://products/lucky-scoop" } },
-        "s2": { "type": "slide", "settings": { "image": "shopify://shop_images/file_000000008ce071fa9373279e7bf1f00b.png", "link": "shopify://products/uno-keychain-with-playable-cards-inside-random-colour" } }
-      },
-      "block_order": ["s1", "s2"]
-    },
     "minimal_hero_Fd6Hmx": {
       "type": "minimal-hero",
       "blocks": {
@@ -121,6 +103,7 @@
         "slide_cPUztq",
         "slide_b6CzaJ"
       ],
+      "disabled": true,
       "name": "Minimal Hero",
       "settings": {
         "desktop_sizing_mode": "custom",
@@ -133,6 +116,68 @@
         "autoplay_delay": 5,
         "margin_top": 0,
         "margin_bottom": 0
+      }
+    },
+    "ds_hero_banner_AGVRMx": {
+      "type": "ds-hero-banner",
+      "blocks": {
+        "slide_LPknJe": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Lucky-scoop-douyinshop-banner.jpg",
+            "link": "shopify://products/lucky-scoop",
+            "badge": "MEGA DEAL",
+            "heading": "Lucky Scoop",
+            "subheading": "Limited period availability"
+          }
+        },
+        "slide_TDGYjh": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/gege-bear-banner-douyinshop.jpg",
+            "link": "/search?type=product&q=gege+bear",
+            "badge": "",
+            "heading": "Gege Bear",
+            "subheading": "Best collection"
+          }
+        },
+        "slide_YpnwDe": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/cappuvini-banner-douyinshop.jpg",
+            "link": "/search?type=product&q=cappuvini",
+            "badge": "",
+            "heading": "CAPPUVINI",
+            "subheading": "Your favorite picks"
+          }
+        },
+        "slide_WqhDef": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/YSL-banner-douyinshop.jpg",
+            "link": "/search?type=product&q=ysl",
+            "badge": "Huge Discounts",
+            "heading": "YSL",
+            "subheading": "Premium picks"
+          }
+        }
+      },
+      "block_order": [
+        "slide_LPknJe",
+        "slide_TDGYjh",
+        "slide_YpnwDe",
+        "slide_WqhDef"
+      ],
+      "name": "Hero Banner (rounded)",
+      "settings": {
+        "mobile_ratio": "1/1",
+        "desktop_ratio": "21/9",
+        "corner_radius": 24,
+        "autoplay_delay": 5,
+        "show_counter": true,
+        "show_dots": true,
+        "padding_y": 8,
+        "side_padding": 12
       }
     },
     "divider_6FLLw3": {
@@ -363,7 +408,8 @@
   },
   "order": [
     "multicolumn",
-    "ds_hero",
+    "minimal_hero_Fd6Hmx",
+    "ds_hero_banner_AGVRMx",
     "divider_6FLLw3",
     "product_minimal_car2_nD8WiE",
     "divider_JgJAbk",

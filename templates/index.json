@@ -81,6 +81,16 @@
         "margin_bottom": 0
       }
     },
+    "divider_jQ73nG": {
+      "type": "divider",
+      "name": "Douyin Section Divider",
+      "settings": {
+        "thickness": 8,
+        "line_color": "#EAEAEA",
+        "margin_top": 0,
+        "margin_bottom": 0
+      }
+    },
     "ds_bundle": {
       "type": "ds-bundle",
       "settings": {
@@ -116,6 +126,16 @@
         "collection": "new-arrivals",
         "bg_color": "#ffffff",
         "padding_y": 25
+      }
+    },
+    "divider_TVgpp8": {
+      "type": "divider",
+      "name": "Douyin Section Divider",
+      "settings": {
+        "thickness": 8,
+        "line_color": "#EAEAEA",
+        "margin_top": 0,
+        "margin_bottom": 0
       }
     },
     "douyin_brands_cGwfr9": {
@@ -312,20 +332,33 @@
         "bg_color": "#ffffff",
         "padding_y": 48
       }
+    },
+    "divider_fVd93L": {
+      "type": "divider",
+      "name": "Douyin Section Divider",
+      "settings": {
+        "thickness": 8,
+        "line_color": "#EAEAEA",
+        "margin_top": 0,
+        "margin_bottom": 0
+      }
     }
   },
   "order": [
     "ds_hero_banner_AGVRMx",
     "divider_6FLLw3",
+    "divider_jQ73nG",
     "ds_bundle",
     "divider_JgJAbk",
     "product_minimal_car2_nD8WiE",
+    "divider_TVgpp8",
     "douyin_brands_cGwfr9",
     "divider_RJCNdM",
     "minimal_product_carousel_4daMr8",
     "divider_tghQQi",
     "minimal_categories_RhN8Pp",
     "divider_W4cWCL",
-    "ds_faq_PBjGQB"
+    "ds_faq_PBjGQB",
+    "divider_fVd93L"
   ]
 }

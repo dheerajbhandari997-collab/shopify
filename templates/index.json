@@ -63,6 +63,24 @@
         "padding_bottom": 36
       }
     },
+    "ds_hero": {
+      "type": "ds-hero-banner",
+      "settings": {
+        "mobile_ratio": "1/1",
+        "desktop_ratio": "16/9",
+        "corner_radius": 24,
+        "autoplay_delay": 5,
+        "show_counter": true,
+        "show_dots": true,
+        "padding_y": 8,
+        "side_padding": 12
+      },
+      "blocks": {
+        "s1": { "type": "slide", "settings": { "image": "shopify://shop_images/file_00000000bcb07208b8dea5d8964d5114.png", "link": "shopify://products/lucky-scoop" } },
+        "s2": { "type": "slide", "settings": { "image": "shopify://shop_images/file_000000008ce071fa9373279e7bf1f00b.png", "link": "shopify://products/uno-keychain-with-playable-cards-inside-random-colour" } }
+      },
+      "block_order": ["s1", "s2"]
+    },
     "minimal_hero_Fd6Hmx": {
       "type": "minimal-hero",
       "blocks": {
@@ -345,7 +363,7 @@
   },
   "order": [
     "multicolumn",
-    "minimal_hero_Fd6Hmx",
+    "ds_hero",
     "divider_6FLLw3",
     "product_minimal_car2_nD8WiE",
     "divider_JgJAbk",

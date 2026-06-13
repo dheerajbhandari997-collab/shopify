@@ -208,3 +208,15 @@ Running log of what changed per phase. Newest at bottom.
   that, if wrong, **blocks** the script → no prefetch) with self-hosted **`assets/ds-prefetch.js`** —
   prefetches internal links on hover (desktop) / touchstart (mobile) via event delegation (covers
   JS-injected mega-menu + bottom-nav category links). Skips cart/checkout/account, respects Save-Data/2g.
+
+## Brands revamp + Shop by Concern (2026-06-13) — branch `feature/brands-concern`
+- **`douyin-brands.liquid` revamp:** candy tiles (cream/white surface, gradient ring + pop on hover),
+  **gradient initial-letter chip** when no logo is uploaded, optional **brand-name caption** under tiles
+  (recognition + SEO), and a new per-brand **Link** setting (link to a brand collection; falls back to
+  search by name). Renamed section to "Shop by Brand", up to 16 blocks.
+- **`ds-collection-tiles.liquid` (new) — "Shop by Concern":** editable image tiles with gradient label
+  overlay, 3/4/5-col desktop (2-col mobile), collection picker (image defaults to the collection image),
+  optional subtitle, gradient placeholder until images are added. SEO-friendly links into concern collections.
+- **Homepage (`index.json`):** added 4 more brand slots (Florasis, Judydoll, INTO YOU, Joocyee — rename/
+  replace with your real brands + upload logos) with brand names on; added **Shop by Concern** section after
+  brands; **reordered** so Shop by Category sits right after the trust strip (fastest browse path).

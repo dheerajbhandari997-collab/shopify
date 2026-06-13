@@ -1,0 +1,129 @@
+{%- comment -%}
+  ds-collection-tiles — "Shop by Concern / Edit" image tiles.
+  Block-based, customizer-editable. Each tile = image + label (+ optional
+  subtitle) linking to a collection (preferred) or a custom URL.
+  Great for beauty intent + SEO (links into concern collections:
+  Glass Skin, Acne, Brightening, Y2K Glam, Gift Sets…).
+  Candy/kawaii: rounded cards, gradient label overlay, hover pop.
+  Gradient placeholder shows until an image is uploaded.
+{%- endcomment -%}
+<section class="ds-tiles" style="padding: {{ section.settings.padding_y | default: 36 }}px 0; background: {{ section.settings.bg_color | default: '#ffffff' }};" aria-label="{{ section.settings.title | default: 'Shop by concern' | escape }}">
+  <div class="ds-tiles__inner">
+    {%- if section.settings.title != blank -%}
+      <div class="ds-tiles__head">
+        <h2 class="ds-tiles__title">{{ section.settings.title }}</h2>
+        {%- if section.settings.subtitle != blank -%}<p class="ds-tiles__sub">{{ section.settings.subtitle }}</p>{%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="ds-tiles__grid ds-tiles__grid--{{ section.settings.layout }}">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign tile_url = '#'
+          if block.settings.collection != blank
+            assign tile_url = block.settings.collection.url
+          elsif block.settings.link != blank
+            assign tile_url = block.settings.link
+          endif
+          assign tile_img = block.settings.image
+          if tile_img == blank and block.settings.collection.featured_image
+            assign tile_img = block.settings.collection.featured_image
+          endif
+        -%}
+        <a class="ds-tile" href="{{ tile_url }}" {{ block.shopify_attributes }}>
+          <div class="ds-tile__media">
+            {%- if tile_img != blank -%}
+              <img src="{{ tile_img | image_url: width: 600 }}" alt="{{ block.settings.label | escape }}" loading="lazy" width="600" height="600">
+            {%- else -%}
+              <span class="ds-tile__ph" aria-hidden="true"></span>
+            {%- endif -%}
+            <span class="ds-tile__overlay"></span>
+            <span class="ds-tile__text">
+              <span class="ds-tile__label">{{ block.settings.label }}</span>
+              {%- if block.settings.subtitle != blank -%}<span class="ds-tile__caption">{{ block.settings.subtitle }}</span>{%- endif -%}
+            </span>
+          </div>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<style>
+  .ds-tiles { font-family: var(--ds-font-body, sans-serif); }
+  .ds-tiles__inner { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+  .ds-tiles__head { text-align: center; margin-bottom: 22px; }
+  .ds-tiles__title { font-family: var(--ds-font-display, inherit); font-size: 24px; font-weight: 700; color: var(--grape-ink, #2C2829); margin: 0; letter-spacing: -0.4px; }
+  .ds-tiles__sub { color: var(--ink-60, #8A8485); font-size: 14px; margin: 6px 0 0; }
+
+  .ds-tiles__grid { display: grid; gap: 12px; grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 750px) {
+    .ds-tiles__grid--3 { grid-template-columns: repeat(3, 1fr); }
+    .ds-tiles__grid--4 { grid-template-columns: repeat(4, 1fr); }
+    .ds-tiles__grid--5 { grid-template-columns: repeat(5, 1fr); }
+    .ds-tiles__grid { gap: 16px; }
+  }
+
+  .ds-tile { display: block; text-decoration: none; border-radius: var(--r-lg, 20px); overflow: hidden; box-shadow: var(--shadow-sm, 0 4px 14px rgba(166,108,255,.10)); }
+  .ds-tile__media { position: relative; aspect-ratio: 1 / 1.15; overflow: hidden; background: var(--cream, #FFF6FB); }
+  .ds-tile__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s var(--ease-out-soft, ease); }
+  .ds-tile__ph { position: absolute; inset: 0; background: var(--grad-candy); opacity: 0.85; }
+  .ds-tile__overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(43,26,46,0.62) 0%, rgba(43,26,46,0.05) 48%, transparent 70%); }
+  .ds-tile__text { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px; display: flex; flex-direction: column; gap: 2px; }
+  .ds-tile__label { font-family: var(--ds-font-display, inherit); color: #fff; font-weight: 700; font-size: 15px; line-height: 1.2; letter-spacing: -0.2px; text-shadow: 0 1px 6px rgba(0,0,0,.25); }
+  .ds-tile__caption { color: rgba(255,255,255,0.9); font-size: 11px; font-weight: 500; }
+
+  @media (hover: hover) {
+    .ds-tile:hover .ds-tile__media img { transform: scale(1.06); }
+    .ds-tile { transition: box-shadow 0.3s ease, transform 0.3s ease; }
+    .ds-tile:hover { box-shadow: var(--shadow-md, 0 12px 28px rgba(255,79,163,.18)); transform: translateY(-3px); }
+  }
+  @media (prefers-reduced-motion: reduce) { .ds-tile__media img { transition: none; } }
+</style>
+
+{% schema %}
+{
+  "name": "Shop by Concern",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Heading", "default": "Shop by concern" },
+    { "type": "text", "id": "subtitle", "label": "Subheading", "default": "Find your perfect match" },
+    {
+      "type": "select", "id": "layout", "label": "Columns (desktop)",
+      "options": [
+        { "value": "3", "label": "3" },
+        { "value": "4", "label": "4" },
+        { "value": "5", "label": "5" }
+      ],
+      "default": "4"
+    },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#ffffff" },
+    { "type": "range", "id": "padding_y", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Vertical padding", "default": 36 }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Tile",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "image_picker", "id": "image", "label": "Image (optional — defaults to collection image)" },
+        { "type": "text", "id": "label", "label": "Label", "default": "Glass Skin" },
+        { "type": "text", "id": "subtitle", "label": "Subtitle (optional)", "default": "Dewy & hydrated" },
+        { "type": "url", "id": "link", "label": "Custom link (if no collection)" }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Shop by Concern",
+      "blocks": [
+        { "type": "tile", "settings": { "label": "Glass Skin", "subtitle": "Dewy & hydrated" } },
+        { "type": "tile", "settings": { "label": "Acne Care", "subtitle": "Calm & clear" } },
+        { "type": "tile", "settings": { "label": "Brightening", "subtitle": "Glow up" } },
+        { "type": "tile", "settings": { "label": "Y2K Glam", "subtitle": "Makeup faves" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

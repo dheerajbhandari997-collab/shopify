@@ -1,41 +1,45 @@
 {%- comment -%}
-  DOUYIN SHOP: BRAND SLIDER (V43.0 - MAX LOGO & NO BLUE LINK)
-  - Fix: Logos now fill 100% of the tile width with minimal padding.
-  - Fix: Hidden Alt-Text to stop "Blue Links" during image load/error.
-  - UI: Soft Petal & Deep Espresso palette with premium vapor shadows.
-  - Interaction: High-precision scale-up on hover.
+  DOUYIN SHOP: SHOP BY BRAND (V44.0 — candy revamp)
+  - Each brand links to its collection (block "link"); falls back to a search by name.
+  - Optional brand-name caption under the tile (recognition + SEO text).
+  - Candy/kawaii tiles: cream surface, gradient ring on hover, pop; gradient
+    initial-letter chip when no logo is uploaded yet.
 {%- endcomment -%}
 
 <div class="douyin-brands-section" style="background-color: {{ section.settings.bg_color }}; padding: {{ section.settings.padding_y }}px 0;">
   <div class="douyin-brands-container">
-    
+
     <div class="douyin-brands-header">
       <h2 class="douyin-brands-title">{{ section.settings.title }}</h2>
       {%- if section.settings.view_all_link != blank -%}
-        <a href="{{ section.settings.view_all_link }}" class="douyin-brands-link">View All</a>
+        <a href="{{ section.settings.view_all_link }}" class="douyin-brands-link">View All ›</a>
       {%- endif -%}
     </div>
 
     <div class="douyin-brands-slider">
       {%- for block in section.blocks -%}
-        
-        {%- comment -%} SMART SEARCH ROUTING {%- endcomment -%}
-        {%- assign search_query = block.settings.title | url_encode -%}
-        {%- assign brand_url = routes.search_url | append: '?q=' | append: search_query -%}
-
-        <a href="{{ brand_url }}" class="douyin-brand-item" {{ block.shopify_attributes }} aria-label="{{ block.settings.title }}">
+        {%- liquid
+          if block.settings.link != blank
+            assign brand_url = block.settings.link
+          else
+            assign brand_url = routes.search_url | append: '?q=' | append: block.settings.title | url_encode
+          endif
+        -%}
+        <a href="{{ brand_url }}" class="douyin-brand-item" {{ block.shopify_attributes }} aria-label="{{ block.settings.title | escape }}">
           <div class="douyin-brand-tile">
             {%- if block.settings.image != blank -%}
-              <img src="{{ block.settings.image | image_url: width: 500 }}" 
-                   alt="{{ block.settings.title | escape }}" 
-                   loading="lazy" 
+              <img src="{{ block.settings.image | image_url: width: 400 }}"
+                   alt="{{ block.settings.title | escape }}"
+                   loading="lazy" width="400" height="200"
                    class="douyin-brand-logo">
             {%- else -%}
-              <span class="douyin-brand-initial">{{ block.settings.title | slice: 0 | upcase }}</span>
+              <span class="douyin-brand-initial">{{ block.settings.title | strip | slice: 0 | upcase }}</span>
             {%- endif -%}
           </div>
+          {%- if section.settings.show_names -%}
+            <span class="douyin-brand-name">{{ block.settings.title }}</span>
+          {%- endif -%}
         </a>
-
       {%- endfor -%}
     </div>
 
@@ -43,105 +47,115 @@
 </div>
 
 <style>
-  /* --- BASE & LAYOUT --- */
   .douyin-brands-section { font-family: var(--ds-font-body, 'Inter', sans-serif); overflow: hidden; -webkit-font-smoothing: antialiased; }
   .douyin-brands-container { max-width: 1200px; margin: 0 auto; }
 
-  /* --- HEADER --- */
-  .douyin-brands-header { display: flex; justify-content: space-between; align-items: flex-end; padding: 0 20px 24px; }
-  .douyin-brands-title { font-size: 19px; font-weight: 700; color: var(--grape-ink, #2C2829); margin: 0; letter-spacing: -0.4px; font-family: var(--ds-font-display, inherit); }
-  .douyin-brands-link { font-size: 11px; font-weight: 700; color: #B3ADAE; text-decoration: none; text-transform: uppercase; letter-spacing: 0.8px; transition: color 0.2s; }
-  .douyin-brands-link:hover { color: #FF7B9E; }
+  .douyin-brands-header { display: flex; justify-content: space-between; align-items: flex-end; padding: 0 20px 22px; }
+  .douyin-brands-title { font-size: 20px; font-weight: 700; color: var(--grape-ink, #2C2829); margin: 0; letter-spacing: -0.4px; font-family: var(--ds-font-display, inherit); }
+  .douyin-brands-link { font-size: 12px; font-weight: 700; color: var(--candy-pink, #FF4FA3); text-decoration: none; letter-spacing: 0.3px; transition: opacity 0.2s; }
+  .douyin-brands-link:hover { opacity: 0.7; }
 
-  /* --- SCROLL TRACK --- */
-  .douyin-brands-slider { 
-    display: flex; gap: 12px; overflow-x: auto; padding: 10px 20px 30px; 
+  .douyin-brands-slider {
+    display: flex; gap: 14px; overflow-x: auto; padding: 6px 20px 28px;
     scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch;
   }
   .douyin-brands-slider::-webkit-scrollbar { display: none; }
 
-  /* --- BRAND ITEM --- */
-  .douyin-brand-item { 
-    text-decoration: none; scroll-snap-align: start; flex-shrink: 0; 
-    width: 150px; cursor: pointer; display: block;
-    /* FIX: Remove default link styling for broken images */
-    color: transparent !important;
+  .douyin-brand-item {
+    text-decoration: none; scroll-snap-align: start; flex-shrink: 0;
+    width: 130px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 10px;
   }
 
-  /* --- THE LARGE SOFT TILE --- */
+  /* Candy tile with gradient ring */
   .douyin-brand-tile {
-    width: 100%; 
-    height: 95px; 
-    border-radius: 20px; 
-    background: #ffffff;
+    position: relative; width: 100%; height: 96px;
+    border-radius: var(--r-lg, 20px);
+    background: #fff;
     display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
-    border: 1px solid #F0E9E9;
-    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    overflow: hidden;
-    padding: 10px; /* Minimal padding to keep logos huge */
+    box-shadow: var(--shadow-xs, 0 4px 15px rgba(43,26,46,0.05));
+    border: 1.5px solid var(--hairline, #F0E9E9);
+    transition: transform 0.35s var(--ease-out-soft, ease), box-shadow 0.35s ease, border-color 0.35s ease;
+    overflow: hidden; padding: 14px;
   }
-  
-  /* --- THE IMAGE MAXIMIZER --- */
-  .douyin-brand-logo { 
-    width: 100%;
-    height: 100%; 
-    object-fit: contain; 
-    mix-blend-mode: multiply; 
-    transition: transform 0.4s ease;
-    /* FIX: Hides the "Blue Link" text if the image is loading/broken */
-    text-indent: -9999px;
-    color: transparent;
+  /* soft candy wash that fades in on hover */
+  .douyin-brand-tile::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit;
+    background: var(--grad-candy); opacity: 0; transition: opacity 0.35s ease; z-index: 0;
   }
-  
-  .douyin-brand-initial { font-size: 24px; font-weight: 700; color: #D1CDCE; }
 
-  /* --- INTERACTIONS --- */
+  .douyin-brand-logo {
+    position: relative; z-index: 1;
+    width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply;
+    transition: transform 0.4s ease; text-indent: -9999px; color: transparent;
+  }
+
+  /* Gradient initial chip when no logo uploaded */
+  .douyin-brand-initial {
+    position: relative; z-index: 1;
+    width: 56px; height: 56px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--ds-font-display, inherit); font-size: 24px; font-weight: 700; color: #fff;
+    background: var(--grad-cta); box-shadow: var(--shadow-sm, 0 4px 14px rgba(166,108,255,.12));
+  }
+
+  .douyin-brand-name {
+    font-size: 12px; font-weight: 600; color: var(--ink-60, #6b6168);
+    text-align: center; line-height: 1.2; max-width: 100%;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    transition: color 0.2s ease;
+  }
+
   @media (hover: hover) {
-    .douyin-brand-item:hover .douyin-brand-tile { 
-      border-color: #FFB3C6;
-      box-shadow: 0 12px 25px rgba(255, 123, 158, 0.12); 
-      transform: translateY(-4px); 
+    .douyin-brand-item:hover .douyin-brand-tile {
+      border-color: transparent;
+      box-shadow: var(--shadow-md, 0 12px 25px rgba(255,79,163,0.16));
+      transform: translateY(-4px);
     }
-    .douyin-brand-item:hover .douyin-brand-logo { transform: scale(1.08); }
+    .douyin-brand-item:hover .douyin-brand-tile::before { opacity: 0.10; }
+    .douyin-brand-item:hover .douyin-brand-logo { transform: scale(1.06); }
+    .douyin-brand-item:hover .douyin-brand-name { color: var(--candy-pink, #FF4FA3); }
   }
   .douyin-brand-item:active .douyin-brand-tile { transform: scale(0.96); transition: 0.1s; }
 
-  /* --- MOBILE REFINEMENTS --- */
   @media (max-width: 768px) {
-    .douyin-brands-header { padding: 0 16px 18px; }
-    .douyin-brands-slider { padding: 5px 16px 20px; gap: 10px; }
-    .douyin-brand-item { width: 125px; }
-    .douyin-brand-tile { height: 85px; border-radius: 18px; padding: 8px; }
-    .douyin-brands-title { font-size: 17px; }
+    .douyin-brands-header { padding: 0 16px 16px; }
+    .douyin-brands-slider { padding: 4px 16px 20px; gap: 12px; }
+    .douyin-brand-item { width: 108px; }
+    .douyin-brand-tile { height: 84px; border-radius: 16px; padding: 12px; }
+    .douyin-brands-title { font-size: 18px; }
   }
 </style>
 
 {% schema %}
 {
-  "name": "Douyin Brands",
+  "name": "Shop by Brand",
   "settings": [
-    { "type": "text", "id": "title", "label": "Heading", "default": "Top Brands" },
-    { "type": "url", "id": "view_all_link", "label": "View All Link" },
-    { "type": "color", "id": "bg_color", "label": "Background Color", "default": "#ffffff" },
-    { "type": "range", "id": "padding_y", "min": 10, "max": 80, "step": 5, "unit": "px", "label": "Vertical Padding", "default": 40 }
+    { "type": "text", "id": "title", "label": "Heading", "default": "Shop by Brand" },
+    { "type": "url", "id": "view_all_link", "label": "View All link" },
+    { "type": "checkbox", "id": "show_names", "label": "Show brand names under tiles", "default": true },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#ffffff" },
+    { "type": "range", "id": "padding_y", "min": 10, "max": 80, "step": 5, "unit": "px", "label": "Vertical padding", "default": 40 }
   ],
   "blocks": [
     {
       "type": "brand",
       "name": "Brand",
       "settings": [
-        { "type": "image_picker", "id": "image", "label": "Brand Logo" },
-        { "type": "text", "id": "title", "label": "Brand Name", "default": "Brand Name" }
+        { "type": "image_picker", "id": "image", "label": "Brand logo (transparent PNG/SVG best)" },
+        { "type": "text", "id": "title", "label": "Brand name", "default": "Brand" },
+        { "type": "url", "id": "link", "label": "Link (brand collection)", "info": "Leave blank to search this brand name." }
       ]
     }
   ],
+  "max_blocks": 16,
   "presets": [
     {
-      "name": "Douyin Brands",
+      "name": "Shop by Brand",
       "blocks": [
         { "type": "brand", "settings": { "title": "Brand A" } },
-        { "type": "brand", "settings": { "title": "Brand B" } }
+        { "type": "brand", "settings": { "title": "Brand B" } },
+        { "type": "brand", "settings": { "title": "Brand C" } },
+        { "type": "brand", "settings": { "title": "Brand D" } }
       ]
     }
   ]

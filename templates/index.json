@@ -175,20 +175,41 @@
             "image": "shopify://shop_images/Untitled_design_2.png",
             "title": "Ysl"
           }
+        },
+        "brand_florasis": {
+          "type": "brand",
+          "settings": { "title": "Florasis", "link": "" }
+        },
+        "brand_judydoll": {
+          "type": "brand",
+          "settings": { "title": "Judydoll", "link": "" }
+        },
+        "brand_intoyou": {
+          "type": "brand",
+          "settings": { "title": "INTO YOU", "link": "" }
+        },
+        "brand_joocyee": {
+          "type": "brand",
+          "settings": { "title": "Joocyee", "link": "" }
         }
       },
       "block_order": [
         "brand_HXfJdb",
         "brand_xxBt8z",
         "brand_jibbJE",
-        "brand_iEaCeT"
+        "brand_iEaCeT",
+        "brand_florasis",
+        "brand_judydoll",
+        "brand_intoyou",
+        "brand_joocyee"
       ],
-      "name": "Douyin Brands",
+      "name": "Shop by Brand",
       "settings": {
-        "title": "Top Brands",
+        "title": "Shop by Brand",
         "view_all_link": "",
+        "show_names": true,
         "bg_color": "#fcfafa",
-        "padding_y": 10
+        "padding_y": 24
       }
     },
     "divider_RJCNdM": {
@@ -312,21 +333,38 @@
         "q5": { "type": "qa", "settings": { "question": "What is your return policy?", "answer": "<p>Unopened products can be returned per our returns policy. Reach out to our support team and we'll make it easy.</p>" } }
       },
       "block_order": ["q1", "q2", "q3", "q4", "q5"]
+    },
+    "ds_concern": {
+      "type": "ds-collection-tiles",
+      "settings": {
+        "title": "Shop by Concern",
+        "subtitle": "Find your perfect match",
+        "layout": "4",
+        "bg_color": "#ffffff",
+        "padding_y": 40
+      },
+      "blocks": {
+        "c1": { "type": "tile", "settings": { "label": "Glass Skin", "subtitle": "Dewy & hydrated" } },
+        "c2": { "type": "tile", "settings": { "label": "Acne Care", "subtitle": "Calm & clear" } },
+        "c3": { "type": "tile", "settings": { "label": "Brightening", "subtitle": "Glow up" } },
+        "c4": { "type": "tile", "settings": { "label": "Y2K Glam", "subtitle": "Makeup faves" } }
+      },
+      "block_order": ["c1", "c2", "c3", "c4"]
     }
   },
   "order": [
     "multicolumn",
     "minimal_hero_Fd6Hmx",
     "ds_trust",
+    "minimal_categories_RhN8Pp",
     "divider_6FLLw3",
     "product_minimal_car2_nD8WiE",
     "divider_JgJAbk",
     "douyin_brands_cGwfr9",
     "divider_RJCNdM",
+    "ds_concern",
     "minimal_product_carousel_4daMr8",
     "divider_tghQQi",
-    "minimal_categories_RhN8Pp",
-    "divider_W4cWCL",
     "ds_faq"
   ]
 }

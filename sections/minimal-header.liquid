@@ -123,7 +123,7 @@
 
   /* --- SEARCH (dropdown panel; page dims behind, never blanked) --- */
   .dy-search-overlay {
-    position: fixed; inset: 0; z-index: 100000;
+    position: fixed; inset: 0; z-index: 2147483647; /* above the sticky header */
     background: rgba(43, 26, 46, 0.42);
     -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
     visibility: hidden; opacity: 0;

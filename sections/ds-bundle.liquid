@@ -1,0 +1,164 @@
+{%- comment -%}
+  ds-bundle — curated "Beauty Starter Bundle". Merchant picks up to 5 products;
+  shows them as a set with worth/bundle price + savings and a single
+  "Add bundle to bag" CTA (adds every product's first available variant via
+  /cart/add.js items[], applies an optional discount code at checkout).
+  Conversion-focused: scarcity-free, honest pricing, big candy CTA.
+{%- endcomment -%}
+
+{%- liquid
+  assign bundle_total = 0
+  assign bundle_count = 0
+  assign bundle_ids = ''
+  for n in (1..5)
+    assign key = 'product_' | append: n
+    assign p = section.settings[key]
+    if p != blank and p.available
+      assign v = p.selected_or_first_available_variant
+      assign bundle_total = bundle_total | plus: v.price
+      assign bundle_count = bundle_count | plus: 1
+      assign bundle_ids = bundle_ids | append: v.id | append: ','
+    endif
+  endfor
+  assign disc_paise = section.settings.discount_amount | times: 100
+  assign disc = disc_paise
+  if disc > bundle_total
+    assign disc = bundle_total
+  endif
+  assign bundle_price = bundle_total | minus: disc
+  assign save_pct = 0
+  if bundle_total > 0 and disc > 0
+    assign save_pct = disc | times: 100 | divided_by: bundle_total
+  endif
+-%}
+
+{%- if bundle_count > 0 -%}
+<section class="ds-bundle" data-ids="{{ bundle_ids }}" data-discount-code="{{ section.settings.discount_code }}" data-has-discount="{% if disc > 0 and section.settings.discount_code != blank %}1{% else %}0{% endif %}"
+         style="padding: {{ section.settings.padding_y | default: 36 }}px 0; background: {{ section.settings.bg_color | default: '#FFF6FB' }};">
+  <div class="ds-bundle__inner">
+    <div class="ds-bundle__head">
+      {%- if section.settings.badge != blank -%}<span class="ds-bundle__badge">{{ section.settings.badge }}</span>{%- endif -%}
+      <h2 class="ds-bundle__title">{{ section.settings.title | default: 'Beauty Starter Bundle' }}</h2>
+      {%- if section.settings.subtitle != blank -%}<p class="ds-bundle__sub">{{ section.settings.subtitle }}</p>{%- endif -%}
+    </div>
+
+    <div class="ds-bundle__row">
+      {%- assign idx = 0 -%}
+      {%- for n in (1..5) -%}
+        {%- assign key = 'product_' | append: n -%}
+        {%- assign p = section.settings[key] -%}
+        {%- if p != blank and p.available -%}
+          {%- assign v = p.selected_or_first_available_variant -%}
+          {%- if idx > 0 -%}<span class="ds-bundle__plus" aria-hidden="true">+</span>{%- endif -%}
+          {%- assign idx = idx | plus: 1 -%}
+          <a class="ds-bundle__item" href="{{ p.url }}">
+            <span class="ds-bundle__thumb">
+              {%- if p.featured_media -%}
+                <img src="{{ p.featured_media | image_url: width: 220 }}" alt="{{ p.title | escape }}" width="100" height="100" loading="lazy">
+              {%- endif -%}
+            </span>
+            <span class="ds-bundle__name">{{ p.title | truncate: 34 }}</span>
+            <span class="ds-bundle__price">{{ v.price | money }}</span>
+          </a>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    <div class="ds-bundle__bar">
+      <div class="ds-bundle__pricing">
+        <span class="ds-bundle__count">{{ bundle_count }} products{% if save_pct > 0 %} · worth <s>{{ bundle_total | money }}</s>{% endif %}</span>
+        <span class="ds-bundle__total">
+          {{ bundle_price | money }}
+          {%- if save_pct > 0 -%}<span class="ds-bundle__save">Save {{ disc | money }} ({{ save_pct }}%)</span>{%- endif -%}
+        </span>
+      </div>
+      <button type="button" class="ds-bundle__cta" onclick="dsBundleAdd(this)">Add bundle to bag 🛍️</button>
+    </div>
+    <p class="ds-bundle__trust">🔒 Secure prepaid · 100% authentic · ships in 48h</p>
+  </div>
+</section>
+
+<style>
+  .ds-bundle { font-family: var(--ds-font-body, sans-serif); }
+  .ds-bundle__inner { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+  .ds-bundle__head { text-align: center; margin-bottom: 18px; }
+  .ds-bundle__badge { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; color: #fff; background: var(--grad-cta); padding: 4px 12px; border-radius: 999px; margin-bottom: 8px; box-shadow: var(--shadow-cta, 0 6px 16px rgba(255,79,163,.28)); }
+  .ds-bundle__title { font-family: var(--ds-font-display, inherit); font-size: 24px; font-weight: 700; color: var(--grape-ink, #2C2829); margin: 0; letter-spacing: -0.4px; }
+  .ds-bundle__sub { color: var(--ink-60, #8A8485); font-size: 14px; margin: 6px 0 0; }
+
+  .ds-bundle__row { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 4px 0 8px; -webkit-overflow-scrolling: touch; }
+  .ds-bundle__row::-webkit-scrollbar { display: none; }
+  .ds-bundle__plus { flex: 0 0 auto; color: var(--ink-45, #c9b8c9); font-weight: 800; font-size: 18px; }
+  .ds-bundle__item { flex: 0 0 124px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; background: #fff; border: 1.5px solid var(--hairline, rgba(43,26,46,.08)); border-radius: var(--r-md, 16px); padding: 12px 10px; text-decoration: none; transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
+  .ds-bundle__item:hover { border-color: var(--candy-pink-soft, #FFE3F1); box-shadow: var(--shadow-sm, 0 4px 14px rgba(166,108,255,.1)); transform: translateY(-2px); }
+  .ds-bundle__thumb { width: 92px; height: 92px; border-radius: 12px; overflow: hidden; background: #FFF5F7; display: flex; align-items: center; justify-content: center; }
+  .ds-bundle__thumb img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }
+  .ds-bundle__name { font-size: 11px; color: #2C2829; line-height: 1.3; min-height: 28px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .ds-bundle__price { font-size: 12px; font-weight: 800; color: var(--candy-pink, #FF4FA3); }
+
+  .ds-bundle__bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 18px; background: #fff; border: 1.5px solid var(--candy-pink-soft, #FFE3F1); border-radius: var(--r-lg, 20px); padding: 16px 18px; box-shadow: var(--shadow-sm, 0 4px 14px rgba(166,108,255,.1)); flex-wrap: wrap; }
+  .ds-bundle__pricing { display: flex; flex-direction: column; gap: 2px; }
+  .ds-bundle__count { font-size: 11px; color: var(--ink-60, #8A8485); text-transform: uppercase; letter-spacing: .4px; font-weight: 600; }
+  .ds-bundle__count s { color: var(--ink-45, #b3adae); }
+  .ds-bundle__total { font-family: var(--ds-font-display, inherit); font-size: 24px; font-weight: 800; color: var(--grape-ink, #2C2829); display: inline-flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .ds-bundle__save { font-family: var(--ds-font-body, sans-serif); font-size: 11px; font-weight: 800; color: var(--candy-pink, #FF4FA3); background: var(--candy-pink-soft, #FFE3F1); padding: 3px 9px; border-radius: 999px; }
+  .ds-bundle__cta { background: var(--grad-cta); color: #fff; border: none; border-radius: 999px; font-family: var(--ds-font-display, inherit); font-weight: 700; font-size: 15px; padding: 15px 26px; cursor: pointer; box-shadow: var(--shadow-cta, 0 8px 20px rgba(255,79,163,.32)); transition: transform .18s var(--ease-bounce, ease); white-space: nowrap; }
+  .ds-bundle__cta:hover { transform: translateY(-1px) scale(1.02); }
+  .ds-bundle__cta:active { transform: scale(.97); }
+  .ds-bundle__cta.is-done { background: var(--grape-ink, #2C2829); }
+  .ds-bundle__trust { text-align: center; font-size: 11px; color: var(--ink-45, #8A8485); margin: 12px 0 0; }
+  @media (max-width: 560px) { .ds-bundle__bar { justify-content: center; text-align: center; } .ds-bundle__cta { width: 100%; } .ds-bundle__pricing { align-items: center; width: 100%; } }
+</style>
+
+<script>
+  window.dsBundleAdd = function (btn) {
+    var root = btn.closest('.ds-bundle');
+    var ids = (root.dataset.ids || '').split(',').filter(Boolean);
+    if (!ids.length) return;
+    var items = ids.map(function (id) { return { id: parseInt(id, 10), quantity: 1 }; });
+    var code = (root.dataset.discountCode || '').trim();
+    var hasDisc = root.dataset.hasDiscount === '1';
+    btn.disabled = true;
+    var original = btn.textContent;
+    fetch('/cart/add.js', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: items }) })
+      .then(function () { if (hasDisc && code) return fetch('/discount/' + encodeURIComponent(code)).catch(function(){}); })
+      .then(function () {
+        btn.classList.add('is-done');
+        btn.textContent = '✓ Bundle added';
+        if (typeof window.dySyncCart === 'function') window.dySyncCart();
+        if (typeof window.dyUpdateMobileCartBadge === 'function') window.dyUpdateMobileCartBadge();
+        document.dispatchEvent(new CustomEvent('cart:updated'));
+        setTimeout(function () {
+          if (typeof window.openCartDrawer === 'function') window.openCartDrawer();
+          btn.disabled = false; btn.classList.remove('is-done'); btn.textContent = original;
+        }, 900);
+      })
+      .catch(function () { btn.disabled = false; });
+  };
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Beauty Starter Bundle",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "badge", "label": "Badge", "default": "💖 Bestselling Set" },
+    { "type": "text", "id": "title", "label": "Heading", "default": "Beauty Starter Bundle" },
+    { "type": "text", "id": "subtitle", "label": "Subheading", "default": "Your perfect K-beauty routine — one tap, done." },
+    { "type": "header", "content": "Bundle products (pick up to 5)" },
+    { "type": "product", "id": "product_1", "label": "Product 1" },
+    { "type": "product", "id": "product_2", "label": "Product 2" },
+    { "type": "product", "id": "product_3", "label": "Product 3" },
+    { "type": "product", "id": "product_4", "label": "Product 4" },
+    { "type": "product", "id": "product_5", "label": "Product 5" },
+    { "type": "header", "content": "Bundle saving" },
+    { "type": "paragraph", "content": "Shows a saving + auto-applies a discount code at checkout. Create a matching discount in Shopify → Discounts (same code, same ₹ off), or leave the code blank to just show the set with no discount." },
+    { "type": "range", "id": "discount_amount", "min": 0, "max": 500, "step": 10, "unit": "₹", "label": "Bundle saving (₹)", "default": 100 },
+    { "type": "text", "id": "discount_code", "label": "Discount code", "info": "e.g. STARTER100 — create it in Shopify → Discounts.", "default": "STARTER100" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#FFF6FB" },
+    { "type": "range", "id": "padding_y", "min": 0, "max": 80, "step": 4, "unit": "px", "label": "Vertical padding", "default": 36 }
+  ],
+  "presets": [ { "name": "Beauty Starter Bundle" } ]
+}
+{% endschema %}

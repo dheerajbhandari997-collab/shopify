@@ -180,6 +180,23 @@
         "side_padding": 12
       }
     },
+    "ds_bundle": {
+      "type": "ds-bundle",
+      "settings": {
+        "badge": "💖 Bestselling Set",
+        "title": "Beauty Starter Bundle",
+        "subtitle": "Your perfect K-beauty routine — one tap, done.",
+        "product_1": "original-rice-milk-soap",
+        "product_2": "anua-peach-77-niacin-essence-toner",
+        "product_3": "skin1004-centella-toning-toner",
+        "product_4": "gege-bear-lip-glaze",
+        "product_5": "herorange-glasting-melting-balm",
+        "discount_amount": 100,
+        "discount_code": "STARTER100",
+        "bg_color": "#FFF6FB",
+        "padding_y": 36
+      }
+    },
     "divider_6FLLw3": {
       "type": "divider",
       "name": "Douyin Section Divider",
@@ -413,6 +430,7 @@
     "divider_6FLLw3",
     "product_minimal_car2_nD8WiE",
     "divider_JgJAbk",
+    "ds_bundle",
     "douyin_brands_cGwfr9",
     "divider_RJCNdM",
     "minimal_product_carousel_4daMr8",

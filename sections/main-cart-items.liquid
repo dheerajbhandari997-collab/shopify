@@ -91,13 +91,31 @@
   /* keep tertiary (remove/info) buttons ghosted, not gradient */
   .button--tertiary { background: transparent !important; box-shadow: none !important; color: #8A8485 !important; }
 
-  /* Quantity Selectors — candy pill (matches the drawer) */
-  .quantity { border-radius: 999px !important; border: 1px solid var(--candy-pink-soft, #FFE3F1) !important; height: 36px !important; width: auto !important; min-width: 104px; background: var(--candy-pink-soft, #FFE3F1); overflow: hidden; }
-  .quantity__button { color: var(--candy-pink, #FF4FA3) !important; }
-  .quantity__button:hover { color: var(--candy-pink, #FF4FA3) !important; }
-  .quantity__input { color: var(--grape-ink, #2C2829) !important; font-weight: 700; background: transparent; }
-  cart-remove-button .button--tertiary { padding: 6px !important; margin-top: 6px; }
-  cart-remove-button .button--tertiary:hover { color: var(--candy-pink, #FF4FA3) !important; }
+  /* Quantity Selectors — clean candy pill (explicit sizing, overrides Dawn grid) */
+  .cart-item__quantity-wrapper { display: flex; align-items: center; gap: 10px; }
+  .quantity {
+    display: inline-flex !important; align-items: center; justify-content: space-between;
+    width: 112px !important; min-width: 0 !important; min-height: 0 !important; height: 38px !important;
+    border-radius: 999px !important; border: 1.5px solid var(--candy-pink-soft, #FFE3F1) !important;
+    background: var(--candy-pink-soft, #FFE3F1); overflow: hidden; box-shadow: none !important;
+  }
+  .quantity:after { display: none !important; }
+  .quantity__button {
+    flex: 0 0 38px; width: 38px !important; height: 38px !important; min-width: 0 !important; padding: 0 !important;
+    display: flex; align-items: center; justify-content: center; background: transparent !important;
+    border: none !important; color: var(--candy-pink, #FF4FA3) !important; cursor: pointer;
+  }
+  .quantity__button svg, .quantity__button .svg-wrapper { width: 14px !important; height: 14px !important; }
+  .quantity__button:hover { color: var(--candy-pink, #FF4FA3) !important; transform: scale(1.12); }
+  .quantity__input {
+    flex: 1 1 auto; width: 36px !important; min-width: 0 !important; text-align: center; padding: 0 !important;
+    color: var(--grape-ink, #2C2829) !important; font-weight: 800; font-size: 14px; background: transparent; border: none !important;
+  }
+  /* Remove → small ghost icon next to the pill */
+  cart-remove-button { display: inline-flex; }
+  cart-remove-button .button--tertiary { padding: 8px !important; margin: 0 !important; min-height: 0 !important; color: #B3ADAE !important; }
+  cart-remove-button .button--tertiary:hover { color: var(--candy-pink, #FF4FA3) !important; transform: scale(1.1); }
+  cart-remove-button .svg-wrapper { width: 16px; height: 16px; }
 
   /* Empty state */
   .cart__warnings { text-align: center; max-width: 420px; margin: 48px auto; padding: 0 20px; }

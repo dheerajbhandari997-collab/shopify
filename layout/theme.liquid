@@ -384,6 +384,7 @@
     {%- endif -%}
     {% section 'minimal-cart-drawer' %}
     {% render 'douyin-mobile-nav' %}
-    <script src="//instant.page/5.2.0" type="module" integrity="sha384-jnZcgoEq3zzkIdy1aUvN1gB3X200D2x6sA4K8i9/fB2C1eM71M4XJdFfxTzH1Z9I"></script>
+    {%- comment -%} Self-hosted hover/touch prefetch for near-instant navigation (replaces instant.page CDN + its SRI risk). {%- endcomment -%}
+    <script src="{{ 'ds-prefetch.js' | asset_url }}" defer="defer"></script>
   </body>
 </html>

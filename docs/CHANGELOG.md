@@ -186,3 +186,25 @@ Running log of what changed per phase. Newest at bottom.
 - No COD UI (FAQ only *answers* "do you offer COD?" with prepaid-only — honest + long-tail SEO),
   no free-shipping messaging (switch-ready bar still off), no Shop Pay/Apple/Google Pay, no
   fabricated ratings, all section schemas + templates valid.
+
+## Bugfixes + cart revamp + speed (2026-06-13) — branch `fix/cart-pdp-speed`
+- **Cart drawer rewrite (fixes "items not showing, only recs visible"):** the drawer now renders
+  its line items **client-side from `/cart.js` on every open** (and on `cart:updated` / qty change),
+  instead of relying on stale server HTML + fragile row-matching. Uses `/cart/change.js` (returns the
+  updated cart) for instant qty/remove. Empty state, subtotal, discount-savings line, upsell, trust,
+  and payment badges all driven from real cart state. Public fns (`openCartDrawer`, `closeCartDrawer`,
+  `updateDrawerQty`, `dyDrawerQuickAdd`) preserved so other sections keep working.
+- **Wishlist count now shows on load:** the bottom-nav badge is injected on `window.load` (after
+  `ds-wishlist.js` had already booted on DOMContentLoaded), so an existing count wasn't shown until a
+  toggle. Fix: the nav calls `dsWishlistRescan()` right after injecting + listens for `ds:wishlist:change`;
+  `ds-wishlist.js` also re-syncs on `window.load`.
+- **PDP desktop gallery zoom/alignment:** media slides were `flex: 0 0 100vw`, so inside the 54% desktop
+  column the image overflowed / looked zoomed-in. Desktop now sizes slides to the column with a
+  contained, centered image (`flex-basis:100%`, `object-fit:contain`, capped height).
+- **Cart page revamp:** Dawn table → clean candy **cards** (grid-area layout, rounded media, candy
+  qty pill, single total column), centered 760px column, **order-summary card** with savings banner +
+  trust strip + payment badges. Dawn's `cart.js` AJAX qty/remove untouched.
+- **Speed / instant nav:** replaced the `instant.page` CDN `<script>` (hardcoded SRI `integrity` hash
+  that, if wrong, **blocks** the script → no prefetch) with self-hosted **`assets/ds-prefetch.js`** —
+  prefetches internal links on hover (desktop) / touchstart (mobile) via event delegation (covers
+  JS-injected mega-menu + bottom-nav category links). Skips cart/checkout/account, respects Save-Data/2g.

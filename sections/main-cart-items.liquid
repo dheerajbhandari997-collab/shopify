@@ -29,15 +29,52 @@
     font-weight: 500;
   }
 
-  /* Soften Native Cart Tables */
-  .cart-items th { border-bottom: 1px solid #F0E9E9 !important; color: #8A8485; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
-  .cart-item { border-bottom: 0.5px solid #F0E9E9; padding-bottom: 20px; padding-top: 20px; }
-  .cart-item:last-child { border-bottom: none; }
-  .cart-item__media img { border-radius: 12px; border: 0.5px solid #EAE3E3; background: #FAF7F7; }
-  .cart-item__name { font-weight: 600 !important; color: #2C2829 !important; text-decoration: none !important; font-size: 14px; }
+  /* ============================================================
+     CART PAGE REVAMP — Dawn table → clean candy cards.
+     Markup stays (Dawn cart.js AJAX qty/remove keep working);
+     CSS turns the table into responsive cards via grid areas.
+     ============================================================ */
+  cart-items, .cart__contents { max-width: 760px; margin: 0 auto; }
+  .cart-items { display: block; border: 0; }
+  .cart-items thead, .cart-items caption { display: none; }
+  .cart-items tbody { display: block; }
+
+  .cart-items tr.cart-item {
+    display: grid;
+    grid-template-columns: 84px 1fr auto;
+    grid-template-areas: "img info total" "img qty total";
+    align-items: start;
+    gap: 6px 16px;
+    background: #fff;
+    border: 1px solid var(--hairline, rgba(43,26,46,.08));
+    border-radius: var(--r-lg, 20px);
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow-xs, 0 1px 3px rgba(43,26,46,.06));
+  }
+
+  .cart-item__media { grid-area: img; width: 84px; margin: 0; padding: 0; }
+  .cart-item__image-container { border-radius: 14px; overflow: hidden; }
+  .cart-item__media img, .cart-item__image { border-radius: 14px; border: 0.5px solid #EAE3E3; background: #FAF7F7; width: 84px !important; height: 100px !important; object-fit: cover; }
+
+  .cart-item__details { grid-area: info; padding: 0; }
+  .cart-item__name { font-family: var(--ds-font-display, inherit); font-weight: 700 !important; color: var(--grape-ink, #2C2829) !important; text-decoration: none !important; font-size: 14px; line-height: 1.35; display: block; }
   .cart-item__name:hover { color: var(--candy-pink, #FF4FA3) !important; }
-  .cart-item__final-price { color: var(--candy-pink, #FF4FA3); font-weight: 700; font-size: 15px; }
-  
+  .cart-item__price-wrapper { margin-top: 4px; }
+  .cart-item__final-price, .cart-item .price { color: var(--candy-pink, #FF4FA3) !important; font-weight: 800; font-size: 15px; }
+  .cart-item__old-price { color: #B3ADAE !important; }
+
+  .cart-item__quantity { grid-area: qty; padding: 0; border: 0; align-self: end; }
+  .cart-item__quantity-wrapper { justify-content: flex-start; }
+
+  .cart-item__totals { grid-area: total; padding: 0; text-align: right; align-self: center; }
+  /* avoid showing both the mobile + desktop total columns inside the card */
+  .cart-item__totals.medium-hide.large-up-hide { display: none; }
+  @media screen and (max-width: 749px) {
+    .cart-item__totals.small-hide { display: none; }
+    .cart-item__totals.medium-hide.large-up-hide { display: block; }
+  }
+
   /* Force Douyin Buttons */
   .button { background: var(--grad-cta) !important; background-color: var(--candy-pink, #FF4FA3) !important; color: #fff !important; border-radius: 999px !important; border: none !important; text-transform: uppercase; font-size: 12px !important; font-weight: 700 !important; letter-spacing: 0.5px !important; box-shadow: var(--shadow-cta, 0 4px 15px rgba(255, 20, 147, 0.2)) !important; transition: 0.2s; }
   .button::after { display: none !important; }
@@ -45,10 +82,20 @@
   /* keep tertiary (remove/info) buttons ghosted, not gradient */
   .button--tertiary { background: transparent !important; box-shadow: none !important; color: #8A8485 !important; }
 
-  /* Quantity Selectors */
-  .quantity { border-radius: 50px !important; border: 1px solid #EAE3E3 !important; height: 38px !important; background: #FAF7F7; }
-  .quantity__button { color: #2C2829 !important; }
-  
+  /* Quantity Selectors — candy pill (matches the drawer) */
+  .quantity { border-radius: 999px !important; border: 1px solid var(--candy-pink-soft, #FFE3F1) !important; height: 36px !important; width: auto !important; min-width: 104px; background: var(--candy-pink-soft, #FFE3F1); overflow: hidden; }
+  .quantity__button { color: var(--candy-pink, #FF4FA3) !important; }
+  .quantity__button:hover { color: var(--candy-pink, #FF4FA3) !important; }
+  .quantity__input { color: var(--grape-ink, #2C2829) !important; font-weight: 700; background: transparent; }
+  cart-remove-button .button--tertiary { padding: 6px !important; margin-top: 6px; }
+  cart-remove-button .button--tertiary:hover { color: var(--candy-pink, #FF4FA3) !important; }
+
+  /* Empty state */
+  .cart__warnings { text-align: center; max-width: 420px; margin: 48px auto; padding: 0 20px; }
+  .cart__empty-text { font-family: var(--ds-font-display, inherit); color: var(--grape-ink, #2C2829); }
+  .cart__warnings .button { display: inline-flex; align-items: center; justify-content: center; padding: 14px 30px !important; }
+  .cart__login-title { font-family: var(--ds-font-display, inherit); }
+
   /* Empty State Centering */
   .cart__warnings { margin-top: 40px; }
 

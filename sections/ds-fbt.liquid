@@ -1,0 +1,178 @@
+{%- comment -%}
+  ds-fbt — "Frequently Bought Together" with combined add-all-to-bag.
+  - Anchor = current product (always included). Complements come from the
+    Product Recommendations API (intent=complementary → merchandise the set in
+    the Search & Discovery app; falls back to related if none configured).
+  - Hydrated client-side via /recommendations/products.json so it never blocks render.
+  - Combined ATC uses /cart/add.js {items:[…]} then opens the cart drawer.
+  - Ratings: this is a buy-box helper, not a review surface; no ratings shown (no fakes).
+{%- endcomment -%}
+
+{%- if product != blank -%}
+<div class="ds-fbt"
+     data-product-id="{{ product.id }}"
+     data-limit="{{ section.settings.complement_count | default: 2 }}"
+     data-anchor-variant="{{ product.selected_or_first_available_variant.id }}"
+     style="padding: {{ section.settings.padding_y | default: 30 }}px 0; background: {{ section.settings.bg_color | default: '#FFF6FB' }};">
+  <div class="ds-fbt__inner">
+    <h2 class="ds-fbt__title">{{ section.settings.title | default: 'Frequently bought together' }}</h2>
+
+    <div class="ds-fbt__row" id="DsFbtRow">
+      {%- comment -%} Anchor tile (current product) — always included {%- endcomment -%}
+      <label class="ds-fbt__item ds-fbt__item--anchor">
+        <span class="ds-fbt__check"><input type="checkbox" checked disabled data-variant="{{ product.selected_or_first_available_variant.id }}" data-price="{{ product.selected_or_first_available_variant.price }}"><span class="ds-fbt__box"></span></span>
+        <span class="ds-fbt__thumb">
+          {%- if product.featured_media -%}
+            <img src="{{ product.featured_media | image_url: width: 200 }}" alt="{{ product.title | escape }}" width="80" height="80" loading="lazy">
+          {%- endif -%}
+        </span>
+        <span class="ds-fbt__meta">
+          <span class="ds-fbt__name">{{ product.title | truncate: 36 }}</span>
+          <span class="ds-fbt__price">{{ product.selected_or_first_available_variant.price | money }}</span>
+          <span class="ds-fbt__this">This item</span>
+        </span>
+      </label>
+      <div class="ds-fbt__rec-skeleton" id="DsFbtSkeleton">
+        <div class="ds-fbt__sk"></div>
+        <div class="ds-fbt__sk"></div>
+      </div>
+    </div>
+
+    <div class="ds-fbt__bar" id="DsFbtBar" hidden>
+      <div class="ds-fbt__total">
+        <span class="ds-fbt__total-label">Total for <span id="DsFbtCount">1</span> item<span id="DsFbtPlural"></span></span>
+        <span class="ds-fbt__total-price" id="DsFbtTotal">{{ product.selected_or_first_available_variant.price | money }}</span>
+      </div>
+      <button type="button" class="ds-fbt__add" id="DsFbtAdd" onclick="dsFbtAddAll(this)">Add selected to bag</button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .ds-fbt { font-family: var(--ds-font-body, sans-serif); }
+  .ds-fbt__inner { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+  .ds-fbt__title { font-family: var(--ds-font-display, inherit); font-size: 18px; font-weight: 700; color: var(--grape-ink, #2C2829); margin: 0 0 18px; letter-spacing: -0.3px; }
+  .ds-fbt__row { display: flex; align-items: stretch; gap: 10px; flex-wrap: wrap; }
+  .ds-fbt__item { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; background: #fff; border: 1.5px solid var(--hairline, #eee); border-radius: var(--r-md, 16px); padding: 12px 10px 10px; width: 130px; cursor: pointer; transition: border-color .18s ease, box-shadow .18s ease; text-align: center; }
+  .ds-fbt__item:has(input:checked) { border-color: var(--candy-pink, #FF4FA3); box-shadow: var(--shadow-sm, 0 4px 14px rgba(166,108,255,.1)); }
+  .ds-fbt__item--anchor { border-color: var(--candy-pink, #FF4FA3); }
+  .ds-fbt__plus { position: absolute; left: -16px; top: 50%; transform: translateY(-50%); color: var(--ink-45, #bbb); font-weight: 800; font-size: 18px; line-height: 1; }
+  .ds-fbt__plus::before { content: "+"; }
+  .ds-fbt__check { position: absolute; top: 8px; left: 8px; }
+  .ds-fbt__check input { position: absolute; opacity: 0; width: 18px; height: 18px; margin: 0; cursor: pointer; }
+  .ds-fbt__box { display: block; width: 18px; height: 18px; border-radius: 6px; border: 1.5px solid var(--ink-12, #ccc); background: #fff; transition: .15s; }
+  .ds-fbt__check input:checked + .ds-fbt__box { background: var(--grad-cta); border-color: transparent; }
+  .ds-fbt__check input:checked + .ds-fbt__box::after { content: "✓"; color: #fff; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; height: 100%; }
+  .ds-fbt__check input:disabled + .ds-fbt__box { opacity: .85; }
+  .ds-fbt__thumb { width: 80px; height: 80px; border-radius: 12px; overflow: hidden; background: var(--cream, #FAF7F7); display: flex; align-items: center; justify-content: center; }
+  .ds-fbt__thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .ds-fbt__meta { display: flex; flex-direction: column; gap: 2px; }
+  .ds-fbt__name { font-size: 11px; font-weight: 500; color: #2C2829; line-height: 1.3; }
+  .ds-fbt__price { font-size: 13px; font-weight: 700; color: var(--candy-pink, #FF4FA3); }
+  .ds-fbt__this { font-size: 9px; text-transform: uppercase; letter-spacing: .5px; color: var(--ink-45, #999); font-weight: 700; }
+  .ds-fbt__rec-skeleton { display: flex; gap: 10px; }
+  .ds-fbt__sk { width: 130px; height: 150px; border-radius: var(--r-md, 16px); background: linear-gradient(90deg, #f4f0f4 25%, #faf6fa 50%, #f4f0f4 75%); background-size: 200% 100%; animation: ds-fbt-shimmer 1.2s infinite; }
+  @keyframes ds-fbt-shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+  .ds-fbt__bar { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 18px; flex-wrap: wrap; }
+  .ds-fbt__total { display: flex; flex-direction: column; }
+  .ds-fbt__total-label { font-size: 11px; color: var(--ink-60, #8A8485); text-transform: uppercase; letter-spacing: .5px; font-weight: 600; }
+  .ds-fbt__total-price { font-size: 22px; font-weight: 800; color: var(--grape-ink, #2C2829); }
+  .ds-fbt__add { background: var(--grad-cta); color: #fff; border: none; border-radius: var(--r-pill, 999px); font-family: var(--ds-font-display, inherit); font-weight: 700; font-size: 14px; padding: 14px 26px; cursor: pointer; box-shadow: var(--shadow-cta, 0 8px 20px rgba(255,79,163,.32)); transition: transform .18s var(--ease-bounce, ease); }
+  .ds-fbt__add:hover { transform: translateY(-1px) scale(1.02); }
+  .ds-fbt__add:active { transform: scale(.97); }
+  .ds-fbt__add.is-done { background: var(--grape-ink, #2C2829); }
+  @media (max-width: 480px) { .ds-fbt__add { width: 100%; } .ds-fbt__bar { justify-content: center; } }
+</style>
+
+<script>
+(function() {
+  var root = document.querySelector('.ds-fbt');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = '1';
+
+  var row = document.getElementById('DsFbtRow');
+  var skeleton = document.getElementById('DsFbtSkeleton');
+  var bar = document.getElementById('DsFbtBar');
+  var pid = root.dataset.productId;
+  var limit = parseInt(root.dataset.limit || '2', 10);
+
+  function fmt(cents) {
+    return new Intl.NumberFormat('en-IN', { style: 'currency', currency: '{{ cart.currency.iso_code }}', maximumFractionDigits: 0 }).format(cents / 100);
+  }
+
+  function recalc() {
+    var checks = root.querySelectorAll('.ds-fbt__item input[type=checkbox]:checked');
+    var total = 0;
+    checks.forEach(function(c) { total += parseInt(c.dataset.price || '0', 10); });
+    document.getElementById('DsFbtTotal').textContent = fmt(total);
+    document.getElementById('DsFbtCount').textContent = checks.length;
+    document.getElementById('DsFbtPlural').textContent = checks.length === 1 ? '' : 's';
+  }
+
+  fetch('/recommendations/products.json?product_id=' + pid + '&limit=' + limit + '&intent=complementary')
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+      var recs = (data.products || []).filter(function(p) { return p.available && p.variants && p.variants.length; });
+      if (skeleton) skeleton.remove();
+      if (!recs.length) { root.style.display = 'none'; return; }
+
+      recs.forEach(function(p) {
+        var v = p.variants[0];
+        var label = document.createElement('label');
+        label.className = 'ds-fbt__item';
+        label.innerHTML =
+          '<span class="ds-fbt__plus" aria-hidden="true"></span>' +
+          '<span class="ds-fbt__check"><input type="checkbox" checked data-variant="' + v.id + '" data-price="' + v.price + '"><span class="ds-fbt__box"></span></span>' +
+          '<span class="ds-fbt__thumb">' + (p.featured_image ? '<img src="' + p.featured_image + '" alt="" width="80" height="80" loading="lazy">' : '') + '</span>' +
+          '<span class="ds-fbt__meta"><a class="ds-fbt__name" href="' + p.url + '" style="text-decoration:none;color:inherit;">' + p.title.slice(0, 36) + '</a>' +
+          '<span class="ds-fbt__price">' + fmt(v.price) + '</span></span>';
+        label.querySelector('input').addEventListener('change', recalc);
+        row.appendChild(label);
+      });
+
+      bar.hidden = false;
+      recalc();
+    })
+    .catch(function() { if (skeleton) skeleton.remove(); root.style.display = 'none'; });
+
+  window.dsFbtAddAll = function(btn) {
+    var checks = root.querySelectorAll('.ds-fbt__item input[type=checkbox]:checked');
+    var items = [];
+    checks.forEach(function(c) { items.push({ id: parseInt(c.dataset.variant, 10), quantity: 1 }); });
+    if (!items.length) return;
+    btn.disabled = true;
+    var original = btn.textContent;
+    fetch('/cart/add.js', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ items: items })
+    }).then(function() {
+      btn.classList.add('is-done');
+      btn.textContent = '✓ Added ' + items.length + ' to bag';
+      if (typeof window.dySyncCart === 'function') window.dySyncCart();
+      if (typeof window.syncPdpCartState === 'function') window.syncPdpCartState();
+      if (typeof window.dyUpdateMobileCartBadge === 'function') window.dyUpdateMobileCartBadge();
+      document.dispatchEvent(new CustomEvent('cart:updated'));
+      setTimeout(function() {
+        if (typeof window.openCartDrawer === 'function') window.openCartDrawer();
+        btn.disabled = false; btn.classList.remove('is-done'); btn.textContent = original;
+      }, 900);
+    }).catch(function() { btn.disabled = false; });
+  };
+})();
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Bought Together (FBT)",
+  "templates": ["product"],
+  "settings": [
+    { "type": "text", "id": "title", "label": "Heading", "default": "Frequently bought together" },
+    { "type": "range", "id": "complement_count", "min": 1, "max": 4, "step": 1, "label": "Number of complements", "default": 2 },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#FFF6FB" },
+    { "type": "range", "id": "padding_y", "min": 0, "max": 80, "step": 5, "unit": "px", "label": "Vertical padding", "default": 30 }
+  ],
+  "presets": [ { "name": "Bought Together (FBT)" } ]
+}
+{% endschema %}

@@ -9,6 +9,9 @@
 
 {%- comment -%} Self-hosted brand fonts come from ds-fonts.css/ds-tokens.css — no external Google Fonts fetch (perf/LCP). {%- endcomment -%}
 
+{%- comment -%} SEO: Product + Breadcrumb structured data (rich results). Real Doran rating only. {%- endcomment -%}
+{%- render 'ds-product-schema', product: product -%}
+
 <style>
   /* --- ASIAN SOFT NEUTRAL SYSTEM --- */
   #shopify-section-header, header, .header-wrapper, sticky-header, #shopify-section-announcement-bar { display: none !important; }

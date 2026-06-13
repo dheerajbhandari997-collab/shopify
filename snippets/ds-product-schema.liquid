@@ -1,0 +1,83 @@
+{%- comment -%}
+  ds-product-schema — Product + BreadcrumbList JSON-LD for the PDP.
+
+  SEO: drives Google rich results (price, availability, brand, star rating).
+  - aggregateRating is emitted ONLY when real Doran review data exists
+    (doran.prAvgRating / prReviewCount) — never fabricated (CLAUDE.md).
+  - Variant products use AggregateOffer (low/high); single-variant uses Offer.
+  - Prices in store currency (INR), availability from real inventory.
+  Params: product (required)
+{%- endcomment -%}
+{%- liquid
+  assign p = product
+  assign cur = p.selected_or_first_available_variant
+  assign currency = cart.currency.iso_code
+  assign doran_rating = p.metafields.doran.prAvgRating
+  assign doran_count = p.metafields.doran.prReviewCount
+  assign has_reviews = false
+  if doran_count != blank and doran_count > 0
+    assign has_reviews = true
+  endif
+  assign bc_collection = collection | default: p.collections.first
+-%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "Product",
+  "name": {{ p.title | json }},
+  "url": "{{ shop.url }}{{ p.url }}",
+  {% if p.description != blank %}"description": {{ p.description | strip_html | truncate: 500 | json }},{% endif %}
+  {% if p.featured_media %}"image": [
+    {%- assign img_comma = '' -%}
+    {%- for media in p.media limit: 5 -%}
+      {%- if media.preview_image -%}{{ img_comma }}"https:{{ media.preview_image | image_url: width: 1200 }}"{%- assign img_comma = ',' -%}{%- endif -%}
+    {%- endfor -%}
+  ],{% endif %}
+  {% if p.vendor != blank %}"brand": { "@type": "Brand", "name": {{ p.vendor | json }} },{% endif %}
+  {% if cur.sku != blank %}"sku": {{ cur.sku | json }},{% endif %}
+  {%- if has_reviews -%}
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "{{ doran_rating }}",
+    "reviewCount": "{{ doran_count }}",
+    "bestRating": "5",
+    "worstRating": "1"
+  },
+  {%- endif -%}
+  {%- if p.variants.size > 1 -%}
+  "offers": {
+    "@type": "AggregateOffer",
+    "priceCurrency": {{ currency | json }},
+    "lowPrice": "{{ p.price_min | divided_by: 100.0 }}",
+    "highPrice": "{{ p.price_max | divided_by: 100.0 }}",
+    "offerCount": {{ p.variants.size }},
+    "availability": "{% if p.available %}https://schema.org/InStock{% else %}https://schema.org/OutOfStock{% endif %}",
+    "url": "{{ shop.url }}{{ p.url }}"
+  }
+  {%- else -%}
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": {{ currency | json }},
+    "price": "{{ cur.price | divided_by: 100.0 }}",
+    "availability": "{% if p.available %}https://schema.org/InStock{% else %}https://schema.org/OutOfStock{% endif %}",
+    "itemCondition": "https://schema.org/NewCondition",
+    "url": "{{ shop.url }}{{ p.url }}"
+  }
+  {%- endif -%}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ shop.url }}/" }
+    {%- if bc_collection -%},
+    { "@type": "ListItem", "position": 2, "name": {{ bc_collection.title | json }}, "item": "{{ shop.url }}{{ bc_collection.url }}" },
+    { "@type": "ListItem", "position": 3, "name": {{ p.title | json }}, "item": "{{ shop.url }}{{ p.url }}" }
+    {%- else -%},
+    { "@type": "ListItem", "position": 2, "name": {{ p.title | json }}, "item": "{{ shop.url }}{{ p.url }}" }
+    {%- endif -%}
+  ]
+}
+</script>

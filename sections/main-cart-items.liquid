@@ -16,7 +16,12 @@
 {%- style -%}
   /* --- ASIAN SOFT NEUTRAL SYSTEM (GLOBAL OVERRIDES) --- */
   #shopify-section-header, header, sticky-header, #shopify-section-announcement-bar { display: none !important; }
-  body { font-family: var(--ds-font-body, 'Inter', sans-serif); background: #fff; -webkit-font-smoothing: antialiased; }
+  body { font-family: var(--ds-font-body, 'Inter', sans-serif); background: var(--cream, #FFF6FB); -webkit-font-smoothing: antialiased; }
+
+  /* Friendly page heading under the nav */
+  .dy-cart-hero { max-width: 760px; margin: 0 auto; padding: 18px 16px 4px; }
+  .dy-cart-hero h1 { font-family: var(--ds-font-display, inherit); font-size: 22px; font-weight: 700; color: var(--grape-ink, #2C2829); margin: 0; letter-spacing: -0.4px; }
+  .dy-cart-hero p { font-size: 12.5px; color: var(--ink-60, #8A8485); margin: 4px 0 0; }
   
   .section-{{ section.id }}-padding {
     padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
@@ -46,16 +51,20 @@
     align-items: start;
     gap: 6px 16px;
     background: #fff;
-    border: 1px solid var(--hairline, rgba(43,26,46,.08));
+    border: 1.5px solid transparent;
     border-radius: var(--r-lg, 20px);
     padding: 16px;
     margin-bottom: 14px;
-    box-shadow: var(--shadow-xs, 0 1px 3px rgba(43,26,46,.06));
+    box-shadow: var(--shadow-sm, 0 4px 14px rgba(166,108,255,.10));
+    transition: box-shadow .25s ease, transform .25s ease, border-color .25s ease;
+  }
+  @media (hover: hover) {
+    .cart-items tr.cart-item:hover { box-shadow: var(--shadow-md, 0 12px 28px rgba(255,79,163,.16)); border-color: var(--candy-pink-soft, #FFE3F1); }
   }
 
   .cart-item__media { grid-area: img; width: 84px; margin: 0; padding: 0; }
-  .cart-item__image-container { border-radius: 14px; overflow: hidden; }
-  .cart-item__media img, .cart-item__image { border-radius: 14px; border: 0.5px solid #EAE3E3; background: #FAF7F7; width: 84px !important; height: 100px !important; object-fit: cover; }
+  .cart-item__image-container { border-radius: 14px; overflow: hidden; background: #FFF5F7; }
+  .cart-item__media img, .cart-item__image { border-radius: 14px; border: 0.5px solid var(--candy-pink-soft, #FFE3F1); background: #FFF5F7; width: 84px !important; height: 100px !important; object-fit: cover; mix-blend-mode: multiply; }
 
   .cart-item__details { grid-area: info; padding: 0; }
   .cart-item__name { font-family: var(--ds-font-display, inherit); font-weight: 700 !important; color: var(--grape-ink, #2C2829) !important; text-decoration: none !important; font-size: 14px; line-height: 1.35; display: block; }
@@ -195,9 +204,16 @@
   <div id="DySearchResults" class="dy-search-results"></div>
 </div>
 
+{%- if cart != empty -%}
+  <div class="dy-cart-hero">
+    <h1>Your Beauty Bag 🛍️</h1>
+    <p>{{ cart.item_count }} item{% if cart.item_count != 1 %}s{% endif %} · secure prepaid checkout</p>
+  </div>
+{%- endif -%}
+
 <cart-items class="isolate{% if cart == empty %} is-empty{% else %} section-{{ section.id }}-padding{% endif %}">
   <div class="page-width">
-    
+
     <div class="cart__warnings">
       <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#EAE3E3" stroke-width="1.5" style="margin: 0 auto 15px; display: block;"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
       <h1 class="cart__empty-text" style="font-weight: 600; font-size: 16px;">{{ 'sections.cart.empty' | t }}</h1>

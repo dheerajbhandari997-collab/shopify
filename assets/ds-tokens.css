@@ -144,6 +144,13 @@
 .ds-rating--pdp .ds-rating__num { font-weight: 700; }
 .ds-rating--pdp .ds-rating__count { text-decoration: underline; text-underline-offset: 3px; }
 
+/* --- Breadcrumbs (snippets/ds-breadcrumbs.liquid) --- */
+.ds-crumbs { max-width: 1280px; margin: 0 auto; padding: 10px 16px 0; font-size: 12px; color: var(--ink-60); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-family: var(--ds-font-body); }
+.ds-crumbs a { color: var(--ink-60); text-decoration: none; transition: color .18s ease; }
+.ds-crumbs a:hover { color: var(--candy-pink); }
+.ds-crumbs__sep { color: var(--ink-45); }
+.ds-crumbs__current { color: var(--grape-ink); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 56vw; }
+
 /* --- Payment trust badges (snippets/ds-payment-badges.liquid) --- */
 .ds-pay { display: flex; flex-direction: column; gap: 8px; font-family: var(--ds-font-body, sans-serif); }
 .ds-pay--center { align-items: center; }

@@ -386,5 +386,7 @@
     {% render 'douyin-mobile-nav' %}
     {%- comment -%} Self-hosted hover/touch prefetch for near-instant navigation (replaces instant.page CDN + its SRI risk). {%- endcomment -%}
     <script src="{{ 'ds-prefetch.js' | asset_url }}" defer="defer"></script>
+    {%- comment -%} Top progress bar shown during page navigation {%- endcomment -%}
+    <script src="{{ 'ds-pageloader.js' | asset_url }}" defer="defer"></script>
   </body>
 </html>

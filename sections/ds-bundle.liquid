@@ -7,7 +7,8 @@
 {%- endcomment -%}
 
 {%- liquid
-  assign bundle_total = 0
+  assign sum_price = 0
+  assign sum_compare = 0
   assign bundle_count = 0
   assign bundle_ids = ''
   for n in (1..5)
@@ -15,25 +16,39 @@
     assign p = section.settings[key]
     if p != blank and p.available
       assign v = p.selected_or_first_available_variant
-      assign bundle_total = bundle_total | plus: v.price
+      assign sum_price = sum_price | plus: v.price
+      if v.compare_at_price > v.price
+        assign sum_compare = sum_compare | plus: v.compare_at_price
+      else
+        assign sum_compare = sum_compare | plus: v.price
+      endif
       assign bundle_count = bundle_count | plus: 1
       assign bundle_ids = bundle_ids | append: v.id | append: ','
     endif
   endfor
-  assign disc_paise = section.settings.discount_amount | times: 100
-  assign disc = disc_paise
-  if disc > bundle_total
-    assign disc = bundle_total
+  comment
+    "worth" = combined compare-at (or price) of all products.
+    "final" = what they actually pay (sum of sale prices), minus any optional extra code discount.
+    Savings default to the real compare-at savings; an extra discount code stacks on top.
+  endcomment
+  assign extra = 0
+  if section.settings.discount_code != blank and section.settings.discount_amount > 0
+    assign extra = section.settings.discount_amount | times: 100
+    if extra > sum_price
+      assign extra = sum_price
+    endif
   endif
-  assign bundle_price = bundle_total | minus: disc
+  assign final_price = sum_price | minus: extra
+  assign worth = sum_compare
+  assign total_save = worth | minus: final_price
   assign save_pct = 0
-  if bundle_total > 0 and disc > 0
-    assign save_pct = disc | times: 100 | divided_by: bundle_total
+  if worth > 0 and total_save > 0
+    assign save_pct = total_save | times: 100 | divided_by: worth
   endif
 -%}
 
 {%- if bundle_count > 0 -%}
-<section class="ds-bundle" data-ids="{{ bundle_ids }}" data-discount-code="{{ section.settings.discount_code }}" data-has-discount="{% if disc > 0 and section.settings.discount_code != blank %}1{% else %}0{% endif %}"
+<section class="ds-bundle" data-ids="{{ bundle_ids }}" data-discount-code="{{ section.settings.discount_code }}" data-has-discount="{% if extra > 0 %}1{% else %}0{% endif %}"
          style="padding: {{ section.settings.padding_y | default: 36 }}px 0; background: {{ section.settings.bg_color | default: '#FFF6FB' }};">
   <div class="ds-bundle__inner">
     <div class="ds-bundle__head">
@@ -58,7 +73,10 @@
               {%- endif -%}
             </span>
             <span class="ds-bundle__name">{{ p.title | truncate: 34 }}</span>
-            <span class="ds-bundle__price">{{ v.price | money }}</span>
+            <span class="ds-bundle__price">
+              {{ v.price | money }}
+              {%- if v.compare_at_price > v.price -%}<s class="ds-bundle__was">{{ v.compare_at_price | money }}</s>{%- endif -%}
+            </span>
           </a>
         {%- endif -%}
       {%- endfor -%}
@@ -66,10 +84,10 @@
 
     <div class="ds-bundle__bar">
       <div class="ds-bundle__pricing">
-        <span class="ds-bundle__count">{{ bundle_count }} products{% if save_pct > 0 %} · worth <s>{{ bundle_total | money }}</s>{% endif %}</span>
+        <span class="ds-bundle__count">{{ bundle_count }} products{% if total_save > 0 %} · worth <s>{{ worth | money }}</s>{% endif %}</span>
         <span class="ds-bundle__total">
-          {{ bundle_price | money }}
-          {%- if save_pct > 0 -%}<span class="ds-bundle__save">Save {{ disc | money }} ({{ save_pct }}%)</span>{%- endif -%}
+          {{ final_price | money }}
+          {%- if total_save > 0 -%}<span class="ds-bundle__save">Save {{ total_save | money }} ({{ save_pct }}%)</span>{%- endif -%}
         </span>
       </div>
       <button type="button" class="ds-bundle__cta" onclick="dsBundleAdd(this)">Add bundle to bag 🛍️</button>
@@ -95,6 +113,7 @@
   .ds-bundle__thumb img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }
   .ds-bundle__name { font-size: 11px; color: #2C2829; line-height: 1.3; min-height: 28px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .ds-bundle__price { font-size: 12px; font-weight: 800; color: var(--candy-pink, #FF4FA3); }
+  .ds-bundle__was { font-size: 10px; font-weight: 500; color: var(--ink-45, #b3adae); text-decoration: line-through; margin-left: 4px; }
 
   .ds-bundle__bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 18px; background: #fff; border: 1.5px solid var(--candy-pink-soft, #FFE3F1); border-radius: var(--r-lg, 20px); padding: 16px 18px; box-shadow: var(--shadow-sm, 0 4px 14px rgba(166,108,255,.1)); flex-wrap: wrap; }
   .ds-bundle__pricing { display: flex; flex-direction: column; gap: 2px; }
@@ -153,9 +172,9 @@
     { "type": "product", "id": "product_4", "label": "Product 4" },
     { "type": "product", "id": "product_5", "label": "Product 5" },
     { "type": "header", "content": "Bundle saving" },
-    { "type": "paragraph", "content": "Shows a saving + auto-applies a discount code at checkout. Create a matching discount in Shopify → Discounts (same code, same ₹ off), or leave the code blank to just show the set with no discount." },
-    { "type": "range", "id": "discount_amount", "min": 0, "max": 500, "step": 10, "unit": "₹", "label": "Bundle saving (₹)", "default": 100 },
-    { "type": "text", "id": "discount_code", "label": "Discount code", "info": "e.g. STARTER100 — create it in Shopify → Discounts.", "default": "STARTER100" },
+    { "type": "paragraph", "content": "By default the saving is the products' combined compare-at (MRP) discount — automatic, no setup. To stack an EXTRA bundle-only discount on top, set an amount + a discount code you've created in Shopify → Discounts. Leave the code blank for compare-at savings only." },
+    { "type": "range", "id": "discount_amount", "min": 0, "max": 500, "step": 10, "unit": "₹", "label": "Extra bundle saving (₹, optional)", "default": 0 },
+    { "type": "text", "id": "discount_code", "label": "Extra discount code (optional)", "info": "e.g. STARTER100 — create it in Shopify → Discounts. Leave blank for compare-at savings only.", "default": "" },
     { "type": "color", "id": "bg_color", "label": "Background", "default": "#FFF6FB" },
     { "type": "range", "id": "padding_y", "min": 0, "max": 80, "step": 4, "unit": "px", "label": "Vertical padding", "default": 36 }
   ],

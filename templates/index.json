@@ -92,8 +92,8 @@
         "product_3": "skin1004-centella-toning-toner",
         "product_4": "gege-bear-lip-glaze",
         "product_5": "bioaqua-rice-face-mask",
-        "discount_amount": 50,
-        "discount_code": "STARTER100",
+        "discount_amount": 0,
+        "discount_code": "",
         "bg_color": "#fff6fb",
         "padding_y": 36
       }

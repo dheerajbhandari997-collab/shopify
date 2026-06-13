@@ -1,0 +1,24 @@
+{%- comment -%}
+  ds-breadcrumbs — visible breadcrumb trail (pairs with BreadcrumbList JSON-LD
+  already emitted on PDP/collection). Improves UX + reinforces SEO.
+  Params: product (optional), collection (optional).
+  Styles live in ds-tokens.css.
+{%- endcomment -%}
+{%- liquid
+  assign crumb_product = product
+  assign crumb_collection = collection
+  if crumb_collection == blank and crumb_product != blank
+    assign crumb_collection = crumb_product.collections.first
+  endif
+-%}
+<nav class="ds-crumbs" aria-label="Breadcrumb">
+  <a href="{{ routes.root_url }}">Home</a>
+  {%- if crumb_collection != blank -%}
+    <span class="ds-crumbs__sep" aria-hidden="true">›</span>
+    <a href="{{ crumb_collection.url }}">{{ crumb_collection.title }}</a>
+  {%- endif -%}
+  {%- if crumb_product != blank -%}
+    <span class="ds-crumbs__sep" aria-hidden="true">›</span>
+    <span class="ds-crumbs__current" aria-current="page">{{ crumb_product.title | truncate: 40 }}</span>
+  {%- endif -%}
+</nav>

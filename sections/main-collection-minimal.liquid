@@ -170,6 +170,8 @@
     </div>
   </div>
 
+  {%- render 'ds-breadcrumbs', collection: collection -%}
+
   <div class="douyin-main-container">
     {%- paginate collection.products by section.settings.products_per_page -%}
       <div class="douyin-list-grid" id="DouyinInfiniteGrid">

@@ -1,0 +1,53 @@
+/* ============================================================
+   ds-fonts.css — self-hosted brand fonts
+   Fredoka (display) + Nunito (body), Latin subset, font-display:swap.
+
+   TODO(ds-open #1): Latin-subset woff2 files are not yet in the repo.
+   When provided, drop them in assets/fonts/ and uncomment the
+   @font-face blocks below. Until then, --ds-font-display / --ds-font-body
+   (defined in ds-tokens.css) fall back to a rounded system stack so the
+   kawaii feel holds with ZERO extra network cost (no Google Fonts fetch —
+   that would hurt LCP and break offline/preview).
+   ============================================================ */
+
+/*
+@font-face {
+  font-family: 'Fredoka';
+  src: url('fredoka-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2018-2019, U+201C-201D, U+2020-2022, U+2026, U+20B9;
+}
+@font-face {
+  font-family: 'Fredoka';
+  src: url('fredoka-600.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2018-2019, U+201C-201D, U+2020-2022, U+2026, U+20B9;
+}
+@font-face {
+  font-family: 'Nunito';
+  src: url('nunito-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2018-2019, U+201C-201D, U+2020-2022, U+2026, U+20B9;
+}
+@font-face {
+  font-family: 'Nunito';
+  src: url('nunito-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2018-2019, U+201C-201D, U+2020-2022, U+2026, U+20B9;
+}
+*/
+
+/* Apply the brand body font globally without touching Dawn's font settings
+   (we don't edit settings_data.json). Headings in custom sections opt into
+   the display font via --ds-font-display. */
+body {
+  font-family: var(--ds-font-body);
+}

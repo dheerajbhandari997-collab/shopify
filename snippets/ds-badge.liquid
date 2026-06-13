@@ -1,0 +1,16 @@
+{%- comment -%}
+  ds-badge — candy pill / sticker badge.
+  Params:
+    label  (string)  required — text shown
+    type   (string)  sale | bestseller | new | low-stock | soft  (default sale)
+    icon   (string)  optional small emoji/glyph rendered before label
+  Usage:
+    {%- render 'ds-badge', label: '20% OFF', type: 'sale' -%}
+{%- endcomment -%}
+{%- liquid
+  assign t = type | default: 'sale'
+  assign cls = 'ds-badge ds-badge--' | append: t
+-%}
+{%- if label != blank -%}
+  <span class="{{ cls }}">{%- if icon != blank -%}<span aria-hidden="true">{{ icon }}</span>{%- endif -%}{{ label }}</span>
+{%- endif -%}

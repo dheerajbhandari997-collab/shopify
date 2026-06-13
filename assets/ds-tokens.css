@@ -1,0 +1,155 @@
+/* ============================================================
+   ds-tokens.css — Douyin Shop design tokens
+   Y2K candy + Gen-Z kawaii. Imported before component CSS.
+   Single source of truth for palette, radii, shadows, gradients,
+   motion timings. Custom sections should reference these vars
+   instead of hardcoding #FF1493 / #FF69B4 / 'Inter'.
+   ============================================================ */
+:root {
+  /* --- Brand palette (CLAUDE.md) --- */
+  --candy-pink: #FF4FA3;
+  --electric-lilac: #A66CFF;
+  --cyber-aqua: #5CE1E6;
+  --pop-yellow: #FFD93D;
+  --cream: #FFF6FB;
+  --grape-ink: #2B1A2E;
+
+  /* Tints / supporting shades */
+  --candy-pink-soft: #FFE3F1;
+  --lilac-soft: #EFE6FF;
+  --aqua-soft: #DBFAFB;
+  --ink-60: rgba(43, 26, 46, 0.6);
+  --ink-45: rgba(43, 26, 46, 0.45);
+  --ink-12: rgba(43, 26, 46, 0.12);
+  --hairline: rgba(43, 26, 46, 0.08);
+  --surface: #ffffff;
+  --surface-tint: var(--cream);
+
+  /* --- Gradients --- */
+  --grad-cta: linear-gradient(135deg, var(--candy-pink) 0%, var(--electric-lilac) 100%);
+  --grad-cta-hover: linear-gradient(135deg, #ff3d99 0%, #9a5bff 100%);
+  --grad-candy: linear-gradient(135deg, var(--candy-pink) 0%, var(--electric-lilac) 55%, var(--cyber-aqua) 110%);
+  --grad-sunrise: linear-gradient(135deg, var(--pop-yellow) 0%, var(--candy-pink) 100%);
+  --grad-heart: linear-gradient(135deg, #FF69B4 0%, var(--candy-pink) 100%);
+
+  /* --- Radii (16–24px) --- */
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 20px;
+  --r-xl: 24px;
+  --r-pill: 999px;
+
+  /* --- Soft candy shadows --- */
+  --shadow-xs: 0 1px 3px rgba(43, 26, 46, 0.06);
+  --shadow-sm: 0 4px 14px rgba(166, 108, 255, 0.10);
+  --shadow-md: 0 8px 24px rgba(255, 79, 163, 0.14);
+  --shadow-lg: 0 16px 40px rgba(166, 108, 255, 0.18);
+  --shadow-cta: 0 8px 20px rgba(255, 79, 163, 0.32);
+
+  /* --- Motion timings (bouncy candy feel) --- */
+  --ease-bounce: cubic-bezier(0.17, 0.89, 0.32, 1.49);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 0.18s;
+  --dur-mid: 0.32s;
+  --dur-slow: 0.5s;
+
+  /* --- Fonts (see ds-fonts.css) --- */
+  --ds-font-display: 'Fredoka', 'Baloo 2', 'Nunito', ui-rounded, 'Segoe UI', system-ui, sans-serif;
+  --ds-font-body: 'Nunito', ui-rounded, -apple-system, 'Segoe UI', system-ui, sans-serif;
+
+  /* --- Spacing helpers --- */
+  --gutter: 16px;
+  --gutter-lg: 24px;
+}
+
+/* Brand-aligned aliases for legacy hardcoded values used across
+   custom sections. New code should use the vars above directly. */
+:root {
+  --douyin-pink: var(--candy-pink);
+  --douyin-pink-deep: var(--candy-pink);
+}
+
+/* Glossy candy CTA — opt-in via .ds-cta on buttons/links */
+.ds-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--ds-font-display);
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  color: #fff;
+  background: var(--grad-cta);
+  border: none;
+  border-radius: var(--r-pill);
+  box-shadow: var(--shadow-cta);
+  padding: 14px 26px;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-bounce),
+              box-shadow var(--dur-fast) var(--ease-out-soft),
+              background var(--dur-fast) ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.ds-cta:hover { background: var(--grad-cta-hover); box-shadow: var(--shadow-lg); }
+.ds-cta:active { transform: scale(0.97); }
+.ds-cta--block { width: 100%; }
+
+/* Candy pill / sticker badge base (see snippets/ds-badge.liquid) */
+.ds-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--ds-font-display);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.2px;
+  padding: 5px 10px;
+  border-radius: var(--r-pill);
+  color: #fff;
+  background: var(--grad-cta);
+  box-shadow: var(--shadow-xs);
+  white-space: nowrap;
+}
+.ds-badge--sale { background: var(--grad-cta); }
+.ds-badge--bestseller { background: var(--grad-sunrise); color: var(--grape-ink); }
+.ds-badge--new { background: linear-gradient(135deg, var(--cyber-aqua), var(--electric-lilac)); }
+.ds-badge--low-stock { background: var(--grape-ink); }
+.ds-badge--soft { background: var(--candy-pink-soft); color: var(--candy-pink); box-shadow: none; }
+
+/* Subtle blob/sticker accent helper (CSS only, never raster) */
+.ds-blob {
+  position: absolute;
+  border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
+  filter: blur(2px);
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* --- Scroll-in reveal (driven by ds-motion.js) --- */
+[data-ds-reveal] {
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-out-soft),
+              transform var(--dur-slow) var(--ease-out-soft);
+  will-change: transform, opacity;
+}
+[data-ds-reveal="up"], [data-ds-reveal=""] { transform: translateY(18px); }
+[data-ds-reveal] { transform: translateY(18px); }
+[data-ds-reveal="scale"] { transform: scale(0.94); }
+[data-ds-reveal="left"] { transform: translateX(-22px); }
+[data-ds-reveal="right"] { transform: translateX(22px); }
+[data-ds-reveal].ds-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-cta { transition: none; }
+  .ds-cta:active { transform: none; }
+  [data-ds-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

@@ -205,6 +205,13 @@
 
     highlightCurrentPage();
     window.dyUpdateMobileCartBadge();
+    // The wishlist badge is injected here (after ds-wishlist.js booted), so sync it now
+    // and on every wishlist change — otherwise an existing wishlist count wouldn't show until a toggle.
+    if (window.dsWishlistRescan) window.dsWishlistRescan();
+    document.addEventListener('ds:wishlist:change', function (e) {
+      var b = document.getElementById('DouyinWishlistCount');
+      if (b) { b.textContent = e.detail.count; b.toggleAttribute('hidden', e.detail.count === 0); }
+    });
     document.addEventListener('cart:updated', window.dyUpdateMobileCartBadge);
 
     shopifyMenu.forEach((item, index) => {

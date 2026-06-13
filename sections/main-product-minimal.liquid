@@ -205,6 +205,19 @@
       grid-column: 2;
     }
 
+    /* FIX: media slides are 100vw on mobile; inside the 54% desktop column that
+       made the image overflow / look zoomed-in. Size slides to the column and
+       contain the image neatly. */
+    .dy-gallery-slider { scroll-snap-type: none; }
+    .dy-media { flex: 0 0 100%; align-items: center; padding: 24px 32px; }
+    .dy-media img {
+      width: 100%;
+      max-height: calc(100vh - 140px);
+      object-fit: contain;
+      padding: 0;
+    }
+    .dy-thumbnails { padding: 4px 24px 24px; }
+
     .dy-main {
       max-width: none;
       padding: 40px 48px 24px;

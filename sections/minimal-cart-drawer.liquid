@@ -30,89 +30,42 @@
       <p class="dy-drawer__freeship-text"></p>
     </div>
 
+    {%- comment -%} Body + footer are rendered client-side from /cart.js on every open (always fresh,
+      no stale-HTML). Server prints the initial state below for first paint / no-JS. {%- endcomment -%}
     <div class="dy-drawer__body">
-      {%- if cart.item_count > 0 -%}
-        <div class="dy-drawer__items">
-          {%- for item in cart.items -%}
-            <div class="dy-drawer__item">
-              
-              <div class="dy-drawer__item-img">
-                <img src="{{ item.image | image_url: width: 300 }}" alt="{{ item.title | escape }}" loading="lazy">
-              </div>
-              
-              <div class="dy-drawer__item-info">
-                <div class="dy-drawer__item-top">
-                  <a href="{{ item.url }}" class="dy-drawer__item-title">{{ item.product.title | truncate: 40 }}</a>
-                  <span class="dy-drawer__item-price">{{ item.final_line_price | money }}</span>
-                </div>
-
-                {%- unless item.product.has_only_default_variant -%}
-                  <span class="dy-drawer__item-meta">{{ item.variant.title }}</span>
-                {%- endunless -%}
-                
-                <div class="dy-drawer__item-bottom">
-                  <div class="dy-drawer__qty-pill">
-                    <button type="button" class="dy-drawer__qty-btn" onclick="updateDrawerQty('{{ item.key }}', {{ item.quantity | minus: 1 }})">−</button>
-                    <span class="dy-drawer__qty-val">{{ item.quantity }}</span>
-                    <button type="button" class="dy-drawer__qty-btn" onclick="updateDrawerQty('{{ item.key }}', {{ item.quantity | plus: 1 }})">+</button>
-                  </div>
-                  
-                  <button class="dy-drawer__item-remove" onclick="updateDrawerQty('{{ item.key }}', 0)">Remove</button>
-                </div>
-              </div>
-              
-            </div>
-          {%- endfor -%}
+      <div class="dy-drawer__items" id="DyDrawerItems"></div>
+      <div class="dy-drawer__empty" id="DyDrawerEmpty" hidden>
+        <div class="dy-drawer__empty-icon">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#FF4FA3" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
         </div>
-      {%- else -%}
-        <div class="dy-drawer__empty">
-          <div class="dy-drawer__empty-icon">
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#FF4FA3" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-          </div>
-          <p class="dy-drawer__empty-text">Your bag is looking a little empty.</p>
-          <button onclick="closeCartDrawer()" class="dy-drawer__empty-btn">Discover Products</button>
-        </div>
-      {%- endif -%}
+        <p class="dy-drawer__empty-text">Your bag is looking a little empty.</p>
+        <button onclick="closeCartDrawer()" class="dy-drawer__empty-btn">Discover Products</button>
+      </div>
     </div>
 
-    {%- if cart.item_count > 0 -%}
-      {%- comment -%} In-drawer upsell — rendered inside the panel so it survives the drawer's
-        innerHTML refresh; hydrated from /recommendations/products.json by loadDrawerUpsell(). {%- endcomment -%}
-      <div class="dy-drawer__upsell" id="DyDrawerUpsell" data-first-product="{{ cart.items.first.product_id }}" hidden>
+    <div class="dy-drawer__foot-wrap" id="DyDrawerFoot" hidden>
+      <div class="dy-drawer__upsell" id="DyDrawerUpsell" hidden>
         <p class="dy-drawer__upsell-title">✨ Complete your routine</p>
         <div class="dy-drawer__upsell-row" id="DyDrawerUpsellRow"></div>
       </div>
 
-      {%- liquid
-        assign cart_savings = 0
-        for item in cart.items
-          if item.variant.compare_at_price > item.final_price
-            assign diff = item.variant.compare_at_price | minus: item.final_price | times: item.quantity
-            assign cart_savings = cart_savings | plus: diff
-          endif
-        endfor
-      -%}
       <div class="dy-drawer__footer">
-        {%- if cart_savings > 0 -%}
-          <div class="dy-drawer__savings">You're saving <strong>{{ cart_savings | money }}</strong> 🎉</div>
-        {%- endif -%}
+        <div class="dy-drawer__savings" id="DyDrawerSavings" hidden></div>
         <div class="dy-drawer__subtotal">
           <span class="dy-drawer__sub-label">Subtotal</span>
-          <span class="dy-drawer__sub-price">{{ cart.total_price | money }}</span>
+          <span class="dy-drawer__sub-price" id="DyDrawerSubtotal">{{ cart.total_price | money }}</span>
         </div>
 
         <div class="dy-drawer__actions">
           <form action="{{ routes.cart_url }}" method="post" class="dy-drawer__form">
-            <button type="submit" name="checkout" class="dy-drawer__btn-primary">
-              Checkout
-            </button>
+            <button type="submit" name="checkout" class="dy-drawer__btn-primary">Checkout</button>
           </form>
           <a href="{{ routes.cart_url }}" class="dy-drawer__btn-secondary">View Full Bag</a>
         </div>
         <p class="dy-drawer__trust">🔒 Secure prepaid checkout · 100% authentic · Pan-India delivery</p>
         <div style="margin-top: 12px;">{%- render 'ds-payment-badges', label: '' -%}</div>
       </div>
-    {%- endif -%}
+    </div>
 
   </div>
 </div>
@@ -197,6 +150,10 @@
   .dy-drawer__item-remove { background: none; border: none; padding: 0; font-size: 11px; font-weight: 600; color: #B3ADAE; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; transition: 0.2s; margin-bottom: 6px; }
   .dy-drawer__item-remove:hover { color: var(--candy-pink, #FF4FA3); }
 
+  /* --- FOOTER WRAP --- */
+  .dy-drawer__foot-wrap { flex-shrink: 0; }
+  .dy-drawer__foot-wrap[hidden], .dy-drawer__empty[hidden] { display: none; }
+
   /* --- IN-DRAWER UPSELL --- */
   .dy-drawer__upsell { padding: 14px 24px 4px; border-top: 1px dashed var(--candy-pink-soft, #FFE3F1); }
   .dy-drawer__upsell-title { font-family: var(--ds-font-display, inherit); font-size: 13px; font-weight: 700; color: var(--grape-ink, #2C2829); margin: 0 0 12px; }
@@ -265,180 +222,156 @@
 </style>
 
 <script>
-  // 1. THE FAST SYNC: Updates drawer using raw JSON (Lightning Fast)
-  async function fastSyncDrawer() {
-    try {
-      // Fetch pure data, no heavy HTML parsing required. Timestamp ensures no caching.
-      const res = await fetch('/cart.js?v=' + Date.now(), { cache: 'no-store' });
-      const cart = await res.json();
-      
-      // Update global badges (nav, header, etc.)
-      document.querySelectorAll('.cart-count-bubble, #HeaderCartCount, .minimal-header__cart-count, .dy-badge, #DouyinCartCount, #DouyinMobileCartCount, #PDPNavCartCount').forEach(b => {
-        b.innerText = cart.item_count;
-        b.style.display = cart.item_count > 0 ? 'flex' : 'none';
-      });
+(function () {
+  'use strict';
+  var ISO = '{{ cart.currency.iso_code }}';
 
-      // Update Subtotal and Item Count in Drawer
-      const subtotalEl = document.querySelector('.dy-drawer__sub-price');
-      if (subtotalEl) {
-        // Fallback simple formatter. If your theme uses currency symbols differently, this adjusts safely.
-        subtotalEl.innerText = '₹' + (cart.total_price / 100).toFixed(2).replace(/\.00$/, ''); 
-      }
-      
-      const countPill = document.querySelector('.dy-drawer__count-pill');
-      if (countPill) countPill.innerText = cart.item_count;
+  function money(c) {
+    try { return new Intl.NumberFormat('en-IN', { style: 'currency', currency: ISO, maximumFractionDigits: 0 }).format(c / 100); }
+    catch (e) { return '₹' + Math.round(c / 100); }
+  }
+  function esc(s) { return (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
-      // If cart is empty, trigger full HTML refresh to show the empty state UI
-      if (cart.item_count === 0) {
-         return forceHtmlRefresh();
-      }
+  function itemRow(it) {
+    var img = it.image ? '<img src="' + it.image + '" alt="' + esc(it.product_title) + '" loading="lazy">' : '';
+    var variant = (!it.product_has_only_default_variant && it.variant_title) ? '<span class="dy-drawer__item-meta">' + esc(it.variant_title) + '</span>' : '';
+    return '<div class="dy-drawer__item" data-key="' + it.key + '">'
+      + '<a href="' + it.url + '" class="dy-drawer__item-img">' + img + '</a>'
+      + '<div class="dy-drawer__item-info">'
+      +   '<div class="dy-drawer__item-top">'
+      +     '<a href="' + it.url + '" class="dy-drawer__item-title">' + esc(it.product_title) + '</a>'
+      +     '<span class="dy-drawer__item-price">' + money(it.final_line_price) + '</span>'
+      +   '</div>'
+      +   variant
+      +   '<div class="dy-drawer__item-bottom">'
+      +     '<div class="dy-drawer__qty-pill">'
+      +       '<button type="button" class="dy-drawer__qty-btn" onclick="updateDrawerQty(\'' + it.key + '\',' + (it.quantity - 1) + ')">−</button>'
+      +       '<span class="dy-drawer__qty-val">' + it.quantity + '</span>'
+      +       '<button type="button" class="dy-drawer__qty-btn" onclick="updateDrawerQty(\'' + it.key + '\',' + (it.quantity + 1) + ')">+</button>'
+      +     '</div>'
+      +     '<button class="dy-drawer__item-remove" onclick="updateDrawerQty(\'' + it.key + '\',0)">Remove</button>'
+      +   '</div>'
+      + '</div>'
+      + '</div>';
+  }
 
-      // Update Individual Item Quantities and Prices
-      cart.items.forEach(item => {
-        // We use the minus/plus buttons' onclick attribute to find the correct row
-        const itemRow = Array.from(document.querySelectorAll('.dy-drawer__item')).find(row => {
-            const btn = row.querySelector('.dy-drawer__qty-btn');
-            return btn && btn.getAttribute('onclick').includes(item.key);
-        });
+  function syncBadges(count) {
+    document.querySelectorAll('.cart-count-bubble, #HeaderCartCount, .minimal-header__cart-count, .dy-badge, #DouyinCartCount, #DouyinMobileCartCount, #PDPNavCartCount, #CartNavCartCount, #CollectionNavCartCount, #SearchNavCartCount, #WishlistNavCartCount').forEach(function (b) {
+      if (b.hasAttribute('data-ds-wishlist-count')) return; // never touch wishlist badge
+      b.textContent = count;
+      b.style.display = count > 0 ? 'flex' : 'none';
+    });
+  }
 
-        if (itemRow) {
-           const qtyVal = itemRow.querySelector('.dy-drawer__qty-val');
-           const priceVal = itemRow.querySelector('.dy-drawer__item-price');
-           const minusBtn = itemRow.querySelectorAll('.dy-drawer__qty-btn')[0];
-           const plusBtn = itemRow.querySelectorAll('.dy-drawer__qty-btn')[1];
-           const removeBtn = itemRow.querySelector('.dy-drawer__item-remove');
+  function renderCart(cart) {
+    var itemsEl = document.getElementById('DyDrawerItems');
+    var emptyEl = document.getElementById('DyDrawerEmpty');
+    var footEl = document.getElementById('DyDrawerFoot');
+    if (!itemsEl) return;
 
-           if (qtyVal) qtyVal.innerText = item.quantity;
-           if (priceVal) priceVal.innerText = '₹' + (item.final_line_price / 100).toFixed(2).replace(/\.00$/, '');
-           
-           // Update onclick handlers with new math
-           if (minusBtn) minusBtn.setAttribute('onclick', `updateDrawerQty('${item.key}', ${item.quantity - 1})`);
-           if (plusBtn) plusBtn.setAttribute('onclick', `updateDrawerQty('${item.key}', ${item.quantity + 1})`);
-           if (removeBtn) removeBtn.setAttribute('onclick', `updateDrawerQty('${item.key}', 0)`);
-        } else {
-           // If an item exists in the JSON but not in the HTML Drawer (it's new), force refresh
-           forceHtmlRefresh();
-        }
-      });
+    var pill = document.querySelector('.dy-drawer__count-pill');
+    if (pill) pill.textContent = cart.item_count;
+    syncBadges(cart.item_count);
 
-      // Sync PDP cart-awareness if on Product Page
-      if (typeof window.dyCartItems !== 'undefined') {
-        window.dyCartItems = {};
-        cart.items.forEach(item => window.dyCartItems[item.variant_id] = item.quantity);
-      }
+    if (cart.item_count === 0) {
+      itemsEl.innerHTML = '';
+      if (emptyEl) emptyEl.hidden = false;
+      if (footEl) footEl.hidden = true;
+      return;
+    }
+    if (emptyEl) emptyEl.hidden = true;
+    if (footEl) footEl.hidden = false;
 
-    } catch (e) {
-      console.error("Fast Sync Failed, falling back to HTML refresh", e);
-      forceHtmlRefresh();
+    itemsEl.innerHTML = cart.items.map(itemRow).join('');
+    var sub = document.getElementById('DyDrawerSubtotal');
+    if (sub) sub.textContent = money(cart.total_price);
+    var sav = document.getElementById('DyDrawerSavings');
+    if (sav) {
+      if (cart.total_discount > 0) { sav.innerHTML = "You're saving <strong>" + money(cart.total_discount) + "</strong> 🎉"; sav.hidden = false; }
+      else { sav.hidden = true; }
+    }
+    if (typeof window.dyCartItems !== 'undefined') {
+      window.dyCartItems = {};
+      cart.items.forEach(function (i) { window.dyCartItems[i.variant_id] = i.quantity; });
     }
   }
 
-  // 2. THE HARD REFRESH: Used when a new item is added or cart goes empty
-  async function forceHtmlRefresh() {
-    try {
-      const res = await fetch('/cart?v=' + Date.now());
-      const html = await res.text();
-      const parser = new DOMParser();
-      const doc = parser.parseFromString(html, 'text/html');
-      
-      const newDrawerInner = doc.querySelector('.dy-drawer__panel').innerHTML;
-      const panel = document.querySelector('.dy-drawer__panel');
-      if (panel && newDrawerInner) {
-        panel.innerHTML = newDrawerInner;
-      }
-      loadDrawerUpsell();
-    } catch (e) {
-      console.error("Force HTML Refresh failed", e);
-    }
+  function refreshCart() {
+    return fetch('/cart.js', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (c) { renderCart(c); return c; });
   }
+  window.dyRefreshDrawer = refreshCart;
 
-  // --- IN-DRAWER UPSELL (sync-aware) ---
-  function formatDrawerMoney(cents) {
-    try {
-      return new Intl.NumberFormat('en-IN', { style: 'currency', currency: '{{ cart.currency.iso_code }}', maximumFractionDigits: 0 }).format(cents / 100);
-    } catch (e) { return '₹' + Math.round(cents / 100); }
-  }
+  window.updateDrawerQty = function (key, qty) {
+    var itemsEl = document.getElementById('DyDrawerItems');
+    if (itemsEl) itemsEl.classList.add('is-loading');
+    fetch('/cart/change.js', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: key, quantity: qty }) })
+      .then(function (r) { return r.json(); })
+      .then(function (c) {
+        renderCart(c);
+        loadDrawerUpsell();
+        if (itemsEl) itemsEl.classList.remove('is-loading');
+        if (typeof window.dySyncCart === 'function') window.dySyncCart();
+      })
+      .catch(function () { if (itemsEl) itemsEl.classList.remove('is-loading'); });
+  };
 
-  window.loadDrawerUpsell = function() {
-    const box = document.getElementById('DyDrawerUpsell');
-    const rowEl = document.getElementById('DyDrawerUpsellRow');
+  window.openCartDrawer = function () {
+    var d = document.getElementById('MinimalCartDrawer');
+    if (!d) return;
+    d.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    refreshCart().then(function () { loadDrawerUpsell(); });
+  };
+  window.closeCartDrawer = function () {
+    var d = document.getElementById('MinimalCartDrawer');
+    if (!d) return;
+    d.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  };
+
+  // --- IN-DRAWER UPSELL (always reflects current bag) ---
+  function loadDrawerUpsell() {
+    var box = document.getElementById('DyDrawerUpsell');
+    var rowEl = document.getElementById('DyDrawerUpsellRow');
     if (!box || !rowEl) return;
-    if (rowEl.children.length) { box.hidden = false; return; } // already hydrated this render
-    fetch('/cart.js', { cache: 'no-store' }).then(r => r.json()).then(cart => {
-      if (!cart.items.length) { box.hidden = true; return; }
-      const firstId = cart.items[0].product_id;
-      const inCart = cart.items.map(i => i.product_id);
-      fetch('/recommendations/products.json?product_id=' + firstId + '&limit=8&intent=related')
-        .then(r => r.json())
-        .then(data => {
-          const recs = (data.products || []).filter(p => p.available && inCart.indexOf(p.id) === -1).slice(0, 4);
-          if (!recs.length) { box.hidden = true; return; }
-          rowEl.innerHTML = recs.map(p => {
-            const v = p.variants[0];
-            const img = p.featured_image ? '<img src="' + p.featured_image + '" alt="" loading="lazy">' : '';
+    fetch('/cart.js', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (cart) {
+      if (!cart.items.length) { box.hidden = true; rowEl.innerHTML = ''; return; }
+      var firstId = cart.items[0].product_id;
+      var inCart = cart.items.map(function (i) { return i.product_id; });
+      fetch('/recommendations/products.json?product_id=' + firstId + '&limit=10&intent=related')
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          var recs = (data.products || []).filter(function (p) { return p.available && inCart.indexOf(p.id) === -1; }).slice(0, 4);
+          if (!recs.length) { box.hidden = true; rowEl.innerHTML = ''; return; }
+          rowEl.innerHTML = recs.map(function (p) {
+            var v = p.variants[0];
+            var img = p.featured_image ? '<img src="' + p.featured_image + '" alt="" loading="lazy">' : '';
             return '<div class="dy-drawer__up-card">'
               + '<a class="dy-drawer__up-thumb" href="' + p.url + '">' + img + '</a>'
-              + '<button type="button" class="dy-drawer__up-add" aria-label="Add ' + p.title.replace(/"/g, '') + '" onclick="dyDrawerQuickAdd(' + v.id + ', this)">+</button>'
-              + '<a href="' + p.url + '" style="text-decoration:none;"><p class="dy-drawer__up-name">' + p.title + '</p></a>'
-              + '<span class="dy-drawer__up-price">' + formatDrawerMoney(v.price) + '</span>'
+              + '<button type="button" class="dy-drawer__up-add" aria-label="Add" onclick="dyDrawerQuickAdd(' + v.id + ', this)">+</button>'
+              + '<a href="' + p.url + '" style="text-decoration:none;"><p class="dy-drawer__up-name">' + esc(p.title) + '</p></a>'
+              + '<span class="dy-drawer__up-price">' + money(v.price) + '</span>'
               + '</div>';
           }).join('');
           box.hidden = false;
         })
-        .catch(() => { box.hidden = true; });
+        .catch(function () { box.hidden = true; });
     });
-  };
+  }
 
-  window.dyDrawerQuickAdd = function(variantId, btn) {
+  window.dyDrawerQuickAdd = function (variantId, btn) {
     btn.disabled = true; btn.textContent = '✓';
     fetch('/cart/add.js', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: variantId, quantity: 1 }) })
-      .then(() => forceHtmlRefresh())
-      .then(() => { if (typeof window.dySyncCart === 'function') window.dySyncCart(); });
+      .then(function () { return refreshCart(); })
+      .then(function () { loadDrawerUpsell(); if (typeof window.dySyncCart === 'function') window.dySyncCart(); });
   };
 
-  // --- UI CONTROLS ---
-  function openCartDrawer() {
-    const drawer = document.getElementById('MinimalCartDrawer');
-    if(drawer) {
-      drawer.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
-      // Fast sync immediately upon opening
-      fastSyncDrawer();
-      loadDrawerUpsell();
-    }
-  }
+  // External adds (PDP, cards) dispatch cart:updated → keep drawer fresh.
+  document.addEventListener('cart:updated', function () { refreshCart().then(loadDrawerUpsell); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeCartDrawer(); });
 
-  function closeCartDrawer() {
-    const drawer = document.getElementById('MinimalCartDrawer');
-    if(drawer) {
-      drawer.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
-    }
-  }
-
-  // GLOBAL LISTENER: When PDP adds an item, force a hard HTML refresh to build the new row
-  document.addEventListener('cart:updated', () => {
-    forceHtmlRefresh();
-  });
-
-  // --- SMOOTH AJAX UPDATE (For interactions INSIDE the drawer) ---
-  async function updateDrawerQty(key, qty) {
-    const itemsContainer = document.querySelector('.dy-drawer__items');
-    if (itemsContainer) itemsContainer.classList.add('is-loading');
-
-    await fetch('/cart/change.js', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id: key, quantity: qty })
-    });
-
-    // We changed quantity inside the drawer, so fast sync is perfect here
-    await fastSyncDrawer();
-    
-    if (itemsContainer) itemsContainer.classList.remove('is-loading');
-  }
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeCartDrawer();
-  });
+  // Initial paint from real cart state.
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', refreshCart);
+  else refreshCart();
+})();
 </script>

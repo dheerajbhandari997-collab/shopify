@@ -83,6 +83,8 @@
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', boot);
   } else { boot(); }
+  // Late badges (e.g. the mobile bottom-nav) are injected on window load — re-sync then too.
+  window.addEventListener('load', boot);
   document.addEventListener('shopify:section:load', boot);
   window.dsWishlistRescan = boot;
 })();

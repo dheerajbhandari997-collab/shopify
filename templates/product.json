@@ -69,12 +69,32 @@
         "bg_color": "#ffffff",
         "padding_y": 25
       }
+    },
+    "17813739238fb82b69": {
+      "type": "apps",
+      "blocks": {
+        "lai_product_reviews_lai_product_section_AcGAXL": {
+          "type": "shopify://apps/lai-product-reviews/blocks/lai-product-section/cad3c6c6-329e-4416-ba74-b79359b5b6e1",
+          "settings": {
+            "lai_product": "",
+            "title": "",
+            "use_other_product": false
+          }
+        }
+      },
+      "block_order": [
+        "lai_product_reviews_lai_product_section_AcGAXL"
+      ],
+      "settings": {
+        "include_margins": true
+      }
     }
   },
   "order": [
     "main",
     "17813629933d20bb23",
     "ds_fbt",
-    "recommendations"
+    "recommendations",
+    "17813739238fb82b69"
   ]
 }

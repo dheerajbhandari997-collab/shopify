@@ -76,12 +76,31 @@
     </div>
 
     {%- if cart.item_count > 0 -%}
+      {%- comment -%} In-drawer upsell — rendered inside the panel so it survives the drawer's
+        innerHTML refresh; hydrated from /recommendations/products.json by loadDrawerUpsell(). {%- endcomment -%}
+      <div class="dy-drawer__upsell" id="DyDrawerUpsell" data-first-product="{{ cart.items.first.product_id }}" hidden>
+        <p class="dy-drawer__upsell-title">✨ Complete your routine</p>
+        <div class="dy-drawer__upsell-row" id="DyDrawerUpsellRow"></div>
+      </div>
+
+      {%- liquid
+        assign cart_savings = 0
+        for item in cart.items
+          if item.variant.compare_at_price > item.final_price
+            assign diff = item.variant.compare_at_price | minus: item.final_price | times: item.quantity
+            assign cart_savings = cart_savings | plus: diff
+          endif
+        endfor
+      -%}
       <div class="dy-drawer__footer">
+        {%- if cart_savings > 0 -%}
+          <div class="dy-drawer__savings">You're saving <strong>{{ cart_savings | money }}</strong> 🎉</div>
+        {%- endif -%}
         <div class="dy-drawer__subtotal">
           <span class="dy-drawer__sub-label">Subtotal</span>
           <span class="dy-drawer__sub-price">{{ cart.total_price | money }}</span>
         </div>
-        
+
         <div class="dy-drawer__actions">
           <form action="{{ routes.cart_url }}" method="post" class="dy-drawer__form">
             <button type="submit" name="checkout" class="dy-drawer__btn-primary">
@@ -90,6 +109,7 @@
           </form>
           <a href="{{ routes.cart_url }}" class="dy-drawer__btn-secondary">View Full Bag</a>
         </div>
+        <p class="dy-drawer__trust">🔒 Secure prepaid checkout · 100% authentic · Pan-India delivery</p>
       </div>
     {%- endif -%}
 
@@ -175,6 +195,25 @@
   
   .dy-drawer__item-remove { background: none; border: none; padding: 0; font-size: 11px; font-weight: 600; color: #B3ADAE; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; transition: 0.2s; margin-bottom: 6px; }
   .dy-drawer__item-remove:hover { color: var(--candy-pink, #FF4FA3); }
+
+  /* --- IN-DRAWER UPSELL --- */
+  .dy-drawer__upsell { padding: 14px 24px 4px; border-top: 1px dashed var(--candy-pink-soft, #FFE3F1); }
+  .dy-drawer__upsell-title { font-family: var(--ds-font-display, inherit); font-size: 13px; font-weight: 700; color: var(--grape-ink, #2C2829); margin: 0 0 12px; }
+  .dy-drawer__upsell-row { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
+  .dy-drawer__upsell-row::-webkit-scrollbar { display: none; }
+  .dy-drawer__up-card { flex: 0 0 116px; position: relative; }
+  .dy-drawer__up-thumb { width: 116px; height: 116px; border-radius: 12px; overflow: hidden; background: var(--cream, #FAF7F7); display: block; }
+  .dy-drawer__up-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .dy-drawer__up-name { font-size: 11px; color: #2C2829; line-height: 1.3; margin: 6px 0 2px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .dy-drawer__up-price { font-size: 12px; font-weight: 700; color: var(--candy-pink, #FF4FA3); }
+  .dy-drawer__up-add { position: absolute; top: 6px; right: 6px; width: 26px; height: 26px; border-radius: 50%; border: none; background: var(--grad-cta); color: #fff; font-size: 17px; line-height: 1; cursor: pointer; box-shadow: var(--shadow-cta, 0 2px 8px rgba(255,79,163,.35)); display: flex; align-items: center; justify-content: center; transition: transform .15s var(--ease-bounce, ease); }
+  .dy-drawer__up-add:active { transform: scale(.85); }
+
+  /* --- Savings line --- */
+  .dy-drawer__savings { background: var(--candy-pink-soft, #FFE3F1); color: var(--candy-pink, #FF4FA3); font-size: 12px; font-weight: 700; text-align: center; padding: 8px; border-radius: 10px; margin-bottom: 14px; }
+
+  /* --- Trust microcopy --- */
+  .dy-drawer__trust { font-size: 10.5px; color: var(--ink-45, #8A8485); text-align: center; margin: 12px 0 0; letter-spacing: .2px; }
 
   /* --- FOOTER & GLOWING CTAs --- */
   .dy-drawer__footer { 
@@ -306,10 +345,55 @@
       if (panel && newDrawerInner) {
         panel.innerHTML = newDrawerInner;
       }
+      loadDrawerUpsell();
     } catch (e) {
       console.error("Force HTML Refresh failed", e);
     }
   }
+
+  // --- IN-DRAWER UPSELL (sync-aware) ---
+  function formatDrawerMoney(cents) {
+    try {
+      return new Intl.NumberFormat('en-IN', { style: 'currency', currency: '{{ cart.currency.iso_code }}', maximumFractionDigits: 0 }).format(cents / 100);
+    } catch (e) { return '₹' + Math.round(cents / 100); }
+  }
+
+  window.loadDrawerUpsell = function() {
+    const box = document.getElementById('DyDrawerUpsell');
+    const rowEl = document.getElementById('DyDrawerUpsellRow');
+    if (!box || !rowEl) return;
+    if (rowEl.children.length) { box.hidden = false; return; } // already hydrated this render
+    fetch('/cart.js', { cache: 'no-store' }).then(r => r.json()).then(cart => {
+      if (!cart.items.length) { box.hidden = true; return; }
+      const firstId = cart.items[0].product_id;
+      const inCart = cart.items.map(i => i.product_id);
+      fetch('/recommendations/products.json?product_id=' + firstId + '&limit=8&intent=related')
+        .then(r => r.json())
+        .then(data => {
+          const recs = (data.products || []).filter(p => p.available && inCart.indexOf(p.id) === -1).slice(0, 4);
+          if (!recs.length) { box.hidden = true; return; }
+          rowEl.innerHTML = recs.map(p => {
+            const v = p.variants[0];
+            const img = p.featured_image ? '<img src="' + p.featured_image + '" alt="" loading="lazy">' : '';
+            return '<div class="dy-drawer__up-card">'
+              + '<a class="dy-drawer__up-thumb" href="' + p.url + '">' + img + '</a>'
+              + '<button type="button" class="dy-drawer__up-add" aria-label="Add ' + p.title.replace(/"/g, '') + '" onclick="dyDrawerQuickAdd(' + v.id + ', this)">+</button>'
+              + '<a href="' + p.url + '" style="text-decoration:none;"><p class="dy-drawer__up-name">' + p.title + '</p></a>'
+              + '<span class="dy-drawer__up-price">' + formatDrawerMoney(v.price) + '</span>'
+              + '</div>';
+          }).join('');
+          box.hidden = false;
+        })
+        .catch(() => { box.hidden = true; });
+    });
+  };
+
+  window.dyDrawerQuickAdd = function(variantId, btn) {
+    btn.disabled = true; btn.textContent = '✓';
+    fetch('/cart/add.js', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: variantId, quantity: 1 }) })
+      .then(() => forceHtmlRefresh())
+      .then(() => { if (typeof window.dySyncCart === 'function') window.dySyncCart(); });
+  };
 
   // --- UI CONTROLS ---
   function openCartDrawer() {
@@ -319,6 +403,7 @@
       document.body.style.overflow = 'hidden';
       // Fast sync immediately upon opening
       fastSyncDrawer();
+      loadDrawerUpsell();
     }
   }
 

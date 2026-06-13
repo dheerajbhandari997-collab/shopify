@@ -76,6 +76,11 @@
   
   /* Hide Clunky Native Errors */
   #cart-errors { display: none !important; }
+
+  /* Savings banner + trust strip */
+  .dy-cart-savings { background: var(--candy-pink-soft, #FFE3F1); color: var(--candy-pink, #FF4FA3); font-weight: 700; font-size: 1.3rem; text-align: center; padding: 12px; border-radius: var(--r-md, 14px); margin-bottom: 20px; }
+  .dy-cart-trust { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; margin-top: 28px; padding-top: 22px; border-top: 0.5px solid #F0E9E9; }
+  .dy-cart-trust span { font-size: 1.15rem; color: var(--ink-60, #8A8485); font-weight: 600; white-space: nowrap; }
 {%- endstyle -%}
 
 <div
@@ -85,6 +90,18 @@
 >
   <div class="page-width">
     <div class="cart__footer isolate section-{{ section.id }}-padding">
+      {%- liquid
+        assign cart_savings = 0
+        for item in cart.items
+          if item.variant.compare_at_price > item.final_price
+            assign diff = item.variant.compare_at_price | minus: item.final_price | times: item.quantity
+            assign cart_savings = cart_savings | plus: diff
+          endif
+        endfor
+      -%}
+      {%- if cart_savings > 0 -%}
+        <div class="dy-cart-savings">🎉 You're saving <strong>{{ cart_savings | money }}</strong> on this order</div>
+      {%- endif -%}
       {%- if settings.show_cart_note -%}
         <cart-note class="cart__note field">
           <label for="Cart-note">{{ 'sections.cart.note' | t }}</label>
@@ -157,6 +174,13 @@
         {% endfor %}
 
         <div id="cart-errors"></div>
+      </div>
+
+      <div class="dy-cart-trust">
+        <span>🔒 Secure prepaid checkout</span>
+        <span>✅ 100% authentic</span>
+        <span>🚚 Pan-India delivery</span>
+        <span>↩️ Easy returns</span>
       </div>
     </div>
   </div>

@@ -169,4 +169,12 @@
     transform: none !important;
     transition: none !important;
   }
+  /* Theme-wide a11y guard: neutralize decorative CSS animation/transition
+     (heart pop, candy bounce, ghost-bag, pulse, spinners, hover scales, drawer slides). */
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

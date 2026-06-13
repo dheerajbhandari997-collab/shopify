@@ -326,7 +326,9 @@
     function nextSlide() { goToSlide(currentIndex + 1); }
     function prevSlide() { goToSlide(currentIndex - 1); }
 
+    var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     function startAutoSlide() {
+      if (prefersReducedMotion) return; // honor reduced-motion: no autoplay
       clearInterval(autoSlideInterval);
       autoSlideInterval = setInterval(nextSlide, delay);
     }

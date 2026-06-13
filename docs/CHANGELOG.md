@@ -130,3 +130,22 @@ Running log of what changed per phase. Newest at bottom.
   in-drawer upsell + combined-ATC FBT deferred (OPEN-ITEMS #11, #12).
 - Self-check: 0 fake ratings theme-wide ✓; no Google Fonts on active surfaces ✓; cart sync JS intact ✓;
   no free-ship/COD/Shop Pay ✓; schemas valid ✓.
+
+## Phase 7 — Performance + motion pass (2026-06-13)
+- **Reduced-motion a11y guard** added to `ds-tokens.css`: a theme-wide
+  `@media (prefers-reduced-motion: reduce)` block neutralizes decorative CSS animation/transition
+  (heart pop, candy bounce, ghost-bag, pulse, spinners, hover scales, drawer slide).
+- **`minimal-hero.liquid`**: autoplay now disabled under `prefers-reduced-motion` (JS guard).
+- **Regression fix:** an earlier bulk recolor put `var()` into SVG `stop-color`/`stroke` presentation
+  attributes (CSS vars aren't valid on SVG attributes → would render black). Fixed 5 gradient stops
+  (heart-fill gradient) and 2 stroke attrs (spinner, empty-cart icon) back to concrete hex.
+- Cleaned up harmless double-nested `var(--ds-font-body, var(--ds-font-body, …))` from re-runs.
+- **Verified:** all section `{% schema %}` JSON valid; all `ds-*` assets/snippets exist and are
+  referenced; PDP gallery first-image eager + `fetchpriority=high`, rest lazy; hero poster-first;
+  below-fold imagery `loading="lazy"`; tokens/fonts tiny + early; no JS libraries added.
+- **Final compliance audit (active surfaces):** no COD UI, no free-shipping messaging (only the
+  hidden switch-ready bar + explanatory comments), no Shop Pay/Apple Pay/Google Pay, no Google Fonts,
+  0 fabricated ratings, `localStorage` used only for `douyin_wishlist` (never cart/checkout).
+- Note: `ds-motion.js` is wired + ready (IntersectionObserver reveal honoring reduced-motion); not
+  retrofitted into the dense legacy custom sections (which already carry abundant motion) to avoid
+  invisible-content edge cases — available for new `ds-` sections via `data-ds-reveal`.

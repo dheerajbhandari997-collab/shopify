@@ -59,14 +59,14 @@
           <span class="dy-drawer__sub-price" id="DyDrawerSubtotal">{{ cart.total_price | money }}</span>
         </div>
 
-        <div class="dy-drawer__actions">
-          <form action="{{ routes.cart_url }}" method="post" class="dy-drawer__form">
-            <button type="submit" name="checkout" class="dy-drawer__btn-primary">Checkout</button>
-          </form>
-          <a href="{{ routes.cart_url }}" class="dy-drawer__btn-secondary">View Full Bag</a>
-        </div>
-        <p class="dy-drawer__trust">🔒 Secure prepaid checkout · 100% authentic · Pan-India delivery</p>
-        <div style="margin-top: 12px;">{%- render 'ds-payment-badges', label: '' -%}</div>
+        <form action="{{ routes.cart_url }}" method="post" class="dy-drawer__form">
+          <button type="submit" name="checkout" class="dy-drawer__btn-primary">
+            Checkout · <span class="dy-drawer__cta-total">{{ cart.total_price | money }}</span>
+          </button>
+        </form>
+        <a href="{{ routes.cart_url }}" class="dy-drawer__viewbag">View full bag →</a>
+        <p class="dy-drawer__trust">🔒 Secure prepaid · 100% authentic · Pan-India delivery</p>
+        <div class="dy-drawer__pay">{%- render 'ds-payment-badges', label: '' -%}</div>
       </div>
     </div>
 
@@ -174,39 +174,40 @@
   .dy-drawer__savings { background: var(--candy-pink-soft, #FFE3F1); color: var(--candy-pink, #FF4FA3); font-size: 12px; font-weight: 700; text-align: center; padding: 8px; border-radius: 10px; margin-bottom: 14px; }
 
   /* --- Trust microcopy --- */
-  .dy-drawer__trust { font-size: 10.5px; color: var(--ink-45, #8A8485); text-align: center; margin: 12px 0 0; letter-spacing: .2px; }
+  .dy-drawer__trust { font-size: 10px; color: var(--ink-45, #8A8485); text-align: center; margin: 10px 0 0; letter-spacing: .2px; }
 
-  /* --- FOOTER & GLOWING CTAs --- */
-  .dy-drawer__footer { 
-    padding: 24px; border-top: 1px solid #F0E9E9; background: #fff;
-    padding-bottom: calc(24px + env(safe-area-inset-bottom)); flex-shrink: 0;
-    box-shadow: 0 -10px 20px rgba(0,0,0,0.01);
+  /* --- FOOTER & GLOWING CTAs (compact) --- */
+  .dy-drawer__footer {
+    padding: 14px 20px; border-top: 1px solid #F0E9E9; background: #fff;
+    padding-bottom: calc(14px + env(safe-area-inset-bottom)); flex-shrink: 0;
+    box-shadow: 0 -10px 20px rgba(0,0,0,0.02);
   }
-  .dy-drawer__subtotal { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-  .dy-drawer__sub-label { font-size: 14px; font-weight: 600; color: #2C2829; text-transform: uppercase; letter-spacing: 0.5px; }
-  .dy-drawer__sub-price { font-size: 20px; font-weight: 700; color: var(--candy-pink, #FF4FA3); }
-
-  .dy-drawer__actions { display: flex; flex-direction: column; gap: 10px; }
+  .dy-drawer__subtotal { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+  .dy-drawer__sub-label { font-size: 13px; font-weight: 600; color: #2C2829; text-transform: uppercase; letter-spacing: 0.5px; }
+  .dy-drawer__sub-price { font-size: 20px; font-weight: 800; color: var(--candy-pink, #FF4FA3); }
   .dy-drawer__form { width: 100%; margin: 0; }
-  
-  /* Primary Action - Vibrant Glowing Pink */
+
+  /* Primary checkout — single prominent button with live total */
   .dy-drawer__btn-primary {
-    width: 100%; height: 56px;
+    width: 100%; height: 52px;
     background: var(--grad-cta); color: #fff;
-    border: none; border-radius: 50px; font-size: 15px; font-weight: 700;
-    font-family: var(--ds-font-display, inherit);
-    cursor: pointer; transition: 0.2s; box-shadow: var(--shadow-cta, 0 6px 20px rgba(255, 20, 147, 0.25));
+    border: none; border-radius: 999px; font-size: 15px; font-weight: 700;
+    font-family: var(--ds-font-display, inherit); letter-spacing: .2px;
+    cursor: pointer; transition: transform 0.18s var(--ease-bounce, ease), box-shadow .18s ease;
+    box-shadow: var(--shadow-cta, 0 6px 20px rgba(255, 20, 147, 0.25));
   }
-  .dy-drawer__btn-primary:active { transform: scale(0.97); }
-  
-  /* Secondary Action - Soft Pink Outline */
-  .dy-drawer__btn-secondary {
-    width: 100%; height: 56px; background: var(--candy-pink-soft, #FFE3F1); color: var(--candy-pink, #FF4FA3);
-    border: 1.5px solid rgba(255,20,147,0.2); border-radius: 50px; font-size: 14px; font-weight: 700;
-    display: flex; align-items: center; justify-content: center; text-decoration: none; transition: 0.2s;
+  .dy-drawer__btn-primary:hover { transform: translateY(-1px); }
+  .dy-drawer__btn-primary:active { transform: scale(0.98); }
+  .dy-drawer__cta-total { font-weight: 800; }
+
+  /* View full bag — slim text link (was a big button) */
+  .dy-drawer__viewbag {
+    display: block; text-align: center; margin: 8px 0 2px;
+    font-size: 12.5px; font-weight: 700; color: var(--ink-60, #6b6168);
+    text-decoration: none; letter-spacing: .2px; transition: color 0.2s;
   }
-  .dy-drawer__btn-secondary:hover { border-color: var(--candy-pink, #FF4FA3); }
-  .dy-drawer__btn-secondary:active { transform: scale(0.97); }
+  .dy-drawer__viewbag:hover { color: var(--candy-pink, #FF4FA3); }
+  .dy-drawer__pay { margin-top: 8px; }
 
   /* Empty State */
   .dy-drawer__empty { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; }
@@ -288,6 +289,8 @@
     itemsEl.innerHTML = cart.items.map(itemRow).join('');
     var sub = document.getElementById('DyDrawerSubtotal');
     if (sub) sub.textContent = money(cart.total_price);
+    var cta = document.querySelector('.dy-drawer__cta-total');
+    if (cta) cta.textContent = money(cart.total_price);
     var sav = document.getElementById('DyDrawerSavings');
     if (sav) {
       if (cart.total_discount > 0) { sav.innerHTML = "You're saving <strong>" + money(cart.total_discount) + "</strong> 🎉"; sav.hidden = false; }

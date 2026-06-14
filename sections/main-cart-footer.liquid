@@ -172,9 +172,9 @@
       </div>
 
       <div class="dy-cart-trust">
-        <span>🔒 Secure prepaid checkout</span>
+        <span>🔒 Secure checkout</span>
         <span>✅ 100% authentic</span>
-        <span>🚚 Pan-India delivery</span>
+        <span>🚚 Fast delivery</span>
         <span>↩️ Easy returns</span>
       </div>
       <div style="margin-top: 18px;">{%- render 'ds-payment-badges' -%}</div>
@@ -187,9 +187,9 @@
     
     // Formats cents into a clean currency string based on Shopify's native output
     const formatMoney = (cents) => {
-      return new Intl.NumberFormat('en-IN', { 
+      return new Intl.NumberFormat(undefined, { 
         style: 'currency', 
-        currency: 'INR', 
+        currency: '{{ cart.currency.iso_code }}', 
         maximumFractionDigits: 0 
       }).format(cents / 100);
     };

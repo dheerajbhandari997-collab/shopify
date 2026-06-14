@@ -17,7 +17,7 @@
      data-discount-code="{{ section.settings.discount_code }}"
      style="padding: {{ section.settings.padding_y | default: 30 }}px 0; background: {{ section.settings.bg_color | default: '#FFF6FB' }};">
   <div class="ds-fbt__inner">
-    <h2 class="ds-fbt__title">{{ section.settings.title | default: 'Frequently bought together' }}{% if section.settings.discount_amount > 0 and section.settings.discount_code != blank %}<span class="ds-fbt__deal">Save ₹{{ section.settings.discount_amount }} as a set</span>{% endif %}</h2>
+    <h2 class="ds-fbt__title">{{ section.settings.title | default: 'Frequently bought together' }}{% if section.settings.discount_amount > 0 and section.settings.discount_code != blank %}<span class="ds-fbt__deal">Save {{ section.settings.discount_amount | times: 100 | money }} as a set</span>{% endif %}</h2>
 
     <div class="ds-fbt__row" id="DsFbtRow">
       {%- comment -%} Anchor tile (current product) — always included {%- endcomment -%}
@@ -112,7 +112,7 @@
   var discActive = discPaise > 0 && discCode !== '';
 
   function fmt(cents) {
-    return new Intl.NumberFormat('en-IN', { style: 'currency', currency: '{{ cart.currency.iso_code }}', maximumFractionDigits: 0 }).format(cents / 100);
+    return new Intl.NumberFormat(undefined, { style: 'currency', currency: '{{ cart.currency.iso_code }}', maximumFractionDigits: 0 }).format(cents / 100);
   }
 
   function recalc() {
@@ -209,8 +209,8 @@
     { "type": "text", "id": "title", "label": "Heading", "default": "Frequently bought together" },
     { "type": "range", "id": "complement_count", "min": 1, "max": 4, "step": 1, "label": "Number of complements", "default": 2 },
     { "type": "header", "content": "Bundle discount" },
-    { "type": "paragraph", "content": "Shows a saving + auto-applies a discount code at checkout when the set (2+ items) is added. You MUST create a matching discount in Shopify → Discounts (same code, same ₹ off), or the saving won't actually apply." },
-    { "type": "range", "id": "discount_amount", "min": 0, "max": 200, "step": 5, "unit": "₹", "label": "Bundle saving (₹)", "default": 20 },
+    { "type": "paragraph", "content": "Shows a saving + auto-applies a discount code at checkout when the set (2+ items) is added. You MUST create a matching discount in Shopify → Discounts (same code, same amount off), or the saving won't actually apply." },
+    { "type": "range", "id": "discount_amount", "min": 0, "max": 200, "step": 5, "label": "Bundle saving (store currency)", "default": 20 },
     { "type": "text", "id": "discount_code", "label": "Discount code to apply", "info": "e.g. BUNDLE20 — create this in Shopify → Discounts. Leave blank to turn the discount off.", "default": "BUNDLE20" },
     { "type": "color", "id": "bg_color", "label": "Background", "default": "#FFF6FB" },
     { "type": "range", "id": "padding_y", "min": 0, "max": 80, "step": 5, "unit": "px", "label": "Vertical padding", "default": 30 }

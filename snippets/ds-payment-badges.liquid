@@ -1,12 +1,12 @@
 {%- comment -%}
-  ds-payment-badges — "Secure payments" trust row with recognizable card/UPI
-  badges as inline SVG/CSS (never raster, per brand rules).
+  ds-payment-badges — "Accepted payment" icon row.
 
-  Razorpay (prepaid) stores accept UPI / cards / RuPay, which Shopify's native
-  payment_type_svg_tag does NOT cover — so we render a curated India set.
+  Auto-detects the store's enabled payment methods (shop.enabled_payment_types)
+  and renders Shopify's official icons, so it stays correct for any merchant in
+  any country. Renders nothing when no methods are enabled.
 
   Params:
-    label  (string) optional leading text. Pass '' to hide. Default "100% Secure Payments".
+    label  optional leading text. Pass '' to hide. Default "Secure payment".
     align  'center' (default) | 'start'
     size   'sm' (default) | 'md'
   Usage: {%- render 'ds-payment-badges' -%}
@@ -14,35 +14,24 @@
 {%- liquid
   assign pb_label = label
   unless label
-    assign pb_label = '100% Secure Payments'
+    assign pb_label = 'Secure payment'
   endunless
   assign pb_align = align | default: 'center'
   assign pb_size = size | default: 'sm'
 -%}
-<div class="ds-pay ds-pay--{{ pb_align }} ds-pay--{{ pb_size }}">
-  {%- if pb_label != blank -%}
-    <span class="ds-pay__label">
-      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-      {{ pb_label }}
-    </span>
-  {%- endif -%}
-  <ul class="ds-pay__row" aria-label="Accepted payment methods">
-    {%- comment -%} UPI {%- endcomment -%}
-    <li class="ds-pay__badge" title="UPI"><span class="ds-pay__upi"><b>UPI</b><i></i></span></li>
-    {%- comment -%} Visa {%- endcomment -%}
-    <li class="ds-pay__badge" title="Visa"><span class="ds-pay__visa">VISA</span></li>
-    {%- comment -%} Mastercard {%- endcomment -%}
-    <li class="ds-pay__badge" title="Mastercard">
-      <svg viewBox="0 0 36 22" width="30" height="19" aria-hidden="true">
-        <circle cx="14" cy="11" r="7" fill="#EB001B"/>
-        <circle cx="22" cy="11" r="7" fill="#F79E1B"/>
-        <path d="M18 5.5a7 7 0 0 0 0 11 7 7 0 0 0 0-11z" fill="#FF5F00"/>
-      </svg>
-    </li>
-    {%- comment -%} RuPay {%- endcomment -%}
-    <li class="ds-pay__badge" title="RuPay"><span class="ds-pay__rupay"><b>Ru</b><span>Pay</span></span></li>
-    {%- comment -%} Razorpay {%- endcomment -%}
-    <li class="ds-pay__badge" title="Razorpay secure checkout"><span class="ds-pay__rzp"><i></i>Razorpay</span></li>
-  </ul>
-</div>
-{%- comment -%} Styles live in assets/ds-tokens.css (loaded globally) to avoid duplicate <style> tags. {%- endcomment -%}
+{%- if shop.enabled_payment_types.size > 0 -%}
+  <div class="ds-pay ds-pay--{{ pb_align }} ds-pay--{{ pb_size }}">
+    {%- if pb_label != blank -%}
+      <span class="ds-pay__label">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        {{ pb_label }}
+      </span>
+    {%- endif -%}
+    <ul class="ds-pay__row" aria-label="Accepted payment methods">
+      {%- for type in shop.enabled_payment_types -%}
+        <li class="ds-pay__badge">{{ type | payment_type_svg_tag: class: 'ds-pay__svg' }}</li>
+      {%- endfor -%}
+    </ul>
+  </div>
+{%- endif -%}
+{%- comment -%} Styles live in assets/ds-tokens.css (loaded globally). {%- endcomment -%}

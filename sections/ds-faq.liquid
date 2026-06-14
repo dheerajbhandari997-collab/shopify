@@ -3,7 +3,7 @@
   - Native <details>/<summary> = accessible, zero JS, SEO-friendly.
   - JSON-LD FAQPage is generated from the same blocks (single source of truth).
   - Great for beauty stores: "Is this authentic?", "How fast is delivery?",
-    "Do you offer COD?" (answer: prepaid only) — captures long-tail search.
+    Common pre-purchase questions (shipping, returns, payment) — also good for SEO.
 {%- endcomment -%}
 <section class="ds-faq" style="padding: {{ section.settings.padding_y | default: 48 }}px 0; background: {{ section.settings.bg_color | default: '#ffffff' }};">
   <div class="ds-faq__inner">
@@ -96,9 +96,9 @@
       "name": "FAQ (SEO)",
       "blocks": [
         { "type": "qa", "settings": { "question": "Are your products 100% authentic?", "answer": "<p>Absolutely. Every K/J/C-beauty product is genuine and sourced directly from authorised channels — never fakes or testers.</p>" } },
-        { "type": "qa", "settings": { "question": "How long does delivery take?", "answer": "<p>Orders are dispatched within 48 hours and delivered pan-India via Delhivery and Speed Post, typically in 5–7 business days.</p>" } },
-        { "type": "qa", "settings": { "question": "Do you offer Cash on Delivery (COD)?", "answer": "<p>We're prepaid-only for now, with secure Razorpay checkout. This keeps orders fast, safe, and helps us pass on better prices.</p>" } },
-        { "type": "qa", "settings": { "question": "Is checkout secure?", "answer": "<p>Yes. Payments are processed through Razorpay with bank-grade encryption. Your card details never touch our servers.</p>" } },
+        { "type": "qa", "settings": { "question": "How long does delivery take?", "answer": "<p>Orders are dispatched within 48 hours and delivered within 5–7 business days, with tracking.</p>" } },
+        { "type": "qa", "settings": { "question": "Do you offer Cash on Delivery (COD)?", "answer": "<p>Checkout is fast and fully secure. Choose from the payment methods shown at checkout.</p>" } },
+        { "type": "qa", "settings": { "question": "Is checkout secure?", "answer": "<p>Yes. Payments are processed securely with bank-grade encryption. Your card details never touch our servers.</p>" } },
         { "type": "qa", "settings": { "question": "What is your return policy?", "answer": "<p>Unopened products can be returned per our returns policy. Reach out to our support team and we'll make it easy.</p>" } }
       ]
     }

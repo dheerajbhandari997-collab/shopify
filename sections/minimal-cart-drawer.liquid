@@ -58,7 +58,7 @@
           </button>
         </form>
         <a href="{{ routes.cart_url }}" class="dy-drawer__viewbag">View full bag →</a>
-        <p class="dy-drawer__trust">🔒 Secure prepaid · 100% authentic · Pan-India delivery</p>
+        <p class="dy-drawer__trust">🔒 Secure checkout · 100% authentic</p>
         <div class="dy-drawer__pay">{%- render 'ds-payment-badges', label: '' -%}</div>
       </div>
     </div>
@@ -224,8 +224,8 @@
   var ISO = '{{ cart.currency.iso_code }}';
 
   function money(c) {
-    try { return new Intl.NumberFormat('en-IN', { style: 'currency', currency: ISO, maximumFractionDigits: 0 }).format(c / 100); }
-    catch (e) { return '₹' + Math.round(c / 100); }
+    try { return new Intl.NumberFormat(undefined, { style: 'currency', currency: ISO, maximumFractionDigits: 0 }).format(c / 100); }
+    catch (e) { return (c / 100).toLocaleString(undefined, { style: 'currency', currency: '{{ cart.currency.iso_code }}', maximumFractionDigits: 0 }); }
   }
   function esc(s) { return (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 

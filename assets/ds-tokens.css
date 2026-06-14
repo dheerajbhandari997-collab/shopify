@@ -159,17 +159,9 @@
 .ds-pay__label svg { color: var(--candy-pink, #FF4FA3); }
 .ds-pay__row { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; }
 .ds-pay--center .ds-pay__row { justify-content: center; }
-.ds-pay__badge { height: 26px; min-width: 40px; padding: 0 8px; background: #fff; border: 1px solid var(--hairline, rgba(43,26,46,.10)); border-radius: 6px; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 2px rgba(43,26,46,.05); }
+.ds-pay__badge { height: 26px; min-width: 40px; padding: 2px 6px; background: #fff; border: 1px solid var(--hairline, rgba(43,26,46,.10)); border-radius: 6px; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 2px rgba(43,26,46,.05); }
 .ds-pay--md .ds-pay__badge { height: 30px; min-width: 46px; }
-.ds-pay__visa { font-style: italic; font-weight: 900; font-size: 13px; letter-spacing: .5px; color: #1434CB; font-family: Arial, Helvetica, sans-serif; }
-.ds-pay__upi { display: inline-flex; align-items: center; gap: 3px; }
-.ds-pay__upi b { font-size: 11px; font-weight: 800; color: #0c5e3f; font-family: Arial, sans-serif; }
-.ds-pay__upi i { width: 8px; height: 11px; background: linear-gradient(90deg, #ff7300 0 50%, #2e8b57 50% 100%); border-radius: 1px; transform: skewX(-12deg); display: block; }
-.ds-pay__rupay { font-size: 11px; font-weight: 800; font-family: Arial, sans-serif; }
-.ds-pay__rupay b { color: #1a3a8b; }
-.ds-pay__rupay span { color: #e15a1d; }
-.ds-pay__rzp { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; color: #072654; font-family: Arial, sans-serif; }
-.ds-pay__rzp i { width: 7px; height: 12px; background: #3395FF; transform: skewX(-12deg); border-radius: 1px; display: block; }
+.ds-pay__svg { height: 100%; width: auto; max-height: 20px; display: block; }
 
 /* --- Scroll-in reveal (driven by ds-motion.js) --- */
 [data-ds-reveal] {

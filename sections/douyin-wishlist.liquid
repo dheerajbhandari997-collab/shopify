@@ -175,12 +175,12 @@
         let imgUrl = product.images.length > 0 ? product.images[0] : '';
         imgUrl = imgUrl.replace(/\.(png|jpg|jpeg|gif|webp)/, '_300x.$1');
         
-        let price = new Intl.NumberFormat('en-IN', { style: 'currency', currency: currencyFormat, maximumFractionDigits: 0 }).format(product.price / 100);
+        let price = new Intl.NumberFormat(undefined, { style: 'currency', currency: currencyFormat, maximumFractionDigits: 0 }).format(product.price / 100);
         
         // Restore Discounts
         let comparePriceHtml = '';
         if (product.compare_at_price > product.price) {
-            let oldPrice = new Intl.NumberFormat('en-IN', { style: 'currency', currency: currencyFormat, maximumFractionDigits: 0 }).format(product.compare_at_price / 100);
+            let oldPrice = new Intl.NumberFormat(undefined, { style: 'currency', currency: currencyFormat, maximumFractionDigits: 0 }).format(product.compare_at_price / 100);
             let savings = Math.round(((product.compare_at_price - product.price) / product.compare_at_price) * 100);
             comparePriceHtml = `<span class="douyin-discount-percent">${savings}% OFF</span> <span class="douyin-old-price">${oldPrice}</span>`;
         }

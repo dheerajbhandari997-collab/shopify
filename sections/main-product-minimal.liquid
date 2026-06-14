@@ -314,7 +314,7 @@
 
 {%- comment -%} Fixed, honest trust pills — no pseudo-random marketing claims. {%- endcomment -%}
 {%- assign t1_icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>' -%}
-{%- assign t1_label = 'Secure Prepaid' -%}
+{%- assign t1_label = 'Secure Checkout' -%}
 {%- assign t2_icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6 9 17l-5-5"/></svg>' -%}
 {%- assign t2_label = '100% Authentic' -%}
 
@@ -407,13 +407,13 @@
           <button type="button" class="dy-btn-buy" onclick="pdpFastBuy()">
             Buy Now @<span id="BtnBuyPrice">{{ product.selected_or_first_available_variant.price | money }}</span>
           </button>
-          {%- comment -%} Truthful urgency only: real low stock, else a neutral secure-prepaid line. No fabricated "sold" counts. {%- endcomment -%}
+          {%- comment -%} Truthful urgency only: real low stock, else a neutral trust line. No fabricated counts. {%- endcomment -%}
           {%- if show_low_stock -%}
             <span class="dy-sold-text">
               <span class="dy-sold-highlight">Only {{ cur_var.inventory_quantity }} left</span> in stock
             </span>
           {%- else -%}
-            <span class="dy-sold-text">Secure prepaid checkout · dispatched in 48h</span>
+            <span class="dy-sold-text">Secure checkout</span>
           {%- endif -%}
         </div>
 
@@ -581,7 +581,7 @@
         document.getElementById('VariantSelectorID').value = m.id;
         
         // Sync Main Price AND Button Price dynamically
-        const formattedPrice = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(m.price/100);
+        const formattedPrice = new Intl.NumberFormat(undefined, { style: 'currency', currency: '{{ cart.currency.iso_code }}', maximumFractionDigits: 0 }).format(m.price/100);
         document.getElementById('MainPrice').innerText = formattedPrice;
         
         const btnPrice = document.getElementById('BtnBuyPrice');

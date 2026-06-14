@@ -221,3 +221,18 @@
   transform: none !important;
   animation: none !important;
 }
+
+/* --- Fly-to-cart ghost bag (assets/ds-flycart.js) — one consistent style site-wide --- */
+.dy-ghost-bag {
+  position: fixed; z-index: 2147483647; width: 22px; height: 22px;
+  background: var(--candy-pink, #FF4FA3); border: 1.5px solid var(--candy-pink, #FF4FA3);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  color: #fff; box-shadow: 0 5px 15px rgba(255, 79, 163, .35); pointer-events: none;
+  transition: top .9s cubic-bezier(.34, 1.56, .64, 1),
+              left .9s cubic-bezier(.34, 1.56, .64, 1),
+              transform .9s cubic-bezier(.34, 1.56, .64, 1),
+              opacity .9s ease;
+}
+.dy-cart-bump { animation: dy-cart-bump .45s ease; }
+@keyframes dy-cart-bump { 30% { transform: scale(1.25); } 60% { transform: scale(.9); } }
+@media (prefers-reduced-motion: reduce) { .dy-ghost-bag { display: none !important; } .dy-cart-bump { animation: none; } }

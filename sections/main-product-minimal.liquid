@@ -771,43 +771,9 @@
 
     const originalText = btn.innerHTML;
     
-    // VISIBILITY-AWARE TARGET FINDER
-    // Prioritizes PDP Nav -> Mobile Nav -> Global Header
-    const possibleTargets = [
-      document.getElementById('DyHeaderCartIcon'),
-      document.getElementById('DouyinCartCount'), 
-      document.getElementById('HeaderCartTarget')
-    ];
-    
-    // Finds the first cart icon that actually exists AND is currently visible on screen
-    const target = possibleTargets.find(el => el && el.getBoundingClientRect().width > 0);
-    const btnRect = btn.getBoundingClientRect();
+    // Consistent fly-to-cart (shared, visibility-aware) — assets/ds-flycart.js
+    if (window.dsFlyToCart) window.dsFlyToCart(btn);
 
-    if (target) {
-      const targetRect = target.getBoundingClientRect();
-      const ghost = document.createElement('div');
-      ghost.className = 'dy-ghost-bag';
-      ghost.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>`;
-      
-      ghost.style.top = `${btnRect.top + (btnRect.height / 2) - 11}px`; 
-      ghost.style.left = `${btnRect.left + (btnRect.width / 2) - 11}px`;
-      document.body.appendChild(ghost);
-      
-      ghost.offsetHeight; 
-      
-      requestAnimationFrame(() => { 
-        ghost.style.top = `${targetRect.top + (targetRect.height / 2) - 11}px`; 
-        ghost.style.left = `${targetRect.left + (targetRect.width / 2) - 11}px`; 
-        ghost.style.transform = 'scale(0.3) rotate(15deg)'; 
-      });
-      
-      setTimeout(() => { 
-        ghost.remove(); 
-        target.classList.add('cart-bump-active'); 
-        setTimeout(() => target.classList.remove('cart-bump-active'), 500); 
-      }, 850);
-    }
-    
     btn.classList.add('success');
     if (!isSticky) { btn.innerText = 'Added ✓'; } else { btn.innerHTML = '✓'; }
     

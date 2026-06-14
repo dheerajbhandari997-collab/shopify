@@ -236,46 +236,8 @@
     if (button.classList.contains('sold-out') || button.disabled) return;
     const originalContent = button.innerHTML;
     
-    // VISIBILITY-AWARE TARGET FINDER
-    const possibleTargets = [
-      document.getElementById('PDPNavCartCount'),
-      document.getElementById('DyHeaderCartIcon'),
-      document.getElementById('DouyinCartCount'), 
-      document.getElementById('HeaderCartTarget'), 
-      document.getElementById('DouyinCartTrigger'),
-      document.querySelector('.minimal-header__cart-count'), 
-      document.querySelector('.cart-count-bubble'),
-      document.querySelector('a[href*="/cart"]')
-    ];
-    
-    // Finds the first cart icon that actually exists AND is currently visible on screen
-    const target = possibleTargets.find(el => el && el.getBoundingClientRect().width > 0 && el.getBoundingClientRect().height > 0);
-    const btnRect = button.getBoundingClientRect();
-
-    if (target) {
-      const targetRect = target.getBoundingClientRect();
-      const flyer = document.createElement('div');
-      flyer.className = 'douyin-ghost-bag';
-      flyer.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>`;
-      
-      flyer.style.top = `${btnRect.top + (btnRect.height / 2) - 11}px`;
-      flyer.style.left = `${btnRect.left + (btnRect.width / 2) - 11}px`;
-      document.body.appendChild(flyer);
-      
-      flyer.offsetHeight; 
-      requestAnimationFrame(() => {
-        // Adding offsets so the animation hits the exact center of the icon
-        flyer.style.top = `${targetRect.top + (targetRect.height / 2) - 11}px`;
-        flyer.style.left = `${targetRect.left + (targetRect.width / 2) - 11}px`;
-        flyer.style.transform = 'scale(0.3) rotate(15deg)';
-      });
-      
-      setTimeout(() => { 
-        flyer.remove(); 
-        target.classList.add('cart-bump-active');
-        setTimeout(() => target.classList.remove('cart-bump-active'), 500);
-      }, 900);
-    }
+    // Consistent fly-to-cart (shared, visibility-aware) — assets/ds-flycart.js
+    if (window.dsFlyToCart) window.dsFlyToCart(button);
 
     button.classList.add('success');
     button.innerHTML = '✓';

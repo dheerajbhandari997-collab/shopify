@@ -312,6 +312,11 @@
     <style>
       /* hide the blue alt-text flash while images load, without affecting layout */
       img { color: transparent; }
+      /* Search overlay starts hidden from first paint — its hide rule otherwise
+         lives in the header section's <style> (below the markup), so the fixed
+         panel flashes "dropped" for a frame before that CSS parses. Class-level
+         specificity so .dy-search-overlay.is-active still opens it. */
+      .dy-search-overlay { visibility: hidden; opacity: 0; }
       #ds-preloader { position: fixed; inset: 0; z-index: 2147483647; background: #FFF6FB; display: flex; align-items: center; justify-content: center; transition: opacity .45s ease, visibility .45s ease; }
       #ds-preloader.ds-hide { opacity: 0; visibility: hidden; pointer-events: none; }
       .ds-pre__box { display: flex; flex-direction: column; align-items: center; gap: 18px; }

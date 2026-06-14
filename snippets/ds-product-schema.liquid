@@ -13,35 +13,18 @@
   assign cur = p.selected_or_first_available_variant
   assign currency = cart.currency.iso_code
   comment
-    aggregateRating from real review-app data: Shopify standard reviews.rating
-    metafields (LAI syncs here) with legacy doran.* as transitional fallback.
+    aggregateRating from real review data: Shopify's standard reviews.rating
+    metafields (any review app that syncs them). Emitted only when present.
   endcomment
-  assign rev_rating = ''
-  assign rev_count = ''
   assign rt = p.metafields.reviews.rating.value
+  assign has_reviews = false
   if rt != blank
     assign rev_rating = rt.rating
     assign rev_count = p.metafields.reviews.rating_count.value
-  endif
-  if rev_count == blank or rev_count == 0
-    assign lai = p.metafields.scm_review_importer.reviewsData.value
-    if lai.reviewCountInfo == blank
-      assign lai = p.metafields.scm_review_importer.reviewsData
+    if rev_rating != blank and rev_count != blank and rev_count > 0
+      assign has_reviews = true
+      assign rev_rating = rev_rating | times: 1.0 | round: 1
     endif
-    assign rci = lai.reviewCountInfo
-    if rci != blank and rci.total != blank and rci.total > 0
-      assign rev_rating = rci.average
-      assign rev_count = rci.total
-    endif
-  endif
-  if rev_count == blank or rev_count == 0
-    assign rev_rating = p.metafields.doran.prAvgRating
-    assign rev_count = p.metafields.doran.prReviewCount
-  endif
-  assign has_reviews = false
-  if rev_rating != blank and rev_count != blank and rev_count > 0
-    assign has_reviews = true
-    assign rev_rating = rev_rating | times: 1.0 | round: 1
   endif
   assign bc_collection = collection | default: p.collections.first
 -%}

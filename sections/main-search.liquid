@@ -186,7 +186,7 @@
                   {%- assign math_seed = forloop.index -%}
                 {%- endif -%}
 
-                {%- comment -%} Ratings come ONLY from real Doran data via ds-doran-rating (CLAUDE.md). {%- endcomment -%}
+                {%- comment -%} Star ratings via ds-product-rating (Shopify standard reviews.rating metafield). {%- endcomment -%}
 
                 {%- comment -%} SAFE DYNAMIC TRUST TAG ENGINE {%- endcomment -%}
                 {%- assign trust_idx = math_seed | modulo: 4 -%}
@@ -243,7 +243,7 @@
                         {%- endif -%}
                       </div>
 
-                      {%- render 'ds-doran-rating', product: item -%}
+                      {%- render 'ds-product-rating', product: item -%}
 
                       <div class="douyin-mini-trust">
                         <div class="douyin-trust-pill"><span class="dy-icon-svg">{{ t1_icon }}</span> {{ t1_label }}</div>

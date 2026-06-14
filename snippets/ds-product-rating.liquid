@@ -1,0 +1,52 @@
+{%- comment -%}
+  ds-product-rating — renders a product's star rating from real review data.
+
+  App-agnostic: reads Shopify's STANDARD product-review metafields, which every
+  major review app (Judge.me, Loox, Stamped, Yotpo, Shopify's own, …) can sync to.
+  If there is no review data, this renders NOTHING — never a placeholder rating.
+    product.metafields.reviews.rating.value.rating   (average, e.g. 4.4)
+    product.metafields.reviews.rating_count.value    (total review count)
+
+  Params:
+    product (required)
+    style   'card' (default) — compact, matches .ds-rating--card CSS
+            'pdp'            — larger, tappable to #reviews
+  Usage:
+    {%- render 'ds-product-rating', product: card_product -%}
+    {%- render 'ds-product-rating', product: product, style: 'pdp' -%}
+{%- endcomment -%}
+{%- liquid
+  comment
+    reviews.rating is a `rating` type: the number is .value.rating (the .value is
+    a Rating object); reviews.rating_count is a plain number.
+  endcomment
+  assign rt = product.metafields.reviews.rating.value
+  assign has_reviews = false
+  if rt != blank
+    assign r = rt.rating
+    assign c = product.metafields.reviews.rating_count.value
+    if r != blank and c != blank and c > 0
+      assign has_reviews = true
+      assign r_disp = r | times: 1.0 | round: 1
+    endif
+  endif
+-%}
+{%- if has_reviews -%}
+  {%- assign r_num = r | times: 1.0 -%}
+  {%- if style == 'pdp' -%}
+    <a href="#reviews" class="ds-rating ds-rating--pdp" aria-label="{{ r_disp }} out of 5 stars, {{ c }} reviews">
+      <span class="ds-rating__stars" aria-hidden="true">
+        {%- for i in (1..5) -%}
+          {%- if i <= r_num -%}★{%- else -%}<span class="ds-rating__star-empty">★</span>{%- endif -%}
+        {%- endfor -%}
+      </span>
+      <span class="ds-rating__num">{{ r_disp }}</span>
+      <span class="ds-rating__count">({{ c }} reviews)</span>
+    </a>
+  {%- else -%}
+    <div class="douyin-rating ds-rating ds-rating--card">
+      <span class="douyin-star ds-rating__star">★</span> {{ r_disp }}
+      <span class="douyin-review-count ds-rating__count">({{ c }})</span>
+    </div>
+  {%- endif -%}
+{%- endif -%}

@@ -30,7 +30,7 @@
             {%- assign math_seed = forloop.index -%}
           {%- endif -%}
 
-          {%- comment -%} Ratings come ONLY from real Doran data via ds-doran-rating (CLAUDE.md). {%- endcomment -%}
+          {%- comment -%} Star ratings via ds-product-rating (Shopify standard reviews.rating metafield). {%- endcomment -%}
 
           {%- comment -%} SINGLE TAG ENGINE (NO COD/AUTHENTIC) {%- endcomment -%}
           {%- assign trust_idx = math_seed | modulo: 4 -%}
@@ -79,7 +79,7 @@
                 {%- endif -%}
               </div>
 
-              {%- render 'ds-doran-rating', product: card_product -%}
+              {%- render 'ds-product-rating', product: card_product -%}
 
               {%- comment -%} SINGLE GRAY PILL TAG {%- endcomment -%}
               <div class="douyin-carousel-pill-wrap">

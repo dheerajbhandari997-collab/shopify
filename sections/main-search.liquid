@@ -223,7 +223,7 @@
                       <svg class="heart-filled" width="14" height="14" viewBox="0 0 24 24" fill="url(#pinkGradient)" stroke="none"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
                     </button>
 
-                    <a href="{{ item.url }}" style="display: block; width: 100%; height: 100%;">
+                    <a href="{{ item.url }}" style="display: block; width: 100%; height: 100%;" tabindex="-1" aria-hidden="true">
                       <img src="{{ item.featured_media | image_url: width: 300 }}" srcset="{{ item.featured_media | image_url: width: 200 }} 200w, {{ item.featured_media | image_url: width: 300 }} 300w, {{ item.featured_media | image_url: width: 400 }} 400w" sizes="(max-width: 768px) 33vw, 240px" width="{{ item.featured_media.width }}" height="{{ item.featured_media.height }}" alt="{{ item.title | escape }}" class="douyin-list-img" loading="lazy">
                     </a>
                   </div>

@@ -375,6 +375,12 @@
     {% section 'minimal-header' %}
 
     <main id="MainContent" class="content-for-layout focus-none" role="main" tabindex="-1">
+      {%- comment -%} The homepage's hero slides are all <h2>, leaving the page with no H1.
+        Add a single keyword-rich, visually-hidden H1 for SEO/a11y (other templates
+        already have their own H1). {%- endcomment -%}
+      {%- if request.page_type == 'index' -%}
+        <h1 class="visually-hidden">{{ page_title | default: shop.name }}</h1>
+      {%- endif -%}
       {{ content_for_layout }}
     </main>
 

@@ -473,7 +473,9 @@
         <span>Detailed Description</span>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
       </div>
-      <div id="PdpDescBlock" style="display: none; font-size: 14px; line-height: 1.8; color: #666; padding: 10px 0 30px;">{{ product.description }}</div>
+      {%- comment -%} Many product descriptions ship with their own <h1>{{title}}</h1>,
+        which duplicates the page H1 and hurts SEO. Demote any in-description H1 to H2. {%- endcomment -%}
+      <div id="PdpDescBlock" style="display: none; font-size: 14px; line-height: 1.8; color: #666; padding: 10px 0 30px;">{{ product.description | replace: '<h1', '<h2' | replace: '</h1>', '</h2>' | replace: '<H1', '<h2' | replace: '</H1>', '</h2>' }}</div>
     {%- endform -%}
   </div>
 

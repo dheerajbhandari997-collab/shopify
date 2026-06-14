@@ -204,7 +204,7 @@
 {% schema %}
 {
   "name": "Bought Together (FBT)",
-  "templates": ["product"],
+  "enabled_on": { "templates": ["product"] },
   "settings": [
     { "type": "text", "id": "title", "label": "Heading", "default": "Frequently bought together" },
     { "type": "range", "id": "complement_count", "min": 1, "max": 4, "step": 1, "label": "Number of complements", "default": 2 },

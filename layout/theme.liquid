@@ -57,6 +57,7 @@
       {{ body_font_bold_italic | font_face: font_display: 'swap' }}
       {{ settings.type_header_font | font_face: font_display: 'swap' }}
 
+      {%- assign scheme_classes = '' -%}
       {% for scheme in settings.color_schemes -%}
         {% assign scheme_classes = scheme_classes | append: ', .color-' | append: scheme.id %}
         {% if forloop.index == 1 -%}
@@ -313,7 +314,7 @@
       /* hide the blue alt-text flash while images load, without affecting layout */
       img { color: transparent; }
       /* Search overlay starts hidden from first paint — its hide rule otherwise
-         lives in the header section's <style> (below the markup), so the fixed
+         lives in the header section's style block (below the markup), so the fixed
          panel flashes "dropped" for a frame before that CSS parses. Class-level
          specificity so .dy-search-overlay.is-active still opens it. */
       .dy-search-overlay { visibility: hidden; opacity: 0; }

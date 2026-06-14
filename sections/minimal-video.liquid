@@ -29,7 +29,7 @@
             
             {%- if block.settings.product != blank -%}
               <div class="minimal-video__product-card">
-                <img src="{{ block.settings.product.featured_image | image_url: width: 100 }}" alt="{{ block.settings.product.title }}" class="minimal-video__product-img" loading="lazy">
+                <img src="{{ block.settings.product.featured_image | image_url: width: 100 }}" width="{{ block.settings.product.featured_image.width }}" height="{{ block.settings.product.featured_image.height }}" alt="{{ block.settings.product.title }}" class="minimal-video__product-img" loading="lazy">
                 <div class="minimal-video__product-info">
                   <span class="minimal-video__product-title">{{ block.settings.product.title | truncate: 25 }}</span>
                   <span class="minimal-video__product-price">{{ block.settings.product.price | money }}</span>

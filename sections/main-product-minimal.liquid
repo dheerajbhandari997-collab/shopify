@@ -347,7 +347,6 @@
 {%- if cur_var.inventory_management == 'shopify' and cur_var.inventory_policy == 'deny' and cur_var.inventory_quantity > 0 and cur_var.inventory_quantity <= low_stock_threshold -%}
   {%- assign show_low_stock = true -%}
 {%- endif -%}
-{%- assign countdown_end = product.metafields.countdown.end -%}
 
 {%- comment -%} Fixed, honest trust pills — no pseudo-random marketing claims. {%- endcomment -%}
 {%- assign t1_icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>' -%}

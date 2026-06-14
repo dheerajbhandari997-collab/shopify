@@ -1,0 +1,14 @@
+# Theme Check configuration — https://shopify.dev/themes/tools/theme-check
+extends: :default
+
+# VariableName is purely stylistic and flags perfectly valid snake_case names
+# that contain a letter+digit token (e.g. t1_icon, t2_label, heading_1_empty).
+# Not bugs — disabled to keep the report signal-to-noise high.
+VariableName:
+  enabled: false
+
+# Stock Dawn files we don't render (theme uses minimal-header + a custom password
+# flow). Their remaining offenses are upstream Dawn quirks, not ours.
+ignore:
+  - sections/header.liquid
+  - layout/password.liquid

@@ -13,7 +13,7 @@
     <div class="minimal-header__logo-container">
       <a href="{{ routes.root_url }}" class="minimal-header__logo-link">
         {%- if section.settings.logo != blank -%}
-          <img src="{{ section.settings.logo | image_url: width: 600 }}" 
+          <img src="{{ section.settings.logo | image_url: width: 600 }}" width="{{ section.settings.logo.width }}" height="{{ section.settings.logo.height }}" 
                alt="{{ shop.name }}" 
                class="minimal-header__logo-img"
                style="width: {{ section.settings.logo_width }}px !important;">

@@ -1,11 +1,17 @@
 {%- comment -%}
-  ds-doran-rating — renders a product's star rating from REAL Doran data only.
+  ds-doran-rating — renders a product's star rating from REAL review-app data only.
 
-  CLAUDE.md hard rule: real per-product Doran ratings — never hardcode or
-  generate placeholder counts. Source = Doran metafields:
-    product.metafields.doran.prAvgRating
-    product.metafields.doran.prReviewCount
-  If there is no real review data, this renders NOTHING (no fake stars/counts).
+  CLAUDE.md hard rule: real per-product ratings — never hardcode or generate
+  placeholder counts. If there is no real review data, this renders NOTHING.
+
+  Source (app-agnostic): Shopify's STANDARD review metafields, which LAI Product
+  Reviews populates (enable "Sync ratings to Shopify metafields / Google rich
+  snippets" in the LAI app):
+    product.metafields.reviews.rating.value        (avg, e.g. 4.4)
+    product.metafields.reviews.rating_count.value  (total count)
+  Legacy fallback = old Doran metafields (doran.prAvgRating / prReviewCount), so
+  cards keep working until LAI has fully synced. Remove the fallback once Doran
+  is uninstalled.
 
   Params:
     product (required)
@@ -16,28 +22,39 @@
     {%- render 'ds-doran-rating', product: product, style: 'pdp' -%}
 {%- endcomment -%}
 {%- liquid
-  assign r = product.metafields.doran.prAvgRating
-  assign c = product.metafields.doran.prReviewCount
+  comment
+    Shopify's reviews.rating is a `rating` type: the number is .value.rating
+    (the .value itself is a Rating object). reviews.rating_count is a number.
+  endcomment
+  assign rt = product.metafields.reviews.rating.value
+  if rt != blank
+    assign r = rt.rating
+    assign c = product.metafields.reviews.rating_count.value
+  else
+    assign r = product.metafields.doran.prAvgRating
+    assign c = product.metafields.doran.prReviewCount
+  endif
   assign has_reviews = false
-  if c != blank and c > 0
+  if r != blank and c != blank and c > 0
     assign has_reviews = true
+    assign r_disp = r | times: 1.0 | round: 1
   endif
 -%}
 {%- if has_reviews -%}
   {%- assign r_num = r | times: 1.0 -%}
   {%- if style == 'pdp' -%}
-    <a href="#reviews" class="ds-rating ds-rating--pdp" aria-label="{{ r }} out of 5 stars, {{ c }} reviews">
+    <a href="#reviews" class="ds-rating ds-rating--pdp" aria-label="{{ r_disp }} out of 5 stars, {{ c }} reviews">
       <span class="ds-rating__stars" aria-hidden="true">
         {%- for i in (1..5) -%}
           {%- if i <= r_num -%}★{%- else -%}<span class="ds-rating__star-empty">★</span>{%- endif -%}
         {%- endfor -%}
       </span>
-      <span class="ds-rating__num">{{ r }}</span>
+      <span class="ds-rating__num">{{ r_disp }}</span>
       <span class="ds-rating__count">({{ c }} reviews)</span>
     </a>
   {%- else -%}
     <div class="douyin-rating ds-rating ds-rating--card">
-      <span class="douyin-star ds-rating__star">★</span> {{ r }}
+      <span class="douyin-star ds-rating__star">★</span> {{ r_disp }}
       <span class="douyin-review-count ds-rating__count">({{ c }})</span>
     </div>
   {%- endif -%}

@@ -12,11 +12,22 @@
   assign p = product
   assign cur = p.selected_or_first_available_variant
   assign currency = cart.currency.iso_code
-  assign doran_rating = p.metafields.doran.prAvgRating
-  assign doran_count = p.metafields.doran.prReviewCount
+  comment
+    aggregateRating from real review-app data: Shopify standard reviews.rating
+    metafields (LAI syncs here) with legacy doran.* as transitional fallback.
+  endcomment
+  assign rt = p.metafields.reviews.rating.value
+  if rt != blank
+    assign rev_rating = rt.rating
+    assign rev_count = p.metafields.reviews.rating_count.value
+  else
+    assign rev_rating = p.metafields.doran.prAvgRating
+    assign rev_count = p.metafields.doran.prReviewCount
+  endif
   assign has_reviews = false
-  if doran_count != blank and doran_count > 0
+  if rev_rating != blank and rev_count != blank and rev_count > 0
     assign has_reviews = true
+    assign rev_rating = rev_rating | times: 1.0 | round: 1
   endif
   assign bc_collection = collection | default: p.collections.first
 -%}
@@ -38,8 +49,8 @@
   {%- if has_reviews -%}
   "aggregateRating": {
     "@type": "AggregateRating",
-    "ratingValue": "{{ doran_rating }}",
-    "reviewCount": "{{ doran_count }}",
+    "ratingValue": "{{ rev_rating }}",
+    "reviewCount": "{{ rev_count }}",
     "bestRating": "5",
     "worstRating": "1"
   },

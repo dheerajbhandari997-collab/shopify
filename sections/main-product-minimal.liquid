@@ -300,17 +300,27 @@
 </div>
 
 {%- comment -%}
-  Ratings: REAL Doran data only (CLAUDE.md). No fake/manual fallback.
-  has_reviews gates every rating/review-count element below.
+  Ratings: REAL review-app data only (CLAUDE.md). No fake/manual fallback.
+  Source = Shopify standard reviews.rating metafields (LAI syncs here), with the
+  legacy doran.* metafields as a transitional fallback. has_reviews gates every
+  rating/review-count element below.
 {%- endcomment -%}
-{%- assign doran_rating = product.metafields.doran.prAvgRating -%}
-{%- assign doran_count = product.metafields.doran.prReviewCount -%}
-{%- assign has_reviews = false -%}
-{%- if doran_count != blank and doran_count > 0 -%}
-  {%- assign has_reviews = true -%}
-  {%- assign display_rating = doran_rating -%}
-  {%- assign display_count = doran_count -%}
-{%- endif -%}
+{%- liquid
+  assign rt = product.metafields.reviews.rating.value
+  if rt != blank
+    assign review_rating = rt.rating
+    assign review_count = product.metafields.reviews.rating_count.value
+  else
+    assign review_rating = product.metafields.doran.prAvgRating
+    assign review_count = product.metafields.doran.prReviewCount
+  endif
+  assign has_reviews = false
+  if review_rating != blank and review_count != blank and review_count > 0
+    assign has_reviews = true
+    assign display_rating = review_rating | times: 1.0 | round: 1
+    assign display_count = review_count
+  endif
+-%}
 
 {%- comment -%}
   Urgency: TRUTHFUL low-stock only (BUILD-PLAN ds-urgency). Shows only when the

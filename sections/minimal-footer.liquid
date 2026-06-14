@@ -1,12 +1,5 @@
 <footer class="minimal-footer" style="background-color: {{ section.settings.bg_color }};">
 
-  <ul class="minimal-footer__trust" aria-label="Why shop with us">
-    <li><span aria-hidden="true">✅</span> 100% Authentic</li>
-    <li><span aria-hidden="true">🔒</span> Secure Prepaid</li>
-    <li><span aria-hidden="true">🚚</span> Pan-India Delivery</li>
-    <li><span aria-hidden="true">↩️</span> Easy Returns</li>
-  </ul>
-
   <div class="minimal-footer__container">
 
     <div class="minimal-footer__brand">
@@ -79,35 +72,44 @@
 
   </div>
 
-  <div class="minimal-footer__payments">
-    {%- render 'ds-payment-badges' -%}
-  </div>
+  {%- if section.settings.show_trust -%}
+    <div class="minimal-footer__strip">
+      <ul class="minimal-footer__trust" aria-label="Why shop with us">
+        <li><span aria-hidden="true">✅</span> 100% Authentic</li>
+        <li><span aria-hidden="true">🔒</span> Secure Prepaid</li>
+        <li><span aria-hidden="true">🚚</span> Pan-India Delivery</li>
+        <li><span aria-hidden="true">↩️</span> Easy Returns</li>
+      </ul>
+      <div class="minimal-footer__pay">
+        {%- render 'ds-payment-badges', label: '', align: 'start' -%}
+      </div>
+    </div>
+  {%- else -%}
+    <div class="minimal-footer__strip minimal-footer__strip--payonly">
+      <div class="minimal-footer__pay">
+        {%- render 'ds-payment-badges', label: '', align: 'start' -%}
+      </div>
+    </div>
+  {%- endif -%}
 
   <div class="minimal-footer__bottom">
-    <p>&copy; {{ 'now' | date: "%Y" }} {{ shop.name }}. All rights reserved.</p>
-    <div class="minimal-footer__payment-icons">
-      {%- for type in shop.enabled_payment_types -%}
-        {{ type | payment_type_svg_tag: class: 'minimal-footer__icon' }}
-      {%- endfor -%}
-    </div>
+    <p class="minimal-footer__copy">&copy; {{ 'now' | date: "%Y" }} {{ shop.name }}. All rights reserved.</p>
+    {%- if section.settings.legal_menu != blank -%}
+      <nav class="minimal-footer__legal" aria-label="Legal">
+        {%- for link in section.settings.legal_menu.links -%}
+          <a href="{{ link.url }}" class="minimal-footer__legal-link">{{ link.title }}</a>
+        {%- endfor -%}
+      </nav>
+    {%- endif -%}
   </div>
 </footer>
 
 <style>
   .minimal-footer {
-    padding: 0 2rem 2rem;
+    padding: 5rem 2rem 2rem;
     border-top: 1px solid rgba(0,0,0,0.05);
     color: #282828;
   }
-
-  /* Trust bar */
-  .minimal-footer__trust {
-    list-style: none; display: flex; flex-wrap: wrap; justify-content: center;
-    gap: 10px 30px; margin: 0 -2rem 0; padding: 18px 20px;
-    border-bottom: 1px solid rgba(0,0,0,0.05);
-  }
-  .minimal-footer__trust li { display: flex; align-items: center; gap: 6px; font-size: 1.2rem; font-weight: 600; color: var(--ink-60, #6b6168); white-space: nowrap; }
-  .minimal-footer__container { padding-top: 5rem; }
 
   /* Social icons */
   .minimal-footer__social { display: flex; gap: 10px; margin-top: 22px; }
@@ -120,11 +122,10 @@
 
   .minimal-footer__container {
     max-width: 1400px;
-    margin: 0 auto;
+    margin: 0 auto 4rem;
     display: grid;
     grid-template-columns: 1fr 2fr;
     gap: 6rem;
-    margin-bottom: 6rem;
   }
 
   /* Brand & Newsletter */
@@ -235,13 +236,30 @@
     padding-left: 4px;
   }
 
-  /* Payment badges row */
-  .minimal-footer__payments {
+  /* Trust + payments strip */
+  .minimal-footer__strip {
     max-width: 1400px;
-    margin: 0 auto 2rem;
-    padding-top: 2rem;
-    border-top: 1px solid rgba(0,0,0,0.05);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.6rem 3rem;
+    padding: 2.2rem 0;
+    border-top: 1px solid rgba(0,0,0,0.06);
   }
+  .minimal-footer__strip--payonly { justify-content: center; }
+
+  .minimal-footer__trust {
+    list-style: none; display: flex; flex-wrap: wrap; align-items: center;
+    gap: 1rem 2.6rem; margin: 0; padding: 0;
+  }
+  .minimal-footer__trust li {
+    display: flex; align-items: center; gap: 7px;
+    font-size: 1.3rem; font-weight: 600; color: var(--ink-60, #6b6168); white-space: nowrap;
+  }
+  .minimal-footer__trust li span { font-size: 1.5rem; }
+  .minimal-footer__pay { display: flex; align-items: center; }
 
   /* Bottom Bar */
   .minimal-footer__bottom {
@@ -250,21 +268,20 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
     padding-top: 2rem;
-    border-top: 1px solid rgba(0,0,0,0.05);
+    border-top: 1px solid rgba(0,0,0,0.06);
     font-size: 1.2rem;
-    color: #888;
+    color: var(--ink-45, #999);
   }
-
-  .minimal-footer__payment-icons {
-    display: flex;
-    gap: 1rem;
+  .minimal-footer__copy { margin: 0; }
+  .minimal-footer__legal { display: flex; flex-wrap: wrap; gap: 0.6rem 1.6rem; }
+  .minimal-footer__legal-link {
+    color: var(--ink-45, #999); text-decoration: none; font-size: 1.2rem;
+    transition: color 0.2s ease;
   }
-
-  .minimal-footer__icon {
-    height: 24px;
-    width: auto;
-  }
+  .minimal-footer__legal-link:hover { color: var(--candy-pink, #FF4FA3); }
 
   /* Mobile Adjustments */
   @media (max-width: 768px) {
@@ -283,10 +300,16 @@
     .minimal-footer__menu {
       min-width: 140px;
     }
+    .minimal-footer__strip {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.8rem;
+    }
     .minimal-footer__bottom {
       flex-direction: column;
-      gap: 1.5rem;
-      text-align: center;
+      align-items: flex-start;
+      gap: 1.2rem;
+      text-align: left;
     }
   }
 </style>
@@ -321,6 +344,26 @@
       "id": "newsletter_text",
       "label": "Newsletter Text",
       "default": "Join our inner circle for 10% off your first order and exclusive access to new drops."
+    },
+    {
+      "type": "header",
+      "content": "Trust & payments strip"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_trust",
+      "label": "Show trust badges (Authentic / Secure / Delivery / Returns)",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Bottom bar"
+    },
+    {
+      "type": "link_list",
+      "id": "legal_menu",
+      "label": "Legal / policy links",
+      "info": "e.g. Privacy, Terms, Refund Policy. Shown next to the copyright."
     }
   ],
   "blocks": [

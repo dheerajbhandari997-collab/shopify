@@ -141,3 +141,43 @@
 [data-theme="dark"] .mochi-list-img,
 [data-theme="dark"] .ds-bundle__thumb img,
 [data-theme="dark"] .dy-thumb-btn img { mix-blend-mode: normal !important; }
+
+/* ===================== MORE DARK SURFACES (full sweep) ===================== */
+/* Panels / cards / bars that hardcode white */
+[data-theme="dark"] .ds-faq__item,
+[data-theme="dark"] .ds-fbt__box,
+[data-theme="dark"] .ds-fbt__item,
+[data-theme="dark"] .dy-sticky,
+[data-theme="dark"] .ds-bundle__bar,
+[data-theme="dark"] .dy-drawer__item-meta,
+[data-theme="dark"] .dy-search-results,
+[data-theme="dark"] .dy-search-header,
+[data-theme="dark"] .mochi-search-page,
+[data-theme="dark"] .cart__footer .cart__blocks { background: #1e1726 !important; border-color: rgba(255,255,255,.12) !important; }
+
+/* Image-backdrop panels */
+[data-theme="dark"] .cart-item__media,
+[data-theme="dark"] .cart-item__image-container,
+[data-theme="dark"] .ds-bundle__thumb,
+[data-theme="dark"] .dy-search-img { background: #241b2e !important; }
+
+/* Inputs / pill fields */
+[data-theme="dark"] .dy-pill-input,
+[data-theme="dark"] .dy-pill-label,
+[data-theme="dark"] .mochi-search-page-input,
+[data-theme="dark"] .cart__note .text-area { background: #241b2e !important; color: #F2EDF5 !important; border-color: rgba(255,255,255,.12) !important; }
+
+/* Secondary / outline buttons (keep gradient primaries untouched) */
+[data-theme="dark"] .dy-btn-add,
+[data-theme="dark"] .mochi-add-btn,
+[data-theme="dark"] .mochi-wishlist-add-btn { background: #241b2e !important; color: #F2EDF5 !important; border-color: rgba(255,255,255,.16) !important; }
+
+/* Cart text */
+[data-theme="dark"] .totals__total,
+[data-theme="dark"] .cart-item__name,
+[data-theme="dark"] .dy-cart-hero,
+[data-theme="dark"] .ds-faq__q { color: #F2EDF5 !important; }
+[data-theme="dark"] .cart__note label,
+[data-theme="dark"] .tax-note,
+[data-theme="dark"] .ds-faq__a,
+[data-theme="dark"] .dy-cart-trust span { color: #9b91a6 !important; }

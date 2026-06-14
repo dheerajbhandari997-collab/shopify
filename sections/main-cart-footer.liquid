@@ -76,6 +76,16 @@
   .dy-cart-savings { background: var(--candy-pink-soft, #FFE3F1); color: var(--candy-pink, #FF4FA3); font-weight: 700; font-size: 1.3rem; text-align: center; padding: 12px; border-radius: var(--r-md, 14px); margin-bottom: 20px; }
   .dy-cart-trust { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; margin-top: 28px; padding-top: 22px; border-top: 0.5px solid #F0E9E9; }
   .dy-cart-trust span { font-size: 1.15rem; color: var(--ink-60, #8A8485); font-weight: 600; white-space: nowrap; }
+
+  /* Keep the cart summary a single centred column on desktop. Dawn's base cart
+     CSS otherwise turns .cart__footer into a horizontal flex with 35rem-wide
+     children, which crushes the totals into a sliver (vertical text). */
+  @media screen and (min-width: 750px) {
+    .cart__footer { display: block !important; max-width: 760px; }
+    .cart__footer > * { width: auto !important; }
+    .cart__footer > * + * { margin-left: 0 !important; }
+  }
+  .totals__total { white-space: nowrap; }
 {%- endstyle -%}
 
 <div

@@ -44,7 +44,7 @@
       "name": "Mochi Product List",
       "settings": {
         "title": "Shop the new Collection",
-        "collection": "new-arrivals",
+        "collection": "automated-collection",
         "bg_color": "#ffffff",
         "padding_y": 25
       }

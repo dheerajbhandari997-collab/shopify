@@ -2,7 +2,8 @@
   ds-bundle — curated "Beauty Starter Bundle". Merchant picks up to 5 products;
   shows them as a set with worth/bundle price + savings and a single
   "Add bundle to bag" CTA (adds every product's first available variant via
-  /cart/add.js items[], applies an optional discount code at checkout).
+  /cart/add.js items[]). Savings come straight from the products' combined
+  compare-at (MRP) prices — no extra/stacked discount.
   Conversion-focused: scarcity-free, honest pricing, big candy CTA.
 {%- endcomment -%}
 
@@ -28,17 +29,10 @@
   endfor
   comment
     "worth" = combined compare-at (or price) of all products.
-    "final" = what they actually pay (sum of sale prices), minus any optional extra code discount.
-    Savings default to the real compare-at savings; an extra discount code stacks on top.
+    "final" = what they actually pay (sum of each product's sale price).
+    Savings = the real combined compare-at (MRP) discount. No extra/stacked discount.
   endcomment
-  assign extra = 0
-  if section.settings.discount_code != blank and section.settings.discount_amount > 0
-    assign extra = section.settings.discount_amount | times: 100
-    if extra > sum_price
-      assign extra = sum_price
-    endif
-  endif
-  assign final_price = sum_price | minus: extra
+  assign final_price = sum_price
   assign worth = sum_compare
   assign total_save = worth | minus: final_price
   assign save_pct = 0
@@ -48,7 +42,7 @@
 -%}
 
 {%- if bundle_count > 0 -%}
-<section class="ds-bundle" data-ids="{{ bundle_ids }}" data-discount-code="{{ section.settings.discount_code }}" data-has-discount="{% if extra > 0 %}1{% else %}0{% endif %}"
+<section class="ds-bundle" data-ids="{{ bundle_ids }}"
          style="padding: {{ section.settings.padding_y | default: 36 }}px 0; background: {{ section.settings.bg_color | default: '#FFF6FB' }};">
   <div class="ds-bundle__inner">
     <div class="ds-bundle__head">
@@ -135,12 +129,9 @@
     var ids = (root.dataset.ids || '').split(',').filter(Boolean);
     if (!ids.length) return;
     var items = ids.map(function (id) { return { id: parseInt(id, 10), quantity: 1 }; });
-    var code = (root.dataset.discountCode || '').trim();
-    var hasDisc = root.dataset.hasDiscount === '1';
     btn.disabled = true;
     var original = btn.textContent;
     fetch('/cart/add.js', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: items }) })
-      .then(function () { if (hasDisc && code) return fetch('/discount/' + encodeURIComponent(code)).catch(function(){}); })
       .then(function () {
         btn.classList.add('is-done');
         btn.textContent = '✓ Bundle added';
@@ -172,9 +163,7 @@
     { "type": "product", "id": "product_4", "label": "Product 4" },
     { "type": "product", "id": "product_5", "label": "Product 5" },
     { "type": "header", "content": "Bundle saving" },
-    { "type": "paragraph", "content": "By default the saving is the products' combined compare-at (MRP) discount — automatic, no setup. To stack an EXTRA bundle-only discount on top, set an amount + a discount code you've created in Shopify → Discounts. Leave the code blank for compare-at savings only." },
-    { "type": "range", "id": "discount_amount", "min": 0, "max": 500, "step": 10, "unit": "₹", "label": "Extra bundle saving (₹, optional)", "default": 0 },
-    { "type": "text", "id": "discount_code", "label": "Extra discount code (optional)", "info": "e.g. STARTER100 — create it in Shopify → Discounts. Leave blank for compare-at savings only.", "default": "" },
+    { "type": "paragraph", "content": "The saving is calculated automatically from the products' combined compare-at (MRP) prices — no setup needed. Products without a compare-at price simply contribute no discount." },
     { "type": "color", "id": "bg_color", "label": "Background", "default": "#FFF6FB" },
     { "type": "range", "id": "padding_y", "min": 0, "max": 80, "step": 4, "unit": "px", "label": "Vertical padding", "default": 36 }
   ],

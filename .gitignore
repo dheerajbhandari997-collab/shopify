@@ -1,0 +1,8 @@
+# macOS junk
+.DS_Store
+
+# Local catalog exports / scratch data (never commit store data)
+tools/
+*.csv
+*.xlsx
+*.xls

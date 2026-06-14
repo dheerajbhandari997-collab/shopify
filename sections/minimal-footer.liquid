@@ -60,7 +60,7 @@
     <div class="minimal-footer__links-wrapper">
       {%- for block in section.blocks -%}
         <div class="minimal-footer__menu" {{ block.shopify_attributes }}>
-          <h4 class="minimal-footer__heading">{{ block.settings.title }}</h4>
+          <h3 class="minimal-footer__heading">{{ block.settings.title }}</h3>
           <ul class="minimal-footer__list">
             {%- for link in block.settings.menu.links -%}
               <li><a href="{{ link.url }}" class="minimal-footer__link">{{ link.title }}</a></li>

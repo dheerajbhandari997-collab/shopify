@@ -266,7 +266,7 @@
 
 <nav class="dy-nav">
   <div class="dy-nav-left">
-    <a href="/" class="dy-nav-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></a>
+    <a href="/" class="dy-nav-icon" aria-label="Home"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></a>
   </div>
   <div class="dy-nav-center"><h2 class="dy-nav-title">{{ product.title }}</h2></div>
   <div class="dy-nav-right">
@@ -279,7 +279,7 @@
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
     </a>
 
-    <a href="/cart" class="dy-nav-icon" id="DyHeaderCartIcon" onclick="event.preventDefault(); if(typeof openCartDrawer === 'function') openCartDrawer(); else window.location.href='/cart';">
+    <a href="/cart" class="dy-nav-icon" aria-label="Cart" id="DyHeaderCartIcon" onclick="event.preventDefault(); if(typeof openCartDrawer === 'function') openCartDrawer(); else window.location.href='/cart';">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
       <span id="PDPNavCartCount" class="dy-badge" style="{% if cart.item_count > 0 %}display: flex;{% else %}display: none;{% endif %}">{{ cart.item_count | default: 0 }}</span>
     </a>
@@ -292,7 +292,7 @@
     <input type="hidden" name="type" value="product">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A09D9D" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
     <input type="search" name="q" id="PdpSearchInput" class="pdp-search-input" placeholder="Search skincare, makeup..." autocomplete="off">
-    <button type="button" class="pdp-search-close" onclick="togglePdpSearch()">
+    <button type="button" class="pdp-search-close" aria-label="Close search" onclick="togglePdpSearch()">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
     </button>
   </form>
@@ -382,7 +382,7 @@
     <span class="dy-vendor">{{ product.vendor }}</span>
     <div class="dy-title-row">
       <h1 class="dy-product-title">{{ product.title }}</h1>
-      <button type="button" class="pdp-heart-btn" data-ds-heart data-product-handle="{{ product.handle }}" onclick="toggleDouyinHeart(this, '{{ product.handle }}')" style="background:none; border:none; padding:0; cursor:pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      <button type="button" class="pdp-heart-btn" aria-label="Add to wishlist" data-ds-heart data-product-handle="{{ product.handle }}" onclick="toggleDouyinHeart(this, '{{ product.handle }}')" style="background:none; border:none; padding:0; cursor:pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
     </div>
 
     {%- if has_reviews -%}

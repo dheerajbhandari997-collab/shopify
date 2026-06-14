@@ -72,25 +72,11 @@
 
   </div>
 
-  {%- if section.settings.show_trust -%}
-    <div class="minimal-footer__strip">
-      <ul class="minimal-footer__trust" aria-label="Why shop with us">
-        <li><span aria-hidden="true">✅</span> 100% Authentic</li>
-        <li><span aria-hidden="true">🔒</span> Secure Prepaid</li>
-        <li><span aria-hidden="true">🚚</span> Pan-India Delivery</li>
-        <li><span aria-hidden="true">↩️</span> Easy Returns</li>
-      </ul>
-      <div class="minimal-footer__pay">
-        {%- render 'ds-payment-badges', label: '', align: 'start' -%}
-      </div>
+  <div class="minimal-footer__strip">
+    <div class="minimal-footer__pay">
+      {%- render 'ds-payment-badges', label: '', align: 'start' -%}
     </div>
-  {%- else -%}
-    <div class="minimal-footer__strip minimal-footer__strip--payonly">
-      <div class="minimal-footer__pay">
-        {%- render 'ds-payment-badges', label: '', align: 'start' -%}
-      </div>
-    </div>
-  {%- endif -%}
+  </div>
 
   <div class="minimal-footer__bottom">
     <p class="minimal-footer__copy">&copy; {{ 'now' | date: "%Y" }} {{ shop.name }}. All rights reserved.</p>
@@ -236,29 +222,16 @@
     padding-left: 4px;
   }
 
-  /* Trust + payments strip */
+  /* Payments strip */
   .minimal-footer__strip {
     max-width: 1400px;
     margin: 0 auto;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 1.6rem 3rem;
+    justify-content: center;
     padding: 2.2rem 0;
     border-top: 1px solid rgba(0,0,0,0.06);
   }
-  .minimal-footer__strip--payonly { justify-content: center; }
-
-  .minimal-footer__trust {
-    list-style: none; display: flex; flex-wrap: wrap; align-items: center;
-    gap: 1rem 2.6rem; margin: 0; padding: 0;
-  }
-  .minimal-footer__trust li {
-    display: flex; align-items: center; gap: 7px;
-    font-size: 1.3rem; font-weight: 600; color: var(--ink-60, #6b6168); white-space: nowrap;
-  }
-  .minimal-footer__trust li span { font-size: 1.5rem; }
   .minimal-footer__pay { display: flex; align-items: center; }
 
   /* Bottom Bar */
@@ -300,11 +273,6 @@
     .minimal-footer__menu {
       min-width: 140px;
     }
-    .minimal-footer__strip {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 1.8rem;
-    }
     .minimal-footer__bottom {
       flex-direction: column;
       align-items: flex-start;
@@ -344,16 +312,6 @@
       "id": "newsletter_text",
       "label": "Newsletter Text",
       "default": "Join our inner circle for 10% off your first order and exclusive access to new drops."
-    },
-    {
-      "type": "header",
-      "content": "Trust & payments strip"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_trust",
-      "label": "Show trust badges (Authentic / Secure / Delivery / Returns)",
-      "default": true
     },
     {
       "type": "header",

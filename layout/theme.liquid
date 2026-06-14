@@ -343,7 +343,7 @@
       <script>
         (function () {
           var p = document.getElementById('ds-preloader'); if (!p) return;
-          var shown = Date.now(), MIN = 300, MAX = 4000, hidden = false;
+          var shown = Date.now(), MIN = 750, MAX = 4000, hidden = false;
           function hide() {
             if (hidden) return; hidden = true;
             var wait = Math.max(0, MIN - (Date.now() - shown));

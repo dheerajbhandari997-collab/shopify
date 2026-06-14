@@ -40,9 +40,13 @@
   endif
   if c == blank or c == 0
     assign lai = product.metafields.scm_review_importer.reviewsData.value
-    if lai != blank and lai.total != blank and lai.total > 0
-      assign r = lai.average
-      assign c = lai.total
+    if lai.reviewCountInfo == blank
+      assign lai = product.metafields.scm_review_importer.reviewsData
+    endif
+    assign rci = lai.reviewCountInfo
+    if rci != blank and rci.total != blank and rci.total > 0
+      assign r = rci.average
+      assign c = rci.total
     endif
   endif
   if c == blank or c == 0

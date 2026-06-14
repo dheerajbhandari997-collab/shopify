@@ -48,27 +48,11 @@
         "bg_color": "#ffffff",
         "padding_y": 25
       }
-    },
-    "1780495736a1616c1b": {
-      "type": "apps",
-      "blocks": {
-        "koin_cart_widget_MCVRHb": {
-          "type": "shopify://apps/koin/blocks/cart_widget/02895843-ca31-4ee5-82a1-bfd81a36a58d",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "koin_cart_widget_MCVRHb"
-      ],
-      "settings": {
-        "include_margins": true
-      }
     }
   },
   "order": [
     "cart-items",
     "cart-footer",
-    "minimal_product_carousel_jxJhTb",
-    "1780495736a1616c1b"
+    "minimal_product_carousel_jxJhTb"
   ]
 }

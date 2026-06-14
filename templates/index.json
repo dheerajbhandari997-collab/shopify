@@ -15,8 +15,8 @@
         "slide_LPknJe": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/Lucky-scoop-douyinshop-banner.jpg",
-            "link": "shopify://products/lucky-scoop",
+            "image": "",
+            "link": "",
             "badge": "MEGA DEAL",
             "heading": "Lucky Scoop",
             "subheading": "Limited period availability"
@@ -25,7 +25,7 @@
         "slide_TDGYjh": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/gege-bear-banner-douyinshop.jpg",
+            "image": "",
             "link": "/search?type=product&q=gege+bear",
             "badge": "",
             "heading": "Gege Bear",
@@ -35,7 +35,7 @@
         "slide_YpnwDe": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/cappuvini-banner-douyinshop.jpg",
+            "image": "",
             "link": "/search?type=product&q=cappuvini",
             "badge": "",
             "heading": "CAPPUVINI",
@@ -45,7 +45,7 @@
         "slide_WqhDef": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/YSL-banner-douyinshop.jpg",
+            "image": "",
             "link": "/search?type=product&q=ysl",
             "badge": "Huge Discounts",
             "heading": "YSL",
@@ -97,11 +97,11 @@
         "badge": "💖 Bestselling Set",
         "title": "Beauty Starter Bundle",
         "subtitle": "Your perfect K-beauty routine — one tap, done.",
-        "product_1": "original-rice-milk-soap",
-        "product_2": "crazy-girl-peptide-lip-tint",
-        "product_3": "lucky-scoop",
-        "product_4": "keke-mood-water-lip-tint",
-        "product_5": "sheet-mask-set-of-10",
+        "product_1": "",
+        "product_2": "",
+        "product_3": "",
+        "product_4": "",
+        "product_5": "",
         "discount_amount": 0,
         "discount_code": "",
         "bg_color": "#fff6fb",
@@ -144,7 +144,7 @@
         "brand_HXfJdb": {
           "type": "brand",
           "settings": {
-            "image": "shopify://shop_images/gege-bear-minimal-logo_-_Edited.png",
+            "image": "",
             "title": "Gege bear",
             "link": ""
           }
@@ -152,7 +152,7 @@
         "brand_xxBt8z": {
           "type": "brand",
           "settings": {
-            "image": "shopify://shop_images/Untitled_design.png",
+            "image": "",
             "title": "Cappuvini",
             "link": ""
           }
@@ -160,7 +160,7 @@
         "brand_jibbJE": {
           "type": "brand",
           "settings": {
-            "image": "shopify://shop_images/Untitled_design_1.png",
+            "image": "",
             "title": "Herorange",
             "link": ""
           }
@@ -168,7 +168,7 @@
         "brand_iEaCeT": {
           "type": "brand",
           "settings": {
-            "image": "shopify://shop_images/Untitled_design_2.png",
+            "image": "",
             "title": "Ysl",
             "link": ""
           }
@@ -225,33 +225,33 @@
         "category_bwVRJk": {
           "type": "category",
           "settings": {
-            "image": "shopify://shop_images/need-a-minimalist-image-for-skincare-asian-style.png",
+            "image": "",
             "title": "Skincare",
-            "link": "shopify://collections/skin-care"
+            "link": ""
           }
         },
         "category_jQUJ7n": {
           "type": "category",
           "settings": {
-            "image": "shopify://shop_images/need-product-type-minimalist-and-asian.png",
+            "image": "",
             "title": "Face",
-            "link": "shopify://collections/face-makeup"
+            "link": ""
           }
         },
         "category_DdEn9X": {
           "type": "category",
           "settings": {
-            "image": "shopify://shop_images/minimalist-eye-makeup-products-asian-style.png",
+            "image": "",
             "title": "EYe",
-            "link": "shopify://collections/eye-make-up"
+            "link": ""
           }
         },
         "category_wAXeWG": {
           "type": "category",
           "settings": {
-            "image": "shopify://shop_images/minimalist-lip-makeup-products-asian-style.png",
+            "image": "",
             "title": "Lip",
-            "link": "shopify://collections/lip-makeup-1"
+            "link": ""
           }
         }
       },

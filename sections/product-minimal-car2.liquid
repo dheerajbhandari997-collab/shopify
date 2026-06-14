@@ -57,7 +57,7 @@
               </button>
 
               <a href="{{ card_product.url }}" class="douyin-carousel-img-link">
-                <img src="{{ card_product.featured_image | image_url: width: 400 }}" width="{{ card_product.featured_image.width }}" height="{{ card_product.featured_image.height }}" 
+                <img src="{{ card_product.featured_image | image_url: width: 300 }}" srcset="{{ card_product.featured_image | image_url: width: 200 }} 200w, {{ card_product.featured_image | image_url: width: 300 }} 300w, {{ card_product.featured_image | image_url: width: 400 }} 400w" sizes="(max-width: 768px) 33vw, 240px" width="{{ card_product.featured_image.width }}" height="{{ card_product.featured_image.height }}" 
                      alt="{{ card_product.title | escape }}" 
                      loading="lazy" 
                      class="douyin-carousel-img">

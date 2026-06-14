@@ -11,7 +11,7 @@
         <a href="{{ block.settings.link }}" class="minimal-category-item" {{ block.shopify_attributes }}>
           <div class="minimal-category-item__image-wrapper">
             {%- if block.settings.image != blank -%}
-              <img src="{{ block.settings.image | image_url: width: 300 }}"
+              <img src="{{ block.settings.image | image_url: width: 200 }}"
                    alt="{{ block.settings.title | escape }}"
                    loading="lazy"
                    width="300"

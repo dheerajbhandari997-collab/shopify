@@ -15,7 +15,7 @@
         "slide_LPknJe": {
           "type": "slide",
           "settings": {
-            "image": "",
+            "image": "shopify://shop_images/Lucky-scoop-douyinshop-banner.jpg",
             "link": "",
             "badge": "MEGA DEAL",
             "heading": "Lucky Scoop",
@@ -25,7 +25,7 @@
         "slide_TDGYjh": {
           "type": "slide",
           "settings": {
-            "image": "",
+            "image": "shopify://shop_images/gege-bear-banner-douyinshop.jpg",
             "link": "/search?type=product&q=gege+bear",
             "badge": "",
             "heading": "Gege Bear",
@@ -35,7 +35,7 @@
         "slide_YpnwDe": {
           "type": "slide",
           "settings": {
-            "image": "",
+            "image": "shopify://shop_images/cappuvini-banner-douyinshop.jpg",
             "link": "/search?type=product&q=cappuvini",
             "badge": "",
             "heading": "CAPPUVINI",
@@ -45,7 +45,6 @@
         "slide_WqhDef": {
           "type": "slide",
           "settings": {
-            "image": "",
             "link": "/search?type=product&q=ysl",
             "badge": "Huge Discounts",
             "heading": "YSL",
@@ -102,8 +101,6 @@
         "product_3": "",
         "product_4": "",
         "product_5": "",
-        "discount_amount": 0,
-        "discount_code": "",
         "bg_color": "#fff6fb",
         "padding_y": 16
       }
@@ -123,7 +120,7 @@
       "name": "Mochi Product Carousel",
       "settings": {
         "title": "New Arrivals",
-        "collection": "new-arrivals",
+        "collection": "automated-collection",
         "bg_color": "#ffffff",
         "padding_y": 25
       }
@@ -144,7 +141,6 @@
         "brand_HXfJdb": {
           "type": "brand",
           "settings": {
-            "image": "",
             "title": "Gege bear",
             "link": ""
           }
@@ -152,7 +148,6 @@
         "brand_xxBt8z": {
           "type": "brand",
           "settings": {
-            "image": "",
             "title": "Cappuvini",
             "link": ""
           }
@@ -160,7 +155,6 @@
         "brand_jibbJE": {
           "type": "brand",
           "settings": {
-            "image": "",
             "title": "Herorange",
             "link": ""
           }
@@ -168,7 +162,6 @@
         "brand_iEaCeT": {
           "type": "brand",
           "settings": {
-            "image": "",
             "title": "Ysl",
             "link": ""
           }
@@ -204,7 +197,7 @@
       "name": "Product Carousel",
       "settings": {
         "title": "Trending Now",
-        "collection": "trending",
+        "collection": "automated-collection",
         "bg_color": "#ffffff",
         "padding_y": 25
       }
@@ -225,7 +218,6 @@
         "category_bwVRJk": {
           "type": "category",
           "settings": {
-            "image": "",
             "title": "Skincare",
             "link": ""
           }
@@ -233,7 +225,6 @@
         "category_jQUJ7n": {
           "type": "category",
           "settings": {
-            "image": "",
             "title": "Face",
             "link": ""
           }
@@ -241,7 +232,6 @@
         "category_DdEn9X": {
           "type": "category",
           "settings": {
-            "image": "",
             "title": "EYe",
             "link": ""
           }
@@ -249,7 +239,6 @@
         "category_wAXeWG": {
           "type": "category",
           "settings": {
-            "image": "",
             "title": "Lip",
             "link": ""
           }

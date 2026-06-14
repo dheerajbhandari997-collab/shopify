@@ -22,8 +22,7 @@
       "name": "Mochi Wishlist",
       "settings": {
         "title": "My Wishlist",
-        "bg_color": "#FCFAFA",
-        "demo_collection": ""
+        "bg_color": "#FCFAFA"
       }
     }
   },

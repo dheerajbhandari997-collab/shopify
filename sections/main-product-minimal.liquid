@@ -251,7 +251,7 @@
     <a href="/" class="dy-nav-icon" aria-label="Home"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></a>
   </div>
   <div class="dy-nav-center"><h2 class="dy-nav-title">{{ product.title }}</h2></div>
-  <div class="dy-nav-right">
+  <div class="dy-nav-right">{%- render 'ds-theme-toggle' -%}
     
     <button type="button" class="dy-nav-icon" aria-label="Search" onclick="togglePdpSearch()">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>

@@ -205,3 +205,19 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* --- App-block reveal fix (LAI reviews etc.) ---
+   Dawn's "reveal on scroll" wrapper (.scroll-trigger.animate--slide-in) starts
+   at opacity:.01 and only un-hides once its IntersectionObserver removes
+   .scroll-trigger--offscreen. Review apps mount their widget ASYNC — after the
+   observer has already run on the empty (zero-height) container and unobserved
+   it — so on desktop the wrapper keeps --offscreen and the widget stays invisible
+   (it shows on mobile only because the scroll timing differs). Force any
+   scroll-reveal wrapper that contains an app block to be fully visible. */
+.scroll-trigger.animate--slide-in:has(.shopify-app-block),
+.scroll-trigger.animate--fade-in:has(.shopify-app-block),
+.scroll-trigger:has(.shopify-app-block) {
+  opacity: 1 !important;
+  transform: none !important;
+  animation: none !important;
+}

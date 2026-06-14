@@ -1451,5 +1451,19 @@
         "default": "scheme-1"
       }
     ]
+  },
+  {
+    "name": "SEO — Merchant listings (Google)",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Feeds product structured data (shipping + return policy) so Google can show them in results and clear Search Console 'Merchant listings' warnings. Set to your real values."
+      },
+      { "type": "number", "id": "seo_shipping_rate", "label": "Default shipping rate", "info": "Cheapest shipping price, in store currency.", "default": 80 },
+      { "type": "text", "id": "seo_shipping_country", "label": "Shipping country code", "info": "ISO code, e.g. IN, US, GB.", "default": "IN" },
+      { "type": "number", "id": "seo_delivery_min_days", "label": "Delivery time — min days", "default": 5 },
+      { "type": "number", "id": "seo_delivery_max_days", "label": "Delivery time — max days", "default": 7 },
+      { "type": "number", "id": "seo_return_days", "label": "Return window (days)", "default": 7 }
+    ]
   }
 ]

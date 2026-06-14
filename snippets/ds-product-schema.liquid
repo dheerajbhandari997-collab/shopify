@@ -45,6 +45,35 @@
   endif
   assign bc_collection = collection | default: p.collections.first
 -%}
+{%- comment -%} Merchant-listing fields (Google Search Console): shippingDetails +
+  hasMerchantReturnPolicy. Driven by theme settings with India-store defaults so
+  it's accurate now and editable by any merchant. {%- endcomment -%}
+{%- liquid
+  assign ship_rate = settings.seo_shipping_rate | default: 80
+  assign ship_country = settings.seo_shipping_country | default: 'IN'
+  assign deliver_min = settings.seo_delivery_min_days | default: 5
+  assign deliver_max = settings.seo_delivery_max_days | default: 7
+  assign return_days = settings.seo_return_days | default: 7
+-%}
+{%- capture offer_merchant_fields -%},
+    "shippingDetails": {
+      "@type": "OfferShippingDetails",
+      "shippingRate": { "@type": "MonetaryAmount", "value": "{{ ship_rate }}", "currency": "{{ currency }}" },
+      "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "{{ ship_country }}" },
+      "deliveryTime": {
+        "@type": "ShippingDeliveryTime",
+        "handlingTime": { "@type": "QuantitativeValue", "minValue": 0, "maxValue": 2, "unitCode": "DAY" },
+        "transitTime": { "@type": "QuantitativeValue", "minValue": {{ deliver_min }}, "maxValue": {{ deliver_max }}, "unitCode": "DAY" }
+      }
+    },
+    "hasMerchantReturnPolicy": {
+      "@type": "MerchantReturnPolicy",
+      "applicableCountry": "{{ ship_country }}",
+      "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+      "merchantReturnDays": {{ return_days }},
+      "returnMethod": "https://schema.org/ReturnByMail",
+      "returnFees": "https://schema.org/ReturnShippingFees"
+    }{%- endcapture -%}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org/",
@@ -77,7 +106,7 @@
     "highPrice": "{{ p.price_max | divided_by: 100.0 }}",
     "offerCount": {{ p.variants.size }},
     "availability": "{% if p.available %}https://schema.org/InStock{% else %}https://schema.org/OutOfStock{% endif %}",
-    "url": "{{ shop.url }}{{ p.url }}"
+    "url": "{{ shop.url }}{{ p.url }}"{{ offer_merchant_fields }}
   }
   {%- else -%}
   "offers": {
@@ -86,7 +115,7 @@
     "price": "{{ cur.price | divided_by: 100.0 }}",
     "availability": "{% if p.available %}https://schema.org/InStock{% else %}https://schema.org/OutOfStock{% endif %}",
     "itemCondition": "https://schema.org/NewCondition",
-    "url": "{{ shop.url }}{{ p.url }}"
+    "url": "{{ shop.url }}{{ p.url }}"{{ offer_merchant_fields }}
   }
   {%- endif -%}
 }

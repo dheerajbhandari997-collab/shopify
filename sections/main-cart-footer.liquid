@@ -1,10 +1,4 @@
-{%- comment -%}
-  DOUYIN SHOP: MAIN CART FOOTER (PREMIUM SYNC FIX)
-  - Fix: Bypassed Shopify's native clunky cart.js with a Global Fetch Interceptor.
-  - Logic: Subtotal instantly and smoothly updates via AJAX on qty change.
-  - UI: Deep Pink (var(--candy-pink, #FF4FA3)) high-contrast Checkout button with hover lift.
-  - Style: Soft Soft Petal text area for order notes.
-{%- endcomment -%}
+{%- comment -%} Cart footer — totals, notes and checkout. {%- endcomment -%}
 
 {{ 'component-cart.css' | asset_url | stylesheet_tag }}
 {{ 'component-totals.css' | asset_url | stylesheet_tag }}
@@ -227,7 +221,7 @@
     // 1. Listen for Shopify's native custom events
     document.addEventListener('cart:updated', syncCartFooterTotal);
 
-    // 2. Global Network Interceptor (The Bulletproof Fix)
+    // 2. Cart fetch interceptor
     // This catches ANY quantity adjustment (+ / -) or removal and updates the total
     const origFetch = window.fetch;
     window.fetch = async function(...args) {

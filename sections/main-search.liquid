@@ -1,10 +1,4 @@
-{%- comment -%}
-  DOUYIN SHOP: SEARCH RESULTS (V55.0 - SIMPLE SEARCH LINK)
-  - UI Upgrade: Header search icon is now a simple direct link to /search.
-  - Removed: Heavy slide-down predictive search tray for better performance.
-  - UI Upgrade: Ported precise grid dy-nav from PDP.
-  - Vibe: Universal Asian Soft Neutral System.
-{%- endcomment -%}
+{%- comment -%} Search results — product grid with predictive search. {%- endcomment -%}
 
 {%- comment -%} Brand fonts via ds-fonts.css/ds-tokens.css — no external Google Fonts fetch. {%- endcomment -%}
 
@@ -95,7 +89,7 @@
   .douyin-pagination a, .douyin-pagination span { padding: 10px; color: #8A8485; text-decoration: none; font-weight: 500; }
   .douyin-pagination .current { font-weight: 700; color: var(--candy-pink, #FF4FA3); }
 
-  /* QUIRKY FLYING BAG */
+  /* Fly-to-cart animation */
   .dy-ghost-bag { position: fixed; z-index: 2147483647; width: 22px; height: 22px; background: var(--candy-pink, #FF4FA3); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; box-shadow: 0 5px 15px rgba(255,20,147,0.3); border: 1.5px solid var(--candy-pink, #FF4FA3); transition: all 0.9s cubic-bezier(0.34, 1.56, 0.64, 1); pointer-events: none; }
   @keyframes cart-bump { 0% { transform: scale(1); } 50% { transform: scale(1.5); } 100% { transform: scale(1); } }
   .cart-bump-active { animation: cart-bump 0.5s ease-out !important; }
@@ -320,7 +314,7 @@
   
   window.addEventListener('load', syncSearchBadges);
 
-  /* --- EXACT USER BAG DROP (QUIRKY) --- */
+  /* --- Fly-to-cart animation --- */
   window.microBagDrop = function(event, button) {
     event.preventDefault();
     if (button.classList.contains('sold-out') || button.disabled) return;

@@ -2,10 +2,10 @@
   ds-product-schema — Product + BreadcrumbList JSON-LD for the PDP.
 
   SEO: drives Google rich results (price, availability, brand, star rating).
-  - aggregateRating is emitted ONLY when real Doran review data exists
-    (doran.prAvgRating / prReviewCount) — never fabricated (CLAUDE.md).
+  - aggregateRating is emitted ONLY when real review data exists
+    (reviews.rating metafield) — never fabricated.
   - Variant products use AggregateOffer (low/high); single-variant uses Offer.
-  - Prices in store currency (INR), availability from real inventory.
+  - Prices in the store's currency; availability from real inventory.
   Params: product (required)
 {%- endcomment -%}
 {%- liquid

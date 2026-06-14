@@ -1,11 +1,4 @@
-{%- comment -%}
-  DOUYIN SHOP: PRODUCT RECOMMENDATIONS (V53.0 - VISIBILITY FLIGHT FIX)
-  - Fix: Ghost Bag target is now visibility-aware. Won't fly to hidden headers at 0,0.
-  - Fix: Slices product ID last digit to prevent 32-bit Integer Overflow (Tag repetition fix).
-  - Logic: Deterministic Trust Tags synced with PDP and Product List.
-  - UI: High-Contrast CTAs (Deep Espresso #2C2829 and Vibrant Pink var(--candy-pink, #FF4FA3)).
-  - Fix: Alt-text hidden on images to prevent blue link artifacts.
-{%- endcomment -%}
+{%- comment -%} Product recommendations — related or complementary products. {%- endcomment -%}
 
 <div class="dy-recs"
      data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.products_count | default: 4 }}&intent={{ section.settings.intent | default: 'related' }}"
@@ -183,7 +176,7 @@
   .douyin-add-btn.sold-out { border-color: #EAE3E3; color: #B3ADAE; background: #FAF7F7; cursor: not-allowed; }
   .douyin-buy-btn { background: var(--grad-cta, #FF4FA3); border: none; color: #fff; box-shadow: var(--shadow-cta, 0 4px 10px rgba(255, 20, 147, 0.2)); }
 
-  /* QUIRKY ANIMATION */
+  /* Fly-to-cart animation */
   .douyin-ghost-bag { position: fixed; z-index: 2147483647; width: 22px; height: 22px; background: var(--candy-pink, #FF4FA3); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; box-shadow: 0 5px 15px rgba(255,20,147,0.3); border: 1.5px solid var(--candy-pink, #FF4FA3); transition: all 0.9s cubic-bezier(0.34, 1.56, 0.64, 1); pointer-events: none; }
   @keyframes cart-bump { 0% { transform: scale(1); } 50% { transform: scale(1.5); } 100% { transform: scale(1); } }
   .cart-bump-active { animation: cart-bump 0.5s ease-out !important; }

@@ -1,10 +1,4 @@
-{%- comment -%}
-  DOUYIN SHOP: BUILT-IN WISHLIST PAGE (V55.0 - FULL HEADER SYNC)
-  - UI Upgrade: Ported precise grid dy-nav from PDP & Search for universal consistency.
-  - UI Upgrade: Simple search link icon included in nav.
-  - Engine: LocalStorage + Live Shopify Data Fetch.
-  - Animation: Bulletproof Flying Micro-Bag drop targeting universal DyHeaderCartIcon.
-{%- endcomment -%}
+{%- comment -%} Wishlist — products saved by the shopper (stored locally). {%- endcomment -%}
 
 {%- comment -%} Brand fonts via ds-fonts.css/ds-tokens.css — no external Google Fonts fetch. {%- endcomment -%}
 
@@ -191,7 +185,7 @@
             comparePriceHtml = `<span class="douyin-discount-percent">${savings}% OFF</span> <span class="douyin-old-price">${oldPrice}</span>`;
         }
 
-        // Ratings intentionally omitted here: /products/{handle}.js has no Doran data,
+        // Ratings intentionally omitted here: /products/{handle}.js has no review data,
         // and CLAUDE.md forbids fabricated ratings/counts. (Cards link to the PDP for real reviews.)
         const isAvailable = product.available;
         const btnHtml = isAvailable 
@@ -277,7 +271,7 @@
   
   window.addEventListener('load', syncWishlistBadges);
 
-  /* --- EXACT USER BAG DROP (QUIRKY) --- */
+  /* --- Fly-to-cart animation --- */
   window.microBagDrop = function(event, button) {
     event.preventDefault();
     if (button.classList.contains('sold-out') || button.disabled) return;

@@ -127,7 +127,7 @@
   z-index: 0;
 }
 
-/* --- Shared Doran rating (snippets/ds-doran-rating.liquid) --- */
+/* --- Shared product rating (snippets/ds-product-rating.liquid) --- */
 .ds-rating { font-family: var(--ds-font-body); }
 .ds-rating--card {
   display: inline-flex; align-items: center; gap: 3px;

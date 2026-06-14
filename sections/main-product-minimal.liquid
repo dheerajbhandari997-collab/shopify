@@ -1,15 +1,8 @@
-{%- comment -%}
-  DOUYIN SHOP: PDP MASTER (V54.0 - FLIGHT PATH FIX)
-  - Fix: Ghost Bag target is now visibility-aware. Won't fly to hidden headers.
-  - UI Upgrade: PDP Nav now features a slide-down live predictive search tray.
-  - UI Upgrade: Added Wishlist (Heart) icon to PDP internal navigation.
-  - UI Upgrade: Playful green "Buy Now" with tilted "Best Offer" badge and live price.
-  - Logic: Universal Cart Sync instantly updates Mobile Nav, Desktop Header, and PDP badges.
-{%- endcomment -%}
+{%- comment -%} Product page — mobile-first PDP: media gallery, sticky buy bar, predictive search, reviews. {%- endcomment -%}
 
 {%- comment -%} Self-hosted brand fonts come from ds-fonts.css/ds-tokens.css — no external Google Fonts fetch (perf/LCP). {%- endcomment -%}
 
-{%- comment -%} SEO: Product + Breadcrumb structured data (rich results). Real Doran rating only. {%- endcomment -%}
+{%- comment -%} SEO: Product + Breadcrumb structured data (rich results). Real review data only. {%- endcomment -%}
 {%- render 'ds-product-schema', product: product -%}
 
 <style>
@@ -83,7 +76,7 @@
   .pdp-heart-btn svg { fill: none; stroke: #4A4445; transition: 0.2s; }
   .pdp-heart-btn.is-active svg { fill: var(--candy-pink, #FF4FA3); stroke: var(--candy-pink, #FF4FA3); }
 
-  /* DORAN RATING PILL */
+  /* Rating pill */
   .dy-rating { font-size: 12px; font-weight: 600; margin-bottom: 25px; color: #2C2829; display: flex; align-items: center; }
   .dy-star { color: #FFB400; font-size: 14px; margin-right: 5px; }
   .dy-revs { margin-left: 6px; font-weight: 500; color: #8A8485; border-left: 1px solid #EAE3E3; padding-left: 8px; cursor: pointer; text-decoration: underline; text-decoration-color: #EAE3E3; text-underline-offset: 3px; }
@@ -116,7 +109,7 @@
   .dy-stock-msg { font-size: 11px; color: var(--candy-pink, #FF4FA3); font-weight: 700; display: block; margin-bottom: 10px; height: 14px; transition: 0.2s; }
 
   /* ========================================= */
-  /* QUIRKY NEWME-STYLE BUTTONS (SWAPPED)      */
+  /* Add-to-cart buttons      */
   /* ========================================= */
   .dy-actions { display: flex; gap: 12px; margin-bottom: 35px; align-items: stretch; }
   
@@ -163,21 +156,10 @@
   .dy-review-title { font-family: var(--ds-font-display, inherit); font-size: 19px; font-weight: 700; color: var(--grape-ink, #2C2829); margin: 0; letter-spacing: -0.3px; display: inline-flex; align-items: center; gap: 8px; }
   .dy-badge-inline { background: var(--candy-pink-soft, #FFE3F1); color: var(--candy-pink, #FF4FA3); font-size: 11px; padding: 3px 9px; border-radius: 50px; font-weight: 800; }
 
-  .dy-doran-wrapper { margin-top: 14px; }
+  .dy-reviews-wrapper { margin-top: 14px; }
 
-  {%- comment -%}
-    NOTE: Doran's reviews render in its own frame/app scope (real classes:
-    .text-rating stars, .bg-rating bars, .submission-button, .bg-button-background,
-    .review cards). Theme CSS may not pierce that scope, so the reliable place to
-    restyle is Doran app → Branding → Custom CSS. These fallback rules apply only
-    if Doran renders in the light DOM. {%- endcomment -%}
-  .dy-doran-wrapper .text-rating { color: var(--pop-yellow, #FFD93D) !important; }
-  .dy-doran-wrapper .bg-rating { background-color: var(--candy-pink, #FF4FA3) !important; }
-  .dy-doran-wrapper .submission-button, .dy-doran-wrapper .bg-button-background {
-    background: var(--grad-cta) !important; color: #fff !important; border-color: transparent !important; border-radius: 999px !important;
-  }
-  .dy-doran-wrapper .review { border-color: var(--candy-pink-soft, #FFE3F1) !important; }
-  .dy-doran-wrapper .text-blue-500 { color: var(--candy-pink, #FF4FA3) !important; }
+  {%- comment -%} A review app's widget renders inside .dy-reviews-wrapper.
+    Most review apps expose their own Custom CSS to match the theme. {%- endcomment -%}
 
   /* STICKY FOOTER */
   .dy-sticky { position: fixed; bottom: 25px; left: 50%; transform: translateX(-50%) translateY(150%); width: calc(100% - 30px); max-width: 480px; background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); border-radius: 16px; padding: 12px; display: flex; gap: 10px; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); z-index: 2000; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border: 1px solid #EAE3E3; align-items: stretch; }
@@ -466,7 +448,7 @@
       count and list — so we do NOT print a heading/count here (it would duplicate
       LAI's and the numbers would mismatch). We only render any review app block
       placed inside the product section; the LAI section handles the rest. {%- endcomment -%}
-    <div class="dy-doran-wrapper">
+    <div class="dy-reviews-wrapper">
        {%- for block in section.blocks -%}{%- case block.type -%}{%- when '@app' -%}{% render block %}{%- endcase -%}{%- endfor -%}
     </div>
   </div>
@@ -575,7 +557,7 @@
     }, 300);
   });
 
-  /* Reviews + "Write a review" are handled natively by the Doran widget. */
+  /* Reviews + "Write a review" are handled by the installed review app. */
 
   window.dyScrollToMedia = function(id) {
     if (!id || id === 'null' || id === '') return;
@@ -730,7 +712,7 @@
     f.appendChild(h); f.submit();
   };
 
-  /* CART-AWARE GHOST BAG ANIMATION & SYNC (FLIGHT PATH FIX) */
+  /* Fly-to-cart animation & cart sync */
   window.pdpBagToss = (e, btn, isSticky = false) => {
     e.preventDefault();
     if (btn.classList.contains('sold-out') || btn.disabled || !isAvailable) return;

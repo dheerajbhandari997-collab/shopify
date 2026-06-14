@@ -1,10 +1,4 @@
-{%- comment -%}
-  DOUYIN SHOP: PRODUCT LIST MASTER (V49.0 - SAFE MATH ENGINE)
-  - Fix: Liquid Integer Overflow bypassed by slicing the last digit of product ID.
-  - Logic: Deterministic Trust Tags (Safe tags, syncs perfectly with PDP).
-  - Engine: Uses EXACT user logic for Ghost Bag animation (no off-screen bugs).
-  - UI Upgrade: Compact side-by-side Add/Buy buttons in vibrant pink (var(--candy-pink, #FF4FA3)).
-{%- endcomment -%}
+{%- comment -%} Product carousel — slider of products from a chosen collection. {%- endcomment -%}
 
 <div class="douyin-list-wrap" style="padding: {{ section.settings.padding_y | default: 40 }}px 0; background-color: {{ section.settings.bg_color | default: '#ffffff' }};">
   
@@ -177,7 +171,7 @@
   .douyin-add-btn.sold-out { border-color: #EAE3E3; color: #B3ADAE; background: #FAF7F7; cursor: not-allowed; }
   .douyin-buy-btn { background: var(--grad-cta, #FF4FA3); border: none; color: #fff; box-shadow: var(--shadow-cta, 0 4px 10px rgba(255, 20, 147, 0.2)); }
 
-  /* EXACT USER ANIMATION JS STYLES (QUIRKY) */
+  /* Fly-to-cart animation styles */
   .douyin-ghost-bag { position: fixed; z-index: 2147483647; width: 22px; height: 22px; background: #FF7B9E; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; box-shadow: 0 5px 15px rgba(255,123,158,0.3); border: 1.5px solid #FF7B9E; transition: all 0.9s cubic-bezier(0.34, 1.56, 0.64, 1); pointer-events: none; }
   @keyframes cart-bump { 0% { transform: scale(1); } 50% { transform: scale(1.5); } 100% { transform: scale(1); } }
   .cart-bump-active { animation: cart-bump 0.5s ease-out !important; }
@@ -205,7 +199,7 @@
     form.submit();
   };
 
-  /* --- EXACT USER LOGIC: QUIRKY MICRO BAG DROP --- */
+  /* --- Fly-to-cart animation --- */
   window.microBagDrop = function(event, button) {
     event.preventDefault();
     if (button.classList.contains('sold-out') || button.disabled) return;

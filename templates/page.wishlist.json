@@ -17,9 +17,9 @@
         "padding_bottom": 28
       }
     },
-    "douyin_wishlist_QPaiYB": {
-      "type": "douyin-wishlist",
-      "name": "Douyin Wishlist",
+    "mochi_wishlist_QPaiYB": {
+      "type": "mochi-wishlist",
+      "name": "Mochi Wishlist",
       "settings": {
         "title": "My Wishlist",
         "bg_color": "#FCFAFA",
@@ -29,6 +29,6 @@
   },
   "order": [
     "main",
-    "douyin_wishlist_QPaiYB"
+    "mochi_wishlist_QPaiYB"
   ]
 }

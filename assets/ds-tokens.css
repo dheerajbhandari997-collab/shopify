@@ -1,5 +1,5 @@
 /* ============================================================
-   ds-tokens.css — Douyin Shop design tokens
+   ds-tokens.css — Mochi Shop design tokens
    Y2K candy + Gen-Z kawaii. Imported before component CSS.
    Single source of truth for palette, radii, shadows, gradients,
    motion timings. Custom sections should reference these vars
@@ -65,8 +65,8 @@
 /* Brand-aligned aliases for legacy hardcoded values used across
    custom sections. New code should use the vars above directly. */
 :root {
-  --douyin-pink: var(--candy-pink);
-  --douyin-pink-deep: var(--candy-pink);
+  --mochi-pink: var(--candy-pink);
+  --mochi-pink-deep: var(--candy-pink);
 }
 
 /* Glossy candy CTA — opt-in via .ds-cta on buttons/links */
@@ -133,7 +133,7 @@
   display: inline-flex; align-items: center; gap: 3px;
   font-size: 11px; font-weight: 600; color: var(--ink-60); margin-bottom: 10px;
 }
-.ds-rating--card .ds-rating__star, .ds-rating--card .douyin-star { color: var(--pop-yellow); }
+.ds-rating--card .ds-rating__star, .ds-rating--card .mochi-star { color: var(--pop-yellow); }
 .ds-rating__count { color: var(--ink-45); font-weight: 400; }
 .ds-rating--pdp {
   display: inline-flex; align-items: center; gap: 8px; margin-bottom: 22px;

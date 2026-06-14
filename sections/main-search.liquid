@@ -5,7 +5,7 @@
 <style>
   /* --- ASIAN SOFT NEUTRAL SYSTEM --- */
   #shopify-section-header, header, sticky-header, #shopify-section-announcement-bar { display: none !important; }
-  .douyin-search-page { font-family: var(--ds-font-body, 'Inter', sans-serif); background: #fff; min-height: 100vh; color: #2C2829; -webkit-font-smoothing: antialiased; padding-bottom: 80px; overflow-x: hidden; }
+  .mochi-search-page { font-family: var(--ds-font-body, 'Inter', sans-serif); background: #fff; min-height: 100vh; color: #2C2829; -webkit-font-smoothing: antialiased; padding-bottom: 80px; overflow-x: hidden; }
 
   /* --- PRECISION GRID NAV --- */
   .dy-nav-wrapper { position: sticky; top: 0; z-index: 1000; background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 0.5px solid #EAE3E3; }
@@ -22,72 +22,72 @@
   .dy-badge { position: absolute; top: -6px; right: -8px; background: var(--candy-pink, #FF4FA3); color: #fff; font-size: 9px; font-weight: 800; min-width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1.5px solid #fff; transition: 0.2s cubic-bezier(0.17, 0.89, 0.32, 1.49); }
 
   /* --- SEARCH BAR BODY --- */
-  .douyin-search-container { max-width: 600px; margin: 0 auto; padding: 0 16px; }
-  .douyin-search-top { text-align: center; margin: 30px 0 40px; }
-  .douyin-search-title { font-size: 24px; font-weight: 700; color: #2C2829; letter-spacing: -0.5px; margin-bottom: 20px; }
-  .douyin-search-page-form { position: relative; margin-bottom: 12px; }
-  .douyin-search-page-input { width: 100%; padding: 15px 25px; border: 0.5px solid #EAE3E3; border-radius: 50px; font-size: 15px; outline: none; background: #FAF7F7; color: #2C2829; transition: 0.3s; }
-  .douyin-search-page-input:focus { border-color: var(--candy-pink, #FF4FA3); background: #fff; box-shadow: 0 0 0 3px rgba(255, 20, 147, 0.05); }
-  .douyin-search-page-btn { position: absolute; right: 6px; top: 6px; background: var(--candy-pink, #FF4FA3); color: #fff; border: none; border-radius: 50px; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.3s; box-shadow: 0 4px 10px rgba(255, 20, 147, 0.2); }
-  .douyin-search-page-btn:active { transform: scale(0.95); }
-  .douyin-search-count { font-size: 13px; color: #8A8485; font-weight: 500; }
+  .mochi-search-container { max-width: 600px; margin: 0 auto; padding: 0 16px; }
+  .mochi-search-top { text-align: center; margin: 30px 0 40px; }
+  .mochi-search-title { font-size: 24px; font-weight: 700; color: #2C2829; letter-spacing: -0.5px; margin-bottom: 20px; }
+  .mochi-search-page-form { position: relative; margin-bottom: 12px; }
+  .mochi-search-page-input { width: 100%; padding: 15px 25px; border: 0.5px solid #EAE3E3; border-radius: 50px; font-size: 15px; outline: none; background: #FAF7F7; color: #2C2829; transition: 0.3s; }
+  .mochi-search-page-input:focus { border-color: var(--candy-pink, #FF4FA3); background: #fff; box-shadow: 0 0 0 3px rgba(255, 20, 147, 0.05); }
+  .mochi-search-page-btn { position: absolute; right: 6px; top: 6px; background: var(--candy-pink, #FF4FA3); color: #fff; border: none; border-radius: 50px; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.3s; box-shadow: 0 4px 10px rgba(255, 20, 147, 0.2); }
+  .mochi-search-page-btn:active { transform: scale(0.95); }
+  .mochi-search-count { font-size: 13px; color: #8A8485; font-weight: 500; }
 
   /* --- PRODUCT CARD --- */
-  .douyin-list-grid { display: flex; flex-direction: column; }
-  .douyin-list-card { display: flex; gap: 16px; padding: 24px 0; border-bottom: 0.5px solid #F0E9E9; position: relative; }
-  .douyin-list-card:last-child { border-bottom: none; }
+  .mochi-list-grid { display: flex; flex-direction: column; }
+  .mochi-list-card { display: flex; gap: 16px; padding: 24px 0; border-bottom: 0.5px solid #F0E9E9; position: relative; }
+  .mochi-list-card:last-child { border-bottom: none; }
 
   /* IMAGE BOX */
-  .douyin-list-img-wrap { position: relative; width: 125px; height: 135px; flex-shrink: 0; border-radius: 12px; background: #FAF7F7; overflow: hidden; display: block; border: 0.5px solid #EAE3E3; }
-  .douyin-list-img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; transition: 0.5s ease; text-indent: -9999px; color: transparent; }
-  .douyin-list-img-wrap:hover .douyin-list-img { transform: scale(1.05); }
+  .mochi-list-img-wrap { position: relative; width: 125px; height: 135px; flex-shrink: 0; border-radius: 12px; background: #FAF7F7; overflow: hidden; display: block; border: 0.5px solid #EAE3E3; }
+  .mochi-list-img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; transition: 0.5s ease; text-indent: -9999px; color: transparent; }
+  .mochi-list-img-wrap:hover .mochi-list-img { transform: scale(1.05); }
   
   /* HEART */
-  .douyin-heart-toggle { position: absolute; top: 6px; right: 6px; width: 28px; height: 28px; border-radius: 50%; background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(8px); border: none; display: flex; align-items: center; justify-content: center; z-index: 5; cursor: pointer; transition: 0.3s; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06); }
-  .douyin-heart-toggle .heart-outline { color: #8A8485; position: absolute; transition: 0.3s; }
-  .douyin-heart-toggle .heart-filled { opacity: 0; transform: scale(0.5); position: absolute; transition: 0.3s; }
-  .douyin-heart-toggle.is-active .heart-outline { opacity: 0; }
-  .douyin-heart-toggle.is-active .heart-filled { opacity: 1; transform: scale(1); animation: heartPop 0.4s cubic-bezier(0.17, 0.89, 0.32, 1.49); }
+  .mochi-heart-toggle { position: absolute; top: 6px; right: 6px; width: 28px; height: 28px; border-radius: 50%; background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(8px); border: none; display: flex; align-items: center; justify-content: center; z-index: 5; cursor: pointer; transition: 0.3s; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06); }
+  .mochi-heart-toggle .heart-outline { color: #8A8485; position: absolute; transition: 0.3s; }
+  .mochi-heart-toggle .heart-filled { opacity: 0; transform: scale(0.5); position: absolute; transition: 0.3s; }
+  .mochi-heart-toggle.is-active .heart-outline { opacity: 0; }
+  .mochi-heart-toggle.is-active .heart-filled { opacity: 1; transform: scale(1); animation: heartPop 0.4s cubic-bezier(0.17, 0.89, 0.32, 1.49); }
   @keyframes heartPop { 0% { transform: scale(0.5); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }
 
   /* INFO */
-  .douyin-list-info { flex: 1; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; padding-right: 5px; }
-  .douyin-product-title { font-size: 14px; font-weight: 500; color: #2C2829; line-height: 1.4; margin: 0 0 8px 0; }
-  .douyin-product-title a { text-decoration: none; color: inherit; transition: 0.2s; }
-  .douyin-product-title a:hover { color: var(--candy-pink, #FF4FA3); }
+  .mochi-list-info { flex: 1; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; padding-right: 5px; }
+  .mochi-product-title { font-size: 14px; font-weight: 500; color: #2C2829; line-height: 1.4; margin: 0 0 8px 0; }
+  .mochi-product-title a { text-decoration: none; color: inherit; transition: 0.2s; }
+  .mochi-product-title a:hover { color: var(--candy-pink, #FF4FA3); }
   
-  .douyin-price-block { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; flex-wrap: wrap; }
-  .douyin-current-price { font-size: 16px; font-weight: 700; color: var(--candy-pink, #FF4FA3); }
-  .douyin-discount-percent { font-size: 11px; font-weight: 700; color: var(--candy-pink, #FF4FA3); background: var(--candy-pink-soft, #FFE3F1); padding: 2px 6px; border-radius: 4px; }
-  .douyin-old-price { font-size: 13px; font-weight: 400; color: #B3ADAE; text-decoration: line-through; margin-left: 2px; }
+  .mochi-price-block { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; flex-wrap: wrap; }
+  .mochi-current-price { font-size: 16px; font-weight: 700; color: var(--candy-pink, #FF4FA3); }
+  .mochi-discount-percent { font-size: 11px; font-weight: 700; color: var(--candy-pink, #FF4FA3); background: var(--candy-pink-soft, #FFE3F1); padding: 2px 6px; border-radius: 4px; }
+  .mochi-old-price { font-size: 13px; font-weight: 400; color: #B3ADAE; text-decoration: line-through; margin-left: 2px; }
   
-  .douyin-rating { font-size: 11px; font-weight: 600; color: #4A4445; display: flex; align-items: center; gap: 3px; margin-bottom: 10px; }
-  .douyin-star { color: #FFB400; font-size: 11px; margin-right: 2px; }
-  .douyin-review-count { color: #B3ADAE; font-weight: 400; }
+  .mochi-rating { font-size: 11px; font-weight: 600; color: #4A4445; display: flex; align-items: center; gap: 3px; margin-bottom: 10px; }
+  .mochi-star { color: #FFB400; font-size: 11px; margin-right: 2px; }
+  .mochi-review-count { color: #B3ADAE; font-weight: 400; }
 
   /* DYNAMIC MINI TRUST CSS */
-  .douyin-mini-trust { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 12px; }
-  .douyin-trust-pill { display: flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 700; color: #8A8485; letter-spacing: 0.2px; text-transform: uppercase; }
+  .mochi-mini-trust { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 12px; }
+  .mochi-trust-pill { display: flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 700; color: #8A8485; letter-spacing: 0.2px; text-transform: uppercase; }
   .dy-icon-svg { color: var(--candy-pink, #FF4FA3); display: flex; align-items: center; justify-content: center; }
   .dy-icon-svg svg { width: 13px; height: 13px; stroke-width: 2; }
 
   /* SLEEK BUTTONS */
-  .douyin-btn-group { display: flex; gap: 8px; width: 100%; margin-top: auto; }
-  .douyin-btn { flex: 1; height: 34px; border-radius: 50px; font-size: 11px; font-weight: 700; cursor: pointer; transition: 0.2s; display: flex; align-items: center; justify-content: center; text-transform: uppercase; letter-spacing: 0.5px; }
-  .douyin-btn:active { transform: scale(0.96); }
+  .mochi-btn-group { display: flex; gap: 8px; width: 100%; margin-top: auto; }
+  .mochi-btn { flex: 1; height: 34px; border-radius: 50px; font-size: 11px; font-weight: 700; cursor: pointer; transition: 0.2s; display: flex; align-items: center; justify-content: center; text-transform: uppercase; letter-spacing: 0.5px; }
+  .mochi-btn:active { transform: scale(0.96); }
   
-  .douyin-add-btn { background: #fff; border: 1px solid var(--candy-pink, #FF4FA3); color: var(--candy-pink, #FF4FA3); }
-  .douyin-add-btn.success { background: #2C2829 !important; border-color: #2C2829 !important; color: #fff !important; }
-  .douyin-add-btn.sold-out { border-color: #EAE3E3; color: #B3ADAE; background: #FAF7F7; cursor: not-allowed; }
-  .douyin-buy-btn { background: var(--grad-cta, #FF4FA3); border: none; color: #fff; box-shadow: var(--shadow-cta, 0 4px 10px rgba(255, 20, 147, 0.2)); }
+  .mochi-add-btn { background: #fff; border: 1px solid var(--candy-pink, #FF4FA3); color: var(--candy-pink, #FF4FA3); }
+  .mochi-add-btn.success { background: #2C2829 !important; border-color: #2C2829 !important; color: #fff !important; }
+  .mochi-add-btn.sold-out { border-color: #EAE3E3; color: #B3ADAE; background: #FAF7F7; cursor: not-allowed; }
+  .mochi-buy-btn { background: var(--grad-cta, #FF4FA3); border: none; color: #fff; box-shadow: var(--shadow-cta, 0 4px 10px rgba(255, 20, 147, 0.2)); }
 
   /* EMPTY & PAGINATION */
-  .douyin-search-empty { text-align: center; padding: 60px 0; }
-  .douyin-btn-solid { display: inline-block; background: var(--grad-cta, #FF4FA3); color: #fff; text-decoration: none; padding: 15px 30px; border-radius: 50px; font-weight: 700; font-size: 13px; margin-top: 10px; box-shadow: var(--shadow-cta, 0 4px 15px rgba(255, 20, 147, 0.2)); transition: 0.3s; }
-  .douyin-btn-solid:active { transform: scale(0.95); }
-  .douyin-pagination { margin-top: 40px; text-align: center; font-size: 14px; }
-  .douyin-pagination a, .douyin-pagination span { padding: 10px; color: #8A8485; text-decoration: none; font-weight: 500; }
-  .douyin-pagination .current { font-weight: 700; color: var(--candy-pink, #FF4FA3); }
+  .mochi-search-empty { text-align: center; padding: 60px 0; }
+  .mochi-btn-solid { display: inline-block; background: var(--grad-cta, #FF4FA3); color: #fff; text-decoration: none; padding: 15px 30px; border-radius: 50px; font-weight: 700; font-size: 13px; margin-top: 10px; box-shadow: var(--shadow-cta, 0 4px 15px rgba(255, 20, 147, 0.2)); transition: 0.3s; }
+  .mochi-btn-solid:active { transform: scale(0.95); }
+  .mochi-pagination { margin-top: 40px; text-align: center; font-size: 14px; }
+  .mochi-pagination a, .mochi-pagination span { padding: 10px; color: #8A8485; text-decoration: none; font-weight: 500; }
+  .mochi-pagination .current { font-weight: 700; color: var(--candy-pink, #FF4FA3); }
 
   /* Fly-to-cart animation */
   .dy-ghost-bag { position: fixed; z-index: 2147483647; width: 22px; height: 22px; background: var(--candy-pink, #FF4FA3); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; box-shadow: 0 5px 15px rgba(255,20,147,0.3); border: 1.5px solid var(--candy-pink, #FF4FA3); transition: all 0.9s cubic-bezier(0.34, 1.56, 0.64, 1); pointer-events: none; }
@@ -95,12 +95,12 @@
   .cart-bump-active { animation: cart-bump 0.5s ease-out !important; }
 
   @media (min-width: 769px) {
-    .douyin-search-container { max-width: 900px; }
-    .douyin-list-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
+    .mochi-search-container { max-width: 900px; }
+    .mochi-list-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
   }
 </style>
 
-<div id="DouyinSearchTemplate" class="douyin-search-page">
+<div id="MochiSearchTemplate" class="mochi-search-page">
   
   <div class="dy-nav-wrapper">
     <nav class="dy-nav">
@@ -131,9 +131,9 @@
     </nav>
   </div>
 
-  <div class="douyin-search-container">
-    <div class="douyin-search-top">
-      <h1 class="douyin-search-title">
+  <div class="mochi-search-container">
+    <div class="mochi-search-top">
+      <h1 class="mochi-search-title">
         {%- if search.performed -%}
           Search Results
         {%- else -%}
@@ -141,34 +141,34 @@
         {%- endif -%}
       </h1>
       
-      <form action="{{ routes.search_url }}" method="get" class="douyin-search-page-form" role="search">
+      <form action="{{ routes.search_url }}" method="get" class="mochi-search-page-form" role="search">
         <input type="hidden" name="type" value="product">
-        <input class="douyin-search-page-input" 
+        <input class="mochi-search-page-input" 
                type="search" 
                name="q" 
                value="{{ search.terms | escape }}" 
                placeholder="Search skincare, makeup, brands...">
-        <button type="submit" class="douyin-search-page-btn">
+        <button type="submit" class="mochi-search-page-btn">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
         </button>
       </form>
 
       {%- if search.performed -%}
-        <p class="douyin-search-count">{{ search.results_count }} items found for "{{ search.terms }}"</p>
+        <p class="mochi-search-count">{{ search.results_count }} items found for "{{ search.terms }}"</p>
       {%- endif -%}
     </div>
 
     {%- if search.performed -%}
       {%- if search.results_count == 0 -%}
-        <div class="douyin-search-empty">
+        <div class="mochi-search-empty">
           <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#EAE3E3" stroke-width="1.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
           <p>We couldn't find any matches. Try using broader terms.</p>
-          <a href="/collections/all" class="douyin-btn-solid">Continue Shopping</a>
+          <a href="/collections/all" class="mochi-btn-solid">Continue Shopping</a>
         </div>
       {%- else -%}
         
         {% paginate search.results by 24 %}
-          <div class="douyin-list-grid">
+          <div class="mochi-list-grid">
             {%- for item in search.results -%}
               {%- if item.object_type == 'product' -%}
 
@@ -206,53 +206,53 @@
                   {%- assign t2_label = 'Fast Ship' -%}
                 {%- endif -%}
                 
-                <div class="douyin-list-card">
-                  <div class="douyin-list-img-wrap">
+                <div class="mochi-list-card">
+                  <div class="mochi-list-img-wrap">
                     <button type="button" 
-                            class="douyin-heart-toggle" 
+                            class="mochi-heart-toggle" 
                             data-product-handle="{{ item.handle }}" 
-                            onclick="toggleDouyinHeart(this, '{{ item.handle }}')" 
+                            onclick="toggleMochiHeart(this, '{{ item.handle }}')" 
                             aria-label="Add to Wishlist">
                       <svg class="heart-outline" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
                       <svg class="heart-filled" width="14" height="14" viewBox="0 0 24 24" fill="url(#pinkGradient)" stroke="none"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
                     </button>
 
                     <a href="{{ item.url }}" style="display: block; width: 100%; height: 100%;" tabindex="-1" aria-hidden="true">
-                      <img src="{{ item.featured_media | image_url: width: 300 }}" srcset="{{ item.featured_media | image_url: width: 200 }} 200w, {{ item.featured_media | image_url: width: 300 }} 300w, {{ item.featured_media | image_url: width: 400 }} 400w" sizes="(max-width: 768px) 33vw, 240px" width="{{ item.featured_media.width }}" height="{{ item.featured_media.height }}" alt="{{ item.title | escape }}" class="douyin-list-img" loading="lazy">
+                      <img src="{{ item.featured_media | image_url: width: 300 }}" srcset="{{ item.featured_media | image_url: width: 200 }} 200w, {{ item.featured_media | image_url: width: 300 }} 300w, {{ item.featured_media | image_url: width: 400 }} 400w" sizes="(max-width: 768px) 33vw, 240px" width="{{ item.featured_media.width }}" height="{{ item.featured_media.height }}" alt="{{ item.title | escape }}" class="mochi-list-img" loading="lazy">
                     </a>
                   </div>
                           
-                  <div class="douyin-list-info">
-                    <div class="douyin-list-meta">
-                      <h3 class="douyin-product-title"><a href="{{ item.url }}">{{ item.title | truncate: 50 }}</a></h3>
+                  <div class="mochi-list-info">
+                    <div class="mochi-list-meta">
+                      <h3 class="mochi-product-title"><a href="{{ item.url }}">{{ item.title | truncate: 50 }}</a></h3>
                       
-                      <div class="douyin-price-block">
-                        <span class="douyin-current-price">{{ item.price | money }}</span>
+                      <div class="mochi-price-block">
+                        <span class="mochi-current-price">{{ item.price | money }}</span>
                         {%- assign c_price = item.price | default: 0 -%}
                         {%- assign o_price = item.compare_at_price | default: 0 -%}
                         {%- if o_price > c_price -%}
                           {%- assign savings = o_price | minus: c_price | times: 100.0 | divided_by: o_price | round -%}
-                          <span class="douyin-discount-percent">{{ savings }}% OFF</span>
-                          <span class="douyin-old-price">{{ o_price | money }}</span>
+                          <span class="mochi-discount-percent">{{ savings }}% OFF</span>
+                          <span class="mochi-old-price">{{ o_price | money }}</span>
                         {%- endif -%}
                       </div>
 
                       {%- render 'ds-product-rating', product: item -%}
 
-                      <div class="douyin-mini-trust">
-                        <div class="douyin-trust-pill"><span class="dy-icon-svg">{{ t1_icon }}</span> {{ t1_label }}</div>
-                        <div class="douyin-trust-pill"><span class="dy-icon-svg">{{ t2_icon }}</span> {{ t2_label }}</div>
+                      <div class="mochi-mini-trust">
+                        <div class="mochi-trust-pill"><span class="dy-icon-svg">{{ t1_icon }}</span> {{ t1_label }}</div>
+                        <div class="mochi-trust-pill"><span class="dy-icon-svg">{{ t2_icon }}</span> {{ t2_label }}</div>
                       </div>
                     </div>
                     
-                    <form method="post" action="/cart/add" class="douyin-list-form">
+                    <form method="post" action="/cart/add" class="mochi-list-form">
                       <input type="hidden" name="id" value="{{ item.variants.first.id }}" />
-                      <div class="douyin-btn-group">
+                      <div class="mochi-btn-group">
                         {%- if item.available -%}
-                          <button type="submit" class="douyin-btn douyin-add-btn" onclick="microBagDrop(event, this)">Add</button>
-                          <button type="button" class="douyin-btn douyin-buy-btn" onclick="listFastBuy('{{ item.variants.first.id }}')">Buy Now</button>
+                          <button type="submit" class="mochi-btn mochi-add-btn" onclick="microBagDrop(event, this)">Add</button>
+                          <button type="button" class="mochi-btn mochi-buy-btn" onclick="listFastBuy('{{ item.variants.first.id }}')">Buy Now</button>
                         {%- else -%}
-                          <button type="button" class="douyin-btn douyin-add-btn sold-out" disabled style="flex:1;">Sold Out</button>
+                          <button type="button" class="mochi-btn mochi-add-btn sold-out" disabled style="flex:1;">Sold Out</button>
                         {%- endif -%}
                       </div>
                     </form>
@@ -265,7 +265,7 @@
           </div>
 
           {%- if paginate.pages > 1 -%}
-            <div class="douyin-pagination">
+            <div class="mochi-pagination">
               {{ paginate | default_pagination }}
             </div>
           {%- endif -%}
@@ -339,7 +339,7 @@
 
 {% schema %}
 {
-  "name": "Douyin Search Results",
+  "name": "Mochi Search Results",
   "settings": []
 }
 {% endschema %}

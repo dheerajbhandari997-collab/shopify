@@ -1,8 +1,8 @@
-# Theme Inventory — Douyin Shop (Dawn, heavily customized)
+# Theme Inventory — Mochi Shop (Dawn, heavily customized)
 
 > **Source of truth = the template JSON + layout, NOT filenames.** This theme has
 > many orphan/legacy Dawn sections plus a parallel set of custom `minimal-*` /
-> `douyin-*` sections that actually power the live store. The BUILD-PLAN's
+> `mochi-*` sections that actually power the live store. The BUILD-PLAN's
 > proposed `ds-*` section names mostly **do not exist** — the real work is to
 > restyle the **active custom sections** in place (never duplicate them).
 >
@@ -19,7 +19,7 @@ chrome directly:
 | Header | `{% section 'minimal-header' %}` | **`sections/minimal-header.liquid`** ✅ ACTIVE |
 | Footer | `{% sections 'footer-group' %}` | see footer-group below |
 | Cart drawer (real) | `{% section 'minimal-cart-drawer' %}` (always) | **`sections/minimal-cart-drawer.liquid`** ✅ ACTIVE |
-| Bottom nav | `{% render 'douyin-mobile-nav' %}` | **`snippets/douyin-mobile-nav.liquid`** ✅ ACTIVE |
+| Bottom nav | `{% render 'mochi-mobile-nav' %}` | **`snippets/mochi-mobile-nav.liquid`** ✅ ACTIVE |
 
 `header-group.json` (announcement-bar + Dawn `header`) is **never rendered** →
 those files are orphan.
@@ -30,15 +30,15 @@ those files are orphan.
 |---|---|---|
 | **Header** | layout | `minimal-header.liquid` |
 | **Cart drawer** | layout | `minimal-cart-drawer.liquid` |
-| **Bottom nav** | layout | `snippets/douyin-mobile-nav.liquid` |
+| **Bottom nav** | layout | `snippets/mochi-mobile-nav.liquid` |
 | **Footer** | `footer-group.json` | `minimal-footer.liquid` (Dawn `footer` present but **disabled**) |
-| **Homepage** | `index.json` | `minimal-hero.liquid`, `divider.liquid` (×several), `product-minimal-car2.liquid` (New Arrivals), `douyin-brands.liquid` (Top Brands), `minimal-product-carousel.liquid` (Trending), `minimal-categories.liquid` (Shop by Category). `multicolumn` present but **disabled**. |
+| **Homepage** | `index.json` | `minimal-hero.liquid`, `divider.liquid` (×several), `product-minimal-car2.liquid` (New Arrivals), `mochi-brands.liquid` (Top Brands), `minimal-product-carousel.liquid` (Trending), `minimal-categories.liquid` (Shop by Category). `multicolumn` present but **disabled**. |
 | **PDP** | `product.json` | `main-product-minimal.liquid` (Dawn `main-product` is **orphan**), `minimal-recommendations.liquid` (You May Also Like) |
 | **Cart page** | `cart.json` | `main-cart-items.liquid`, `main-cart-footer.liquid`, `minimal-product-carousel.liquid` (upsell rail), `apps` (Koin) |
 | **Collection** | `collection.json` | `main-collection-minimal.liquid` (Dawn `main-collection-product-grid` is **orphan**). `main-collection-banner` present but **disabled**. |
 | **All collections** | `list-collections.json` | `main-list-collections-minimal.liquid` (`main-list-collections` is **orphan**) |
 | **Search** | `search.json` | `main-search.liquid` + `snippets/predictive-search.liquid` |
-| **Wishlist** | `page.wishlist.json` | `douyin-wishlist.liquid` (Dawn `main-page` present but **disabled**) |
+| **Wishlist** | `page.wishlist.json` | `mochi-wishlist.liquid` (Dawn `main-page` present but **disabled**) |
 | **Page (generic/contact)** | `page.json`, `page.contact.json`, `page.games.json` | `main-page.liquid` (+ `contact-form.liquid` on contact) |
 | **Loyalty LP** | `page.essential-loyalty.json` | `essential-loyalty-landing-page.liquid` + Essential Loyalty app blocks |
 | **Blog/Article** | `blog.json`, `article.json` | `main-blog.liquid`, `main-article.liquid` |
@@ -54,7 +54,7 @@ those files are orphan.
 - `main-collection-product-grid.liquid` — replaced by `main-collection-minimal`
 - `main-list-collections.liquid` — replaced by `main-list-collections-minimal`
 - `minimal-marquee.liquid`, `minimal-video.liquid` — not placed in any template
-- `douyin-memory-game.liquid`, `douyin-rewards-hub.liquid`, `douyin-spin-wheel.liquid` — not placed (page.games uses `main-page`)
+- `mochi-memory-game.liquid`, `mochi-rewards-hub.liquid`, `mochi-spin-wheel.liquid` — not placed (page.games uses `main-page`)
 - **Dawn library (valid presets, just not placed):** `collage`, `slideshow`, `image-banner`, `image-with-text`, `featured-product`, `featured-collection`, `featured-blog`, `rich-text`, `multirow`, `multicolumn`, `video`, `collapsible-content`, `collection-list`, `newsletter`, `email-signup-banner`, `quick-order-list`, `bulk-quick-order-list`, `related-products`, `pickup-availability`, `custom-liquid`, `apps`, `page`, `main-product-minimal` variants
 
 ## Constraint flags found during audit
@@ -68,9 +68,9 @@ those files are orphan.
   there's no real data.
 - 🚩 Hardcoded brand colors (`#FF1493`, `#FF69B4`) and `'Inter'` font in inline
   `<style>` blocks across custom sections → migrate to `ds-tokens.css` vars.
-- 🚩 Wishlist logic duplicated inline (`localStorage 'douyin_wishlist'`,
-  `window.toggleDouyinHeart`) per section → centralize in `ds-wishlist.js`
-  (keep the `douyin_wishlist` key + `toggleDouyinHeart` name for compatibility).
+- 🚩 Wishlist logic duplicated inline (`localStorage 'mochi_wishlist'`,
+  `window.toggleMochiHeart`) per section → centralize in `ds-wishlist.js`
+  (keep the `mochi_wishlist` key + `toggleMochiHeart` name for compatibility).
 - `cart_type` is `notification` (not `drawer`) in `settings_data.json`. The active
   drawer is the custom `minimal-cart-drawer` section, rendered unconditionally.
   We do **not** change settings_data (live data).

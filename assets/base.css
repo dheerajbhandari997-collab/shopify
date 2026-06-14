@@ -3605,7 +3605,7 @@ details-disclosure>details {
 }
 
 /* ==========================================
-   DOUYIN MINIMALIST BEAUTY OVERRIDES
+   MOCHI MINIMALIST BEAUTY OVERRIDES
    ========================================== */
 
 :root {
@@ -3613,7 +3613,7 @@ details-disclosure>details {
   --color-base-text: 44, 40, 41;
   --color-base-solid-button-labels: 255, 255, 255;
 
-  /* Douyin palette tokens */
+  /* Mochi palette tokens */
   --dy-pink: #FF1493;
   --dy-pink-light: #FF6EB4;
   --dy-pink-bg: #FFF0F4;

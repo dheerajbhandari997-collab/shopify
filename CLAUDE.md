@@ -1,9 +1,9 @@
-# CLAUDE.md — Douyin Shop Theme
+# CLAUDE.md — Mochi Shop Theme
 
 Project instructions for Claude Code. Read this first, then `docs/PRD.md` (full spec) and `docs/BUILD-PLAN.md` (section/block map) before making changes.
 
 ## What this is
-Mobile-first revamp of a customized **Shopify Dawn** theme for **Douyin Shop** — a curated **Asian-beauty** store (K/J/C-beauty: makeup, skincare, fragrance) for the **India** market. Goals: blazing-fast mobile, a **Y2K candy + Gen-Z kawaii** aesthetic, and an aggressive prepaid-only conversion funnel.
+Mobile-first revamp of a customized **Shopify Dawn** theme for **Mochi Shop** — a curated **Asian-beauty** store (K/J/C-beauty: makeup, skincare, fragrance) for the **India** market. Goals: blazing-fast mobile, a **Y2K candy + Gen-Z kawaii** aesthetic, and an aggressive prepaid-only conversion funnel.
 
 ## Hard constraints (do not violate)
 - **Platform:** Shopify Online Store 2.0, Dawn base. Keep everything **section/block-based and editable** in the customizer.

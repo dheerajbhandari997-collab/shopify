@@ -1,16 +1,16 @@
 {%- comment -%} Brand showcase — logo tiles linking to brand collections. {%- endcomment -%}
 
-<div class="douyin-brands-section" style="background-color: {{ section.settings.bg_color }}; padding: {{ section.settings.padding_y }}px 0;">
-  <div class="douyin-brands-container">
+<div class="mochi-brands-section" style="background-color: {{ section.settings.bg_color }}; padding: {{ section.settings.padding_y }}px 0;">
+  <div class="mochi-brands-container">
 
-    <div class="douyin-brands-header">
-      <h2 class="douyin-brands-title">{{ section.settings.title }}</h2>
+    <div class="mochi-brands-header">
+      <h2 class="mochi-brands-title">{{ section.settings.title }}</h2>
       {%- if section.settings.view_all_link != blank -%}
-        <a href="{{ section.settings.view_all_link }}" class="douyin-brands-link">View All ›</a>
+        <a href="{{ section.settings.view_all_link }}" class="mochi-brands-link">View All ›</a>
       {%- endif -%}
     </div>
 
-    <div class="douyin-brands-slider">
+    <div class="mochi-brands-slider">
       {%- for block in section.blocks -%}
         {%- liquid
           if block.settings.link != blank
@@ -20,19 +20,19 @@
             assign brand_url = routes.search_url | append: '?q=' | append: brand_q | append: '&type=product'
           endif
         -%}
-        <a href="{{ brand_url }}" class="douyin-brand-item" {{ block.shopify_attributes }} aria-label="{{ block.settings.title | escape }}">
-          <div class="douyin-brand-tile">
+        <a href="{{ brand_url }}" class="mochi-brand-item" {{ block.shopify_attributes }} aria-label="{{ block.settings.title | escape }}">
+          <div class="mochi-brand-tile">
             {%- if block.settings.image != blank -%}
               <img src="{{ block.settings.image | image_url: width: 160 }}"
                    alt="{{ block.settings.title | escape }}"
                    loading="lazy" width="400" height="200"
-                   class="douyin-brand-logo">
+                   class="mochi-brand-logo">
             {%- else -%}
-              <span class="douyin-brand-initial">{{ block.settings.title | strip | slice: 0 | upcase }}</span>
+              <span class="mochi-brand-initial">{{ block.settings.title | strip | slice: 0 | upcase }}</span>
             {%- endif -%}
           </div>
           {%- if section.settings.show_names -%}
-            <span class="douyin-brand-name">{{ block.settings.title }}</span>
+            <span class="mochi-brand-name">{{ block.settings.title }}</span>
           {%- endif -%}
         </a>
       {%- endfor -%}
@@ -42,27 +42,27 @@
 </div>
 
 <style>
-  .douyin-brands-section { font-family: var(--ds-font-body, 'Inter', sans-serif); overflow: hidden; -webkit-font-smoothing: antialiased; }
-  .douyin-brands-container { max-width: 1200px; margin: 0 auto; }
+  .mochi-brands-section { font-family: var(--ds-font-body, 'Inter', sans-serif); overflow: hidden; -webkit-font-smoothing: antialiased; }
+  .mochi-brands-container { max-width: 1200px; margin: 0 auto; }
 
-  .douyin-brands-header { display: flex; justify-content: space-between; align-items: flex-end; padding: 0 20px 22px; }
-  .douyin-brands-title { font-size: 20px; font-weight: 700; color: var(--grape-ink, #2C2829); margin: 0; letter-spacing: -0.4px; font-family: var(--ds-font-display, inherit); }
-  .douyin-brands-link { font-size: 12px; font-weight: 700; color: var(--candy-pink, #FF4FA3); text-decoration: none; letter-spacing: 0.3px; transition: opacity 0.2s; }
-  .douyin-brands-link:hover { opacity: 0.7; }
+  .mochi-brands-header { display: flex; justify-content: space-between; align-items: flex-end; padding: 0 20px 22px; }
+  .mochi-brands-title { font-size: 20px; font-weight: 700; color: var(--grape-ink, #2C2829); margin: 0; letter-spacing: -0.4px; font-family: var(--ds-font-display, inherit); }
+  .mochi-brands-link { font-size: 12px; font-weight: 700; color: var(--candy-pink, #FF4FA3); text-decoration: none; letter-spacing: 0.3px; transition: opacity 0.2s; }
+  .mochi-brands-link:hover { opacity: 0.7; }
 
-  .douyin-brands-slider {
+  .mochi-brands-slider {
     display: flex; gap: 14px; overflow-x: auto; padding: 6px 20px 28px;
     scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch;
   }
-  .douyin-brands-slider::-webkit-scrollbar { display: none; }
+  .mochi-brands-slider::-webkit-scrollbar { display: none; }
 
-  .douyin-brand-item {
+  .mochi-brand-item {
     text-decoration: none; scroll-snap-align: start; flex-shrink: 0;
     width: 130px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 10px;
   }
 
   /* Candy tile with gradient ring */
-  .douyin-brand-tile {
+  .mochi-brand-tile {
     position: relative; width: 100%; height: 96px;
     border-radius: var(--r-lg, 20px);
     background: #fff;
@@ -73,19 +73,19 @@
     overflow: hidden; padding: 14px;
   }
   /* soft candy wash that fades in on hover */
-  .douyin-brand-tile::before {
+  .mochi-brand-tile::before {
     content: ""; position: absolute; inset: 0; border-radius: inherit;
     background: var(--grad-candy); opacity: 0; transition: opacity 0.35s ease; z-index: 0;
   }
 
-  .douyin-brand-logo {
+  .mochi-brand-logo {
     position: relative; z-index: 1;
     width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply;
     transition: transform 0.4s ease; text-indent: -9999px; color: transparent;
   }
 
   /* Gradient initial chip when no logo uploaded */
-  .douyin-brand-initial {
+  .mochi-brand-initial {
     position: relative; z-index: 1;
     width: 56px; height: 56px; border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
@@ -93,7 +93,7 @@
     background: var(--grad-cta); box-shadow: var(--shadow-sm, 0 4px 14px rgba(166,108,255,.12));
   }
 
-  .douyin-brand-name {
+  .mochi-brand-name {
     font-size: 12px; font-weight: 600; color: var(--ink-60, #6b6168);
     text-align: center; line-height: 1.2; max-width: 100%;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -101,23 +101,23 @@
   }
 
   @media (hover: hover) {
-    .douyin-brand-item:hover .douyin-brand-tile {
+    .mochi-brand-item:hover .mochi-brand-tile {
       border-color: transparent;
       box-shadow: var(--shadow-md, 0 12px 25px rgba(255,79,163,0.16));
       transform: translateY(-4px);
     }
-    .douyin-brand-item:hover .douyin-brand-tile::before { opacity: 0.10; }
-    .douyin-brand-item:hover .douyin-brand-logo { transform: scale(1.06); }
-    .douyin-brand-item:hover .douyin-brand-name { color: var(--candy-pink, #FF4FA3); }
+    .mochi-brand-item:hover .mochi-brand-tile::before { opacity: 0.10; }
+    .mochi-brand-item:hover .mochi-brand-logo { transform: scale(1.06); }
+    .mochi-brand-item:hover .mochi-brand-name { color: var(--candy-pink, #FF4FA3); }
   }
-  .douyin-brand-item:active .douyin-brand-tile { transform: scale(0.96); transition: 0.1s; }
+  .mochi-brand-item:active .mochi-brand-tile { transform: scale(0.96); transition: 0.1s; }
 
   @media (max-width: 768px) {
-    .douyin-brands-header { padding: 0 16px 16px; }
-    .douyin-brands-slider { padding: 4px 16px 20px; gap: 12px; }
-    .douyin-brand-item { width: 108px; }
-    .douyin-brand-tile { height: 84px; border-radius: 16px; padding: 12px; }
-    .douyin-brands-title { font-size: 18px; }
+    .mochi-brands-header { padding: 0 16px 16px; }
+    .mochi-brands-slider { padding: 4px 16px 20px; gap: 12px; }
+    .mochi-brand-item { width: 108px; }
+    .mochi-brand-tile { height: 84px; border-radius: 16px; padding: 12px; }
+    .mochi-brands-title { font-size: 18px; }
   }
 </style>
 

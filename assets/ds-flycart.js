@@ -17,7 +17,7 @@
  */
 (function () {
   // Cart ICONS only (never the count badges, which are hidden when the cart is empty).
-  var TARGET_IDS = ['HeaderCartTarget', 'DyHeaderCartIcon', 'DouyinCartTrigger'];
+  var TARGET_IDS = ['HeaderCartTarget', 'DyHeaderCartIcon', 'MochiCartTrigger'];
 
   function isVisible(el) {
     if (!el || el.offsetParent === null) return false;

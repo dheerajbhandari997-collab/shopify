@@ -73,7 +73,7 @@
     },
     "divider_6FLLw3": {
       "type": "divider",
-      "name": "Douyin Section Divider",
+      "name": "Mochi Section Divider",
       "settings": {
         "thickness": 1,
         "line_color": "#f3f3f3",
@@ -83,7 +83,7 @@
     },
     "divider_jQ73nG": {
       "type": "divider",
-      "name": "Douyin Section Divider",
+      "name": "Mochi Section Divider",
       "settings": {
         "thickness": 8,
         "line_color": "#eaeaea",
@@ -110,7 +110,7 @@
     },
     "divider_JgJAbk": {
       "type": "divider",
-      "name": "Douyin Section Divider",
+      "name": "Mochi Section Divider",
       "settings": {
         "thickness": 1,
         "line_color": "#f4f4f4",
@@ -120,7 +120,7 @@
     },
     "product_minimal_car2_nD8WiE": {
       "type": "product-minimal-car2",
-      "name": "Douyin Product Carousel",
+      "name": "Mochi Product Carousel",
       "settings": {
         "title": "New Arrivals",
         "collection": "new-arrivals",
@@ -130,7 +130,7 @@
     },
     "divider_TVgpp8": {
       "type": "divider",
-      "name": "Douyin Section Divider",
+      "name": "Mochi Section Divider",
       "settings": {
         "thickness": 8,
         "line_color": "#eaeaea",
@@ -138,8 +138,8 @@
         "margin_bottom": 0
       }
     },
-    "douyin_brands_cGwfr9": {
-      "type": "douyin-brands",
+    "mochi_brands_cGwfr9": {
+      "type": "mochi-brands",
       "blocks": {
         "brand_HXfJdb": {
           "type": "brand",
@@ -180,7 +180,7 @@
         "brand_jibbJE",
         "brand_iEaCeT"
       ],
-      "name": "Douyin Brands",
+      "name": "Mochi Brands",
       "settings": {
         "title": "Shop by brand",
         "view_all_link": "",
@@ -191,7 +191,7 @@
     },
     "divider_RJCNdM": {
       "type": "divider",
-      "name": "Douyin Section Divider",
+      "name": "Mochi Section Divider",
       "settings": {
         "thickness": 1,
         "line_color": "#f4f4f4",
@@ -211,7 +211,7 @@
     },
     "divider_tghQQi": {
       "type": "divider",
-      "name": "Douyin Section Divider",
+      "name": "Mochi Section Divider",
       "settings": {
         "thickness": 1,
         "line_color": "#f3f3f3",
@@ -270,7 +270,7 @@
     },
     "divider_W4cWCL": {
       "type": "divider",
-      "name": "Douyin Section Divider",
+      "name": "Mochi Section Divider",
       "settings": {
         "thickness": 1,
         "line_color": "#f3f3f3",
@@ -335,7 +335,7 @@
     },
     "divider_fVd93L": {
       "type": "divider",
-      "name": "Douyin Section Divider",
+      "name": "Mochi Section Divider",
       "settings": {
         "thickness": 8,
         "line_color": "#eaeaea",
@@ -352,7 +352,7 @@
     "divider_JgJAbk",
     "product_minimal_car2_nD8WiE",
     "divider_TVgpp8",
-    "douyin_brands_cGwfr9",
+    "mochi_brands_cGwfr9",
     "divider_RJCNdM",
     "minimal_product_carousel_4daMr8",
     "divider_tghQQi",

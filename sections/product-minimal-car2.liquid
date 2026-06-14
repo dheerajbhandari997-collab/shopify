@@ -1,18 +1,18 @@
 {%- comment -%} Product carousel — horizontal scroll of product cards with quick add to cart. {%- endcomment -%}
 
-<div class="douyin-carousel-wrap" style="padding: {{ section.settings.padding_y | default: 40 }}px 0; background-color: {{ section.settings.bg_color | default: '#ffffff' }};">
+<div class="mochi-carousel-wrap" style="padding: {{ section.settings.padding_y | default: 40 }}px 0; background-color: {{ section.settings.bg_color | default: '#ffffff' }};">
   
-  <div class="douyin-carousel-header-wrap">
-    <div class="douyin-carousel-header">
-      <h2 class="douyin-carousel-title">{{ section.settings.title | default: 'Trending Now' }}</h2>
+  <div class="mochi-carousel-header-wrap">
+    <div class="mochi-carousel-header">
+      <h2 class="mochi-carousel-title">{{ section.settings.title | default: 'Trending Now' }}</h2>
       {% if section.settings.collection != blank %}
-        <a href="{{ section.settings.collection.url }}" class="douyin-carousel-view-all">View All</a>
+        <a href="{{ section.settings.collection.url }}" class="mochi-carousel-view-all">View All</a>
       {% endif %}
     </div>
   </div>
 
-  <div class="douyin-carousel-track-container">
-    <div class="douyin-carousel-track">
+  <div class="mochi-carousel-track-container">
+    <div class="mochi-carousel-track">
       {%- if section.settings.collection != blank -%}
         {%- for card_product in section.settings.collection.products limit: 12 -%}
           
@@ -38,46 +38,46 @@
             {%- assign t_label = 'In Demand' -%}
           {%- endif -%}
 
-          <div class="douyin-carousel-card">
+          <div class="mochi-carousel-card">
             
-            <div class="douyin-carousel-img-wrap">
+            <div class="mochi-carousel-img-wrap">
               <button type="button" 
-                      class="douyin-heart-toggle" 
+                      class="mochi-heart-toggle" 
                       data-product-handle="{{ card_product.handle }}" 
-                      onclick="toggleDouyinHeart(this, '{{ card_product.handle }}')" 
+                      onclick="toggleMochiHeart(this, '{{ card_product.handle }}')" 
                       aria-label="Add to Wishlist">
                 <svg class="heart-outline" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
                 <svg class="heart-filled" width="14" height="14" viewBox="0 0 24 24" fill="url(#pinkGradient)" stroke="none"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
               </button>
 
-              <a href="{{ card_product.url }}" class="douyin-carousel-img-link" tabindex="-1" aria-hidden="true">
+              <a href="{{ card_product.url }}" class="mochi-carousel-img-link" tabindex="-1" aria-hidden="true">
                 <img src="{{ card_product.featured_image | image_url: width: 300 }}" srcset="{{ card_product.featured_image | image_url: width: 200 }} 200w, {{ card_product.featured_image | image_url: width: 300 }} 300w, {{ card_product.featured_image | image_url: width: 400 }} 400w" sizes="(max-width: 768px) 33vw, 240px" width="{{ card_product.featured_image.width }}" height="{{ card_product.featured_image.height }}" 
                      alt="{{ card_product.title | escape }}" 
                      loading="lazy" 
-                     class="douyin-carousel-img">
+                     class="mochi-carousel-img">
               </a>
             </div>
                    
-            <div class="douyin-carousel-info">
+            <div class="mochi-carousel-info">
               
-              <h3 class="douyin-product-title"><a href="{{ card_product.url }}">{{ card_product.title | truncate: 40 }}</a></h3>
+              <h3 class="mochi-product-title"><a href="{{ card_product.url }}">{{ card_product.title | truncate: 40 }}</a></h3>
               
-              <div class="douyin-price-block">
-                <span class="douyin-current-price">{{ card_product.price | money }}</span>
+              <div class="mochi-price-block">
+                <span class="mochi-current-price">{{ card_product.price | money }}</span>
                 {%- assign c_price = card_product.price | default: 0 -%}
                 {%- assign o_price = card_product.compare_at_price | default: 0 -%}
                 {%- if o_price > c_price -%}
                   {%- assign savings = o_price | minus: c_price | times: 100.0 | divided_by: o_price | round -%}
-                  <span class="douyin-discount-percent">{{ savings }}% OFF</span>
-                  <span class="douyin-old-price">{{ o_price | money }}</span>
+                  <span class="mochi-discount-percent">{{ savings }}% OFF</span>
+                  <span class="mochi-old-price">{{ o_price | money }}</span>
                 {%- endif -%}
               </div>
 
               {%- render 'ds-product-rating', product: card_product -%}
 
               {%- comment -%} SINGLE GRAY PILL TAG {%- endcomment -%}
-              <div class="douyin-carousel-pill-wrap">
-                 <div class="douyin-trust-pill">{{ t_label }}</div>
+              <div class="mochi-carousel-pill-wrap">
+                 <div class="mochi-trust-pill">{{ t_label }}</div>
               </div>
 
             </div>
@@ -87,15 +87,15 @@
       {%- else -%}
         {%- comment -%} Placeholder empty state {%- endcomment -%}
         {%- for i in (1..4) -%}
-          <div class="douyin-carousel-card">
-            <div class="douyin-carousel-img-wrap" style="background: #f4f4f4; display: flex; align-items: center; justify-content: center;">
+          <div class="mochi-carousel-card">
+            <div class="mochi-carousel-img-wrap" style="background: #f4f4f4; display: flex; align-items: center; justify-content: center;">
                {{ 'product-' | append: i | placeholder_svg_tag: 'placeholder-svg' }}
             </div>
-            <div class="douyin-carousel-info">
-               <h3 class="douyin-product-title">Sample Product Title</h3>
-               <span class="douyin-current-price">$19.99</span>
-               <div class="douyin-carousel-pill-wrap" style="margin-top: 8px;">
-                 <div class="douyin-trust-pill">Top Rated</div>
+            <div class="mochi-carousel-info">
+               <h3 class="mochi-product-title">Sample Product Title</h3>
+               <span class="mochi-current-price">$19.99</span>
+               <div class="mochi-carousel-pill-wrap" style="margin-top: 8px;">
+                 <div class="mochi-trust-pill">Top Rated</div>
               </div>
             </div>
           </div>
@@ -114,25 +114,25 @@
 
 <style>
   /* --- BASE & LAYOUT --- */
-  .douyin-carousel-wrap { max-width: 100vw; overflow: hidden; font-family: var(--ds-font-body, 'Inter', -apple-system, sans-serif); -webkit-font-smoothing: antialiased; }
+  .mochi-carousel-wrap { max-width: 100vw; overflow: hidden; font-family: var(--ds-font-body, 'Inter', -apple-system, sans-serif); -webkit-font-smoothing: antialiased; }
   
-  .douyin-carousel-header-wrap { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
-  .douyin-carousel-header { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 16px; border-bottom: 1px solid #f0f0f0; margin-bottom: 24px; }
-  .douyin-carousel-title { font-size: 22px; font-weight: 700; color: #111; margin: 0; letter-spacing: -0.5px; }
-  .douyin-carousel-view-all { font-size: 13px; font-weight: 600; color: #888; text-decoration: none; text-transform: uppercase; letter-spacing: 0.5px; transition: color 0.2s; }
-  .douyin-carousel-view-all:hover { color: var(--candy-pink, #FF4FA3); }
+  .mochi-carousel-header-wrap { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+  .mochi-carousel-header { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 16px; border-bottom: 1px solid #f0f0f0; margin-bottom: 24px; }
+  .mochi-carousel-title { font-size: 22px; font-weight: 700; color: #111; margin: 0; letter-spacing: -0.5px; }
+  .mochi-carousel-view-all { font-size: 13px; font-weight: 600; color: #888; text-decoration: none; text-transform: uppercase; letter-spacing: 0.5px; transition: color 0.2s; }
+  .mochi-carousel-view-all:hover { color: var(--candy-pink, #FF4FA3); }
 
   /* --- HORIZONTAL TRACK SCROLLING --- */
-  .douyin-carousel-track-container {
+  .mochi-carousel-track-container {
     max-width: 1200px;
     margin: 0 auto;
     padding: 0 16px; 
     -ms-overflow-style: none;
     scrollbar-width: none; 
   }
-  .douyin-carousel-track-container::-webkit-scrollbar { display: none; }
+  .mochi-carousel-track-container::-webkit-scrollbar { display: none; }
 
-  .douyin-carousel-track { 
+  .mochi-carousel-track { 
     display: flex; 
     gap: 16px; 
     overflow-x: auto; 
@@ -142,7 +142,7 @@
   }
 
   /* --- CARD DESIGN --- */
-  .douyin-carousel-card { 
+  .mochi-carousel-card { 
     flex: 0 0 160px; 
     display: flex; 
     flex-direction: column; 
@@ -151,11 +151,11 @@
   }
 
   @media (min-width: 768px) {
-    .douyin-carousel-card { flex: 0 0 220px; }
-    .douyin-carousel-track { gap: 24px; }
+    .mochi-carousel-card { flex: 0 0 220px; }
+    .mochi-carousel-track { gap: 24px; }
   }
 
-  .douyin-carousel-img-wrap { 
+  .mochi-carousel-img-wrap { 
     position: relative; 
     width: 100%; 
     aspect-ratio: 1 / 1.1; 
@@ -165,43 +165,43 @@
     margin-bottom: 14px;
   }
   
-  .douyin-carousel-img-link { display: block; width: 100%; height: 100%; }
+  .mochi-carousel-img-link { display: block; width: 100%; height: 100%; }
   
-  .douyin-carousel-img { 
+  .mochi-carousel-img { 
     width: 100%; 
     height: 100%; 
     object-fit: cover; 
     transition: transform 0.5s ease; 
   }
-  .douyin-carousel-card:hover .douyin-carousel-img { transform: scale(1.04); }
+  .mochi-carousel-card:hover .mochi-carousel-img { transform: scale(1.04); }
   
   /* Floating Heart */
-  .douyin-heart-toggle { position: absolute; top: 8px; right: 8px; width: 26px; height: 26px; border-radius: 50%; background: rgba(255, 255, 255, 0.9); border: none; box-shadow: 0 2px 6px rgba(0,0,0,0.08); display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 10; transition: 0.2s; }
-  .douyin-heart-toggle .heart-outline { color: #888; position: absolute; transition: 0.3s; width: 13px; height: 13px; }
-  .douyin-heart-toggle .heart-filled { opacity: 0; transform: scale(0.5); position: absolute; transition: 0.3s; width: 13px; height: 13px;}
-  .douyin-heart-toggle.is-active .heart-outline { opacity: 0; }
-  .douyin-heart-toggle.is-active .heart-filled { opacity: 1; transform: scale(1); animation: heartPop 0.4s cubic-bezier(0.17, 0.89, 0.32, 1.49); }
+  .mochi-heart-toggle { position: absolute; top: 8px; right: 8px; width: 26px; height: 26px; border-radius: 50%; background: rgba(255, 255, 255, 0.9); border: none; box-shadow: 0 2px 6px rgba(0,0,0,0.08); display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 10; transition: 0.2s; }
+  .mochi-heart-toggle .heart-outline { color: #888; position: absolute; transition: 0.3s; width: 13px; height: 13px; }
+  .mochi-heart-toggle .heart-filled { opacity: 0; transform: scale(0.5); position: absolute; transition: 0.3s; width: 13px; height: 13px;}
+  .mochi-heart-toggle.is-active .heart-outline { opacity: 0; }
+  .mochi-heart-toggle.is-active .heart-filled { opacity: 1; transform: scale(1); animation: heartPop 0.4s cubic-bezier(0.17, 0.89, 0.32, 1.49); }
   @keyframes heartPop { 0% { transform: scale(0.5); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }
 
   /* --- TEXT & INFO --- */
-  .douyin-carousel-info { flex: 1; display: flex; flex-direction: column; justify-content: flex-start; }
+  .mochi-carousel-info { flex: 1; display: flex; flex-direction: column; justify-content: flex-start; }
 
-  .douyin-product-title { font-size: 14px; font-weight: 500; color: #222; line-height: 1.35; margin: 0 0 6px 0; }
-  .douyin-product-title a { text-decoration: none; color: inherit; transition: color 0.2s; }
-  .douyin-product-title a:hover { color: var(--candy-pink, #FF4FA3); }
+  .mochi-product-title { font-size: 14px; font-weight: 500; color: #222; line-height: 1.35; margin: 0 0 6px 0; }
+  .mochi-product-title a { text-decoration: none; color: inherit; transition: color 0.2s; }
+  .mochi-product-title a:hover { color: var(--candy-pink, #FF4FA3); }
   
-  .douyin-price-block { display: flex; align-items: baseline; gap: 6px; margin-bottom: 4px; flex-wrap: wrap; }
-  .douyin-current-price { font-size: 16px; font-weight: 700; color: #111; } 
-  .douyin-discount-percent { font-size: 11px; font-weight: 700; color: var(--candy-pink, #FF4FA3); } 
-  .douyin-old-price { font-size: 12px; font-weight: 400; color: #999; text-decoration: line-through; margin-left: 2px; }
+  .mochi-price-block { display: flex; align-items: baseline; gap: 6px; margin-bottom: 4px; flex-wrap: wrap; }
+  .mochi-current-price { font-size: 16px; font-weight: 700; color: #111; } 
+  .mochi-discount-percent { font-size: 11px; font-weight: 700; color: var(--candy-pink, #FF4FA3); } 
+  .mochi-old-price { font-size: 12px; font-weight: 400; color: #999; text-decoration: line-through; margin-left: 2px; }
   
-  .douyin-rating { font-size: 12px; font-weight: 600; color: #555; display: flex; align-items: center; gap: 3px; }
-  .douyin-star { color: #444; font-size: 11px; } 
-  .douyin-review-count { color: #999; font-weight: 400; font-size: 11px;}
+  .mochi-rating { font-size: 12px; font-weight: 600; color: #555; display: flex; align-items: center; gap: 3px; }
+  .mochi-star { color: #444; font-size: 11px; } 
+  .mochi-review-count { color: #999; font-weight: 400; font-size: 11px;}
 
   /* --- UPDATED MACCARON TAG (SINGLE GRAY PILL) --- */
-  .douyin-carousel-pill-wrap { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
-  .douyin-trust-pill { 
+  .mochi-carousel-pill-wrap { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .mochi-trust-pill { 
     display: inline-flex; 
     align-items: center; 
     padding: 3px 8px; 
@@ -218,13 +218,13 @@
 
 {% schema %}
 {
-  "name": "Douyin Product Carousel",
+  "name": "Mochi Product Carousel",
   "settings": [
     { "type": "text", "id": "title", "label": "Heading", "default": "Trending Now" },
     { "type": "collection", "id": "collection", "label": "Collection" },
     { "type": "color", "id": "bg_color", "label": "Background", "default": "#ffffff" },
     { "type": "range", "id": "padding_y", "min": 20, "max": 100, "step": 5, "unit": "px", "label": "Vertical Padding", "default": 40 }
   ],
-  "presets": [ { "name": "Douyin Product Carousel" } ]
+  "presets": [ { "name": "Mochi Product Carousel" } ]
 }
 {% endschema %}

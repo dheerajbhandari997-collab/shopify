@@ -1,12 +1,12 @@
-# Changelog — Douyin Shop redesign (`redesign/auto`)
+# Changelog — Mochi Shop redesign (`redesign/auto`)
 
 Running log of what changed per phase. Newest at bottom.
 
 ## Setup (2026-06-13)
 - Audited theme: read all `templates/*.json`, `sections/*-group.json`, `layout/theme.liquid`.
-- Discovered the live store runs on custom `minimal-*` / `douyin-*` sections, **not**
+- Discovered the live store runs on custom `minimal-*` / `mochi-*` sections, **not**
   Dawn defaults and **not** the BUILD-PLAN's proposed `ds-*` sections. PDP = `main-product-minimal`,
-  header = `minimal-header`, cart = `minimal-cart-drawer`, bottom nav = `douyin-mobile-nav` snippet.
+  header = `minimal-header`, cart = `minimal-cart-drawer`, bottom nav = `mochi-mobile-nav` snippet.
 - Wrote `docs/THEME-INVENTORY.md` (active vs orphan map) and `docs/OPEN-ITEMS.md`.
 - Created branch `redesign/auto`; snapshot commit.
 - Strategy pivot: restyle the **active custom sections in place** (no duplicates),
@@ -23,8 +23,8 @@ Running log of what changed per phase. Newest at bottom.
   Sets `body` to the brand body stack without touching `settings_data.json`.
 - **`assets/ds-motion.js`** (new): IntersectionObserver reveal, transform/opacity only,
   honors reduced-motion, re-scans on `shopify:section:load` + `window.dsMotionRescan`.
-- **`assets/ds-wishlist.js`** (new): single wishlist engine. Keeps `douyin_wishlist`
-  localStorage key + `window.toggleDouyinHeart` for back-compat; adds `window.DSWishlist`
+- **`assets/ds-wishlist.js`** (new): single wishlist engine. Keeps `mochi_wishlist`
+  localStorage key + `window.toggleMochiHeart` for back-compat; adds `window.DSWishlist`
   API, `ds:wishlist:change` event, auto-syncs heart `.is-active` + count badges.
 - **`snippets/ds-badge.liquid`** (new): candy pill badge (sale/bestseller/new/low-stock/soft).
 - **`layout/theme.liquid`**: load `ds-tokens.css` + `ds-fonts.css` right after `base.css`;
@@ -42,8 +42,8 @@ Running log of what changed per phase. Newest at bottom.
 - **`minimal-cart-drawer.liquid`**: recolored deep-pink → candy tokens; checkout CTA → `--grad-cta`
   gradient pill; added **switch-ready free-ship progress bar (OFF, hidden, no free-ship copy shown)**
   per constraint. All AJAX sync JS untouched. Empty-state SVG uses concrete hex (SVG attr-safe).
-- **`douyin-mobile-nav.liquid`** (bottom nav snippet): recolored to candy tokens; category mega-CTA
-  → gradient pill; **added Wishlist count badge** (`#DouyinWishlistCount`, `data-ds-wishlist-count`)
+- **`mochi-mobile-nav.liquid`** (bottom nav snippet): recolored to candy tokens; category mega-CTA
+  → gradient pill; **added Wishlist count badge** (`#MochiWishlistCount`, `data-ds-wishlist-count`)
   wired to `ds-wishlist.js`. Cart-sync JS untouched.
 - Self-check: no Shop Pay/COD/free-ship copy ✓; sticky header + drawer behavior intact ✓;
   wishlist badge driven by central engine ✓; reduced-motion honored via tokens ✓.
@@ -56,7 +56,7 @@ Running log of what changed per phase. Newest at bottom.
   `minimal-product-carousel.liquid` and `product-minimal-car2.liquid`.
 - Removed duplicated inline wishlist scripts from both carousels (now handled by `ds-wishlist.js`).
 - Recolored both carousels + cards to candy tokens; Buy-Now CTA → `--grad-cta` gradient pill.
-- **`douyin-brands.liquid`**: title → display font + grape-ink; body font tokenized.
+- **`mochi-brands.liquid`**: title → display font + grape-ink; body font tokenized.
 - **`minimal-categories.liquid`**: category bubbles get a candy gradient ring + bounce hover;
   title → display font; label hover → candy-pink.
 - **`minimal-hero.liquid`**: heading → display font; segmented active bar → gradient; added an
@@ -116,7 +116,7 @@ Running log of what changed per phase. Newest at bottom.
   loaded only on relevant templates ✓; no Shop Pay/COD ✓.
 
 ## Phase 6 — Conversion + Wishlist (2026-06-13)
-- **`douyin-wishlist.liquid`** (wishlist page): removed Google Fonts link; **removed JS fake-rating
+- **`mochi-wishlist.liquid`** (wishlist page): removed Google Fonts link; **removed JS fake-rating
   generator** (`product.id % 5` → "4.x") and the rating row — `/products/{handle}.js` has no Doran
   data, so no rating is shown here (cards link to PDP for real reviews); `removeWishlistItem` now uses
   `DSWishlist.remove` so header/bottom-nav counts stay in sync; tokens throughout. **This was the last
@@ -145,7 +145,7 @@ Running log of what changed per phase. Newest at bottom.
   below-fold imagery `loading="lazy"`; tokens/fonts tiny + early; no JS libraries added.
 - **Final compliance audit (active surfaces):** no COD UI, no free-shipping messaging (only the
   hidden switch-ready bar + explanatory comments), no Shop Pay/Apple Pay/Google Pay, no Google Fonts,
-  0 fabricated ratings, `localStorage` used only for `douyin_wishlist` (never cart/checkout).
+  0 fabricated ratings, `localStorage` used only for `mochi_wishlist` (never cart/checkout).
 - Note: `ds-motion.js` is wired + ready (IntersectionObserver reveal honoring reduced-motion); not
   retrofitted into the dense legacy custom sections (which already carry abundant motion) to avoid
   invisible-content edge cases — available for new `ds-` sections via `data-ds-reveal`.
@@ -210,7 +210,7 @@ Running log of what changed per phase. Newest at bottom.
   JS-injected mega-menu + bottom-nav category links). Skips cart/checkout/account, respects Save-Data/2g.
 
 ## Brands revamp + Shop by Concern (2026-06-13) — branch `feature/brands-concern`
-- **`douyin-brands.liquid` revamp:** candy tiles (cream/white surface, gradient ring + pop on hover),
+- **`mochi-brands.liquid` revamp:** candy tiles (cream/white surface, gradient ring + pop on hover),
   **gradient initial-letter chip** when no logo is uploaded, optional **brand-name caption** under tiles
   (recognition + SEO), and a new per-brand **Link** setting (link to a brand collection; falls back to
   search by name). Renamed section to "Shop by Brand", up to 16 blocks.

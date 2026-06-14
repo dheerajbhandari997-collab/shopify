@@ -1,4 +1,4 @@
-# Build Plan — Douyin Shop (Dawn) Section/Block Map
+# Build Plan — Mochi Shop (Dawn) Section/Block Map
 
 Companion to `docs/PRD.md`. Maps every PRD module to concrete **Dawn** files + `{% schema %}` settings so everything is editable in the theme customizer. Convention: **custom** sections/snippets are prefixed `ds-`; existing **Dawn** files are marked *(Dawn — modify)*.
 

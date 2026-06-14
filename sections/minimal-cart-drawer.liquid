@@ -253,7 +253,7 @@
   }
 
   function syncBadges(count) {
-    document.querySelectorAll('.cart-count-bubble, #HeaderCartCount, .minimal-header__cart-count, .dy-badge, #DouyinCartCount, #DouyinMobileCartCount, #PDPNavCartCount, #CartNavCartCount, #CollectionNavCartCount, #SearchNavCartCount, #WishlistNavCartCount').forEach(function (b) {
+    document.querySelectorAll('.cart-count-bubble, #HeaderCartCount, .minimal-header__cart-count, .dy-badge, #MochiCartCount, #MochiMobileCartCount, #PDPNavCartCount, #CartNavCartCount, #CollectionNavCartCount, #SearchNavCartCount, #WishlistNavCartCount').forEach(function (b) {
       if (b.hasAttribute('data-ds-wishlist-count')) return; // never touch wishlist badge
       b.textContent = count;
       b.style.display = count > 0 ? 'flex' : 'none';

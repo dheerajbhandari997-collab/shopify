@@ -32,6 +32,17 @@
       "custom_css": [],
       "settings": {}
     },
+    "ds_fbt": {
+      "type": "ds-fbt",
+      "settings": {
+        "title": "Frequently bought together",
+        "complement_count": 2,
+        "discount_amount": 20,
+        "discount_code": "BUNDLE20",
+        "bg_color": "#fff6fb",
+        "padding_y": 30
+      }
+    },
     "178142233784892af4": {
       "type": "apps",
       "blocks": {
@@ -51,17 +62,6 @@
         "include_margins": true
       }
     },
-    "ds_fbt": {
-      "type": "ds-fbt",
-      "settings": {
-        "title": "Frequently bought together",
-        "complement_count": 2,
-        "discount_amount": 20,
-        "discount_code": "BUNDLE20",
-        "bg_color": "#fff6fb",
-        "padding_y": 30
-      }
-    },
     "recommendations": {
       "type": "minimal-recommendations",
       "settings": {
@@ -75,8 +75,8 @@
   },
   "order": [
     "main",
-    "178142233784892af4",
     "ds_fbt",
+    "178142233784892af4",
     "recommendations"
   ]
 }

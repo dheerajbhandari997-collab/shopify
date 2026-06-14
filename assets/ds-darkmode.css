@@ -214,3 +214,34 @@
 [data-theme="dark"] .cart-item__image { background: #241b2e !important; }
 [data-theme="dark"] .mochi-carousel-card img,
 [data-theme="dark"] .cart-item__media img { mix-blend-mode: normal !important; }
+
+/* ===================== DRAWER + SEARCH TEXT + SEPARATORS ===================== */
+/* Cart drawer text (literal #2C2829 / #6b6168 — token remap can't reach these) */
+[data-theme="dark"] .dy-drawer__title,
+[data-theme="dark"] .dy-drawer__item-title,
+[data-theme="dark"] .dy-drawer__item-title a { color: #F2EDF5 !important; }
+[data-theme="dark"] .dy-drawer__item-meta,
+[data-theme="dark"] .dy-drawer__up-name,
+[data-theme="dark"] .dy-drawer__item-remove { color: #9b91a6 !important; }
+
+/* Predictive-search result titles (literal #2C2829) */
+[data-theme="dark"] .dy-search-title,
+[data-theme="dark"] .pdp-search-title { color: #F2EDF5 !important; }
+
+/* Search result cards / trays that hardcode #fff */
+[data-theme="dark"] .dy-search-card,
+[data-theme="dark"] .dy-search-tray,
+[data-theme="dark"] .dy-search-tray-inner,
+[data-theme="dark"] .pdp-search-tray { background: #1a1422 !important; }
+
+/* White separator/divider lines (literal #F0E9E9 / #EAE3E3 borders) */
+[data-theme="dark"] .dy-section-divider { background: #14101a !important; border-top-color: rgba(255,255,255,.08) !important; border-bottom-color: rgba(255,255,255,.08) !important; }
+[data-theme="dark"] .dy-search-tray-inner,
+[data-theme="dark"] .pdp-search-tray-inner,
+[data-theme="dark"] .dy-nav-wrapper { border-bottom-color: rgba(255,255,255,.10) !important; }
+[data-theme="dark"] .dy-badge { border-color: #14101a !important; }
+
+/* Product gallery white image panel -> dark (helps transparent PNGs) */
+[data-theme="dark"] .dy-media,
+[data-theme="dark"] .dy-gallery,
+[data-theme="dark"] .dy-gallery-main { background: #14101a !important; }

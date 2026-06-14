@@ -150,18 +150,6 @@
     },
     "content_for_index": [],
     "blocks": {
-      "13766566558402285670": {
-        "type": "shopify://apps/doran-product-reviews/blocks/app-embed/ca90c3ee-bc39-4c25-90cd-fdf0519c6d11",
-        "disabled": false,
-        "settings": {
-          "isJSONLD": false,
-          "isPopup": false,
-          "isPop": false,
-          "customCSS": "",
-          "is_use_shopify_font": false,
-          "pop_shopify_font": "sans_serif_n4"
-        }
-      },
       "6159598353363395418": {
         "type": "shopify://apps/google-youtube/blocks/store_widget/14ec7bd0-ac77-49a9-9417-90752398bdff",
         "disabled": true,
@@ -173,18 +161,13 @@
           "mobile_bottom_margin": 46
         }
       },
-      "4335028968536508377": {
-        "type": "shopify://apps/uppush-order-limit/blocks/uppush-order-limit/ca40887b-827e-4555-9209-0b817b582223",
+      "13790739142488346433": {
+        "type": "shopify://apps/lai-product-reviews/blocks/appBlockEmbed/cad3c6c6-329e-4416-ba74-b79359b5b6e1",
         "disabled": false,
         "settings": {}
       },
-      "14591349720731162389": {
-        "type": "shopify://apps/koin/blocks/app-embed/02895843-ca31-4ee5-82a1-bfd81a36a58d",
-        "disabled": true,
-        "settings": {}
-      },
-      "13790739142488346433": {
-        "type": "shopify://apps/lai-product-reviews/blocks/appBlockEmbed/cad3c6c6-329e-4416-ba74-b79359b5b6e1",
+      "17275333509004181440": {
+        "type": "shopify://apps/page-speed-booster/blocks/app-embed/4a6fa896-93b0-4e15-9d32-c2311aca53bb",
         "disabled": false,
         "settings": {}
       }

@@ -465,9 +465,10 @@
 
   <div class="dy-section-divider"></div>
   <div class="dy-review-container" id="ReviewTrigger">
-    {%- comment -%} Doran renders its own summary + working "Write a review" button + list.
-      We just provide a clean branded heading and let the (custom-CSS-styled) widget do the rest. {%- endcomment -%}
-    <h2 class="dy-review-title">Customer Reviews{%- if has_reviews -%} <span class="dy-badge-inline">{{ display_count }}</span>{%- endif -%}</h2>
+    {%- comment -%} The review app (LAI) renders its OWN "Customer reviews" header,
+      count and list — so we do NOT print a heading/count here (it would duplicate
+      LAI's and the numbers would mismatch). We only render any review app block
+      placed inside the product section; the LAI section handles the rest. {%- endcomment -%}
     <div class="dy-doran-wrapper">
        {%- for block in section.blocks -%}{%- case block.type -%}{%- when '@app' -%}{% render block %}{%- endcase -%}{%- endfor -%}
     </div>

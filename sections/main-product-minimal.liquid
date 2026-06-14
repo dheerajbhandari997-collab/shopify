@@ -306,11 +306,21 @@
   rating/review-count element below.
 {%- endcomment -%}
 {%- liquid
+  assign review_rating = ''
+  assign review_count = ''
   assign rt = product.metafields.reviews.rating.value
   if rt != blank
     assign review_rating = rt.rating
     assign review_count = product.metafields.reviews.rating_count.value
-  else
+  endif
+  if review_count == blank or review_count == 0
+    assign lai = product.metafields.scm_review_importer.reviewsData.value
+    if lai != blank and lai.total != blank and lai.total > 0
+      assign review_rating = lai.average
+      assign review_count = lai.total
+    endif
+  endif
+  if review_count == blank or review_count == 0
     assign review_rating = product.metafields.doran.prAvgRating
     assign review_count = product.metafields.doran.prReviewCount
   endif

@@ -16,11 +16,21 @@
     aggregateRating from real review-app data: Shopify standard reviews.rating
     metafields (LAI syncs here) with legacy doran.* as transitional fallback.
   endcomment
+  assign rev_rating = ''
+  assign rev_count = ''
   assign rt = p.metafields.reviews.rating.value
   if rt != blank
     assign rev_rating = rt.rating
     assign rev_count = p.metafields.reviews.rating_count.value
-  else
+  endif
+  if rev_count == blank or rev_count == 0
+    assign lai = p.metafields.scm_review_importer.reviewsData.value
+    if lai != blank and lai.total != blank and lai.total > 0
+      assign rev_rating = lai.average
+      assign rev_count = lai.total
+    endif
+  endif
+  if rev_count == blank or rev_count == 0
     assign rev_rating = p.metafields.doran.prAvgRating
     assign rev_count = p.metafields.doran.prReviewCount
   endif

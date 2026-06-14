@@ -23,14 +23,29 @@
 {%- endcomment -%}
 {%- liquid
   comment
-    Shopify's reviews.rating is a `rating` type: the number is .value.rating
-    (the .value itself is a Rating object). reviews.rating_count is a number.
+    Resolve rating from, in priority:
+    1. Shopify standard reviews.rating (LAI writes this for natively-collected
+       reviews; `rating` type → number is .value.rating, count is rating_count).
+    2. LAI's own metafield scm_review_importer.reviewsData (populated for ALL
+       products incl. CSV-imported ones; JSON with .average / .total).
+    3. Legacy Doran metafields.
+    Each source is gated so a missing/blank one safely falls through.
   endcomment
+  assign r = ''
+  assign c = ''
   assign rt = product.metafields.reviews.rating.value
   if rt != blank
     assign r = rt.rating
     assign c = product.metafields.reviews.rating_count.value
-  else
+  endif
+  if c == blank or c == 0
+    assign lai = product.metafields.scm_review_importer.reviewsData.value
+    if lai != blank and lai.total != blank and lai.total > 0
+      assign r = lai.average
+      assign c = lai.total
+    endif
+  endif
+  if c == blank or c == 0
     assign r = product.metafields.doran.prAvgRating
     assign c = product.metafields.doran.prReviewCount
   endif

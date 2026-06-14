@@ -181,3 +181,36 @@
 [data-theme="dark"] .tax-note,
 [data-theme="dark"] .ds-faq__a,
 [data-theme="dark"] .dy-cart-trust span { color: #9b91a6 !important; }
+
+/* ===================== HOME SECTION ROOTS + REMAINING SURFACES ===================== */
+/* Section roots carry an inline white/cream background -> darken */
+[data-theme="dark"] .mochi-carousel-wrap,
+[data-theme="dark"] .mochi-list-wrap,
+[data-theme="dark"] .mochi-brands-section,
+[data-theme="dark"] .minimal-categories,
+[data-theme="dark"] .ds-faq,
+[data-theme="dark"] .ds-bundle,
+[data-theme="dark"] .ds-fbt { background: #14101a !important; background-color: #14101a !important; }
+
+/* Cards / tiles that hardcode #fff */
+[data-theme="dark"] .mochi-carousel-card,
+[data-theme="dark"] .mochi-brand-tile,
+[data-theme="dark"] .cart-items tr.cart-item { background: #1e1726 !important; border-color: rgba(255,255,255,.10) !important; }
+
+/* Literal-dark titles/headings -> light */
+[data-theme="dark"] .mochi-carousel-title,
+[data-theme="dark"] .mochi-list-title,
+[data-theme="dark"] .mochi-brands-title,
+[data-theme="dark"] .minimal-category-item__title,
+[data-theme="dark"] .mochi-product-title,
+[data-theme="dark"] .mochi-product-title a,
+[data-theme="dark"] .cart-item__name,
+[data-theme="dark"] .cart-item__name a { color: #F2EDF5 !important; }
+[data-theme="dark"] .mochi-brand-name { color: #b6acc0 !important; }
+
+/* Image backdrops + un-darken multiply blend on dark */
+[data-theme="dark"] .mochi-carousel-img-wrap,
+[data-theme="dark"] .cart-item__image-container,
+[data-theme="dark"] .cart-item__image { background: #241b2e !important; }
+[data-theme="dark"] .mochi-carousel-card img,
+[data-theme="dark"] .cart-item__media img { mix-blend-mode: normal !important; }

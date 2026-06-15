@@ -13,16 +13,14 @@
      data-product-id="{{ product.id }}"
      data-limit="{{ section.settings.complement_count | default: 2 }}"
      data-anchor-variant="{{ product.selected_or_first_available_variant.id }}"
-     data-discount-amount="{{ section.settings.discount_amount | default: 0 }}"
-     data-discount-code="{{ section.settings.discount_code }}"
      style="padding: {{ section.settings.padding_y | default: 30 }}px 0; background: {{ section.settings.bg_color | default: '#FFF6FB' }};">
   <div class="ds-fbt__inner">
-    <h2 class="ds-fbt__title">{{ section.settings.title | default: 'Frequently bought together' }}{% if section.settings.discount_amount > 0 and section.settings.discount_code != blank %}<span class="ds-fbt__deal">Save ₹{{ section.settings.discount_amount }} as a set</span>{% endif %}</h2>
+    <h2 class="ds-fbt__title">{{ section.settings.title | default: 'Frequently bought together' }}</h2>
 
     <div class="ds-fbt__row" id="DsFbtRow">
       {%- comment -%} Anchor tile (current product) — always included {%- endcomment -%}
       <label class="ds-fbt__item ds-fbt__item--anchor">
-        <span class="ds-fbt__check"><input type="checkbox" checked disabled data-variant="{{ product.selected_or_first_available_variant.id }}" data-price="{{ product.selected_or_first_available_variant.price }}"><span class="ds-fbt__box"></span></span>
+        <span class="ds-fbt__check"><input type="checkbox" checked disabled data-variant="{{ product.selected_or_first_available_variant.id }}" data-price="{{ product.selected_or_first_available_variant.price }}" data-compare="{{ product.selected_or_first_available_variant.compare_at_price | default: 0 }}"><span class="ds-fbt__box"></span></span>
         <span class="ds-fbt__thumb">
           {%- if product.featured_media -%}
             <img src="{{ product.featured_media | image_url: width: 200 }}" alt="{{ product.title | escape }}" width="80" height="80" loading="lazy">
@@ -111,10 +109,6 @@
   var bar = document.getElementById('DsFbtBar');
   var pid = root.dataset.productId;
   var limit = parseInt(root.dataset.limit || '2', 10);
-  var discCode = (root.dataset.discountCode || '').trim();
-  var discPaise = (parseInt(root.dataset.discountAmount || '0', 10) || 0) * 100;
-  // Discount only "real" when both an amount and a code are configured.
-  var discActive = discPaise > 0 && discCode !== '';
 
   function fmt(cents) {
     return new Intl.NumberFormat('en-IN', { style: 'currency', currency: '{{ cart.currency.iso_code }}', maximumFractionDigits: 0 }).format(cents / 100);
@@ -122,22 +116,26 @@
 
   function recalc() {
     var checks = root.querySelectorAll('.ds-fbt__item input[type=checkbox]:checked');
-    var total = 0;
-    checks.forEach(function(c) { total += parseInt(c.dataset.price || '0', 10); });
+    var total = 0, wasTotal = 0;
+    checks.forEach(function(c) {
+      var price = parseInt(c.dataset.price || '0', 10);
+      var compare = parseInt(c.dataset.compare || '0', 10);
+      total += price;
+      wasTotal += (compare > price ? compare : price);
+    });
     document.getElementById('DsFbtCount').textContent = checks.length;
     document.getElementById('DsFbtPlural').textContent = checks.length === 1 ? '' : 's';
 
     var was = document.getElementById('DsFbtWas');
     var save = document.getElementById('DsFbtSave');
-    // Bundle discount applies when the set (2+ items) is selected.
-    var disc = (discActive && checks.length >= 2) ? Math.min(discPaise, total) : 0;
+    // Savings = combined compare-at (MRP) vs combined price. No extra discount.
+    var disc = wasTotal - total;
+    document.getElementById('DsFbtTotal').textContent = fmt(total);
     if (disc > 0) {
-      was.textContent = fmt(total); was.hidden = false;
-      document.getElementById('DsFbtTotal').textContent = fmt(total - disc);
+      was.textContent = fmt(wasTotal); was.hidden = false;
       save.textContent = '🎉 You save ' + fmt(disc); save.hidden = false;
     } else {
       was.hidden = true; save.hidden = true;
-      document.getElementById('DsFbtTotal').textContent = fmt(total);
     }
   }
 
@@ -160,7 +158,7 @@
         var label = document.createElement('label');
         label.className = 'ds-fbt__item';
         label.innerHTML =
-          '<span class="ds-fbt__check"><input type="checkbox" checked data-variant="' + v.id + '" data-price="' + v.price + '"><span class="ds-fbt__box"></span></span>' +
+          '<span class="ds-fbt__check"><input type="checkbox" checked data-variant="' + v.id + '" data-price="' + v.price + '" data-compare="' + (v.compare_at_price || 0) + '"><span class="ds-fbt__box"></span></span>' +
           '<span class="ds-fbt__thumb">' + (p.featured_image ? '<img src="' + p.featured_image + '" alt="" width="80" height="80" loading="lazy">' : '') + '</span>' +
           '<span class="ds-fbt__meta"><a class="ds-fbt__name" href="' + p.url + '" style="text-decoration:none;color:inherit;">' + p.title.slice(0, 36) + '</a>' +
           '<span class="ds-fbt__price">' + fmt(v.price) + '</span></span>';
@@ -185,11 +183,6 @@
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ items: items })
     }).then(function() {
-      // Apply the bundle discount code (set at checkout) when buying the set.
-      if (discActive && items.length >= 2) {
-        return fetch('/discount/' + encodeURIComponent(discCode), { method: 'GET' }).catch(function(){});
-      }
-    }).then(function() {
       btn.classList.add('is-done');
       btn.textContent = '✓ Added ' + items.length + ' to bag';
       if (typeof window.dySyncCart === 'function') window.dySyncCart();
@@ -213,10 +206,7 @@
   "settings": [
     { "type": "text", "id": "title", "label": "Heading", "default": "Frequently bought together" },
     { "type": "range", "id": "complement_count", "min": 1, "max": 4, "step": 1, "label": "Number of complements", "default": 2 },
-    { "type": "header", "content": "Bundle discount" },
-    { "type": "paragraph", "content": "Shows a saving + auto-applies a discount code at checkout when the set (2+ items) is added. You MUST create a matching discount in Shopify → Discounts (same code, same ₹ off), or the saving won't actually apply." },
-    { "type": "range", "id": "discount_amount", "min": 0, "max": 200, "step": 5, "unit": "₹", "label": "Bundle saving (₹)", "default": 20 },
-    { "type": "text", "id": "discount_code", "label": "Discount code to apply", "info": "e.g. BUNDLE20 — create this in Shopify → Discounts. Leave blank to turn the discount off.", "default": "BUNDLE20" },
+    { "type": "paragraph", "content": "Savings are calculated automatically from the products' compare-at (MRP) prices — no extra discount or code needed. Items without a compare-at price simply add no saving." },
     { "type": "color", "id": "bg_color", "label": "Background", "default": "#FFF6FB" },
     { "type": "range", "id": "padding_y", "min": 0, "max": 80, "step": 5, "unit": "px", "label": "Vertical padding", "default": 30 }
   ],

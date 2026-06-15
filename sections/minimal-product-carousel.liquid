@@ -169,13 +169,15 @@
 
   /* SLEEK BUTTONS */
   .douyin-btn-group { display: flex; gap: 8px; width: 100%; margin-top: auto; }
-  .douyin-btn { flex: 1; height: 34px; border-radius: 50px; font-size: 11px; font-weight: 700; cursor: pointer; transition: 0.2s; display: flex; align-items: center; justify-content: center; text-transform: uppercase; letter-spacing: 0.5px; }
+  .douyin-btn { flex: 1; height: 34px; border-radius: 50px; font-size: 11px; font-weight: 700; cursor: pointer; transition: transform .2s var(--ease-bounce, cubic-bezier(.34,1.4,.64,1)), box-shadow .2s ease; display: flex; align-items: center; justify-content: center; text-transform: uppercase; letter-spacing: 0.5px; }
+  .douyin-btn:hover { transform: translateY(-1px) scale(1.02); }
   .douyin-btn:active { transform: scale(0.96); }
-  
+
   .douyin-add-btn { background: #fff; border: 1px solid var(--candy-pink, #FF4FA3); color: var(--candy-pink, #FF4FA3); }
   .douyin-add-btn.success { background: #2C2829 !important; border-color: #2C2829 !important; color: #fff !important; }
   .douyin-add-btn.sold-out { border-color: #EAE3E3; color: #B3ADAE; background: #FAF7F7; cursor: not-allowed; }
-  .douyin-buy-btn { background: var(--grad-cta, #FF4FA3); border: none; color: #fff; box-shadow: var(--shadow-cta, 0 4px 10px rgba(255, 20, 147, 0.2)); }
+  .douyin-buy-btn { background: radial-gradient(120% 160% at 25% 10%, rgba(255,255,255,.35), rgba(255,255,255,0) 40%), var(--grad-cta, #FF4FA3); border: none; color: #fff; box-shadow: var(--shadow-cta, 0 4px 10px rgba(255, 20, 147, 0.2)), inset 0 0 0 1.5px rgba(255,255,255,.22); }
+  .douyin-buy-btn:hover { box-shadow: 0 8px 18px rgba(255,79,163,.38), inset 0 0 0 1.5px rgba(255,255,255,.3); }
 
   /* EXACT USER ANIMATION JS STYLES (QUIRKY) */
   .douyin-ghost-bag { position: fixed; z-index: 2147483647; width: 22px; height: 22px; background: #FF7B9E; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; box-shadow: 0 5px 15px rgba(255,123,158,0.3); border: 1.5px solid #FF7B9E; transition: all 0.9s cubic-bezier(0.34, 1.56, 0.64, 1); pointer-events: none; }

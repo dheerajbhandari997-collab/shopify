@@ -113,6 +113,7 @@
     "@type": "Offer",
     "priceCurrency": {{ currency | json }},
     "price": "{{ cur.price | divided_by: 100.0 }}",
+    "priceValidUntil": "{{ 'now' | date: '%Y' | plus: 1 }}-12-31",
     "availability": "{% if p.available %}https://schema.org/InStock{% else %}https://schema.org/OutOfStock{% endif %}",
     "itemCondition": "https://schema.org/NewCondition",
     "url": "{{ shop.url }}{{ p.url }}"{{ offer_merchant_fields }}

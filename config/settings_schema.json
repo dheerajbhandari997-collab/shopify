@@ -1463,7 +1463,21 @@
       { "type": "text", "id": "seo_shipping_country", "label": "Shipping country code", "info": "ISO code, e.g. IN, US, GB.", "default": "IN" },
       { "type": "number", "id": "seo_delivery_min_days", "label": "Delivery time — min days", "default": 5 },
       { "type": "number", "id": "seo_delivery_max_days", "label": "Delivery time — max days", "default": 7 },
-      { "type": "number", "id": "seo_return_days", "label": "Return window (days)", "default": 7 }
+      { "type": "number", "id": "seo_return_days", "label": "Return window (days)", "default": 7 },
+      {
+        "type": "header",
+        "content": "Brand entity (knowledge panel + local relevance)"
+      },
+      {
+        "type": "paragraph",
+        "content": "Strengthens your Organization data so Google understands the brand, who it serves, and how to contact you. Helps brand searches and a possible knowledge panel."
+      },
+      { "type": "text", "id": "seo_contact_email", "label": "Customer-service email", "info": "Shown to Google as your contact point." },
+      { "type": "text", "id": "seo_contact_phone", "label": "Customer-service phone", "info": "e.g. +91 98765 43210. Leave blank to omit." },
+      { "type": "text", "id": "seo_locality", "label": "City", "info": "e.g. New Delhi." },
+      { "type": "text", "id": "seo_region", "label": "State / region", "info": "e.g. Delhi." },
+      { "type": "text", "id": "seo_postal", "label": "Postal code", "info": "e.g. 110001." },
+      { "type": "text", "id": "seo_price_range", "label": "Typical price range", "info": "e.g. ₹₹ or ₹299–₹2999.", "default": "₹₹" }
     ]
   }
 ]

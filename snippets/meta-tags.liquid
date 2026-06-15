@@ -48,12 +48,35 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Organization",
+  "@type": "OnlineStore",
   "name": {{ shop.name | json }},
   "url": {{ shop.url | json }},
   "description": {{ og_description | json }},
   {%- if settings.logo != blank -%}
   "logo": "https:{{ settings.logo | image_url: width: 500 }}",
+  "image": "https:{{ settings.logo | image_url: width: 500 }}",
+  {%- endif -%}
+  "areaServed": { "@type": "Country", "name": "India" },
+  "currenciesAccepted": {{ shop.currency | json }},
+  {%- if settings.seo_price_range != blank -%}"priceRange": {{ settings.seo_price_range | json }},{%- endif -%}
+  {%- if settings.seo_locality != blank or settings.seo_region != blank or settings.seo_postal != blank -%}
+  "address": {
+    "@type": "PostalAddress",
+    "addressCountry": "{{ settings.seo_shipping_country | default: 'IN' }}"
+    {%- if settings.seo_locality != blank -%}, "addressLocality": {{ settings.seo_locality | json }}{%- endif -%}
+    {%- if settings.seo_region != blank -%}, "addressRegion": {{ settings.seo_region | json }}{%- endif -%}
+    {%- if settings.seo_postal != blank -%}, "postalCode": {{ settings.seo_postal | json }}{%- endif -%}
+  },
+  {%- endif -%}
+  {%- if settings.seo_contact_email != blank or settings.seo_contact_phone != blank -%}
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer service",
+    "areaServed": "IN",
+    "availableLanguage": ["en", "hi"]
+    {%- if settings.seo_contact_email != blank -%}, "email": {{ settings.seo_contact_email | json }}{%- endif -%}
+    {%- if settings.seo_contact_phone != blank -%}, "telephone": {{ settings.seo_contact_phone | json }}{%- endif -%}
+  },
   {%- endif -%}
   "sameAs": [
     {%- assign dy_comma = '' -%}

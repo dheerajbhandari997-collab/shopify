@@ -8,7 +8,8 @@
   - Ratings: this is a buy-box helper, not a review surface; no ratings shown (no fakes).
 {%- endcomment -%}
 
-{%- if product != blank -%}
+{%- comment -%} Hide entirely when the anchor product is sold out — the set can't be bought. {%- endcomment -%}
+{%- if product != blank and product.available -%}
 <div class="ds-fbt"
      data-product-id="{{ product.id }}"
      data-limit="{{ section.settings.complement_count | default: 2 }}"
@@ -139,15 +140,30 @@
     }
   }
 
-  fetch('/recommendations/products.json?product_id=' + pid + '&limit=' + limit + '&intent=complementary')
-    .then(function(r) { return r.json(); })
-    .then(function(data) {
-      var recs = (data.products || []).filter(function(p) { return p.available && p.variants && p.variants.length; });
+  // Only in-stock products that have at least one buyable (available) variant.
+  function fetchRecs(intent) {
+    return fetch('/recommendations/products.json?product_id=' + pid + '&limit=' + limit + '&intent=' + intent)
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        return (data.products || []).filter(function(p) {
+          return p.available && p.variants && p.variants.some(function(v) { return v.available; });
+        });
+      });
+  }
+
+  fetchRecs('complementary')
+    .then(function(recs) {
+      // Fall back to algorithmic "related" so FBT appears on (almost) every product.
+      return recs.length ? recs : fetchRecs('related');
+    })
+    .then(function(recs) {
       if (skeleton) skeleton.remove();
+      recs = recs.slice(0, limit);
       if (!recs.length) { root.style.display = 'none'; return; }
 
       recs.forEach(function(p) {
-        var v = p.variants[0];
+        // Use the first in-stock variant (never offer a sold-out one).
+        var v = p.variants.filter(function(x) { return x.available; })[0] || p.variants[0];
         // '+' as its own flex item between cards (aligns cleanly, never overlaps on wrap/scroll)
         var plus = document.createElement('span');
         plus.className = 'ds-fbt__plus';

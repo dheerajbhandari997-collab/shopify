@@ -470,49 +470,6 @@
 
       </div>
 
-      {%- comment -%} Back-in-stock — visible when the product/variant is sold out (toggled by the variant JS).
-        Captures demand via Shopify's native contact form (emails the store). {%- endcomment -%}
-      <div class="dy-notify" id="DyNotify"{% if product.available %} hidden{% endif %}>
-        <p class="dy-notify__title">🔔 Sold out — get notified when it’s back in stock</p>
-        <div class="dy-notify__done" id="DyNotifyDone" hidden>✓ Done! We’ll email you the moment it’s restocked. 🎀</div>
-        {%- form 'contact', id: 'DyNotifyForm', class: 'dy-notify__form' -%}
-          <input type="hidden" name="contact[body]" value="Back-in-stock request for: {{ product.title | escape }} ({{ shop.url }}{{ product.url }})">
-          <input type="email" name="contact[email]" required class="dy-notify__input" placeholder="Your email" aria-label="Email for restock alert">
-          <button type="submit" class="dy-notify__btn">Notify me</button>
-        {%- endform -%}
-      </div>
-      <style>
-        .dy-notify { background: var(--candy-pink-soft, #FFE3F1); border: 1.5px solid rgba(255,79,163,.25); border-radius: 16px; padding: 16px; margin: 0 0 24px; }
-        .dy-notify[hidden] { display: none; }
-        .dy-notify__title { font-size: 13px; font-weight: 700; color: var(--grape-ink, #2C2829); margin: 0 0 10px; }
-        .dy-notify__form { display: flex; gap: 8px; }
-        .dy-notify__input { flex: 1; height: 44px; border-radius: 999px; border: 1.5px solid rgba(255,79,163,.25); padding: 0 16px; font-size: 14px; font-family: inherit; color: var(--grape-ink, #2C2829); background: #fff; }
-        .dy-notify__input:focus { outline: none; border-color: var(--candy-pink, #FF4FA3); }
-        .dy-notify__btn { height: 44px; padding: 0 20px; border: none; border-radius: 999px; background: var(--grad-cta); color: #fff; font-family: var(--ds-font-display, inherit); font-weight: 700; font-size: 13px; cursor: pointer; white-space: nowrap; box-shadow: var(--shadow-cta, 0 6px 16px rgba(255,79,163,.28)); transition: transform .18s var(--ease-bounce, ease); }
-        .dy-notify__btn:hover { transform: translateY(-1px) scale(1.02); }
-        .dy-notify__btn:disabled { opacity: .7; }
-        .dy-notify__done { font-size: 13px; font-weight: 600; color: var(--candy-pink, #FF4FA3); }
-        @media (max-width: 380px) { .dy-notify__form { flex-direction: column; } .dy-notify__btn { width: 100%; } }
-      </style>
-      <script>
-        (function () {
-          var f = document.getElementById('DyNotifyForm');
-          if (!f) return;
-          f.addEventListener('submit', function (e) {
-            e.preventDefault();
-            var btn = f.querySelector('.dy-notify__btn');
-            if (btn) { btn.disabled = true; btn.textContent = '…'; }
-            fetch(f.action || '/contact', { method: 'POST', body: new FormData(f), headers: { 'Accept': 'application/json' } })
-              .then(function () { fin(); }).catch(function () { fin(); });
-          });
-          function fin() {
-            var d = document.getElementById('DyNotifyDone');
-            if (d) d.hidden = false;
-            f.hidden = true;
-          }
-        })();
-      </script>
-
       <div style="margin: 0 0 30px;">{%- render 'ds-payment-badges', align: 'start' -%}</div>
 
       <div class="dy-strip" onclick="togglePdpSection(this, 'DeliveryInfoBlock')">
@@ -737,9 +694,7 @@
       if(stickyAddBtn) { stickyAddBtn.innerHTML = 'Sold Out'; stickyAddBtn.disabled = true; stickyAddBtn.classList.add('sold-out'); }
       if(stickyBuyBtn) { stickyBuyBtn.disabled = true; stickyBuyBtn.classList.add('sold-out'); }
       stockMsg.innerText = 'Out of Stock';
-      var _n = document.getElementById('DyNotify'); if(_n) _n.hidden = false;
     } else {
-      var _n2 = document.getElementById('DyNotify'); if(_n2) _n2.hidden = true;
       if(mainAddBtn) { mainAddBtn.innerText = 'Add To Bag'; mainAddBtn.disabled = false; mainAddBtn.classList.remove('sold-out'); }
       if(mainBuyBtn) { mainBuyBtn.disabled = false; mainBuyBtn.classList.remove('sold-out'); }
       if(stickyAddBtn) { 

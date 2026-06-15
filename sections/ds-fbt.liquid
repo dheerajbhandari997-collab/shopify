@@ -57,41 +57,41 @@
 <style>
   .ds-fbt { font-family: var(--ds-font-body, sans-serif); }
   .ds-fbt__inner { max-width: 760px; margin: 0 auto; padding: 0 16px; }
-  .ds-fbt__title { font-family: var(--ds-font-display, inherit); font-size: 18px; font-weight: 700; color: var(--grape-ink, #2C2829); margin: 0 0 18px; letter-spacing: -0.3px; }
+  .ds-fbt__title { font-family: var(--ds-font-display, inherit); font-size: 18px; font-weight: 700; color: var(--grape-ink, var(--grape-ink)); margin: 0 0 18px; letter-spacing: -0.3px; }
   .ds-fbt__row { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
   .ds-fbt__row::-webkit-scrollbar { display: none; }
-  .ds-fbt__item { flex: 0 0 116px; position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; background: #fff; border: 1.5px solid var(--hairline, #eee); border-radius: var(--r-md, 16px); padding: 12px 10px 10px; cursor: pointer; transition: border-color .18s ease, box-shadow .18s ease; text-align: center; }
+  .ds-fbt__item { flex: 0 0 116px; position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; background: var(--surface); border: 1.5px solid var(--hairline, #eee); border-radius: var(--r-md, 16px); padding: 12px 10px 10px; cursor: pointer; transition: border-color .18s ease, box-shadow .18s ease; text-align: center; }
   .ds-fbt__item:has(input:checked) { border-color: var(--candy-pink, #FF4FA3); box-shadow: var(--shadow-sm, 0 4px 14px rgba(166,108,255,.1)); }
   .ds-fbt__item--anchor { border-color: var(--candy-pink, #FF4FA3); }
   .ds-fbt__plus { flex: 0 0 auto; align-self: center; color: var(--ink-45, #c9b8c9); font-weight: 800; font-size: 18px; line-height: 1; }
   @media (min-width: 750px) { .ds-fbt__row { flex-wrap: wrap; justify-content: flex-start; overflow: visible; } }
   .ds-fbt__check { position: absolute; top: 8px; left: 8px; }
   .ds-fbt__check input { position: absolute; opacity: 0; width: 18px; height: 18px; margin: 0; cursor: pointer; }
-  .ds-fbt__box { display: block; width: 18px; height: 18px; border-radius: 6px; border: 1.5px solid var(--ink-12, #ccc); background: #fff; transition: .15s; }
+  .ds-fbt__box { display: block; width: 18px; height: 18px; border-radius: 6px; border: 1.5px solid var(--ink-12, #ccc); background: var(--surface); transition: .15s; }
   .ds-fbt__check input:checked + .ds-fbt__box { background: var(--grad-cta); border-color: transparent; }
   .ds-fbt__check input:checked + .ds-fbt__box::after { content: "✓"; color: #fff; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; height: 100%; }
   .ds-fbt__check input:disabled + .ds-fbt__box { opacity: .85; }
-  .ds-fbt__thumb { width: 80px; height: 80px; border-radius: 12px; overflow: hidden; background: var(--cream, #FAF7F7); display: flex; align-items: center; justify-content: center; }
+  .ds-fbt__thumb { width: 80px; height: 80px; border-radius: 12px; overflow: hidden; background: var(--cream, var(--photo-bg)); display: flex; align-items: center; justify-content: center; }
   .ds-fbt__thumb img { width: 100%; height: 100%; object-fit: cover; }
   .ds-fbt__meta { display: flex; flex-direction: column; gap: 2px; }
-  .ds-fbt__name { font-size: 11px; font-weight: 500; color: #2C2829; line-height: 1.3; }
+  .ds-fbt__name { font-size: 11px; font-weight: 500; color: var(--grape-ink); line-height: 1.3; }
   .ds-fbt__price { font-size: 13px; font-weight: 700; color: var(--candy-pink, #FF4FA3); }
   .ds-fbt__this { font-size: 9px; text-transform: uppercase; letter-spacing: .5px; color: var(--ink-45, #999); font-weight: 700; }
   .ds-fbt__rec-skeleton { display: flex; gap: 10px; }
-  .ds-fbt__sk { width: 116px; height: 150px; border-radius: var(--r-md, 16px); background: linear-gradient(90deg, #f4f0f4 25%, #faf6fa 50%, #f4f0f4 75%); background-size: 200% 100%; animation: ds-fbt-shimmer 1.2s infinite; }
+  .ds-fbt__sk { width: 116px; height: 150px; border-radius: var(--r-md, 16px); background: linear-gradient(90deg, var(--skeleton) 25%, var(--skeleton) 50%, var(--skeleton) 75%); background-size: 200% 100%; animation: ds-fbt-shimmer 1.2s infinite; }
   @keyframes ds-fbt-shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
   .ds-fbt__bar { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 18px; flex-wrap: wrap; }
   .ds-fbt__total { display: flex; flex-direction: column; }
-  .ds-fbt__total-label { font-size: 11px; color: var(--ink-60, #8A8485); text-transform: uppercase; letter-spacing: .5px; font-weight: 600; }
+  .ds-fbt__total-label { font-size: 11px; color: var(--ink-60, var(--ink-60)); text-transform: uppercase; letter-spacing: .5px; font-weight: 600; }
   .ds-fbt__total-prices { display: inline-flex; align-items: baseline; gap: 8px; }
-  .ds-fbt__total-was { font-size: 15px; color: var(--ink-45, #b3adae); text-decoration: line-through; font-weight: 600; }
-  .ds-fbt__total-price { font-size: 22px; font-weight: 800; color: var(--grape-ink, #2C2829); }
+  .ds-fbt__total-was { font-size: 15px; color: var(--ink-45, var(--ink-60)); text-decoration: line-through; font-weight: 600; }
+  .ds-fbt__total-price { font-size: 22px; font-weight: 800; color: var(--grape-ink, var(--grape-ink)); }
   .ds-fbt__save { font-size: 11px; font-weight: 800; color: var(--candy-pink, #FF4FA3); margin-top: 2px; }
   .ds-fbt__deal { display: inline-block; margin-left: 10px; vertical-align: middle; background: var(--grad-cta); color: #fff; font-family: var(--ds-font-body, sans-serif); font-size: 11px; font-weight: 800; letter-spacing: .2px; padding: 3px 10px; border-radius: 999px; box-shadow: var(--shadow-xs); }
   .ds-fbt__add { background: var(--grad-cta); color: #fff; border: none; border-radius: var(--r-pill, 999px); font-family: var(--ds-font-display, inherit); font-weight: 700; font-size: 14px; padding: 14px 26px; cursor: pointer; box-shadow: var(--shadow-cta, 0 8px 20px rgba(255,79,163,.32)); transition: transform .18s var(--ease-bounce, ease); }
   .ds-fbt__add:hover { transform: translateY(-1px) scale(1.02); }
   .ds-fbt__add:active { transform: scale(.97); }
-  .ds-fbt__add.is-done { background: var(--grape-ink, #2C2829); }
+  .ds-fbt__add.is-done { background: var(--grape-ink, var(--grape-ink)); }
   @media (max-width: 480px) { .ds-fbt__add { width: 100%; } .ds-fbt__bar { justify-content: center; } }
 </style>
 

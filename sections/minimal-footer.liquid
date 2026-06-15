@@ -94,14 +94,14 @@
   .minimal-footer {
     padding: 5rem 2rem 2rem;
     border-top: 1px solid rgba(0,0,0,0.05);
-    color: #282828;
+    color: var(--grape-ink);
   }
 
   /* Social icons */
   .minimal-footer__social { display: flex; gap: 10px; margin-top: 22px; }
   .minimal-footer__social a {
     width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-    color: var(--grape-ink, #2C2829); background: #fff; border: 1.5px solid var(--hairline, rgba(43,26,46,.08));
+    color: var(--grape-ink, var(--grape-ink)); background: var(--surface); border: 1.5px solid var(--hairline, rgba(43,26,46,.08));
     transition: transform .2s var(--ease-bounce, ease), background .2s ease, color .2s ease, border-color .2s ease;
   }
   .minimal-footer__social a:hover { background: var(--grad-cta); color: #fff; border-color: transparent; transform: translateY(-2px) scale(1.05); }
@@ -144,7 +144,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    background: #fff;
+    background: var(--surface);
     border: 1.5px solid var(--candy-pink-soft, #ccc);
     border-radius: var(--r-pill, 999px);
     padding: 4px 4px 4px 18px;
@@ -290,7 +290,7 @@
       "type": "color",
       "id": "bg_color",
       "label": "Background Color",
-      "default": "#fafafa"
+      "default": "var(--photo-bg)"
     },
     {
       "type": "image_picker",

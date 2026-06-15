@@ -22,8 +22,15 @@
   --ink-45: rgba(43, 26, 46, 0.62);
   --ink-12: rgba(43, 26, 46, 0.12);
   --hairline: rgba(43, 26, 46, 0.08);
-  --surface: #ffffff;
+  --surface: #ffffff;            /* cards / raised panels (flips dark) */
   --surface-tint: var(--cream);
+  --surface-2: #FAF7F7;          /* subtle inset panels, sold-out, chips (flips dark) */
+  --field: #ffffff;              /* inputs / textareas (flips dark) */
+  --photo-bg: #FAF7F7;           /* product-photo tiles — intentionally STAYS light in dark mode */
+  --on-photo: var(--grape-ink);  /* text that sits on a photo tile */
+  --star: #FFB400;               /* review-star gold (same in both themes) */
+  --skeleton: #f1edf2;           /* loading shimmer base */
+  --glass: rgba(255, 255, 255, 0.88);  /* frosted sticky bars: header, sub-nav, bottom nav (flips dark) */
 
   /* --- Gradients --- */
   --grad-cta: linear-gradient(135deg, var(--candy-pink) 0%, var(--electric-lilac) 100%);

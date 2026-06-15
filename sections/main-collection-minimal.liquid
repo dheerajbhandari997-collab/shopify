@@ -26,18 +26,18 @@
 <style>
   /* --- ASIAN SOFT NEUTRAL SYSTEM --- */
   #shopify-section-header, header, sticky-header, #shopify-section-announcement-bar { display: none !important; }
-  .mochi-collection-page { font-family: var(--ds-font-body, 'Inter', sans-serif); background: {{ section.settings.bg_color | default: '#fff' }}; min-height: 100vh; color: #2C2829; -webkit-font-smoothing: antialiased; padding-bottom: 80px; overflow-x: hidden; }
+  .mochi-collection-page { font-family: var(--ds-font-body, 'Inter', sans-serif); background: {{ section.settings.bg_color | default: '#fff' }}; min-height: 100vh; color: var(--grape-ink); -webkit-font-smoothing: antialiased; padding-bottom: 80px; overflow-x: hidden; }
 
   /* --- PRECISION GRID NAV --- */
-  .dy-nav-wrapper { position: sticky; top: 0; z-index: 1000; background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 0.5px solid #EAE3E3; }
+  .dy-nav-wrapper { position: sticky; top: 0; z-index: 1000; background: var(--glass); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 0.5px solid var(--hairline); }
   
   .dy-nav { display: grid; grid-template-columns: 50px 1fr 120px; align-items: center; height: 54px; padding: 0 16px; }
   .dy-nav-left { display: flex; align-items: center; }
   .dy-nav-center { display: flex; justify-content: center; min-width: 0; }
   .dy-nav-right { display: flex; justify-content: flex-end; gap: 16px; align-items: center; }
   
-  .dy-nav-title { font-size: 14px; font-weight: 600; color: #4A4445; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.1px; }
-  .dy-nav-icon { color: #2C2829; text-decoration: none; display: flex; position: relative; background: none; border: none; padding: 0; cursor: pointer; transition: 0.3s; align-items: center; justify-content: center; }
+  .dy-nav-title { font-size: 14px; font-weight: 600; color: var(--ink-60); margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.1px; }
+  .dy-nav-icon { color: var(--grape-ink); text-decoration: none; display: flex; position: relative; background: none; border: none; padding: 0; cursor: pointer; transition: 0.3s; align-items: center; justify-content: center; }
   .dy-nav-icon:hover { color: var(--candy-pink, #FF4FA3); }
   
   .dy-badge { position: absolute; top: -6px; right: -8px; background: var(--candy-pink, #FF4FA3); color: #fff; font-size: 9px; font-weight: 800; min-width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1.5px solid #fff; transition: 0.2s cubic-bezier(0.17, 0.89, 0.32, 1.49); }
@@ -45,7 +45,7 @@
   /* TAG PILL SLIDER */
   .mochi-pill-slider { display: flex; gap: 10px; overflow-x: auto; padding: 8px 16px 14px; scrollbar-width: none; border-top: 1px solid rgba(0,0,0,0.02); }
   .mochi-pill-slider::-webkit-scrollbar { display: none; }
-  .mochi-pill { white-space: nowrap; font-size: 12px; font-weight: 500; padding: 8px 18px; border-radius: 50px; background: #FAF7F7; color: #8A8485; text-decoration: none; border: 0.5px solid #EAE3E3; transition: 0.2s; }
+  .mochi-pill { white-space: nowrap; font-size: 12px; font-weight: 500; padding: 8px 18px; border-radius: 50px; background: var(--photo-bg); color: var(--ink-60); text-decoration: none; border: 0.5px solid var(--hairline); transition: 0.2s; }
   .mochi-pill.active { background: var(--candy-pink-soft, #FFE3F1); color: var(--candy-pink, #FF4FA3); border-color: var(--candy-pink, #FF4FA3); font-weight: 600; box-shadow: 0 2px 8px rgba(255, 20, 147, 0.1); }
 
   /* --- PRODUCT GRID (2-COL MOBILE-FIRST CARD LAYOUT) --- */
@@ -53,16 +53,16 @@
   .mochi-list-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding-top: 16px; transition: opacity 0.2s ease; }
   .mochi-pill { cursor: pointer; }
 
-  .mochi-list-card { display: flex; flex-direction: column; padding: 0; border-bottom: none; position: relative; background: #fff; border-radius: 16px; box-shadow: 0 2px 14px rgba(0,0,0,0.07); overflow: hidden; transition: box-shadow 0.3s ease, transform 0.3s ease; }
+  .mochi-list-card { display: flex; flex-direction: column; padding: 0; border-bottom: none; position: relative; background: var(--surface); border-radius: 16px; box-shadow: 0 2px 14px rgba(0,0,0,0.07); overflow: hidden; transition: box-shadow 0.3s ease, transform 0.3s ease; }
   .mochi-list-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.12); transform: translateY(-2px); }
 
-  .mochi-list-img-wrap { position: relative; width: 100%; aspect-ratio: 4/5; flex-shrink: 0; background: #FAF7F7; overflow: hidden; display: block; border: none; }
+  .mochi-list-img-wrap { position: relative; width: 100%; aspect-ratio: 4/5; flex-shrink: 0; background: var(--photo-bg); overflow: hidden; display: block; border: none; }
   .mochi-list-img-wrap > a { position: absolute; inset: 0; display: block; }
   .mochi-list-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; display: block; color: transparent; }
   .mochi-list-img-wrap:hover .mochi-list-img { transform: scale(1.06); }
 
   .mochi-heart-toggle { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border-radius: 50%; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(8px); border: none; display: flex; align-items: center; justify-content: center; z-index: 5; cursor: pointer; transition: 0.3s; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); }
-  .mochi-heart-toggle .heart-outline { color: #8A8485; position: absolute; transition: 0.3s; }
+  .mochi-heart-toggle .heart-outline { color: var(--ink-60); position: absolute; transition: 0.3s; }
   .mochi-heart-toggle .heart-filled { opacity: 0; transform: scale(0.5); position: absolute; transition: 0.3s; }
   .mochi-heart-toggle.is-active .heart-outline { opacity: 0; }
   .mochi-heart-toggle.is-active .heart-filled { opacity: 1; transform: scale(1); animation: heartPop 0.4s cubic-bezier(0.17, 0.89, 0.32, 1.49); }
@@ -71,21 +71,21 @@
 
   .mochi-list-info { flex: 1; display: flex; flex-direction: column; padding: 10px 10px 12px; min-width: 0; }
 
-  .mochi-product-title { font-size: 12px; font-weight: 500; color: #2C2829; line-height: 1.4; margin: 0 0 6px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: calc(12px * 1.4 * 2); }
+  .mochi-product-title { font-size: 12px; font-weight: 500; color: var(--grape-ink); line-height: 1.4; margin: 0 0 6px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: calc(12px * 1.4 * 2); }
   .mochi-product-title a { text-decoration: none; color: inherit; transition: 0.2s; }
   .mochi-product-title a:hover { color: var(--candy-pink, #FF4FA3); }
 
   .mochi-price-block { display: flex; align-items: center; gap: 4px; margin-bottom: 4px; flex-wrap: wrap; }
   .mochi-current-price { font-size: 14px; font-weight: 700; color: var(--candy-pink, #FF4FA3); }
   .mochi-discount-percent { font-size: 10px; font-weight: 700; color: var(--candy-pink, #FF4FA3); background: var(--candy-pink-soft, #FFE3F1); padding: 1px 5px; border-radius: 4px; }
-  .mochi-old-price { font-size: 11px; font-weight: 400; color: #B3ADAE; text-decoration: line-through; margin-left: 1px; }
+  .mochi-old-price { font-size: 11px; font-weight: 400; color: var(--ink-60); text-decoration: line-through; margin-left: 1px; }
 
-  .mochi-rating { font-size: 11px; font-weight: 600; color: #4A4445; display: flex; align-items: center; gap: 3px; margin-bottom: 8px; }
-  .mochi-star { color: #FFB400; font-size: 10px; margin-right: 1px; }
-  .mochi-review-count { color: #B3ADAE; font-weight: 400; }
+  .mochi-rating { font-size: 11px; font-weight: 600; color: var(--ink-60); display: flex; align-items: center; gap: 3px; margin-bottom: 8px; }
+  .mochi-star { color: var(--star); font-size: 10px; margin-right: 1px; }
+  .mochi-review-count { color: var(--ink-60); font-weight: 400; }
 
   .mochi-mini-trust { display: none; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
-  .mochi-trust-pill { display: flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 700; color: #8A8485; letter-spacing: 0.2px; text-transform: uppercase; }
+  .mochi-trust-pill { display: flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 700; color: var(--ink-60); letter-spacing: 0.2px; text-transform: uppercase; }
   .dy-icon-svg { color: var(--candy-pink, #FF4FA3); display: flex; align-items: center; justify-content: center; }
   .dy-icon-svg svg { width: 12px; height: 12px; stroke-width: 2; }
 
@@ -97,9 +97,9 @@
 
   .mochi-add-btn { background: var(--grad-cta); color: #fff; box-shadow: 0 3px 10px rgba(255, 20, 147, 0.25); }
   .mochi-add-btn:hover:not(:disabled):not(.sold-out) { animation: dy-btn-bounce 0.4s ease; box-shadow: 0 5px 14px rgba(255, 20, 147, 0.35); }
-  .mochi-add-btn.success { background: #2C2829 !important; color: #fff !important; box-shadow: none !important; }
-  .mochi-add-btn.sold-out { background: #FAF7F7; color: #B3ADAE; box-shadow: none; cursor: not-allowed; }
-  .mochi-buy-btn { background: #2C2829; color: #fff; box-shadow: 0 3px 10px rgba(44,40,41,0.15); display: none; }
+  .mochi-add-btn.success { background: var(--grape-ink) !important; color: #fff !important; box-shadow: none !important; }
+  .mochi-add-btn.sold-out { background: var(--photo-bg); color: var(--ink-60); box-shadow: none; cursor: not-allowed; }
+  .mochi-buy-btn { background: var(--grape-ink); color: #fff; box-shadow: 0 3px 10px rgba(44,40,41,0.15); display: none; }
   .mochi-buy-btn:hover:not(:disabled) { box-shadow: 0 5px 14px rgba(44,40,41,0.25); }
 
   .dy-ghost-bag { position: fixed; z-index: 2147483647; width: 22px; height: 22px; background: var(--candy-pink, #FF4FA3); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; box-shadow: 0 5px 15px rgba(255,20,147,0.3); border: 1.5px solid var(--candy-pink, #FF4FA3); transition: all 0.9s cubic-bezier(0.34, 1.56, 0.64, 1); pointer-events: none; }

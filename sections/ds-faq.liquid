@@ -54,16 +54,16 @@
 <style>
   .ds-faq { font-family: var(--ds-font-body, sans-serif); }
   .ds-faq__inner { max-width: 760px; margin: 0 auto; padding: 0 16px; }
-  .ds-faq__heading { font-family: var(--ds-font-display, inherit); text-align: center; font-size: 26px; font-weight: 700; color: var(--grape-ink, #2C2829); margin: 0 0 6px; letter-spacing: -0.4px; }
-  .ds-faq__sub { text-align: center; color: var(--ink-60, #8A8485); font-size: 14px; margin: 0 0 28px; }
+  .ds-faq__heading { font-family: var(--ds-font-display, inherit); text-align: center; font-size: 26px; font-weight: 700; color: var(--grape-ink, var(--grape-ink)); margin: 0 0 6px; letter-spacing: -0.4px; }
+  .ds-faq__sub { text-align: center; color: var(--ink-60, var(--ink-60)); font-size: 14px; margin: 0 0 28px; }
   .ds-faq__list { display: flex; flex-direction: column; gap: 12px; }
   .ds-faq__item { background: var(--cream, #FFF6FB); border: 1.5px solid transparent; border-radius: var(--r-md, 16px); overflow: hidden; transition: border-color .2s ease, background .2s ease; }
-  .ds-faq__item[open] { background: #fff; border-color: var(--candy-pink-soft, #FFE3F1); box-shadow: var(--shadow-sm, 0 4px 14px rgba(166,108,255,.10)); }
-  .ds-faq__q { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 20px; font-family: var(--ds-font-display, inherit); font-weight: 600; font-size: 15px; color: var(--grape-ink, #2C2829); }
+  .ds-faq__item[open] { background: var(--surface); border-color: var(--candy-pink-soft, #FFE3F1); box-shadow: var(--shadow-sm, 0 4px 14px rgba(166,108,255,.10)); }
+  .ds-faq__q { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 20px; font-family: var(--ds-font-display, inherit); font-weight: 600; font-size: 15px; color: var(--grape-ink, var(--grape-ink)); }
   .ds-faq__q::-webkit-details-marker { display: none; }
   .ds-faq__chevron { flex-shrink: 0; width: 12px; height: 12px; border-right: 2px solid var(--candy-pink, #FF4FA3); border-bottom: 2px solid var(--candy-pink, #FF4FA3); transform: rotate(45deg); transition: transform .25s var(--ease-out-soft, ease); margin-top: -4px; }
   .ds-faq__item[open] .ds-faq__chevron { transform: rotate(-135deg); margin-top: 2px; }
-  .ds-faq__a { padding: 0 20px 20px; color: var(--ink-60, #554F50); font-size: 14px; line-height: 1.7; }
+  .ds-faq__a { padding: 0 20px 20px; color: var(--ink-60, var(--ink-60)); font-size: 14px; line-height: 1.7; }
   .ds-faq__a p { margin: 0 0 10px; }
   .ds-faq__a a { color: var(--candy-pink, #FF4FA3); }
   @media (prefers-reduced-motion: reduce) { .ds-faq__chevron { transition: none; } }

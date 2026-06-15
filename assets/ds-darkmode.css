@@ -1,10 +1,19 @@
 /* ============================================================
    ds-darkmode.css — Mochi light/dark mode.
-   Activated by [data-theme="dark"] on <html> (set by ds-theme-toggle.js +
-   the no-flash inline script in theme.liquid). Candy accents are kept; only
-   surfaces, text and borders flip. Many sections hardcode light colours in
-   their own <style>, so surface overrides use !important to win regardless of
-   load order.
+
+   Activated by [data-theme="dark"] on <html> (set by the no-flash inline
+   script in theme.liquid + ds-theme-toggle.js).
+
+   HOW IT WORKS: every custom section references the design tokens in
+   ds-tokens.css (--surface, --grape-ink, --ink-*, --hairline, --glass,
+   --field …) instead of hardcoding colours. So dark mode is almost entirely
+   a TOKEN REMAP below — flip the variables once and every component follows.
+   Product-photo tiles (--photo-bg) and review stars (--star) are intentionally
+   NOT remapped: product photography reads best on a light tile, in both themes.
+
+   Only a handful of surfaces can't be reached by tokens (section backgrounds
+   that are a merchant-chosen customizer colour, and the page body) — those get
+   the short override list at the bottom.
    ============================================================ */
 
 /* ---- Toggle button (lives in the nav icon rows) ---- */
@@ -19,19 +28,31 @@
 [data-theme="dark"] .ds-theme-toggle__moon { display: none; }
 [data-theme="dark"] .ds-theme-toggle__sun { display: block; }
 
-/* ---- Dark token remap (auto-flips components that use the tokens) ---- */
+/* ============================================================
+   THE ENGINE — dark token remap. Flips every tokenised component.
+   ============================================================ */
 :root[data-theme="dark"] {
-  --cream: #14101a;
-  --surface: #1e1726;
+  --cream: #14101a;                       /* page background            */
+  --surface: #1e1726;                     /* cards / raised panels      */
   --surface-tint: #181320;
-  --grape-ink: #F2EDF5;
-  --ink-60: rgba(242, 237, 245, 0.66);
-  --ink-45: rgba(242, 237, 245, 0.48);
+  --surface-2: #241b2e;                   /* inset panels / chips       */
+  --field: #1e1726;                       /* inputs / textareas         */
+  --glass: rgba(20, 16, 26, 0.86);        /* frosted sticky bars        */
+
+  --grape-ink: #F2EDF5;                   /* primary text               */
+  --ink-60: rgba(242, 237, 245, 0.72);    /* secondary text             */
+  --ink-45: rgba(242, 237, 245, 0.55);    /* muted text                 */
   --ink-12: rgba(242, 237, 245, 0.16);
-  --hairline: rgba(242, 237, 245, 0.10);
-  --candy-pink-soft: #3a2233;
+  --hairline: rgba(242, 237, 245, 0.12);  /* dividers / borders         */
+
+  --candy-pink-soft: #3a2233;             /* soft pink wash             */
   --lilac-soft: #271f3a;
   --aqua-soft: #16252b;
+  --skeleton: #241b2e;                    /* loading shimmer            */
+
+  --on-photo: #2B1A2E;                    /* text on the light photo tile stays dark */
+  /* --photo-bg and --star are deliberately NOT remapped (stay light). */
+
   color-scheme: dark;
 }
 
@@ -43,226 +64,24 @@
   transition: background-color .3s ease, color .3s ease, border-color .3s ease;
 }
 
-/* ===================== DARK SURFACES ===================== */
-[data-theme="dark"] body { background: #14101a !important; color: #F2EDF5; }
+/* ============================================================
+   STRUCTURAL OVERRIDES — surfaces tokens can't reach.
+   ============================================================ */
 
-/* Header / footer */
-[data-theme="dark"] .minimal-header,
-[data-theme="dark"] .minimal-header__inner { background: #1b1422 !important; }
-[data-theme="dark"] .minimal-header__menu-link,
-[data-theme="dark"] .minimal-header__icon { color: #F2EDF5 !important; }
-[data-theme="dark"] .minimal-footer { background: #110d16 !important; color: #cfc6d6; border-top-color: rgba(255,255,255,.08) !important; }
-[data-theme="dark"] .minimal-footer__heading,
-[data-theme="dark"] .minimal-footer__logo { color: #F2EDF5 !important; }
-[data-theme="dark"] .minimal-footer__link,
-[data-theme="dark"] .minimal-footer__legal-link,
-[data-theme="dark"] .minimal-footer__copy { color: #b6acc0 !important; }
-[data-theme="dark"] .minimal-footer__social a { background: #1e1726 !important; border-color: rgba(255,255,255,.10) !important; color: #F2EDF5 !important; }
-[data-theme="dark"] .minimal-footer__input-group { background: #1e1726 !important; }
-[data-theme="dark"] .minimal-footer__input { color: #F2EDF5 !important; }
+/* 1) Page body. Some custom templates set body bg to a token themselves;
+      force the page background in dark regardless. */
+[data-theme="dark"] body { background: var(--cream); color: var(--grape-ink); }
 
-/* Sticky / grid navs on PDP, collection, search, cart, wishlist */
-[data-theme="dark"] .dy-nav,
-[data-theme="dark"] .dy-nav-wrapper { background: rgba(20,16,26,.92) !important; border-bottom-color: rgba(255,255,255,.08) !important; }
-[data-theme="dark"] .dy-nav-title,
-[data-theme="dark"] .dy-nav-icon { color: #F2EDF5 !important; }
-
-/* Generic light surfaces → dark */
-[data-theme="dark"] .mochi-list-card,
-[data-theme="dark"] .ds-bundle__item,
-[data-theme="dark"] .ds-bundle__bar,
-[data-theme="dark"] .mochi-brand-card,
-[data-theme="dark"] .minimal-category-item,
-[data-theme="dark"] .pdp-search-card,
-[data-theme="dark"] .dy-drawer,
-[data-theme="dark"] .pdp-search-tray { background: #1e1726 !important; }
-
-/* Card text / prices */
-[data-theme="dark"] .mochi-product-title,
-[data-theme="dark"] .mochi-product-title a,
-[data-theme="dark"] .dy-product-title,
-[data-theme="dark"] .pdp-search-title,
-[data-theme="dark"] .ds-bundle__name,
-[data-theme="dark"] .ds-bundle__total { color: #F2EDF5 !important; }
-[data-theme="dark"] .mochi-old-price,
-[data-theme="dark"] .dy-old,
-[data-theme="dark"] .mochi-review-count,
-[data-theme="dark"] .dy-vendor,
-[data-theme="dark"] .dy-revs { color: #9b91a6 !important; }
-
-/* Tinted/grey panels used as image backdrops */
-[data-theme="dark"] .mochi-list-img-wrap,
-[data-theme="dark"] .dy-thumb-btn,
-[data-theme="dark"] .ds-bundle__thumb,
-[data-theme="dark"] .pdp-search-img,
-[data-theme="dark"] .minimal-category-item__image { background: #241b2e !important; }
-
-/* PDP body + main surfaces (the product section sets a light body bg itself) */
-[data-theme="dark"] .dy-pdp,
-[data-theme="dark"] .dy-main,
-[data-theme="dark"] .dy-gallery-area { background: #14101a !important; }
-[data-theme="dark"] .dy-gallery-area { border-bottom-color: rgba(255,255,255,.06) !important; }
-
-/* Collection page */
-[data-theme="dark"] .mochi-collection-page { background: #14101a !important; color: #F2EDF5 !important; }
-[data-theme="dark"] .mochi-pill { background: #221a2c !important; color: #b6acc0 !important; border-color: rgba(255,255,255,.10) !important; }
-
-/* Pills / chips that aren't active stay subtle in dark */
-[data-theme="dark"] .douyin-pill,
-[data-theme="dark"] .dy-strip { background: #221a2c !important; color: #cfc6d6 !important; }
-
-/* Inputs / search fields */
-[data-theme="dark"] input,
-[data-theme="dark"] textarea,
-[data-theme="dark"] select,
-[data-theme="dark"] .pdp-search-input,
-[data-theme="dark"] .dy-search-input { background: #1e1726 !important; color: #F2EDF5 !important; border-color: rgba(255,255,255,.12) !important; }
-[data-theme="dark"] ::placeholder { color: #8a8095 !important; }
-
-/* Cart page / drawer */
-[data-theme="dark"] .minimal-cart,
-[data-theme="dark"] .dy-cart-page,
-[data-theme="dark"] .dy-drawer__panel,
-[data-theme="dark"] .cart-drawer,
-[data-theme="dark"] .dy-cart-item { background: #1a1422 !important; color: #F2EDF5 !important; }
-
-/* Hairline borders that were near-black-on-white */
-[data-theme="dark"] .minimal-footer__strip,
-[data-theme="dark"] .minimal-footer__bottom,
-[data-theme="dark"] .dy-section-divider { border-color: rgba(255,255,255,.08) !important; }
-
-/* Search overlay panel */
-[data-theme="dark"] .dy-search-panel,
-[data-theme="dark"] .dy-search-header,
-[data-theme="dark"] .dy-search-results { background: #1a1422 !important; color: #F2EDF5 !important; }
-
-/* Keep product imagery from being multiply-darkened on dark backgrounds */
-[data-theme="dark"] .dy-media img,
-[data-theme="dark"] .mochi-list-img,
-[data-theme="dark"] .ds-bundle__thumb img,
-[data-theme="dark"] .dy-thumb-btn img { mix-blend-mode: normal !important; }
-
-/* ===================== MORE DARK SURFACES (full sweep) ===================== */
-/* Panels / cards / bars that hardcode white */
-[data-theme="dark"] .ds-faq__item,
-[data-theme="dark"] .ds-fbt__box,
-[data-theme="dark"] .ds-fbt__item,
-[data-theme="dark"] .dy-sticky,
-[data-theme="dark"] .ds-bundle__bar,
-[data-theme="dark"] .dy-drawer__item-meta,
-[data-theme="dark"] .dy-search-results,
-[data-theme="dark"] .dy-search-header,
-[data-theme="dark"] .mochi-search-page,
-[data-theme="dark"] .cart__footer .cart__blocks { background: #1e1726 !important; border-color: rgba(255,255,255,.12) !important; }
-
-/* Image-backdrop panels */
-[data-theme="dark"] .cart-item__media,
-[data-theme="dark"] .cart-item__image-container,
-[data-theme="dark"] .ds-bundle__thumb,
-[data-theme="dark"] .dy-search-img { background: #241b2e !important; }
-
-/* Inputs / pill fields */
-[data-theme="dark"] .dy-pill-input,
-[data-theme="dark"] .dy-pill-label,
-[data-theme="dark"] .mochi-search-page-input,
-[data-theme="dark"] .cart__note .text-area { background: #241b2e !important; color: #F2EDF5 !important; border-color: rgba(255,255,255,.12) !important; }
-
-/* Secondary / outline buttons (keep gradient primaries untouched) */
-[data-theme="dark"] .dy-btn-add,
-[data-theme="dark"] .mochi-add-btn,
-[data-theme="dark"] .mochi-wishlist-add-btn { background: #241b2e !important; color: #F2EDF5 !important; border-color: rgba(255,255,255,.16) !important; }
-
-/* Cart text */
-[data-theme="dark"] .totals__total,
-[data-theme="dark"] .cart-item__name,
-[data-theme="dark"] .dy-cart-hero,
-[data-theme="dark"] .ds-faq__q { color: #F2EDF5 !important; }
-[data-theme="dark"] .cart__note label,
-[data-theme="dark"] .tax-note,
-[data-theme="dark"] .ds-faq__a,
-[data-theme="dark"] .dy-cart-trust span { color: #9b91a6 !important; }
-
-/* ===================== HOME SECTION ROOTS + REMAINING SURFACES ===================== */
-/* Section roots carry an inline white/cream background -> darken */
+/* 2) Section roots whose background is an inline merchant-chosen customizer
+      colour (Liquid `default: '#ffffff'`) — not a token, so remap here. */
 [data-theme="dark"] .mochi-carousel-wrap,
 [data-theme="dark"] .mochi-list-wrap,
 [data-theme="dark"] .mochi-brands-section,
 [data-theme="dark"] .minimal-categories,
 [data-theme="dark"] .ds-faq,
 [data-theme="dark"] .ds-bundle,
-[data-theme="dark"] .ds-fbt { background: #14101a !important; background-color: #14101a !important; }
+[data-theme="dark"] .ds-fbt { background-color: var(--cream) !important; }
 
-/* Cards / tiles that hardcode #fff */
-[data-theme="dark"] .mochi-carousel-card,
-[data-theme="dark"] .mochi-brand-tile,
-[data-theme="dark"] .cart-items tr.cart-item { background: #1e1726 !important; border-color: rgba(255,255,255,.10) !important; }
-
-/* Literal-dark titles/headings -> light */
-[data-theme="dark"] .mochi-carousel-title,
-[data-theme="dark"] .mochi-list-title,
-[data-theme="dark"] .mochi-brands-title,
-[data-theme="dark"] .minimal-category-item__title,
-[data-theme="dark"] .mochi-product-title,
-[data-theme="dark"] .mochi-product-title a,
-[data-theme="dark"] .cart-item__name,
-[data-theme="dark"] .cart-item__name a { color: #F2EDF5 !important; }
-[data-theme="dark"] .mochi-brand-name { color: #b6acc0 !important; }
-
-/* Image backdrops + un-darken multiply blend on dark */
-[data-theme="dark"] .mochi-carousel-img-wrap,
-[data-theme="dark"] .cart-item__image-container,
-[data-theme="dark"] .cart-item__image { background: #241b2e !important; }
-[data-theme="dark"] .mochi-carousel-card img,
-[data-theme="dark"] .cart-item__media img { mix-blend-mode: normal !important; }
-
-/* ===================== DRAWER + SEARCH TEXT + SEPARATORS ===================== */
-/* Cart drawer text (literal #2C2829 / #6b6168 — token remap can't reach these) */
-[data-theme="dark"] .dy-drawer__title,
-[data-theme="dark"] .dy-drawer__item-title,
-[data-theme="dark"] .dy-drawer__item-title a { color: #F2EDF5 !important; }
-[data-theme="dark"] .dy-drawer__item-meta,
-[data-theme="dark"] .dy-drawer__up-name,
-[data-theme="dark"] .dy-drawer__item-remove { color: #9b91a6 !important; }
-
-/* Predictive-search result titles (literal #2C2829) */
-[data-theme="dark"] .dy-search-title,
-[data-theme="dark"] .pdp-search-title { color: #F2EDF5 !important; }
-
-/* Search result cards / trays that hardcode #fff */
-[data-theme="dark"] .dy-search-card,
-[data-theme="dark"] .dy-search-tray,
-[data-theme="dark"] .dy-search-tray-inner,
-[data-theme="dark"] .pdp-search-tray { background: #1a1422 !important; }
-
-/* White separator/divider lines (literal #F0E9E9 / #EAE3E3 borders) */
-[data-theme="dark"] .dy-section-divider { background: #14101a !important; border-top-color: rgba(255,255,255,.08) !important; border-bottom-color: rgba(255,255,255,.08) !important; }
-[data-theme="dark"] .dy-search-tray-inner,
-[data-theme="dark"] .pdp-search-tray-inner,
-[data-theme="dark"] .dy-nav-wrapper { border-bottom-color: rgba(255,255,255,.10) !important; }
-[data-theme="dark"] .dy-badge { border-color: #14101a !important; }
-
-/* Product gallery white image panel -> dark (helps transparent PNGs) */
-[data-theme="dark"] .dy-media,
-[data-theme="dark"] .dy-gallery,
-[data-theme="dark"] .dy-gallery-main { background: #14101a !important; }
-
-/* ===================== AUDIT SWEEP: remaining literal text + backdrops ===================== */
-/* Literal dark text (#2C2829) -> light */
-[data-theme="dark"] .ds-fbt__name,
-[data-theme="dark"] .dy-qty-val,
-[data-theme="dark"] .dy-search-item-title,
-[data-theme="dark"] .mochi-search-title,
-[data-theme="dark"] .dy-label,
-[data-theme="dark"] .dy-drawer__close,
-[data-theme="dark"] .dy-search-close,
-[data-theme="dark"] .pdp-search-close { color: #F2EDF5 !important; }
-/* Secondary literal text -> muted */
-[data-theme="dark"] .dy-drawer__sub-label,
-[data-theme="dark"] .dy-rating,
-[data-theme="dark"] .mochi-wishlist-remove { color: #9b91a6 !important; }
-
-/* Image backdrops + trust card */
-[data-theme="dark"] .ds-fbt__thumb,
-[data-theme="dark"] .ds-tile__media,
-[data-theme="dark"] .dy-drawer__up-thumb { background: #241b2e !important; }
-[data-theme="dark"] .ds-trust__item { background: #1e1726 !important; border-color: rgba(255,255,255,.10) !important; }
+/* 3) App-block reveal fix already lives in ds-tokens.css. Nothing else needed —
+      cards, text, borders, glass bars, inputs, drawers, search trays and the
+      mobile bottom nav all follow the token remap above. */

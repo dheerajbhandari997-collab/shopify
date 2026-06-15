@@ -88,7 +88,7 @@
         {%- comment -%} Placeholder empty state {%- endcomment -%}
         {%- for i in (1..4) -%}
           <div class="mochi-carousel-card">
-            <div class="mochi-carousel-img-wrap" style="background: #f4f4f4; display: flex; align-items: center; justify-content: center;">
+            <div class="mochi-carousel-img-wrap" style="background: var(--photo-bg); display: flex; align-items: center; justify-content: center;">
                {{ 'product-' | append: i | placeholder_svg_tag: 'placeholder-svg' }}
             </div>
             <div class="mochi-carousel-info">
@@ -117,9 +117,9 @@
   .mochi-carousel-wrap { max-width: 100vw; overflow: hidden; font-family: var(--ds-font-body, 'Inter', -apple-system, sans-serif); -webkit-font-smoothing: antialiased; }
   
   .mochi-carousel-header-wrap { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
-  .mochi-carousel-header { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 16px; border-bottom: 1px solid #f0f0f0; margin-bottom: 24px; }
-  .mochi-carousel-title { font-size: 22px; font-weight: 700; color: #111; margin: 0; letter-spacing: -0.5px; }
-  .mochi-carousel-view-all { font-size: 13px; font-weight: 600; color: #888; text-decoration: none; text-transform: uppercase; letter-spacing: 0.5px; transition: color 0.2s; }
+  .mochi-carousel-header { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 16px; border-bottom: 1px solid var(--hairline); margin-bottom: 24px; }
+  .mochi-carousel-title { font-size: 22px; font-weight: 700; color: var(--grape-ink); margin: 0; letter-spacing: -0.5px; }
+  .mochi-carousel-view-all { font-size: 13px; font-weight: 600; color: var(--ink-60); text-decoration: none; text-transform: uppercase; letter-spacing: 0.5px; transition: color 0.2s; }
   .mochi-carousel-view-all:hover { color: var(--candy-pink, #FF4FA3); }
 
   /* --- HORIZONTAL TRACK SCROLLING --- */
@@ -160,7 +160,7 @@
     width: 100%; 
     aspect-ratio: 1 / 1.1; 
     border-radius: 8px; 
-    background: #FAF7F7; 
+    background: var(--photo-bg); 
     overflow: hidden; 
     margin-bottom: 14px;
   }
@@ -177,7 +177,7 @@
   
   /* Floating Heart */
   .mochi-heart-toggle { position: absolute; top: 8px; right: 8px; width: 26px; height: 26px; border-radius: 50%; background: rgba(255, 255, 255, 0.9); border: none; box-shadow: 0 2px 6px rgba(0,0,0,0.08); display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 10; transition: 0.2s; }
-  .mochi-heart-toggle .heart-outline { color: #888; position: absolute; transition: 0.3s; width: 13px; height: 13px; }
+  .mochi-heart-toggle .heart-outline { color: var(--ink-60); position: absolute; transition: 0.3s; width: 13px; height: 13px; }
   .mochi-heart-toggle .heart-filled { opacity: 0; transform: scale(0.5); position: absolute; transition: 0.3s; width: 13px; height: 13px;}
   .mochi-heart-toggle.is-active .heart-outline { opacity: 0; }
   .mochi-heart-toggle.is-active .heart-filled { opacity: 1; transform: scale(1); animation: heartPop 0.4s cubic-bezier(0.17, 0.89, 0.32, 1.49); }
@@ -186,18 +186,18 @@
   /* --- TEXT & INFO --- */
   .mochi-carousel-info { flex: 1; display: flex; flex-direction: column; justify-content: flex-start; }
 
-  .mochi-product-title { font-size: 14px; font-weight: 500; color: #222; line-height: 1.35; margin: 0 0 6px 0; }
+  .mochi-product-title { font-size: 14px; font-weight: 500; color: var(--grape-ink); line-height: 1.35; margin: 0 0 6px 0; }
   .mochi-product-title a { text-decoration: none; color: inherit; transition: color 0.2s; }
   .mochi-product-title a:hover { color: var(--candy-pink, #FF4FA3); }
   
   .mochi-price-block { display: flex; align-items: baseline; gap: 6px; margin-bottom: 4px; flex-wrap: wrap; }
-  .mochi-current-price { font-size: 16px; font-weight: 700; color: #111; } 
+  .mochi-current-price { font-size: 16px; font-weight: 700; color: var(--grape-ink); } 
   .mochi-discount-percent { font-size: 11px; font-weight: 700; color: var(--candy-pink, #FF4FA3); } 
-  .mochi-old-price { font-size: 12px; font-weight: 400; color: #999; text-decoration: line-through; margin-left: 2px; }
+  .mochi-old-price { font-size: 12px; font-weight: 400; color: var(--ink-45); text-decoration: line-through; margin-left: 2px; }
   
-  .mochi-rating { font-size: 12px; font-weight: 600; color: #555; display: flex; align-items: center; gap: 3px; }
-  .mochi-star { color: #444; font-size: 11px; } 
-  .mochi-review-count { color: #999; font-weight: 400; font-size: 11px;}
+  .mochi-rating { font-size: 12px; font-weight: 600; color: var(--ink-60); display: flex; align-items: center; gap: 3px; }
+  .mochi-star { color: var(--ink-60); font-size: 11px; } 
+  .mochi-review-count { color: var(--ink-45); font-weight: 400; font-size: 11px;}
 
   /* --- UPDATED MACCARON TAG (SINGLE GRAY PILL) --- */
   .mochi-carousel-pill-wrap { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
@@ -207,8 +207,8 @@
     padding: 3px 8px; 
     font-size: 10px; 
     font-weight: 500; 
-    color: #555; 
-    background: #F4F4F4; 
+    color: var(--ink-60); 
+    background: var(--photo-bg); 
     border-radius: 12px; 
     letter-spacing: 0.2px;
   }

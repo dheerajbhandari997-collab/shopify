@@ -8,21 +8,21 @@
 <style>
   /* --- ASIAN SOFT NEUTRAL SYSTEM --- */
   #shopify-section-header, header, .header-wrapper, sticky-header, #shopify-section-announcement-bar { display: none !important; }
-  body { background: #fff; margin: 0; padding: 0; font-family: var(--ds-font-body, 'Inter', sans-serif); -webkit-font-smoothing: antialiased; color: #4A4445; overflow-x: hidden; }
+  body { background: var(--surface); margin: 0; padding: 0; font-family: var(--ds-font-body, 'Inter', sans-serif); -webkit-font-smoothing: antialiased; color: var(--ink-60); overflow-x: hidden; }
 
   /* --- PRECISION GRID NAV --- */
   .dy-nav { 
     position: sticky; top: 0; z-index: 1000; 
-    background: rgba(255,255,255,0.95); backdrop-filter: blur(20px);
+    background: var(--glass); backdrop-filter: blur(20px);
     display: grid; grid-template-columns: 50px 1fr 120px; 
     align-items: center; height: 54px; padding: 0 16px;
-    border-bottom: 0.5px solid #f2f2f2; 
+    border-bottom: 0.5px solid var(--hairline); 
   }
   .dy-nav-left { display: flex; align-items: center; }
   .dy-nav-center { display: flex; justify-content: center; min-width: 0; }
   .dy-nav-right { display: flex; justify-content: flex-end; gap: 16px; align-items: center; }
-  .dy-nav-title { font-size: 13px; font-weight: 600; color: #4A4445; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.1px; }
-  .dy-nav-icon { color: #2C2829; text-decoration: none; display: flex; position: relative; background: none; border: none; padding: 0; cursor: pointer; transition: 0.3s; align-items: center; justify-content: center; }
+  .dy-nav-title { font-size: 13px; font-weight: 600; color: var(--ink-60); margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.1px; }
+  .dy-nav-icon { color: var(--grape-ink); text-decoration: none; display: flex; position: relative; background: none; border: none; padding: 0; cursor: pointer; transition: 0.3s; align-items: center; justify-content: center; }
   .dy-nav-icon:hover { color: var(--candy-pink, #FF4FA3); }
   
   /* CART BADGE */
@@ -32,29 +32,29 @@
   .pdp-search-backdrop { position: fixed; inset: 0; background: rgba(44, 40, 41, 0.4); backdrop-filter: blur(2px); z-index: 998; visibility: hidden; opacity: 0; transition: 0.3s; }
   .pdp-search-backdrop.is-active { visibility: visible; opacity: 1; }
   
-  .pdp-search-tray { position: fixed; top: 54px; left: 0; width: 100%; background: #fff; z-index: 999; transform: translateY(-100%); transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); box-shadow: 0 15px 30px rgba(0,0,0,0.06); padding-bottom: 20px; visibility: hidden; }
+  .pdp-search-tray { position: fixed; top: 54px; left: 0; width: 100%; background: var(--surface); z-index: 999; transform: translateY(-100%); transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); box-shadow: 0 15px 30px rgba(0,0,0,0.06); padding-bottom: 20px; visibility: hidden; }
   .pdp-search-tray.is-active { transform: translateY(0); visibility: visible; }
   
-  .pdp-search-tray-inner { max-width: 600px; margin: 0 auto; display: flex; align-items: center; gap: 12px; padding: 10px 20px; border-bottom: 1.5px solid #EAE3E3; transition: 0.3s; }
+  .pdp-search-tray-inner { max-width: 600px; margin: 0 auto; display: flex; align-items: center; gap: 12px; padding: 10px 20px; border-bottom: 1.5px solid var(--hairline); transition: 0.3s; }
   .pdp-search-tray-inner:focus-within { border-color: var(--candy-pink, #FF4FA3); }
   
-  .pdp-search-input { flex: 1; border: none; outline: none; font-size: 16px; color: #2C2829; font-family: inherit; font-weight: 500; padding: 8px 0; background: transparent; }
-  .pdp-search-input::placeholder { color: #B3ADAE; }
-  .pdp-search-close { background: none; border: none; color: #2C2829; padding: 4px; cursor: pointer; display: flex; align-items: center; transition: 0.2s; }
+  .pdp-search-input { flex: 1; border: none; outline: none; font-size: 16px; color: var(--grape-ink); font-family: inherit; font-weight: 500; padding: 8px 0; background: transparent; }
+  .pdp-search-input::placeholder { color: var(--ink-60); }
+  .pdp-search-close { background: none; border: none; color: var(--grape-ink); padding: 4px; cursor: pointer; display: flex; align-items: center; transition: 0.2s; }
   .pdp-search-close:hover { color: var(--candy-pink, #FF4FA3); transform: scale(1.1); }
   
   .pdp-search-results { max-width: 600px; margin: 0 auto; padding: 15px 20px 0; display: grid; grid-template-columns: 1fr; gap: 12px; max-height: 60vh; overflow-y: auto; scrollbar-width: none; }
-  .pdp-search-card { display: flex; gap: 15px; text-decoration: none; align-items: center; background: #fff; padding: 10px; border-radius: 10px; transition: 0.2s; border: 1px solid transparent; }
+  .pdp-search-card { display: flex; gap: 15px; text-decoration: none; align-items: center; background: var(--surface); padding: 10px; border-radius: 10px; transition: 0.2s; border: 1px solid transparent; }
   .pdp-search-card:hover { background: var(--candy-pink-soft, #FFE3F1); border-color: rgba(255,20,147,0.15); }
-  .pdp-search-img { width: 55px; height: 55px; border-radius: 6px; object-fit: cover; background: #FAF7F7; mix-blend-mode: multiply; border: 0.5px solid #EAE3E3; text-indent: -9999px; color: transparent; }
+  .pdp-search-img { width: 55px; height: 55px; border-radius: 6px; object-fit: cover; background: var(--photo-bg); mix-blend-mode: multiply; border: 0.5px solid var(--hairline); text-indent: -9999px; color: transparent; }
   .pdp-search-all { display: block; padding: 11px 14px; margin-bottom: 6px; background: var(--candy-pink-soft, #FFE3F1); color: var(--candy-pink, #FF4FA3); font-weight: 700; font-size: 13px; border-radius: 12px; text-decoration: none; }
   .pdp-search-info { display: flex; flex-direction: column; gap: 4px; }
-  .pdp-search-title { font-size: 13px; color: #2C2829; font-weight: 500; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.4; }
+  .pdp-search-title { font-size: 13px; color: var(--grape-ink); font-weight: 500; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.4; }
   .pdp-search-price { font-size: 14px; font-weight: 700; color: var(--candy-pink, #FF4FA3); }
-  .pdp-search-empty { text-align: center; color: #8A8485; font-size: 14px; padding: 30px 20px; font-weight: 500; }
+  .pdp-search-empty { text-align: center; color: var(--ink-60); font-size: 14px; padding: 30px 20px; font-weight: 500; }
 
   /* --- GALLERY & THUMBNAILS --- */
-  .dy-gallery-area { border-bottom: 0.5px solid #f8f8f8; position: relative; }
+  .dy-gallery-area { background: var(--photo-bg); border-bottom: 0.5px solid var(--hairline); position: relative; }
   .dy-gallery-slider { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; scroll-behavior: smooth; position: relative; }
   .dy-gallery-slider::-webkit-scrollbar { display: none; }
   .dy-media { flex: 0 0 100vw; display: flex; justify-content: center; scroll-snap-align: start; }
@@ -63,28 +63,28 @@
   /* SMALLER THUMBNAILS */
   .dy-thumbnails { display: flex; gap: 8px; overflow-x: auto; padding: 10px 20px 20px; scrollbar-width: none; scroll-behavior: smooth; }
   .dy-thumbnails::-webkit-scrollbar { display: none; }
-  .dy-thumb-btn { flex: 0 0 46px; height: 46px; border-radius: 8px; padding: 0; background: #FAF7F7; border: 1.5px solid transparent; overflow: hidden; cursor: pointer; transition: 0.2s; opacity: 0.6; }
+  .dy-thumb-btn { flex: 0 0 46px; height: 46px; border-radius: 8px; padding: 0; background: var(--photo-bg); border: 1.5px solid transparent; overflow: hidden; cursor: pointer; transition: 0.2s; opacity: 0.6; }
   .dy-thumb-btn img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; text-indent: -9999px; color: transparent; }
   .dy-thumb-btn.is-active { border-color: var(--candy-pink, #FF4FA3); opacity: 1; }
 
   /* --- BODY CONTENT --- */
   .dy-pdp { padding-bottom: 120px; } 
   .dy-main { padding: 25px 22px; max-width: 600px; margin: 0 auto; }
-  .dy-vendor { font-size: 11px; font-weight: 700; text-transform: uppercase; color: #A09D9D; letter-spacing: 1px; display: block; margin-bottom: 10px; }
+  .dy-vendor { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--ink-45); letter-spacing: 1px; display: block; margin-bottom: 10px; }
   .dy-title-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 15px; margin-bottom: 12px; }
-  .dy-product-title { font-size: 19px; font-weight: 500; line-height: 1.4; color: #2C2829; margin: 0; flex: 1; letter-spacing: -0.3px; }
-  .pdp-heart-btn svg { fill: none; stroke: #4A4445; transition: 0.2s; }
+  .dy-product-title { font-size: 19px; font-weight: 500; line-height: 1.4; color: var(--grape-ink); margin: 0; flex: 1; letter-spacing: -0.3px; }
+  .pdp-heart-btn svg { fill: none; stroke: var(--ink-60); transition: 0.2s; }
   .pdp-heart-btn.is-active svg { fill: var(--candy-pink, #FF4FA3); stroke: var(--candy-pink, #FF4FA3); }
 
   /* Rating pill */
-  .dy-rating { font-size: 12px; font-weight: 600; margin-bottom: 25px; color: #2C2829; display: flex; align-items: center; }
-  .dy-star { color: #FFB400; font-size: 14px; margin-right: 5px; }
-  .dy-revs { margin-left: 6px; font-weight: 500; color: #8A8485; border-left: 1px solid #EAE3E3; padding-left: 8px; cursor: pointer; text-decoration: underline; text-decoration-color: #EAE3E3; text-underline-offset: 3px; }
+  .dy-rating { font-size: 12px; font-weight: 600; margin-bottom: 25px; color: var(--grape-ink); display: flex; align-items: center; }
+  .dy-star { color: var(--star); font-size: 14px; margin-right: 5px; }
+  .dy-revs { margin-left: 6px; font-weight: 500; color: var(--ink-60); border-left: 1px solid var(--hairline); padding-left: 8px; cursor: pointer; text-decoration: underline; text-decoration-color: var(--hairline); text-underline-offset: 3px; }
 
   /* PRICE */
   .dy-price-row { display: flex; align-items: baseline; gap: 10px; margin-bottom: 25px; }
   .dy-curr { font-size: 26px; font-weight: 700; color: var(--candy-pink, #FF4FA3); }
-  .dy-old { color: #B3ADAE; text-decoration: line-through; font-size: 16px; font-weight: 400; }
+  .dy-old { color: var(--ink-60); text-decoration: line-through; font-size: 16px; font-weight: 400; }
   .dy-pct { color: var(--candy-pink, #FF4FA3); font-size: 14px; font-weight: 700; background: var(--candy-pink-soft, #FFE3F1); padding: 2px 6px; border-radius: 4px; }
 
   /* --- INLINED SAFE DYNAMIC TRUST PILLS --- */
@@ -92,20 +92,20 @@
   .dy-trust-pill { flex: 1; background: var(--candy-pink-soft, #FFE3F1); border-radius: 6px; padding: 8px 6px; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 6px; border: 1px solid rgba(255,20,147,0.05); }
   .dy-trust-icon { color: var(--candy-pink, #FF4FA3); display: flex; align-items: center; justify-content: center; }
   .dy-trust-icon svg { width: 14px; height: 14px; stroke-width: 2; }
-  .dy-trust-text { font-size: 11px; font-weight: 600; color: #4A4445; white-space: nowrap; line-height: 1; }
+  .dy-trust-text { font-size: 11px; font-weight: 600; color: var(--ink-60); white-space: nowrap; line-height: 1; }
 
   /* VARIANT PILLS */
-  .dy-label { font-size: 12px; font-weight: 600; text-transform: uppercase; color: #2C2829; letter-spacing: 0.5px; margin-bottom: 12px; display: block; }
+  .dy-label { font-size: 12px; font-weight: 600; text-transform: uppercase; color: var(--grape-ink); letter-spacing: 0.5px; margin-bottom: 12px; display: block; }
   .dy-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 25px; }
   .dy-pill-input { display: none; }
-  .dy-pill-label { border: 1px solid #EAE3E3; padding: 10px 20px; border-radius: 6px; font-size: 13px; font-weight: 500; cursor: pointer; color: #554F50; background: #fff; transition: 0.2s; }
-  .dy-pill-input:checked + .dy-pill-label { border-color: var(--candy-pink, #FF4FA3); color: var(--candy-pink, #FF4FA3); background: #fff; font-weight: 600; box-shadow: 0 4px 10px rgba(255, 20, 147, 0.08); }
+  .dy-pill-label { border: 1px solid var(--hairline); padding: 10px 20px; border-radius: 6px; font-size: 13px; font-weight: 500; cursor: pointer; color: var(--ink-60); background: var(--surface); transition: 0.2s; }
+  .dy-pill-input:checked + .dy-pill-label { border-color: var(--candy-pink, #FF4FA3); color: var(--candy-pink, #FF4FA3); background: var(--surface); font-weight: 600; box-shadow: 0 4px 10px rgba(255, 20, 147, 0.08); }
 
   /* QUANTITY */
   .dy-qty-block { margin-bottom: 35px; }
-  .dy-qty-area { display: flex; align-items: center; border: 1px solid #EAE3E3; border-radius: 6px; width: fit-content; padding: 2px; }
-  .dy-qty-btn { width: 38px; height: 38px; border: none; background: transparent; font-size: 20px; color: #B3ADAE; cursor: pointer; }
-  .dy-qty-val { width: 40px; border: none; text-align: center; font-weight: 600; font-size: 14px; background: transparent; color: #2C2829; }
+  .dy-qty-area { display: flex; align-items: center; border: 1px solid var(--hairline); border-radius: 6px; width: fit-content; padding: 2px; }
+  .dy-qty-btn { width: 38px; height: 38px; border: none; background: transparent; font-size: 20px; color: var(--ink-60); cursor: pointer; }
+  .dy-qty-val { width: 40px; border: none; text-align: center; font-weight: 600; font-size: 14px; background: transparent; color: var(--grape-ink); }
   .dy-stock-msg { font-size: 11px; color: var(--candy-pink, #FF4FA3); font-weight: 700; display: block; margin-bottom: 10px; height: 14px; transition: 0.2s; }
 
   /* ========================================= */
@@ -117,7 +117,7 @@
   
   .dy-best-offer-badge { 
     position: absolute; top: -10px; left: 50%; transform: translateX(-50%) rotate(-4deg); 
-    background: #2C2829; color: #fff; font-size: 10px; font-weight: 700; font-style: italic;
+    background: var(--grape-ink); color: #fff; font-size: 10px; font-weight: 700; font-style: italic;
     padding: 3px 8px; border-radius: 4px; z-index: 2; letter-spacing: 0.5px;
     box-shadow: 2px 2px 0px rgba(0,0,0,0.15);
   }
@@ -130,30 +130,30 @@
     box-shadow: var(--shadow-cta, 0 4px 12px rgba(255, 79, 163, 0.25));
   }
   .dy-btn-buy:active { transform: scale(0.96); }
-  .dy-btn-buy.sold-out { background: #FAF7F7 !important; color: #B3ADAE !important; cursor: not-allowed; border: 1px solid #EAE3E3; box-shadow: none; }
+  .dy-btn-buy.sold-out { background: var(--photo-bg) !important; color: var(--ink-60) !important; cursor: not-allowed; border: 1px solid var(--hairline); box-shadow: none; }
   
-  .dy-sold-text { font-size: 10px; font-weight: 500; color: #8A8485; margin-top: 8px; }
+  .dy-sold-text { font-size: 10px; font-weight: 500; color: var(--ink-60); margin-top: 8px; }
   .dy-sold-highlight { color: var(--candy-pink, #FF4FA3); font-weight: 700; }
   
   .dy-btn-add { 
-    flex: 0.8; border: 1.5px solid #2C2829; color: #2C2829; background: #fff; 
+    flex: 0.8; border: 1.5px solid var(--grape-ink); color: var(--grape-ink); background: var(--surface); 
     height: 50px; border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer; 
     transition: 0.2s cubic-bezier(0.17, 0.89, 0.32, 1.49); display: flex; align-items: center; justify-content: center; 
   }
-  .dy-btn-add.success { background: #2C2829 !important; color: #fff !important; }
-  .dy-btn-add.sold-out { border-color: #EAE3E3 !important; color: #B3ADAE !important; background: #FAF7F7 !important; cursor: not-allowed; }
+  .dy-btn-add.success { background: var(--grape-ink) !important; color: #fff !important; }
+  .dy-btn-add.sold-out { border-color: var(--hairline) !important; color: var(--ink-60) !important; background: var(--photo-bg) !important; cursor: not-allowed; }
   .dy-btn-add:not(.sold-out):active { transform: scale(0.96); }
 
   /* COLLAPSIBLE STRIPS */
-  .dy-strip { border-top: 1px solid #F0E9E9; padding: 20px 0; display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 600; color: #2C2829; cursor: pointer; }
-  .dy-strip svg { transition: 0.3s; color: #D1CDCE; }
+  .dy-strip { border-top: 1px solid var(--hairline); padding: 20px 0; display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 600; color: var(--grape-ink); cursor: pointer; }
+  .dy-strip svg { transition: 0.3s; color: var(--ink-45); }
   .dy-strip.active svg { transform: rotate(180deg); color: var(--candy-pink, #FF4FA3); }
   
   /* REVIEWS CONTAINER */
-  .dy-section-divider { height: 8px; background: var(--cream, #FFF6FB); width: 100%; border-top: 1px solid #F0E9E9; border-bottom: 1px solid #F0E9E9; }
+  .dy-section-divider { height: 8px; background: var(--cream, #FFF6FB); width: 100%; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
   .dy-review-container { padding: 30px 22px; max-width: 600px; margin: 0 auto; }
   .dy-review-strip { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
-  .dy-review-title { font-family: var(--ds-font-display, inherit); font-size: 19px; font-weight: 700; color: var(--grape-ink, #2C2829); margin: 0; letter-spacing: -0.3px; display: inline-flex; align-items: center; gap: 8px; }
+  .dy-review-title { font-family: var(--ds-font-display, inherit); font-size: 19px; font-weight: 700; color: var(--grape-ink, var(--grape-ink)); margin: 0; letter-spacing: -0.3px; display: inline-flex; align-items: center; gap: 8px; }
   .dy-badge-inline { background: var(--candy-pink-soft, #FFE3F1); color: var(--candy-pink, #FF4FA3); font-size: 11px; padding: 3px 9px; border-radius: 50px; font-weight: 800; }
 
   .dy-reviews-wrapper { margin-top: 14px; }
@@ -162,10 +162,10 @@
     Most review apps expose their own Custom CSS to match the theme. {%- endcomment -%}
 
   /* STICKY FOOTER */
-  .dy-sticky { position: fixed; bottom: 25px; left: 50%; transform: translateX(-50%) translateY(150%); width: calc(100% - 30px); max-width: 480px; background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); border-radius: 16px; padding: 12px; display: flex; gap: 10px; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); z-index: 2000; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border: 1px solid #EAE3E3; align-items: stretch; }
+  .dy-sticky { position: fixed; bottom: 25px; left: 50%; transform: translateX(-50%) translateY(150%); width: calc(100% - 30px); max-width: 480px; background: var(--glass); backdrop-filter: blur(20px); border-radius: 16px; padding: 12px; display: flex; gap: 10px; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); z-index: 2000; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border: 1px solid var(--hairline); align-items: stretch; }
   .dy-sticky.active { transform: translateX(-50%) translateY(0); }
 
-  .dy-sticky .dy-btn-add { flex: 0.3; height: 46px; border-radius: 8px; border: 1.5px solid #2C2829; background: #fff; color: #2C2829; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; transition: 0.2s; }
+  .dy-sticky .dy-btn-add { flex: 0.3; height: 46px; border-radius: 8px; border: 1.5px solid var(--grape-ink); background: var(--surface); color: var(--grape-ink); display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; transition: 0.2s; }
   .dy-sticky .dy-btn-add:active { transform: scale(0.96); }
   .dy-sticky .dy-btn-buy { width: 100%; height: 46px; border-radius: 8px; }
 
@@ -187,7 +187,7 @@
       grid-column: 1;
       grid-row: 1 / span 99;
       border-bottom: none;
-      border-right: 0.5px solid #f2f2f2;
+      border-right: 0.5px solid var(--hairline);
       position: sticky;
       top: 54px;
       align-self: start;
@@ -237,9 +237,9 @@
   /* PORTED GHOST BAG ANIMATION CSS */
   .dy-ghost-bag {
     position: fixed; z-index: 2147483647; pointer-events: none;
-    width: 22px; height: 22px; background: #2C2829; border-radius: 50%;
+    width: 22px; height: 22px; background: var(--grape-ink); border-radius: 50%;
     display: flex; align-items: center; justify-content: center; color: #fff;
-    box-shadow: 0 5px 15px rgba(44, 40, 41, 0.3); border: 1.5px solid #2C2829;
+    box-shadow: 0 5px 15px rgba(44, 40, 41, 0.3); border: 1.5px solid var(--grape-ink);
     transition: all 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
   @keyframes cart-bump { 0% { transform: scale(1); } 50% { transform: scale(1.5); } 100% { transform: scale(1); } }
@@ -272,7 +272,7 @@
 <div id="PdpSearchTray" class="pdp-search-tray">
   <form class="pdp-search-tray-inner" action="{{ routes.search_url }}" method="get" role="search" onsubmit="return document.getElementById('PdpSearchInput').value.trim() !== ''">
     <input type="hidden" name="type" value="product">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A09D9D" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--ink-45)" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
     <input type="search" name="q" id="PdpSearchInput" class="pdp-search-input" placeholder="Search skincare, makeup..." autocomplete="off">
     <button type="button" class="pdp-search-close" aria-label="Close search" onclick="togglePdpSearch()">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
@@ -427,7 +427,7 @@
         <span>Delivery Info</span>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
       </div>
-      <div id="DeliveryInfoBlock" style="display: none; font-size: 13px; line-height: 1.8; color: #666; padding: 10px 0 20px;">
+      <div id="DeliveryInfoBlock" style="display: none; font-size: 13px; line-height: 1.8; color: var(--ink-60); padding: 10px 0 20px;">
         <strong>Dispatch:</strong> Within 48 Hours<br>
         <strong>Delivery:</strong> 5-7 Business Days
       </div>
@@ -438,7 +438,7 @@
       </div>
       {%- comment -%} Many product descriptions ship with their own <h1>{{title}}</h1>,
         which duplicates the page H1 and hurts SEO. Demote any in-description H1 to H2. {%- endcomment -%}
-      <div id="PdpDescBlock" style="display: none; font-size: 14px; line-height: 1.8; color: #666; padding: 10px 0 30px;">{{ product.description | replace: '<h1', '<h2' | replace: '</h1>', '</h2>' | replace: '<H1', '<h2' | replace: '</H1>', '</h2>' }}</div>
+      <div id="PdpDescBlock" style="display: none; font-size: 14px; line-height: 1.8; color: var(--ink-60); padding: 10px 0 30px;">{{ product.description | replace: '<h1', '<h2' | replace: '</h1>', '</h2>' | replace: '<H1', '<h2' | replace: '</H1>', '</h2>' }}</div>
     {%- endform -%}
   </div>
 

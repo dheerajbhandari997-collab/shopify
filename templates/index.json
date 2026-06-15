@@ -120,7 +120,7 @@
       "name": "Mochi Product Carousel",
       "settings": {
         "title": "New Arrivals",
-        "collection": "automated-collection",
+        "collection": "new-arrivals",
         "bg_color": "#ffffff",
         "padding_y": 25
       }
@@ -141,13 +141,15 @@
         "brand_HXfJdb": {
           "type": "brand",
           "settings": {
-            "title": "Gege bear",
+            "image": "shopify://shop_images/gege-bear-minimal-logo_-_Edited.png",
+            "title": "Gege Bear",
             "link": ""
           }
         },
         "brand_xxBt8z": {
           "type": "brand",
           "settings": {
+            "image": "shopify://shop_images/Untitled_design.png",
             "title": "Cappuvini",
             "link": ""
           }
@@ -155,6 +157,7 @@
         "brand_jibbJE": {
           "type": "brand",
           "settings": {
+            "image": "shopify://shop_images/Untitled_design_1.png",
             "title": "Herorange",
             "link": ""
           }
@@ -162,6 +165,7 @@
         "brand_iEaCeT": {
           "type": "brand",
           "settings": {
+            "image": "shopify://shop_images/Untitled_design_2.png",
             "title": "Ysl",
             "link": ""
           }
@@ -197,7 +201,7 @@
       "name": "Product Carousel",
       "settings": {
         "title": "Trending Now",
-        "collection": "automated-collection",
+        "collection": "trending",
         "bg_color": "#ffffff",
         "padding_y": 25
       }
@@ -218,13 +222,15 @@
         "category_bwVRJk": {
           "type": "category",
           "settings": {
+            "image": "shopify://shop_images/need-a-minimalist-image-for-skincare-asian-style.png",
             "title": "Skincare",
-            "link": ""
+            "link": "shopify://collections/skin-care"
           }
         },
         "category_jQUJ7n": {
           "type": "category",
           "settings": {
+            "image": "shopify://shop_images/need-product-type-minimalist-and-asian.png",
             "title": "Face",
             "link": ""
           }
@@ -232,6 +238,7 @@
         "category_DdEn9X": {
           "type": "category",
           "settings": {
+            "image": "shopify://shop_images/minimalist-eye-makeup-products-asian-style.png",
             "title": "EYe",
             "link": ""
           }
@@ -239,6 +246,7 @@
         "category_wAXeWG": {
           "type": "category",
           "settings": {
+            "image": "shopify://shop_images/minimalist-lip-makeup-products-asian-style.png",
             "title": "Lip",
             "link": ""
           }

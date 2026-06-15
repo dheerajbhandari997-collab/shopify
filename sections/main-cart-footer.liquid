@@ -82,6 +82,16 @@
   .dy-cart-savings { background: var(--candy-pink-soft, #FFE3F1); color: var(--candy-pink, #FF4FA3); font-weight: 700; font-size: 1.3rem; text-align: center; padding: 12px; border-radius: var(--r-md, 14px); margin-bottom: 20px; }
   .dy-cart-trust { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; margin-top: 28px; padding-top: 22px; border-top: 0.5px solid #F0E9E9; }
   .dy-cart-trust span { font-size: 1.15rem; color: var(--ink-60, #8A8485); font-weight: 600; white-space: nowrap; }
+
+  /* --- FIX: Dawn's component-cart.css forces .cart__footer into a flex row with
+     fixed-width children on desktop, which crushes our single-column footer
+     (e.g. "ESTIMATED TOTAL" wrapping one letter per line). Force block layout. --- */
+  @media screen and (min-width: 750px) {
+    .cart__footer { display: block !important; max-width: 760px; margin: 8px auto 0; }
+    .cart__footer > * { width: auto !important; max-width: none !important; }
+    .cart__footer > * + * { margin-left: 0 !important; }
+  }
+  .totals__total { white-space: nowrap; }
 {%- endstyle -%}
 
 <div

@@ -41,22 +41,12 @@
             "heading": "CAPPUVINI",
             "subheading": "Your favorite picks"
           }
-        },
-        "slide_WqhDef": {
-          "type": "slide",
-          "settings": {
-            "link": "/search?type=product&q=ysl",
-            "badge": "Huge Discounts",
-            "heading": "YSL",
-            "subheading": "Premium picks"
-          }
         }
       },
       "block_order": [
         "slide_LPknJe",
         "slide_TDGYjh",
-        "slide_YpnwDe",
-        "slide_WqhDef"
+        "slide_YpnwDe"
       ],
       "name": "Hero Banner (rounded)",
       "settings": {
@@ -76,16 +66,6 @@
       "settings": {
         "thickness": 1,
         "line_color": "#f3f3f3",
-        "margin_top": 0,
-        "margin_bottom": 0
-      }
-    },
-    "divider_jQ73nG": {
-      "type": "divider",
-      "name": "Mochi Section Divider",
-      "settings": {
-        "thickness": 8,
-        "line_color": "#eaeaea",
         "margin_top": 0,
         "margin_bottom": 0
       }
@@ -161,21 +141,12 @@
             "title": "Herorange",
             "link": ""
           }
-        },
-        "brand_iEaCeT": {
-          "type": "brand",
-          "settings": {
-            "image": "shopify://shop_images/Untitled_design_2.png",
-            "title": "Ysl",
-            "link": ""
-          }
         }
       },
       "block_order": [
         "brand_HXfJdb",
         "brand_xxBt8z",
-        "brand_jibbJE",
-        "brand_iEaCeT"
+        "brand_jibbJE"
       ],
       "name": "Mochi Brands",
       "settings": {
@@ -344,7 +315,6 @@
   "order": [
     "ds_hero_banner_AGVRMx",
     "divider_6FLLw3",
-    "divider_jQ73nG",
     "ds_bundle",
     "divider_JgJAbk",
     "product_minimal_car2_nD8WiE",

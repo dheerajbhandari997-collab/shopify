@@ -454,6 +454,7 @@
       <script src="{{ 'cart-drawer.js' | asset_url }}" defer="defer"></script>
     {%- endif -%}
     {% section 'minimal-cart-drawer' %}
+    {% section 'ds-welcome-popup' %}
     {% render 'douyin-mobile-nav' %}
     {%- comment -%} Self-hosted hover/touch prefetch for near-instant navigation (replaces instant.page CDN + its SRI risk). {%- endcomment -%}
     <script src="{{ 'ds-prefetch.js' | asset_url }}" defer="defer"></script>

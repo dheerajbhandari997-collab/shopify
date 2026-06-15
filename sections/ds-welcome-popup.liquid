@@ -1,0 +1,172 @@
+{%- comment -%}
+  ds-welcome-popup — first-visit welcome offer (delivers the "10% off first order").
+  Captures the email via Shopify's native newsletter form ({% form 'customer' %}),
+  AJAX-enhanced so it reveals the discount code in place (no reload). Falls back to a
+  normal submit if JS is off. Shows once, then suppressed via localStorage.
+  Editable in the customizer; candy/kawaii vibe to match the theme.
+{%- endcomment -%}
+
+{%- if section.settings.enabled -%}
+<div class="ds-wp" id="DsWelcomePopup" aria-hidden="true" data-delay="{{ section.settings.delay | default: 4 }}">
+  <div class="ds-wp__overlay" data-wp-close></div>
+  <div class="ds-wp__card" role="dialog" aria-modal="true" aria-label="{{ section.settings.heading | escape }}">
+    <button type="button" class="ds-wp__close" aria-label="Close" data-wp-close>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+
+    {%- if section.settings.image != blank -%}
+      <div class="ds-wp__media">
+        <img src="{{ section.settings.image | image_url: width: 720 }}" alt="" width="360" height="200" loading="lazy">
+      </div>
+    {%- endif -%}
+
+    <div class="ds-wp__body">
+      <span class="ds-wp__sticker">{{ section.settings.eyebrow | default: '✨ Welcome gift' }}</span>
+      <h2 class="ds-wp__title">{{ section.settings.heading | default: 'Get 10% off your first order' }}</h2>
+      <p class="ds-wp__sub">{{ section.settings.subtitle | default: 'Join the inner circle for early drops, restock alerts & a little treat to start.' }}</p>
+
+      {%- comment -%} View 1: email capture {%- endcomment -%}
+      <div class="ds-wp__form-wrap" data-wp-view="form">
+        {%- form 'customer', class: 'ds-wp__form', id: 'DsWelcomeForm' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter, welcome-popup">
+          <input
+            type="email" name="contact[email]" required
+            class="ds-wp__input" placeholder="{{ section.settings.placeholder | default: 'Your email' }}"
+            aria-label="Email">
+          <button type="submit" class="ds-wp__btn">{{ section.settings.button_label | default: 'Reveal my code' }}</button>
+        {%- endform -%}
+        <p class="ds-wp__fine">No spam · prepaid-only · unsubscribe anytime.</p>
+      </div>
+
+      {%- comment -%} View 2: success — revealed code {%- endcomment -%}
+      <div class="ds-wp__done" data-wp-view="done" hidden>
+        <p class="ds-wp__done-msg">{{ section.settings.success_msg | default: 'You’re in! 🎀 Use this at checkout:' }}</p>
+        <button type="button" class="ds-wp__code" data-wp-code title="Tap to copy">{{ section.settings.discount_code | default: 'WELCOME10' }}</button>
+        <span class="ds-wp__copied" data-wp-copied hidden>Copied ✓</span>
+        <a href="{{ section.settings.shop_url | default: '/collections/all' }}" class="ds-wp__shop">Start shopping →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .ds-wp { position: fixed; inset: 0; z-index: 2147483640; display: flex; align-items: center; justify-content: center; padding: 18px; font-family: var(--ds-font-body, sans-serif); visibility: hidden; }
+  .ds-wp[aria-hidden="false"] { visibility: visible; }
+  .ds-wp__overlay { position: absolute; inset: 0; background: rgba(43,26,46,.5); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); opacity: 0; transition: opacity .35s ease; }
+  .ds-wp[aria-hidden="false"] .ds-wp__overlay { opacity: 1; }
+
+  .ds-wp__card {
+    position: relative; z-index: 1; width: 100%; max-width: 380px; background: var(--surface, #fff);
+    border-radius: 26px; overflow: hidden; box-shadow: 0 24px 60px rgba(43,26,46,.3);
+    transform: translateY(16px) scale(.96); opacity: 0; transition: transform .42s var(--ease-bounce, cubic-bezier(.34,1.32,.5,1)), opacity .35s ease;
+  }
+  .ds-wp[aria-hidden="false"] .ds-wp__card { transform: none; opacity: 1; }
+  .ds-wp__close { position: absolute; top: 12px; right: 12px; z-index: 3; width: 34px; height: 34px; border-radius: 50%; border: none; background: rgba(255,255,255,.85); color: var(--grape-ink, #2B1A2E); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 12px rgba(43,26,46,.16); transition: transform .2s var(--ease-bounce, ease); }
+  .ds-wp__close:hover { transform: scale(1.1) rotate(90deg); }
+
+  .ds-wp__media { height: 168px; overflow: hidden; background: var(--lilac-soft, #EFE6FF); }
+  .ds-wp__media img { width: 100%; height: 100%; object-fit: cover; }
+
+  .ds-wp__body { position: relative; padding: 22px 24px 26px; text-align: center; isolation: isolate; }
+  .ds-wp__body::before { content: ""; position: absolute; z-index: -1; width: 200px; height: 200px; top: -60px; right: -60px; border-radius: 50%; background: radial-gradient(circle, rgba(255,79,163,.28), transparent 70%); filter: blur(28px); pointer-events: none; }
+  .ds-wp__sticker { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .4px; text-transform: uppercase; color: #fff; background: radial-gradient(120% 120% at 30% 20%, rgba(255,255,255,.45), rgba(255,255,255,0) 45%), var(--grad-cta); padding: 5px 13px; border-radius: 999px; box-shadow: var(--shadow-cta, 0 6px 16px rgba(255,79,163,.28)), inset 0 0 0 1.5px rgba(255,255,255,.25); transform: rotate(-2deg); margin-bottom: 12px; }
+  .ds-wp__title { font-family: var(--ds-font-display, inherit); font-size: 23px; font-weight: 700; color: var(--grape-ink, #2B1A2E); margin: 0 0 8px; letter-spacing: -0.4px; line-height: 1.2; }
+  .ds-wp__sub { font-size: 13.5px; color: var(--ink-60, #8A8485); margin: 0 0 18px; line-height: 1.5; }
+
+  .ds-wp__form { display: flex; flex-direction: column; gap: 10px; }
+  .ds-wp__input { width: 100%; height: 48px; border-radius: 999px; border: 1.5px solid var(--hairline, #EAE3E3); padding: 0 18px; font-size: 15px; font-family: inherit; color: var(--grape-ink, #2B1A2E); background: var(--field, #fff); transition: border-color .2s, box-shadow .2s; text-align: center; }
+  .ds-wp__input:focus { outline: none; border-color: var(--candy-pink, #FF4FA3); box-shadow: 0 0 0 4px rgba(255,79,163,.1); }
+  .ds-wp__btn { width: 100%; height: 50px; border: none; border-radius: 999px; background: radial-gradient(120% 160% at 25% 10%, rgba(255,255,255,.35), rgba(255,255,255,0) 40%), var(--grad-cta); color: #fff; font-family: var(--ds-font-display, inherit); font-weight: 700; font-size: 15px; cursor: pointer; box-shadow: var(--shadow-cta, 0 8px 20px rgba(255,79,163,.32)), inset 0 0 0 1.5px rgba(255,255,255,.22); transition: transform .2s var(--ease-bounce, ease), box-shadow .2s ease; }
+  .ds-wp__btn:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 12px 26px rgba(255,79,163,.4), inset 0 0 0 1.5px rgba(255,255,255,.3); }
+  .ds-wp__btn:disabled { opacity: .7; cursor: default; transform: none; }
+  .ds-wp__fine { font-size: 10.5px; color: var(--ink-45, #b3adae); margin: 12px 0 0; }
+
+  .ds-wp__done-msg { font-size: 14px; color: var(--grape-ink, #2B1A2E); font-weight: 600; margin: 0 0 12px; }
+  .ds-wp__code { display: inline-block; font-family: var(--ds-font-display, inherit); font-size: 20px; font-weight: 800; letter-spacing: 2px; color: var(--candy-pink, #FF4FA3); background: var(--candy-pink-soft, #FFE3F1); border: 1.5px dashed var(--candy-pink, #FF4FA3); border-radius: 14px; padding: 12px 22px; cursor: pointer; transition: transform .15s var(--ease-bounce, ease); }
+  .ds-wp__code:active { transform: scale(.96); }
+  .ds-wp__copied { display: block; font-size: 11px; color: var(--candy-pink, #FF4FA3); font-weight: 700; margin-top: 8px; }
+  .ds-wp__shop { display: inline-block; margin-top: 16px; font-size: 13px; font-weight: 700; color: var(--ink-60, #6b6168); text-decoration: none; }
+  .ds-wp__shop:hover { color: var(--candy-pink, #FF4FA3); }
+
+  @media (prefers-reduced-motion: reduce) { .ds-wp__card, .ds-wp__overlay, .ds-wp__btn, .ds-wp__close { transition: none; } }
+</style>
+
+<script>
+(function () {
+  var KEY = 'mochi-welcome-popup';
+  var pop = document.getElementById('DsWelcomePopup');
+  if (!pop) return;
+  try { if (localStorage.getItem(KEY)) return; } catch (e) {}
+
+  var card = pop.querySelector('.ds-wp__card');
+  var formView = pop.querySelector('[data-wp-view="form"]');
+  var doneView = pop.querySelector('[data-wp-view="done"]');
+  var form = document.getElementById('DsWelcomeForm');
+  var seen = false;
+
+  function open() { if (seen) return; seen = true; pop.setAttribute('aria-hidden', 'false'); }
+  function close() { pop.setAttribute('aria-hidden', 'true'); try { localStorage.setItem(KEY, '1'); } catch (e) {} }
+
+  // Show after a delay, or on exit-intent (whichever first).
+  var delay = (parseFloat(pop.dataset.delay) || 4) * 1000;
+  var t = setTimeout(open, delay);
+  document.addEventListener('mouseout', function (e) {
+    if (!e.relatedTarget && e.clientY <= 0) { clearTimeout(t); open(); }
+  });
+
+  pop.querySelectorAll('[data-wp-close]').forEach(function (el) { el.addEventListener('click', close); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && pop.getAttribute('aria-hidden') === 'false') close(); });
+
+  // Reveal code after capturing the email (AJAX; falls back to normal submit if this fails).
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var btn = form.querySelector('.ds-wp__btn');
+      if (btn) { btn.disabled = true; btn.textContent = 'Just a sec…'; }
+      var data = new FormData(form);
+      fetch(form.action || window.location.pathname, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } })
+        .then(function () { reveal(); })
+        .catch(function () { reveal(); }); // even on edge errors, honour the offer
+    });
+  }
+  function reveal() {
+    if (formView) formView.hidden = true;
+    if (doneView) doneView.hidden = false;
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+  }
+
+  // Copy the code on tap.
+  var codeBtn = pop.querySelector('[data-wp-code]');
+  var copied = pop.querySelector('[data-wp-copied]');
+  if (codeBtn) {
+    codeBtn.addEventListener('click', function () {
+      var code = codeBtn.textContent.trim();
+      if (navigator.clipboard) navigator.clipboard.writeText(code).catch(function () {});
+      if (copied) { copied.hidden = false; }
+    });
+  }
+})();
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Welcome popup",
+  "settings": [
+    { "type": "checkbox", "id": "enabled", "label": "Enable popup", "default": true },
+    { "type": "paragraph", "content": "Reveals a discount code after the visitor enters their email (subscribes them to marketing). IMPORTANT: create the matching code in Shopify → Discounts, or it won't work at checkout." },
+    { "type": "text", "id": "discount_code", "label": "Discount code", "info": "Must exist in Shopify → Discounts.", "default": "WELCOME10" },
+    { "type": "range", "id": "delay", "min": 0, "max": 20, "step": 1, "unit": "s", "label": "Show after", "default": 4 },
+    { "type": "header", "content": "Content" },
+    { "type": "image_picker", "id": "image", "label": "Image (optional)" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "✨ Welcome gift" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Get 10% off your first order" },
+    { "type": "textarea", "id": "subtitle", "label": "Subtitle", "default": "Join the inner circle for early drops, restock alerts & a little treat to start." },
+    { "type": "text", "id": "placeholder", "label": "Email placeholder", "default": "Your email" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Reveal my code" },
+    { "type": "text", "id": "success_msg", "label": "Success message", "default": "You’re in! 🎀 Use this at checkout:" },
+    { "type": "url", "id": "shop_url", "label": "“Start shopping” link", "default": "/collections/all" }
+  ],
+  "presets": [ { "name": "Welcome popup" } ]
+}
+{% endschema %}

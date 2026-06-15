@@ -1,50 +1,47 @@
 {%- comment -%}
-  ds-hero-banner — maccaron-style hero: rounded image carousel with a gradient
-  scrim, optional bottom-left pill + title + subtitle, and a "current | total"
-  slide counter. Swipeable, autoplay (reduced-motion aware), responsive
-  (separate mobile/desktop aspect ratios). Candy/kawaii vibe.
-  Overlay text is optional per slide — leave blank for a clean image-only banner.
+  ds-hero-banner — playful maccaron-style hero.
+  • Mobile (<750px): a swipeable STACKED CARD DECK — front card upright, the next
+    ones fanned/rotated behind, bouncy spring easing. Swipe or tap-advance.
+  • Desktop (≥750px): a 3-UP SLIDING banner with prev/next arrows.
+  Same card list drives both layouts (one DOM, no duplicate images). Each card:
+  rounded image, bottom gradient scrim, optional date pill / brand eyebrow / title /
+  subtitle + "N | total" counter, and an optional corner badge.
+  Block-editable, token-driven, transform/opacity-only motion, reduced-motion aware.
 {%- endcomment -%}
 
 {%- liquid
-  assign m_ratio = section.settings.mobile_ratio | default: '1/1'
-  assign d_ratio = section.settings.desktop_ratio | default: '21/9'
+  assign total = section.blocks.size
+  assign radius = section.settings.corner_radius
 -%}
-<style>
-  #shopify-section-{{ section.id }} { --ds-hero-radius: {{ section.settings.corner_radius }}px; }
-  .ds-hero-{{ section.id }} .ds-hero__viewport { aspect-ratio: {{ m_ratio }}; }
-  @media (min-width: 750px) {
-    .ds-hero-{{ section.id }} .ds-hero__viewport { aspect-ratio: {{ d_ratio }}; }
-  }
-</style>
 
 <section class="ds-hero ds-hero-{{ section.id }}" style="padding: {{ section.settings.padding_y }}px {{ section.settings.side_padding }}px;">
-  <div class="ds-hero__viewport" id="DsHero-{{ section.id }}">
+  <div class="ds-hero__stage" id="DsHero-{{ section.id }}" data-count="{{ total }}" data-delay="{{ section.settings.autoplay_delay }}">
     <div class="ds-hero__track">
       {%- for block in section.blocks -%}
         {%- liquid
+          assign b = block.settings
           assign has_overlay = false
-          if block.settings.badge != blank or block.settings.heading != blank or block.settings.subheading != blank
+          if b.badge != blank or b.eyebrow != blank or b.heading != blank or b.subheading != blank
             assign has_overlay = true
           endif
         -%}
-        <div class="ds-hero__slide" {{ block.shopify_attributes }}>
-          {%- if block.settings.link != blank -%}
-            <a href="{{ block.settings.link }}" class="ds-hero__link" aria-label="{{ block.settings.heading | default: 'Shop the banner' | escape }}" draggable="false">
+        <article class="ds-hero__card" data-i="{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+          {%- if b.link != blank -%}
+            <a href="{{ b.link }}" class="ds-hero__link" aria-label="{{ b.heading | default: 'Shop the banner' | escape }}" draggable="false">
           {%- else -%}
             <div class="ds-hero__link">
           {%- endif -%}
-            {%- if block.settings.image != blank -%}
+            {%- if b.image != blank -%}
               <img class="ds-hero__img"
-                   src="{{ block.settings.image | image_url: width: 1600 }}" width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}"
-                   srcset="{{ block.settings.image | image_url: width: 640 }} 640w,
-                           {{ block.settings.image | image_url: width: 900 }} 900w,
-                           {{ block.settings.image | image_url: width: 1280 }} 1280w,
-                           {{ block.settings.image | image_url: width: 1600 }} 1600w,
-                           {{ block.settings.image | image_url: width: 2000 }} 2000w"
-                   sizes="(min-width: 1280px) 1280px, 100vw"
-                   alt="{{ block.settings.image.alt | default: block.settings.heading | escape }}"
-                   loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                   src="{{ b.image | image_url: width: 900 }}"
+                   width="{{ b.image.width }}" height="{{ b.image.height }}"
+                   srcset="{{ b.image | image_url: width: 416 }} 416w,
+                           {{ b.image | image_url: width: 640 }} 640w,
+                           {{ b.image | image_url: width: 900 }} 900w,
+                           {{ b.image | image_url: width: 1200 }} 1200w"
+                   sizes="(min-width: 750px) 33vw, 90vw"
+                   alt="{{ b.image.alt | default: b.heading | escape }}"
+                   loading="{% if forloop.index <= 3 %}eager{% else %}lazy{% endif %}"
                    fetchpriority="{% if forloop.first %}high{% else %}low{% endif %}"
                    draggable="false">
             {%- else -%}
@@ -54,123 +51,200 @@
             {%- if has_overlay -%}
               <span class="ds-hero__scrim" aria-hidden="true"></span>
               <div class="ds-hero__content">
-                {%- if block.settings.badge != blank -%}<span class="ds-hero__badge">{{ block.settings.badge }}</span>{%- endif -%}
-                {%- if block.settings.heading != blank -%}<h2 class="ds-hero__title">{{ block.settings.heading }}</h2>{%- endif -%}
-                {%- if block.settings.subheading != blank -%}<p class="ds-hero__sub">{{ block.settings.subheading }}</p>{%- endif -%}
+                {%- if b.badge != blank -%}<span class="ds-hero__pill">{{ b.badge }}</span>{%- endif -%}
+                {%- if b.eyebrow != blank -%}<span class="ds-hero__eyebrow">{{ b.eyebrow }}</span>{%- endif -%}
+                {%- if b.heading != blank -%}<h2 class="ds-hero__title">{{ b.heading }}</h2>{%- endif -%}
+                <div class="ds-hero__row">
+                  {%- if b.subheading != blank -%}<p class="ds-hero__sub">{{ b.subheading }}</p>{%- else -%}<span></span>{%- endif -%}
+                  {%- if section.settings.show_counter and total > 1 -%}
+                    <span class="ds-hero__count"><b>{{ forloop.index }}</b><i>|</i>{{ total }}</span>
+                  {%- endif -%}
+                </div>
               </div>
             {%- endif -%}
-          {%- if block.settings.link != blank -%}</a>{%- else -%}</div>{%- endif -%}
-        </div>
+
+            {%- if b.corner != blank -%}
+              <span class="ds-hero__corner" style="background: {{ b.corner_color }};">{{ b.corner }}</span>
+            {%- endif -%}
+          {%- if b.link != blank -%}</a>{%- else -%}</div>{%- endif -%}
+        </article>
       {%- endfor -%}
     </div>
 
-    {%- if section.blocks.size > 1 -%}
-      {%- if section.settings.show_counter -%}
-        <div class="ds-hero__counter"><span id="DsHeroCur-{{ section.id }}">1</span><span class="ds-hero__counter-sep">|</span>{{ section.blocks.size }}</div>
-      {%- endif -%}
-      {%- if section.settings.show_dots -%}
-        <div class="ds-hero__dots" id="DsHeroDots-{{ section.id }}">
-          {%- for block in section.blocks -%}
-            <button type="button" class="ds-hero__dot{% if forloop.first %} is-active{% endif %}" data-i="{{ forloop.index0 }}" aria-label="Go to slide {{ forloop.index }}"></button>
-          {%- endfor -%}
-        </div>
-      {%- endif -%}
+    {%- if total > 3 -%}
+      <button type="button" class="ds-hero__arrow ds-hero__arrow--prev" aria-label="Previous">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <button type="button" class="ds-hero__arrow ds-hero__arrow--next" aria-label="Next">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
     {%- endif -%}
   </div>
 </section>
 
 <style>
+  .ds-hero-{{ section.id }} { --ds-hero-radius: {{ radius }}px; }
+
   .ds-hero { font-family: var(--ds-font-body, sans-serif); }
-  .ds-hero__viewport {
-    position: relative; width: 100%; max-width: 1280px; margin: 0 auto;
-    border-radius: var(--ds-hero-radius, 24px); overflow: hidden;
-    background: var(--cream, #FFF6FB); touch-action: pan-y; user-select: none;
-  }
-  .ds-hero__track { display: flex; height: 100%; transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1); will-change: transform; }
-  .ds-hero__slide { flex: 0 0 100%; height: 100%; position: relative; }
-  .ds-hero__link { display: block; width: 100%; height: 100%; position: relative; cursor: pointer; -webkit-user-drag: none; }
+  .ds-hero__stage { position: relative; width: 100%; max-width: 1280px; margin: 0 auto; }
+  .ds-hero__card { position: relative; }
+  .ds-hero__link { display: block; width: 100%; height: 100%; position: relative; border-radius: var(--ds-hero-radius, 28px); overflow: hidden; cursor: pointer; -webkit-user-drag: none; }
   .ds-hero__img, .ds-hero__ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .ds-hero__ph { display: flex; align-items: center; justify-content: center; background: var(--lilac-soft, #EFE6FF); }
 
-  .ds-hero__scrim { position: absolute; inset-inline: 0; bottom: 0; height: 55%; pointer-events: none; background: linear-gradient(to top, rgba(43,26,46,0.55) 0%, rgba(43,26,46,0.12) 55%, transparent 100%); }
-  .ds-hero__content { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 20px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
-  .ds-hero__badge { display: inline-flex; align-items: center; font-size: 11px; font-weight: 700; letter-spacing: .2px; color: #fff; background: rgba(255,79,163,.88); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); padding: 4px 11px; border-radius: 999px; }
-  .ds-hero__title { font-family: var(--ds-font-display, inherit); color: #fff; font-weight: 700; font-size: clamp(18px, 4.4vw, 30px); line-height: 1.12; margin: 2px 0 0; letter-spacing: -0.3px; text-shadow: 0 2px 12px rgba(0,0,0,.28); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .ds-hero__sub { color: rgba(255,255,255,0.92); font-size: 13px; margin: 2px 0 0; max-width: 80%; text-shadow: 0 1px 8px rgba(0,0,0,.25); display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+  /* overlay */
+  .ds-hero__scrim { position: absolute; inset-inline: 0; bottom: 0; height: 55%; pointer-events: none; background: linear-gradient(to top, rgba(0,0,0,0.34) 0%, rgba(0,0,0,0.16) 50%, transparent 100%); }
+  .ds-hero__content { position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 18px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+  .ds-hero__pill { display: inline-flex; align-items: center; font-size: 11px; font-weight: 600; color: #fff; background: rgba(9,10,15,0.36); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); padding: 3px 9px; border-radius: 999px; margin-bottom: 2px; }
+  .ds-hero__eyebrow { font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.95); letter-spacing: .2px; margin-bottom: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .ds-hero__title { font-family: var(--ds-font-display, inherit); color: #fff; font-weight: 700; font-size: clamp(17px, 4vw, 22px); line-height: 1.18; margin: 0; letter-spacing: -0.2px; text-shadow: 0 2px 12px rgba(0,0,0,.3); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .ds-hero__row { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; margin-top: 8px; }
+  .ds-hero__sub { color: rgba(255,255,255,0.92); font-size: 13px; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 8px rgba(0,0,0,.25); }
+  .ds-hero__count { flex-shrink: 0; font-size: 13px; color: rgba(255,255,255,0.85); display: inline-flex; align-items: center; gap: 4px; }
+  .ds-hero__count b { color: var(--pop-yellow, #FFD93D); font-weight: 700; }
+  .ds-hero__count i { opacity: .55; font-style: normal; }
 
-  /* current | total counter */
-  .ds-hero__counter {
-    position: absolute; right: 12px; bottom: 12px; z-index: 3;
-    display: inline-flex; align-items: center; gap: 5px;
-    font-size: 12px; font-weight: 700; color: #fff;
-    background: rgba(43,26,46,0.42); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-    padding: 4px 11px; border-radius: 999px; letter-spacing: .5px;
+  /* corner badge */
+  .ds-hero__corner { position: absolute; top: 12px; right: 12px; z-index: 6; width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 11px; line-height: 1.15; font-weight: 600; color: #fff; box-shadow: 0 6px 16px rgba(0,0,0,.2); }
+
+  /* arrows (desktop slider only) */
+  .ds-hero__arrow { display: none; position: absolute; top: 50%; transform: translateY(-50%); z-index: 7; width: 40px; height: 40px; border-radius: 50%; border: none; background: var(--surface, #fff); color: var(--grape-ink, #2B1A2E); box-shadow: var(--shadow-md, 0 8px 24px rgba(0,0,0,.14)); cursor: pointer; align-items: center; justify-content: center; transition: transform .2s var(--ease-bounce, ease), opacity .2s ease; }
+  .ds-hero__arrow:hover { transform: translateY(-50%) scale(1.08); }
+  .ds-hero__arrow--prev { left: -6px; }
+  .ds-hero__arrow--next { right: -6px; }
+
+  /* ===== MOBILE: stacked deck ===== */
+  @media (max-width: 749px) {
+    .ds-hero__stage { width: min(100vw - 56px, 460px); aspect-ratio: 416 / 436; overflow: visible; padding-top: 14px; }
+    .ds-hero__track { display: contents; }
+    .ds-hero__card {
+      position: absolute; inset: 14px 0 0 0; aspect-ratio: 416 / 436; width: 100%;
+      transform-origin: 50% 100%; will-change: transform, opacity;
+      transition: transform .42s cubic-bezier(.34, 1.15, .64, 1), opacity .42s ease;
+    }
+    .ds-hero__card.is-front { touch-action: pan-y; }
+    .ds-hero__card:not(.is-front) .ds-hero__link { pointer-events: none; }
   }
-  .ds-hero__counter-sep { opacity: .6; }
-  #DsHeroCur-{{ section.id }} { color: var(--pop-yellow, #FFD93D); }
 
-  /* dots */
-  .ds-hero__dots { position: absolute; left: 0; right: 0; bottom: 12px; z-index: 3; display: flex; justify-content: center; gap: 6px; pointer-events: none; }
-  .ds-hero__dot { pointer-events: auto; width: 6px; height: 6px; padding: 0; border: none; border-radius: 999px; background: rgba(255,255,255,.55); cursor: pointer; transition: width .3s var(--ease-out-soft, ease), background .3s ease; }
-  .ds-hero__dot.is-active { width: 22px; background: #fff; }
-
+  /* ===== DESKTOP: 3-up slider ===== */
   @media (min-width: 750px) {
-    .ds-hero__content { padding: 28px 32px; gap: 8px; }
-    .ds-hero__counter { right: 18px; bottom: 18px; font-size: 13px; }
-    .ds-hero__dots { bottom: 18px; }
+    .ds-hero__stage { overflow: hidden; }
+    .ds-hero__track { display: flex; gap: 16px; transition: transform .5s cubic-bezier(.25, 1, .5, 1); will-change: transform; }
+    .ds-hero__card { flex: 0 0 calc(33.3333% - 10.67px); aspect-ratio: 416 / 436; }
+    .ds-hero__link { border-radius: 20px; }
+    .ds-hero__content { padding: 20px 22px; }
+    .ds-hero__corner { width: 54px; height: 54px; top: 16px; right: 16px; }
+    .ds-hero__arrow { display: flex; }
+    @media (prefers-reduced-motion: reduce) { .ds-hero__track { transition: none; } }
   }
-  @media (prefers-reduced-motion: reduce) { .ds-hero__track { transition: none; } }
 </style>
 
 <script>
 (function () {
-  var root = document.getElementById('DsHero-{{ section.id }}');
-  if (!root || root.dataset.bound) return;
-  root.dataset.bound = '1';
+  var stage = document.getElementById('DsHero-{{ section.id }}');
+  if (!stage || stage.dataset.bound) return;
+  stage.dataset.bound = '1';
 
-  var track = root.querySelector('.ds-hero__track');
-  var slides = root.querySelectorAll('.ds-hero__slide');
-  var dots = root.querySelectorAll('.ds-hero__dot');
-  var curEl = document.getElementById('DsHeroCur-{{ section.id }}');
-  var count = slides.length;
-  if (count <= 1) return;
+  var track = stage.querySelector('.ds-hero__track');
+  var cards = Array.prototype.slice.call(stage.querySelectorAll('.ds-hero__card'));
+  var count = cards.length;
+  if (!count) return;
 
-  var i = 0, timer = null;
-  var delay = {{ section.settings.autoplay_delay | default: 5 }} * 1000;
+  var delay = (parseInt(stage.dataset.delay, 10) || 5) * 1000;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var startX = 0, dx = 0, dragging = false, baseTranslate = 0;
+  var mqlDesktop = window.matchMedia('(min-width: 750px)');
+  var prevBtn = stage.querySelector('.ds-hero__arrow--prev');
+  var nextBtn = stage.querySelector('.ds-hero__arrow--next');
 
-  function go(n) {
-    i = (n + count) % count;
-    track.style.transition = 'transform 0.5s cubic-bezier(0.25, 1, 0.5, 1)';
-    track.style.transform = 'translateX(' + (i * -100) + '%)';
-    if (curEl) curEl.textContent = i + 1;
-    dots.forEach(function (d, idx) { d.classList.toggle('is-active', idx === i); });
+  var mode = null, cur = 0, timer = null;
+  var startX = 0, dx = 0, dragging = false;
+
+  /* ---------- MOBILE: stacked deck ---------- */
+  function deckLayout(animate) {
+    cards.forEach(function (card) {
+      var p = (parseInt(card.dataset.i, 10) - cur + count) % count;
+      card.style.transition = animate ? '' : 'none';
+      card.classList.toggle('is-front', p === 0);
+      if (p === 0)      { setT(card, 0, 1, 1, count + 2, 0); }
+      else if (p === 1) { setT(card, -6, 0.965, 1, count + 1, 0); }
+      else if (p === 2) { setT(card, 8, 0.93, 0.55, count, 0); }
+      else              { setT(card, 14, 0.9, 0, count - p, 0); }
+      if (!animate) { /* force reflow once */ void card.offsetWidth; card.style.transition = ''; }
+    });
   }
-  function start() { if (reduce) return; stop(); timer = setInterval(function () { go(i + 1); }, delay); }
+  function setT(card, rot, scale, op, z, tx) {
+    card.style.transform = 'rotate(' + rot + 'deg) translateX(' + tx + 'px) scale(' + scale + ')';
+    card.style.opacity = op;
+    card.style.zIndex = z;
+  }
+
+  /* ---------- DESKTOP: 3-up slider ---------- */
+  function maxStart() { return Math.max(0, count - 3); }
+  function sliderLayout(animate) {
+    var card = cards[0];
+    var w = card.getBoundingClientRect().width;
+    track.style.transition = animate ? '' : 'none';
+    track.style.transform = 'translate3d(' + (-(cur * (w + 16))) + 'px,0,0)';
+    if (!animate) { void track.offsetWidth; track.style.transition = ''; }
+  }
+
+  /* ---------- shared ---------- */
+  function render(animate) { mode === 'desktop' ? sliderLayout(animate) : deckLayout(animate); }
+  function next() { cur = mode === 'desktop' ? (cur >= maxStart() ? 0 : cur + 1) : (cur + 1) % count; render(true); }
+  function prev() { cur = mode === 'desktop' ? (cur <= 0 ? maxStart() : cur - 1) : (cur - 1 + count) % count; render(true); }
+  function play() { if (reduce || count <= 1) return; stop(); timer = setInterval(next, delay); }
   function stop() { clearInterval(timer); }
 
-  dots.forEach(function (d) { d.addEventListener('click', function () { go(parseInt(d.dataset.i, 10)); start(); }); });
+  function setMode() {
+    var m = mqlDesktop.matches ? 'desktop' : 'deck';
+    if (m === mode) { render(false); return; }
+    mode = m; cur = 0;
+    if (mode === 'desktop') { track.style.transform = ''; cards.forEach(function (c) { c.style.cssText = c.style.cssText.replace(/(transform|opacity|z-index|transition)[^;]*;?/g, ''); }); }
+    render(false); play();
+  }
 
-  function down(x) { stop(); dragging = true; startX = x; baseTranslate = i * -root.offsetWidth; track.style.transition = 'none'; }
-  function move(x) { if (!dragging) return; dx = x - startX; track.style.transform = 'translateX(' + (baseTranslate + dx) + 'px)'; }
+  if (prevBtn) prevBtn.addEventListener('click', function () { prev(); play(); });
+  if (nextBtn) nextBtn.addEventListener('click', function () { next(); play(); });
+
+  /* drag / swipe — deck moves the front card, slider pages */
+  function down(x) { stop(); dragging = true; startX = x; dx = 0; }
+  function moveDeck(x) {
+    dx = x - startX;
+    var front = cards.find ? cards.find(function (c) { return c.classList.contains('is-front'); }) : null;
+    if (!front) return;
+    front.style.transition = 'none';
+    front.style.transform = 'rotate(' + (dx * 0.02) + 'deg) translateX(' + dx + 'px) scale(1)';
+  }
   function up() {
     if (!dragging) return; dragging = false;
-    if (Math.abs(dx) > root.offsetWidth * 0.15) { go(dx < 0 ? i + 1 : i - 1); } else { go(i); }
-    dx = 0; start();
+    var threshold = stage.offsetWidth * 0.18;
+    if (mode === 'deck') {
+      if (Math.abs(dx) > threshold) { dx < 0 ? next() : prev(); } else { render(true); }
+    } else {
+      if (Math.abs(dx) > threshold) { dx < 0 ? next() : prev(); }
+    }
+    dx = 0; play();
   }
-  root.addEventListener('touchstart', function (e) { down(e.touches[0].clientX); }, { passive: true });
-  root.addEventListener('touchmove', function (e) { move(e.touches[0].clientX); }, { passive: true });
-  root.addEventListener('touchend', up);
-  root.addEventListener('mousedown', function (e) { down(e.clientX); });
-  root.addEventListener('mousemove', function (e) { if (dragging) { e.preventDefault(); move(e.clientX); } });
-  window.addEventListener('mouseup', up);
-  // prevent click-through after a real drag
-  root.querySelectorAll('.ds-hero__link').forEach(function (a) {
-    a.addEventListener('click', function (e) { if (Math.abs(dx) > 6) e.preventDefault(); });
+  stage.addEventListener('touchstart', function (e) { down(e.touches[0].clientX); }, { passive: true });
+  stage.addEventListener('touchmove', function (e) { if (!dragging) return; if (mode === 'deck') moveDeck(e.touches[0].clientX); else dx = e.touches[0].clientX - startX; }, { passive: true });
+  stage.addEventListener('touchend', up);
+
+  /* block click-through after a real drag */
+  cards.forEach(function (c) {
+    var link = c.querySelector('.ds-hero__link');
+    if (link) link.addEventListener('click', function (e) { if (Math.abs(dx) > 6) e.preventDefault(); });
   });
 
-  start();
+  /* pause autoplay when offscreen / tab hidden */
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { es[0] && (es[0].isIntersecting ? play() : stop()); }, { threshold: 0.2 }).observe(stage);
+  }
+  document.addEventListener('visibilitychange', function () { document.hidden ? stop() : play(); });
+
+  (mqlDesktop.addEventListener ? mqlDesktop.addEventListener('change', setMode) : mqlDesktop.addListener(setMode));
+  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { render(false); }, 150); });
+
+  setMode();
 })();
 </script>
 
@@ -179,51 +253,33 @@
   "name": "Hero Banner (rounded)",
   "tag": "section",
   "settings": [
-    {
-      "type": "select", "id": "mobile_ratio", "label": "Mobile shape",
-      "options": [
-        { "value": "1/1", "label": "Square (1:1)" },
-        { "value": "4/5", "label": "Portrait (4:5)" },
-        { "value": "4/3", "label": "Landscape (4:3)" },
-        { "value": "16/9", "label": "Wide (16:9)" }
-      ],
-      "default": "1/1"
-    },
-    {
-      "type": "select", "id": "desktop_ratio", "label": "Desktop shape",
-      "options": [
-        { "value": "16/9", "label": "Wide (16:9)" },
-        { "value": "21/9", "label": "Ultrawide (21:9)" },
-        { "value": "3/1", "label": "Banner (3:1)" },
-        { "value": "4/3", "label": "Landscape (4:3)" }
-      ],
-      "default": "21/9"
-    },
-    { "type": "range", "id": "corner_radius", "min": 0, "max": 40, "step": 2, "unit": "px", "label": "Corner radius", "default": 24 },
-    { "type": "range", "id": "autoplay_delay", "min": 3, "max": 10, "step": 1, "unit": "s", "label": "Auto-slide delay", "default": 5 },
-    { "type": "checkbox", "id": "show_counter", "label": "Show slide counter (1 | 3)", "default": true },
-    { "type": "checkbox", "id": "show_dots", "label": "Show dots", "default": true },
+    { "type": "range", "id": "corner_radius", "min": 8, "max": 44, "step": 2, "unit": "px", "label": "Corner radius", "default": 28 },
+    { "type": "range", "id": "autoplay_delay", "min": 3, "max": 10, "step": 1, "unit": "s", "label": "Auto-advance delay", "default": 5 },
+    { "type": "checkbox", "id": "show_counter", "label": "Show slide counter (1 | N)", "default": true },
     { "type": "range", "id": "padding_y", "min": 0, "max": 40, "step": 2, "unit": "px", "label": "Vertical padding", "default": 8 },
-    { "type": "range", "id": "side_padding", "min": 0, "max": 24, "step": 2, "unit": "px", "label": "Side padding", "default": 12 }
+    { "type": "range", "id": "side_padding", "min": 0, "max": 40, "step": 2, "unit": "px", "label": "Side padding", "default": 24 }
   ],
   "blocks": [
     {
       "type": "slide",
-      "name": "Slide",
-      "limit": 8,
+      "name": "Card",
+      "limit": 16,
       "settings": [
-        { "type": "image_picker", "id": "image", "label": "Image" },
-        { "type": "url", "id": "link", "label": "Link (whole banner)" },
-        { "type": "text", "id": "badge", "label": "Pill text (optional)", "info": "e.g. a date range or “1+1 Deal”" },
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "Square-ish works best (≈416×436)." },
+        { "type": "url", "id": "link", "label": "Link (whole card)" },
+        { "type": "text", "id": "badge", "label": "Date pill (optional)", "info": "e.g. “Jun 15 – Jun 30”" },
+        { "type": "text", "id": "eyebrow", "label": "Brand / eyebrow (optional)" },
         { "type": "text", "id": "heading", "label": "Title (optional)" },
-        { "type": "text", "id": "subheading", "label": "Subtitle (optional)" }
+        { "type": "text", "id": "subheading", "label": "Subtitle (optional)" },
+        { "type": "text", "id": "corner", "label": "Corner badge (optional)", "info": "e.g. “New Arrival”. Keep it short (2 words)." },
+        { "type": "color", "id": "corner_color", "label": "Corner badge colour", "default": "#7737FF" }
       ]
     }
   ],
   "presets": [
     {
       "name": "Hero Banner (rounded)",
-      "blocks": [ { "type": "slide" }, { "type": "slide" } ]
+      "blocks": [ { "type": "slide" }, { "type": "slide" }, { "type": "slide" }, { "type": "slide" } ]
     }
   ]
 }

@@ -40,6 +40,11 @@
      CSS turns the table into responsive cards via grid areas.
      ============================================================ */
   cart-items, .cart__contents { max-width: 760px; margin: 0 auto; }
+
+  /* Cart / Recently-viewed tabs */
+  .dy-cart-tabs-wrap { max-width: 760px; margin: 0 auto 18px; padding: 0 16px; }
+  .dy-cart-tabs-wrap[hidden], .dy-cart-recent[hidden] { display: none; }
+  .dy-cart-recent { padding-bottom: 40px; }
   .cart-items { display: block; border: 0; }
   .cart-items thead, .cart-items caption { display: none; }
   .cart-items tbody { display: block; }
@@ -229,7 +234,15 @@
   </div>
 {%- endif -%}
 
-<cart-items class="isolate{% if cart == empty %} is-empty{% else %} section-{{ section.id }}-padding{% endif %}">
+{%- comment -%} Cart / Recently-viewed tabs. Bar auto-hides until something has been viewed. {%- endcomment -%}
+<div class="dy-cart-tabs-wrap" data-rv-tabbar hidden>
+  <div class="rv-tabs" data-rv-tabs="cartpage" role="tablist">
+    <button type="button" class="rv-tab is-active" data-tab="cart" aria-selected="true">Cart <span class="rv-tab__n">{{ cart.item_count }}</span></button>
+    <button type="button" class="rv-tab" data-tab="recent" aria-selected="false">Recently viewed <span class="rv-tab__n" data-rv-count>0</span></button>
+  </div>
+</div>
+
+<cart-items class="isolate{% if cart == empty %} is-empty{% else %} section-{{ section.id }}-padding{% endif %}" data-rv-group="cartpage" data-rv-show="cart">
   <div class="page-width">
 
     <div class="cart__warnings">
@@ -658,6 +671,13 @@
     </form>
   </div>
 </cart-items>
+
+{%- comment -%} Recently-viewed view (cart page tab). {%- endcomment -%}
+<div class="dy-cart-recent" data-rv-group="cartpage" data-rv-show="recent" hidden>
+  <div class="page-width">
+    {%- render 'ds-recently-viewed', context: 'page' -%}
+  </div>
+</div>
 
 <script>
   /* --- PREDICTIVE SEARCH LOGIC & HARDWIRED ENTER KEY --- */

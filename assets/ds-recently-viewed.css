@@ -1,0 +1,65 @@
+/* ============================================================
+   ds-recently-viewed.css — tabs + "Recently viewed" grid/cards.
+   Shared by the cart drawer (2-col) and the cart page (auto-fill).
+   ============================================================ */
+
+/* Reliable hide for tab panels (covers custom elements like <cart-items>) */
+[data-rv-group][hidden] { display: none !important; }
+
+/* ---- Segmented tab control (Bag / Recently viewed) ---- */
+.rv-tabs { display: flex; gap: 6px; background: var(--surface-2, #FAF7F7); padding: 4px; border-radius: 999px; }
+.rv-tab {
+  flex: 1; appearance: none; border: none; cursor: pointer;
+  font-family: var(--ds-font-body, sans-serif); font-size: 13px; font-weight: 700;
+  color: var(--ink-60, #8A8485); background: transparent; padding: 9px 12px; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  transition: color .2s ease, background .2s ease, box-shadow .2s ease;
+}
+.rv-tab:hover { color: var(--grape-ink, #2B1A2E); }
+.rv-tab.is-active { color: #fff; background: var(--grad-cta, linear-gradient(135deg,#FF4FA3,#A66CFF)); box-shadow: 0 4px 12px rgba(255,79,163,.28); }
+.rv-tab__n {
+  font-size: 11px; font-weight: 800; min-width: 18px; height: 18px; padding: 0 5px;
+  display: inline-flex; align-items: center; justify-content: center; border-radius: 999px;
+  background: rgba(0,0,0,.08); color: inherit;
+}
+.rv-tab.is-active .rv-tab__n { background: rgba(255,255,255,.28); }
+
+/* ---- Recently-viewed grid ---- */
+.ds-rv { width: 100%; }
+.ds-rv-grid { display: grid; gap: 14px; }
+.ds-rv--drawer .ds-rv-grid { grid-template-columns: repeat(2, 1fr); padding: 18px 0 8px; }
+.ds-rv--page .ds-rv-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); padding: 8px 0 4px; }
+
+.ds-rv-card { position: relative; display: flex; flex-direction: column; }
+.ds-rv-thumb {
+  display: block; aspect-ratio: 1/1; border-radius: 14px; overflow: hidden;
+  background: var(--photo-bg, #FFF5F7); border: 0.5px solid var(--hairline, #EAE3E3);
+}
+.ds-rv-thumb img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }
+.ds-rv-add {
+  position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border-radius: 50%;
+  border: none; background: var(--grad-cta, linear-gradient(135deg,#FF4FA3,#A66CFF)); color: #fff;
+  font-size: 17px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow-cta, 0 4px 12px rgba(255,79,163,.35)); transition: transform .15s var(--ease-bounce, ease);
+}
+.ds-rv-add:hover { transform: scale(1.1); }
+.ds-rv-add:active { transform: scale(.85); }
+.ds-rv-add:disabled { opacity: .9; }
+.ds-rv-title {
+  margin: 9px 0 3px; font-size: 13px; font-weight: 500; line-height: 1.35;
+  color: var(--grape-ink, #2C2829); text-decoration: none;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.ds-rv-title:hover { color: var(--candy-pink, #FF4FA3); }
+.ds-rv-pricerow { display: flex; align-items: baseline; gap: 6px; }
+.ds-rv-price { font-size: 14px; font-weight: 800; color: var(--candy-pink, #FF4FA3); }
+.ds-rv-old { font-size: 12px; color: var(--ink-45, #B3ADAE); text-decoration: line-through; }
+
+/* ---- Empty state ---- */
+.ds-rv-empty { text-align: center; padding: 40px 20px; color: var(--ink-60, #8A8485); }
+.ds-rv-empty svg { color: var(--candy-pink-soft, #FFE3F1); margin-bottom: 12px; }
+.ds-rv-empty p { margin: 0; font-size: 14px; font-weight: 500; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rv-tab, .ds-rv-add { transition: none; }
+}

@@ -43,6 +43,7 @@
     <script src="{{ 'ds-motion.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'ds-flycart.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'ds-wishlist.js' | asset_url }}" defer="defer"></script>
+    <script src="{{ 'ds-recently-viewed.js' | asset_url }}" defer="defer"></script>
 
     {{ content_for_header }}
 
@@ -265,6 +266,7 @@
     {%- comment -%} Douyin Shop foundation: tokens + brand fonts (tiny, load early so vars cascade) {%- endcomment -%}
     {{ 'ds-tokens.css' | asset_url | stylesheet_tag }}
     {{ 'ds-fonts.css' | asset_url | stylesheet_tag }}
+    {{ 'ds-recently-viewed.css' | asset_url | stylesheet_tag }}
     <link rel="stylesheet" href="{{ 'component-cart-items.css' | asset_url }}" media="print" onload="this.media='all'">
 
     {%- if settings.cart_type == 'drawer' -%}

@@ -12,6 +12,19 @@
 {%- comment -%} SEO: Product + Breadcrumb structured data (rich results). Real Doran rating only. {%- endcomment -%}
 {%- render 'ds-product-schema', product: product -%}
 
+{%- comment -%} Recently-viewed: record this product (read by ds-recently-viewed.js). {%- endcomment -%}
+<script type="application/json" id="ds-rv-data">
+  {
+    "handle": {{ product.handle | json }},
+    "url": {{ product.url | json }},
+    "title": {{ product.title | json }},
+    "image": {{ product.featured_image | image_url: width: 240 | json }},
+    "price": {{ product.price | json }},
+    "compare": {{ product.compare_at_price | default: 0 | json }},
+    "vid": {{ product.selected_or_first_available_variant.id | json }}
+  }
+</script>
+
 <style>
   /* --- ASIAN SOFT NEUTRAL SYSTEM --- */
   #shopify-section-header, header, .header-wrapper, sticky-header, #shopify-section-announcement-bar { display: none !important; }

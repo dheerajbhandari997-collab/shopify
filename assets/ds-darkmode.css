@@ -245,3 +245,24 @@
 [data-theme="dark"] .dy-media,
 [data-theme="dark"] .dy-gallery,
 [data-theme="dark"] .dy-gallery-main { background: #14101a !important; }
+
+/* ===================== AUDIT SWEEP: remaining literal text + backdrops ===================== */
+/* Literal dark text (#2C2829) -> light */
+[data-theme="dark"] .ds-fbt__name,
+[data-theme="dark"] .dy-qty-val,
+[data-theme="dark"] .dy-search-item-title,
+[data-theme="dark"] .mochi-search-title,
+[data-theme="dark"] .dy-label,
+[data-theme="dark"] .dy-drawer__close,
+[data-theme="dark"] .dy-search-close,
+[data-theme="dark"] .pdp-search-close { color: #F2EDF5 !important; }
+/* Secondary literal text -> muted */
+[data-theme="dark"] .dy-drawer__sub-label,
+[data-theme="dark"] .dy-rating,
+[data-theme="dark"] .mochi-wishlist-remove { color: #9b91a6 !important; }
+
+/* Image backdrops + trust card */
+[data-theme="dark"] .ds-fbt__thumb,
+[data-theme="dark"] .ds-tile__media,
+[data-theme="dark"] .dy-drawer__up-thumb { background: #241b2e !important; }
+[data-theme="dark"] .ds-trust__item { background: #1e1726 !important; border-color: rgba(255,255,255,.10) !important; }

@@ -70,14 +70,15 @@
     // Clear any previous search so new results replace the old ones.
     body.innerHTML = '';
     statusEl = null;
-    resize(file, 768)
-      .then(function (dataUrl) {
+    Promise.all([resize(file, 768), resize(file, 160)])
+      .then(function (urls) {
+        var dataUrl = urls[0], thumb = urls[1]; // 768px for matching, 160px thumb for analytics
         renderStatus(dataUrl, 'Searching your catalogue…', 'Matching the photo to products');
         renderSkeleton();
         return fetch(WORKER + '/search', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ image: dataUrl, visitor_id: VISITOR, customer_id: CUSTOMER }),
+          body: JSON.stringify({ image: dataUrl, thumb: thumb, visitor_id: VISITOR, customer_id: CUSTOMER }),
         }).then(function (r) {
           if (!r.ok) throw new Error('search ' + r.status);
           return r.json();

@@ -19,7 +19,7 @@
   function close() { overlay.removeAttribute('open'); document.documentElement.style.overflow = ''; reset(); }
   function reset() {
     body.innerHTML = '';
-    dropZone.hidden = false;
+    statusEl = null;
     input.value = '';
   }
 
@@ -33,6 +33,7 @@
 
   input.addEventListener('change', function () {
     if (input.files && input.files[0]) handleFile(input.files[0]);
+    input.value = ''; // allow re-selecting the same file to re-trigger
   });
 
   // Resize to a max edge, re-encode to JPEG (small payload + format-safe).
@@ -56,7 +57,9 @@
   }
 
   function handleFile(file) {
-    dropZone.hidden = true;
+    // Clear any previous search so new results replace the old ones.
+    body.innerHTML = '';
+    statusEl = null;
     resize(file, 768)
       .then(function (dataUrl) {
         renderStatus(dataUrl, 'Searching your catalogue…', 'Matching the photo to products');

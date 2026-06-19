@@ -6,8 +6,9 @@
 /* --- Floating action button --- */
 .ds-imgsearch-fab {
   position: fixed;
-  right: 16px;
-  bottom: 88px; /* clear of sticky cart/nav bars */
+  right: 14px;
+  /* clear the mobile bottom nav/cart bar + iOS home indicator */
+  bottom: calc(112px + env(safe-area-inset-bottom));
   z-index: 9998;
   width: 54px;
   height: 54px;
@@ -61,6 +62,8 @@
 @media (min-width: 750px) {
   .ds-imgsearch { align-items: center; }
   .ds-imgsearch__panel { border-radius: var(--r-xl); }
+  /* desktop has no bottom nav — sit lower in the corner */
+  .ds-imgsearch-fab { bottom: 28px; right: 24px; }
 }
 
 /* --- Header --- */

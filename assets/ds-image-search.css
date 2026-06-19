@@ -63,8 +63,8 @@
 @media (min-width: 750px) {
   .ds-imgsearch { align-items: center; }
   .ds-imgsearch__panel { border-radius: var(--r-xl); padding-bottom: 24px; }
-  /* desktop has no bottom nav — sit lower in the corner */
-  .ds-imgsearch-fab { bottom: 28px; right: 24px; }
+  /* search-by-photo is a mobile feature — hide the button on desktop */
+  .ds-imgsearch-fab { display: none; }
 }
 
 /* --- Header --- */
@@ -113,9 +113,11 @@
   display: flex; align-items: center; gap: 12px;
   margin: 4px 0 14px;
 }
+.ds-imgsearch__you { text-align: center; flex: none; }
+.ds-imgsearch__you span { display: block; font-size: 10px; font-weight: 700; color: var(--ink-60); margin-top: 3px; text-transform: uppercase; letter-spacing: .3px; }
 .ds-imgsearch__thumb {
-  width: 52px; height: 52px; border-radius: var(--r-md);
-  object-fit: cover; box-shadow: var(--shadow-xs);
+  width: 60px; height: 60px; border-radius: var(--r-md);
+  object-fit: cover; box-shadow: var(--shadow-xs); border: 2px solid var(--candy-pink);
 }
 .ds-imgsearch__statustext { font-size: 14px; color: var(--grape-ink); font-weight: 600; }
 .ds-imgsearch__statustext small { display: block; font-weight: 400; color: var(--ink-60); }
@@ -144,7 +146,14 @@
   transition: transform var(--dur-fast) var(--ease-out-soft), box-shadow var(--dur-fast) ease;
 }
 .ds-imgsearch__card:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+.ds-imgsearch__imgwrap { position: relative; }
 .ds-imgsearch__card img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; background: var(--cream); }
+.ds-imgsearch__match {
+  position: absolute; left: 6px; bottom: 6px;
+  background: var(--grad-cta); color: #fff;
+  font-family: var(--ds-font-display); font-size: 11px; font-weight: 700;
+  padding: 3px 8px; border-radius: var(--r-pill); box-shadow: var(--shadow-xs);
+}
 .ds-imgsearch__card-body { padding: 8px 10px 10px; }
 .ds-imgsearch__card-title {
   font-size: 12.5px; line-height: 1.3; color: var(--grape-ink);
@@ -155,7 +164,7 @@
 /* Featured exact-match card spans full width */
 .ds-imgsearch__exact { margin-bottom: 4px; }
 .ds-imgsearch__exact .ds-imgsearch__card { display: flex; align-items: center; gap: 12px; border-color: var(--candy-pink); }
-.ds-imgsearch__exact .ds-imgsearch__card img { width: 84px; height: 84px; aspect-ratio: 1/1; flex: none; }
+.ds-imgsearch__exact .ds-imgsearch__imgwrap { width: 92px; flex: none; }
 .ds-imgsearch__exact .ds-imgsearch__card-body { padding: 0 12px 0 0; }
 
 /* Skeleton */

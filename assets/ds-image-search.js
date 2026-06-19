@@ -108,7 +108,7 @@
       body.appendChild(statusEl);
     }
     statusEl.innerHTML =
-      '<img class="ds-imgsearch__thumb" src="' + thumb + '" alt="">' +
+      '<div class="ds-imgsearch__you"><img class="ds-imgsearch__thumb" src="' + thumb + '" alt=""><span>Your photo</span></div>' +
       '<div class="ds-imgsearch__statustext">' + title +
       (sub ? '<small>' + sub + '</small>' : '') + '</div>';
   }
@@ -123,8 +123,12 @@
 
   function card(p) {
     var img = p.imageUrl || '';
+    var badge = (typeof p.score === 'number')
+      ? '<span class="ds-imgsearch__match">' + Math.round(p.score * 100) + '% match</span>' : '';
     return '<a class="ds-imgsearch__card" href="/products/' + p.handle + '">' +
-      '<img loading="lazy" src="' + img + '" alt="' + escapeHtml(p.title || '') + '">' +
+      '<div class="ds-imgsearch__imgwrap">' +
+        '<img loading="lazy" src="' + img + '" alt="' + escapeHtml(p.title || '') + '">' + badge +
+      '</div>' +
       '<div class="ds-imgsearch__card-body">' +
         '<div class="ds-imgsearch__card-title">' + escapeHtml(p.title || '') + '</div>' +
         (money(p.price) ? '<div class="ds-imgsearch__card-price">' + money(p.price) + '</div>' : '') +

@@ -7,7 +7,17 @@
 
   var WORKER = (root.getAttribute('data-worker') || '').replace(/\/$/, '');
   var CURRENCY = root.getAttribute('data-currency') || '₹';
+  var CUSTOMER = root.getAttribute('data-customer') || '';
   if (!WORKER) return;
+
+  // Anonymous, persistent per-browser id for analytics (not cart/checkout state).
+  var VISITOR = (function () {
+    try {
+      var k = 'ds_imgsearch_vid', v = localStorage.getItem(k);
+      if (!v) { v = 'v_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); localStorage.setItem(k, v); }
+      return v;
+    } catch (e) { return ''; }
+  })();
 
   var overlay = root.querySelector('.ds-imgsearch');
   var fab = root.querySelector('.ds-imgsearch-fab');
@@ -67,7 +77,7 @@
         return fetch(WORKER + '/search', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ image: dataUrl }),
+          body: JSON.stringify({ image: dataUrl, visitor_id: VISITOR, customer_id: CUSTOMER }),
         }).then(function (r) {
           if (!r.ok) throw new Error('search ' + r.status);
           return r.json();

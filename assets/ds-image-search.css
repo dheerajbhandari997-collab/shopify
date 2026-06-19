@@ -49,11 +49,12 @@
   position: relative;
   width: 100%;
   max-width: 560px;
-  max-height: 88vh;
+  max-height: 86vh;
   overflow-y: auto;
   background: var(--surface);
   border-radius: var(--r-xl) var(--r-xl) 0 0;
-  padding: 20px 16px calc(20px + env(safe-area-inset-bottom));
+  /* big bottom pad so content clears the mobile bottom nav bar + home indicator */
+  padding: 20px 16px calc(104px + env(safe-area-inset-bottom));
   box-shadow: var(--shadow-lg);
   animation: ds-imgsearch-in var(--dur-mid) var(--ease-bounce);
 }
@@ -61,7 +62,7 @@
 
 @media (min-width: 750px) {
   .ds-imgsearch { align-items: center; }
-  .ds-imgsearch__panel { border-radius: var(--r-xl); }
+  .ds-imgsearch__panel { border-radius: var(--r-xl); padding-bottom: 24px; }
   /* desktop has no bottom nav — sit lower in the corner */
   .ds-imgsearch-fab { bottom: 28px; right: 24px; }
 }

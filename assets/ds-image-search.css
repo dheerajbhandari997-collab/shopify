@@ -1,0 +1,174 @@
+/* ============================================================
+   ds-image-search.css — "Search by photo" (visual search)
+   Candy/kawaii FAB + modal + results grid. Tokens from ds-tokens.css.
+   ============================================================ */
+
+/* --- Floating action button --- */
+.ds-imgsearch-fab {
+  position: fixed;
+  right: 16px;
+  bottom: 88px; /* clear of sticky cart/nav bars */
+  z-index: 9998;
+  width: 54px;
+  height: 54px;
+  border: none;
+  border-radius: var(--r-pill);
+  background: var(--grad-cta);
+  box-shadow: var(--shadow-cta);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--dur-fast) var(--ease-bounce),
+              box-shadow var(--dur-fast) var(--ease-out-soft);
+}
+.ds-imgsearch-fab:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+.ds-imgsearch-fab:active { transform: scale(0.94); }
+.ds-imgsearch-fab svg { width: 26px; height: 26px; }
+
+/* --- Overlay + panel (bottom sheet on mobile, centered on desktop) --- */
+.ds-imgsearch {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+}
+.ds-imgsearch[open] { display: flex; }
+.ds-imgsearch__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(43, 26, 46, 0.45);
+  backdrop-filter: blur(3px);
+}
+.ds-imgsearch__panel {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border-radius: var(--r-xl) var(--r-xl) 0 0;
+  padding: 20px 16px calc(20px + env(safe-area-inset-bottom));
+  box-shadow: var(--shadow-lg);
+  animation: ds-imgsearch-in var(--dur-mid) var(--ease-bounce);
+}
+@keyframes ds-imgsearch-in { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+@media (min-width: 750px) {
+  .ds-imgsearch { align-items: center; }
+  .ds-imgsearch__panel { border-radius: var(--r-xl); }
+}
+
+/* --- Header --- */
+.ds-imgsearch__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.ds-imgsearch__title {
+  font-family: var(--ds-font-display);
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--grape-ink);
+  margin: 0;
+}
+.ds-imgsearch__close {
+  border: none;
+  background: var(--candy-pink-soft);
+  color: var(--candy-pink);
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r-pill);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* --- Upload zone --- */
+.ds-imgsearch__drop {
+  border: 2px dashed var(--candy-pink);
+  border-radius: var(--r-lg);
+  background: var(--cream);
+  padding: 26px 18px;
+  text-align: center;
+  cursor: pointer;
+  display: block;
+}
+.ds-imgsearch__drop b { color: var(--grape-ink); font-family: var(--ds-font-display); }
+.ds-imgsearch__drop span { display: block; color: var(--ink-60); font-size: 13px; margin-top: 4px; }
+.ds-imgsearch__drop input { display: none; }
+.ds-imgsearch__hint { font-size: 12px; color: var(--ink-45); text-align: center; margin: 10px 0 0; }
+
+/* --- Status / preview --- */
+.ds-imgsearch__status {
+  display: flex; align-items: center; gap: 12px;
+  margin: 4px 0 14px;
+}
+.ds-imgsearch__thumb {
+  width: 52px; height: 52px; border-radius: var(--r-md);
+  object-fit: cover; box-shadow: var(--shadow-xs);
+}
+.ds-imgsearch__statustext { font-size: 14px; color: var(--grape-ink); font-weight: 600; }
+.ds-imgsearch__statustext small { display: block; font-weight: 400; color: var(--ink-60); }
+
+/* --- Results --- */
+.ds-imgsearch__section-label {
+  font-family: var(--ds-font-display);
+  font-size: 13px; font-weight: 600; color: var(--candy-pink);
+  margin: 16px 0 10px; display: flex; align-items: center; gap: 6px;
+}
+.ds-imgsearch__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+@media (min-width: 750px) { .ds-imgsearch__grid { grid-template-columns: repeat(3, 1fr); } }
+
+.ds-imgsearch__card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--hairline);
+  transition: transform var(--dur-fast) var(--ease-out-soft), box-shadow var(--dur-fast) ease;
+}
+.ds-imgsearch__card:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+.ds-imgsearch__card img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; background: var(--cream); }
+.ds-imgsearch__card-body { padding: 8px 10px 10px; }
+.ds-imgsearch__card-title {
+  font-size: 12.5px; line-height: 1.3; color: var(--grape-ink);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.ds-imgsearch__card-price { font-weight: 700; color: var(--candy-pink); font-size: 13px; margin-top: 4px; }
+
+/* Featured exact-match card spans full width */
+.ds-imgsearch__exact { margin-bottom: 4px; }
+.ds-imgsearch__exact .ds-imgsearch__card { display: flex; align-items: center; gap: 12px; border-color: var(--candy-pink); }
+.ds-imgsearch__exact .ds-imgsearch__card img { width: 84px; height: 84px; aspect-ratio: 1/1; flex: none; }
+.ds-imgsearch__exact .ds-imgsearch__card-body { padding: 0 12px 0 0; }
+
+/* Skeleton */
+.ds-imgsearch__skeleton { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+@media (min-width: 750px) { .ds-imgsearch__skeleton { grid-template-columns: repeat(3, 1fr); } }
+.ds-imgsearch__sk {
+  aspect-ratio: 1 / 1; border-radius: var(--r-md);
+  background: linear-gradient(100deg, var(--cream) 30%, var(--candy-pink-soft) 50%, var(--cream) 70%);
+  background-size: 200% 100%;
+  animation: ds-imgsearch-shimmer 1.1s linear infinite;
+}
+@keyframes ds-imgsearch-shimmer { to { background-position: -200% 0; } }
+
+.ds-imgsearch__empty { text-align: center; color: var(--ink-60); padding: 22px 8px; font-size: 14px; }
+.ds-imgsearch__error { text-align: center; color: var(--candy-pink); padding: 18px 8px; font-size: 13px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-imgsearch__panel, .ds-imgsearch__sk { animation: none; }
+  .ds-imgsearch-fab, .ds-imgsearch__card { transition: none; }
+}

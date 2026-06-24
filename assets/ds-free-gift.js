@@ -100,7 +100,7 @@
   function ensureMounts() {
     mount('DsfgBarDrawer', document.getElementById('DyDrawerItems'), 'before', 'drawer');
     mount('DsfgBarCart', document.querySelector('#main-cart-items, .cart__items, cart-items'), 'prepend', 'cart');
-    if (cfg.onPdp && cfg.showPdp) mount('DsfgBarPdp', document.querySelector('.dy-buy-wrap'), 'before', 'pdp');
+    if (cfg.onPdp && cfg.showPdp) mount('DsfgBarPdp', document.querySelector('#PdpTriggers, .dy-actions'), 'before', 'pdp');
   }
   function paint(state, data) {
     ['DsfgBarDrawer', 'DsfgBarCart', 'DsfgBarPdp'].forEach(function (id) {

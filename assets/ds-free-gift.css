@@ -83,6 +83,24 @@
 .dsfg-code::after { content: "📋"; font-size: 0.8rem; }
 .dsfg-code.is-copied::after { content: "✓"; }
 
+/* ---------- gift line in cart/drawer ---------- */
+.dsfg-line-badge {
+  display: inline-block;
+  margin-left: 6px;
+  vertical-align: middle;
+  background: var(--pop-yellow, #FFD93D);
+  color: var(--grape-ink, #2B1A2E);
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+.dsfg-line-free { color: #0f9e6e !important; font-weight: 800; }
+.dsfg-line-free s { color: #B3ADAE; font-weight: 500; margin-right: 5px; }
+.dsfg-line-note { font-size: 0.72rem; font-weight: 700; color: #0f9e6e; }
+.dy-drawer__item.is-free-gift { background: #F3FCF8; border-radius: 14px; }
+
 /* ---------- reveal modal ---------- */
 .dsfg-modal {
   position: fixed; inset: 0; z-index: 1100;

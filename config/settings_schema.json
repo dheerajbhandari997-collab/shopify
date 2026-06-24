@@ -1479,5 +1479,19 @@
       { "type": "text", "id": "seo_postal", "label": "Postal code", "info": "e.g. 110001." },
       { "type": "text", "id": "seo_price_range", "label": "Typical price range", "info": "e.g. ₹₹ or ₹299–₹2999.", "default": "₹₹" }
     ]
+  },
+  {
+    "name": "Lucky Gift 🎁",
+    "settings": [
+      { "type": "paragraph", "content": "Auto-adds a FREE gift to the cart when the trigger product (e.g. Lucky Scoop) is in the bag, with an exciting gift-box reveal. Setup: create a gift product priced ₹0.00 with inventory set to 'don't track', hide it from search/collections, then select it below." },
+      { "type": "checkbox", "id": "lucky_gift_enabled", "label": "Enable lucky free gift", "default": false },
+      { "type": "product", "id": "lucky_gift_trigger", "label": "Trigger product", "info": "The product that unlocks the gift (e.g. Lucky Scoop)." },
+      { "type": "product", "id": "lucky_gift_product", "label": "Free gift product", "info": "Must be priced ₹0. Its first variant is added to the cart." },
+      { "type": "text", "id": "lucky_gift_name", "label": "Gift display name", "info": "Shown in the reveal. Blank = use the gift product's title." },
+      { "type": "image_picker", "id": "lucky_gift_image", "label": "Gift image (optional)", "info": "Falls back to the gift product image." },
+      { "type": "text", "id": "lucky_gift_headline", "label": "Reveal headline", "default": "You're lucky! 🎉" },
+      { "type": "text", "id": "lucky_gift_subtext", "label": "Reveal subtext", "default": "Your Lucky Scoop unlocked a FREE surprise gift" },
+      { "type": "text", "id": "lucky_gift_badge", "label": "Badge text", "default": "FREE GIFT 🎁" }
+    ]
   }
 ]

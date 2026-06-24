@@ -1,0 +1,46 @@
+{%- comment -%}
+  Lucky free gift — auto-adds a ₹0 gift to the cart when the trigger product is present,
+  with a gift-box unwrap reveal. Configured in Theme settings → Lucky Gift 🎁.
+  Rendered once globally from layout/theme.liquid so cart sync works on every page.
+{%- endcomment -%}
+{%- if settings.lucky_gift_enabled and settings.lucky_gift_trigger != blank and settings.lucky_gift_product != blank -%}
+  {%- assign lg_variant = settings.lucky_gift_product.variants.first -%}
+  {%- assign lg_name = settings.lucky_gift_name | default: settings.lucky_gift_product.title -%}
+  {%- assign lg_img_obj = settings.lucky_gift_image | default: settings.lucky_gift_product.featured_image -%}
+  {%- if lg_img_obj != blank -%}{%- assign lg_img = lg_img_obj | image_url: width: 320 -%}{%- endif -%}
+  {{ 'ds-lucky-gift.css' | asset_url | stylesheet_tag }}
+  <script>
+    window.dsLuckyGift = {
+      triggerVariantIds: [{% for v in settings.lucky_gift_trigger.variants %}{{ v.id }}{% unless forloop.last %},{% endunless %}{% endfor %}],
+      giftVariantId: {{ lg_variant.id }},
+      giftAvailable: {{ lg_variant.available | json }},
+      giftName: {{ lg_name | json }},
+      giftImage: {{ lg_img | json }},
+      headline: {{ settings.lucky_gift_headline | default: "You're lucky! 🎉" | json }},
+      subtext: {{ settings.lucky_gift_subtext | default: "Your Lucky Scoop unlocked a FREE surprise gift" | json }},
+      onTriggerPdp: {% if request.page_type == 'product' and product.id == settings.lucky_gift_trigger.id %}true{% else %}false{% endif %}
+    };
+  </script>
+
+  <div id="DsLuckyGiftModal" class="dslg" aria-hidden="true">
+    <div class="dslg__overlay" data-dslg-close></div>
+    <div class="dslg__card" role="dialog" aria-modal="true" aria-labelledby="DslgHeadline">
+      <button class="dslg__close" type="button" data-dslg-close aria-label="Close">&times;</button>
+      <div class="dslg__confetti" aria-hidden="true"></div>
+      <div class="dslg__box" aria-hidden="true">
+        <div class="dslg__lid"><span class="dslg__bow">🎀</span></div>
+        <div class="dslg__box-body">🎁</div>
+      </div>
+      <span class="dslg__badge">{{ settings.lucky_gift_badge | default: 'FREE GIFT 🎁' }}</span>
+      <h3 class="dslg__headline" id="DslgHeadline"></h3>
+      <div class="dslg__gift">
+        <img class="dslg__gift-img" alt="" width="96" height="96" hidden>
+        <div class="dslg__gift-name"></div>
+      </div>
+      <p class="dslg__subtext"></p>
+      <button class="dslg__cta" type="button" data-dslg-close>Yay, added! ✨</button>
+    </div>
+  </div>
+
+  <script src="{{ 'ds-lucky-gift.js' | asset_url }}" defer></script>
+{%- endif -%}

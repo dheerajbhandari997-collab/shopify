@@ -1,5 +1,6 @@
 /* Free gift over threshold — progress/unlock bar, PDP banner, reveal modal.
-   Animates transform/opacity/width only; reduced-motion safe. */
+   Uses the brand fonts so it matches the theme everywhere. Animates transform/
+   opacity/width only; reduced-motion safe. */
 
 /* ---------- the bar (drawer / cart / PDP) ---------- */
 .dsfg-bar {
@@ -11,6 +12,8 @@
   background: #fff;
   border: 1px solid var(--candy-pink-soft, #FFE3F1);
   box-shadow: 0 6px 20px rgba(43, 26, 46, 0.06);
+  font-family: var(--ds-font-body, 'Nunito', ui-rounded, system-ui, sans-serif);
+  color: #2C2829;
 }
 .dsfg-bar--pdp { margin: 18px 0; }
 .dsfg-bar--drawer, .dsfg-bar--cart { margin: 0 0 14px; }
@@ -36,10 +39,10 @@
 }
 .dsfg-bar__main { flex: 1; min-width: 0; }
 .dsfg-bar__text {
-  font-size: 0.84rem;
-  line-height: 1.35;
+  font-size: 13.5px;
+  line-height: 1.4;
   font-weight: 600;
-  color: var(--grape-ink, #2B1A2E);
+  color: #2C2829;
 }
 .dsfg-bar__text b { font-weight: 800; color: var(--candy-pink, #FF4FA3); }
 .dsfg-bar.is-free .dsfg-bar__text b { color: #0f9e6e; }
@@ -59,43 +62,43 @@
   transition: width 0.5s cubic-bezier(0.3, 0.8, 0.3, 1);
 }
 
-.dsfg-bar__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+.dsfg-bar__actions { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+
 .dsfg-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
   border: 0;
   border-radius: 999px;
-  padding: 9px 18px;
-  font-size: 0.82rem;
-  font-weight: 800;
-  letter-spacing: -0.01em;
+  padding: 11px 20px;
+  font-family: var(--ds-font-display, 'Fredoka', sans-serif);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
   color: #fff;
   background: var(--grad-cta, linear-gradient(135deg, #FF4FA3, #A66CFF));
   box-shadow: 0 6px 16px rgba(255, 79, 163, 0.3);
   cursor: pointer;
-  transition: transform 0.08s ease, filter 0.15s ease;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.1s ease, filter 0.15s ease;
 }
 .dsfg-btn:hover { filter: brightness(1.04); }
-.dsfg-btn:active { transform: scale(0.96); }
-.dsfg-code {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 12px;
-  border-radius: 10px;
-  border: 1px dashed color-mix(in srgb, var(--candy-pink, #FF4FA3) 55%, transparent);
-  background: var(--cream, #FFF6FB);
-  font-weight: 800;
-  font-size: 0.78rem;
-  letter-spacing: 0.08em;
-  color: var(--candy-pink, #FF4FA3);
-  cursor: pointer;
+.dsfg-btn:active { transform: scale(0.95); }
+.dsfg-btn:disabled { opacity: 0.92; cursor: default; }
+
+.dsfg-spin {
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  border-top-color: #fff;
+  display: inline-block;
+  animation: dsfg-spin 0.6s linear infinite;
 }
-.dsfg-code::after { content: "📋"; font-size: 0.78rem; }
-.dsfg-code.is-copied::after { content: "✓"; }
+@keyframes dsfg-spin { to { transform: rotate(360deg); } }
 
 @media (max-width: 480px) {
   .dsfg-bar { gap: 11px; padding: 12px; border-radius: 16px; }
   .dsfg-bar__thumb { width: 42px; height: 42px; }
-  .dsfg-bar__text { font-size: 0.8rem; }
+  .dsfg-bar__text { font-size: 13px; }
   .dsfg-bar__actions .dsfg-btn { flex: 1; }
 }
 
@@ -106,7 +109,8 @@
   vertical-align: middle;
   background: var(--pop-yellow, #FFD93D);
   color: var(--grape-ink, #2B1A2E);
-  font-size: 0.6rem;
+  font-family: var(--ds-font-body, 'Nunito', sans-serif);
+  font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.04em;
   padding: 2px 7px;
@@ -114,13 +118,14 @@
 }
 .dsfg-line-free { color: #0f9e6e !important; font-weight: 800; }
 .dsfg-line-free s { color: #B3ADAE; font-weight: 500; margin-right: 5px; }
-.dsfg-line-note { font-size: 0.72rem; font-weight: 700; color: #0f9e6e; }
+.dsfg-line-note { font-size: 11px; font-weight: 700; color: #0f9e6e; }
 .dy-drawer__item.is-free-gift { background: #F3FCF8; border-radius: 14px; }
 
 /* ---------- reveal modal ---------- */
 .dsfg-modal {
   position: fixed; inset: 0; z-index: 1100;
   display: none; align-items: center; justify-content: center; padding: 20px;
+  font-family: var(--ds-font-body, 'Nunito', sans-serif);
 }
 .dsfg-modal.is-open { display: flex; }
 .dsfg-modal__overlay {
@@ -167,10 +172,14 @@
 .dsfg-modal__badge {
   display: inline-block; margin-top: 8px;
   background: var(--pop-yellow, #FFD93D); color: var(--grape-ink, #2B1A2E);
-  font-weight: 800; font-size: 0.72rem; letter-spacing: 0.04em;
+  font-weight: 800; font-size: 11px; letter-spacing: 0.04em;
   padding: 4px 12px; border-radius: 999px; transform: rotate(-3deg);
 }
-.dsfg-modal__headline { margin: 0.5rem 0 0.15rem; font-size: 1.35rem; font-weight: 800; color: var(--grape-ink, #2B1A2E); }
+.dsfg-modal__headline {
+  margin: 0.5rem 0 0.15rem;
+  font-family: var(--ds-font-display, 'Fredoka', sans-serif);
+  font-size: 22px; font-weight: 700; color: var(--grape-ink, #2B1A2E);
+}
 .dsfg-modal__img {
   width: 96px; height: 96px; object-fit: cover; border-radius: 16px;
   border: 3px solid #fff; box-shadow: 0 6px 16px rgba(43, 26, 46, 0.18);
@@ -178,17 +187,23 @@
   opacity: 0; transform: translateY(8px) scale(0.92);
 }
 .dsfg-modal.is-unwrapped .dsfg-modal__img { animation: dsfg-rise 0.45s ease 0.25s forwards; }
-.dsfg-modal__name { font-weight: 700; color: var(--grape-ink, #2B1A2E); }
-.dsfg-modal__sub { margin: 0.35rem 0 1rem; font-size: 0.85rem; color: var(--grape-ink, #2B1A2E); opacity: 0.72; }
+.dsfg-modal__name { font-weight: 700; font-size: 14px; color: var(--grape-ink, #2B1A2E); }
+.dsfg-modal__sub { margin: 0.35rem 0 1rem; font-size: 13px; color: var(--grape-ink, #2B1A2E); opacity: 0.72; }
 .dsfg-modal__cta {
-  width: 100%; border: 0; border-radius: 999px; padding: 14px; font-weight: 800; font-size: 0.95rem;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; border: 0; border-radius: 999px; padding: 15px;
+  font-family: var(--ds-font-display, 'Fredoka', sans-serif);
+  font-size: 15px; font-weight: 700; letter-spacing: 0.2px;
   color: #fff; background: var(--grad-cta, linear-gradient(135deg, #FF4FA3, #A66CFF));
-  box-shadow: 0 8px 20px rgba(255, 79, 163, 0.4); cursor: pointer; transition: transform 0.08s ease;
+  box-shadow: 0 8px 20px rgba(255, 79, 163, 0.4); cursor: pointer;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  transition: transform 0.1s ease, filter 0.15s ease;
 }
 .dsfg-modal__cta:active { transform: scale(0.97); }
+.dsfg-modal__cta:disabled { opacity: 0.95; }
 .dsfg-modal__later {
   width: 100%; margin-top: 8px; border: 0; background: transparent;
-  font-size: 0.8rem; color: var(--grape-ink, #2B1A2E); opacity: 0.55; cursor: pointer;
+  font-size: 13px; color: var(--grape-ink, #2B1A2E); opacity: 0.55; cursor: pointer;
 }
 
 .dsfg-modal__confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
@@ -209,4 +224,5 @@
   .dsfg-modal.is-unwrapped .dsfg-box__body { animation: none; }
   .dsfg-modal.is-unwrapped .dsfg-modal__confetti span { animation: none; display: none; }
   .dsfg-bar__fill { transition: none; }
+  .dsfg-spin { animation-duration: 0.01ms; }
 }

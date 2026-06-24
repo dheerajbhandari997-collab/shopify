@@ -57,20 +57,34 @@
   function applyDiscount() {
     return fetch('/discount/' + encodeURIComponent(cfg.code), { cache: 'no-store' }).catch(function () {});
   }
-  function claim() {
+  function setLoading(btn, text) {
+    if (!btn) return;
+    btn.disabled = true;
+    if (!btn.dataset.dsfgLabel) btn.dataset.dsfgLabel = btn.innerHTML;
+    btn.innerHTML = '<span class="dsfg-spin" aria-hidden></span> ' + text;
+  }
+  function resetBtn(btn) {
+    if (btn && btn.dataset.dsfgLabel) { btn.disabled = false; btn.innerHTML = btn.dataset.dsfgLabel; }
+  }
+  function claim(btn) {
     if (busy) return; busy = true;
+    setLoading(btn, 'Adding…');
     addGift()
       .then(applyDiscount)
       .then(function () {
         setApplied(true); busy = false;
-        closeReveal();
-        notifyCart();
-        if (typeof window.openCartDrawer === 'function') window.openCartDrawer();
+        if (btn) btn.innerHTML = 'Added ✓';
+        setTimeout(function () {
+          closeReveal();
+          notifyCart();
+          if (typeof window.openCartDrawer === 'function') window.openCartDrawer();
+        }, 550);
       })
-      .catch(function () { busy = false; });
+      .catch(function () { busy = false; resetBtn(btn); });
   }
-  function applyCode() {
+  function applyCode(btn) {
     if (busy) return; busy = true;
+    setLoading(btn, 'Applying…');
     applyDiscount().then(function () { setApplied(true); busy = false; notifyCart(); });
   }
 
@@ -190,17 +204,11 @@
 
   /* ---- wiring ---- */
   document.addEventListener('click', function (e) {
-    if (e.target.closest('[data-dsfg-claim]')) { e.preventDefault(); claim(); }
-    else if (e.target.closest('[data-dsfg-apply]')) { e.preventDefault(); applyCode(); }
+    var claimBtn = e.target.closest('[data-dsfg-claim]');
+    var applyBtn = e.target.closest('[data-dsfg-apply]');
+    if (claimBtn) { e.preventDefault(); claim(claimBtn); }
+    else if (applyBtn) { e.preventDefault(); applyCode(applyBtn); }
     else if (e.target.closest('[data-dsfg-close]')) { closeReveal(); }
-    else {
-      var copy = e.target.closest('[data-dsfg-copy]');
-      if (copy) {
-        try { navigator.clipboard.writeText(cfg.code); } catch (err) {}
-        copy.classList.add('is-copied');
-        setTimeout(function () { copy.classList.remove('is-copied'); }, 1500);
-      }
-    }
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeReveal(); });
 

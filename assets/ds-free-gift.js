@@ -51,15 +51,27 @@
   }
 
   /* ---- actions ---- */
+  // Apply the discount code silently (no navigation) — sets the session discount
+  // that carries to checkout. The cart line keeps its price (Shopify shows code
+  // discounts only at checkout); we label it FREE.
+  function applyDiscount() {
+    return fetch('/discount/' + encodeURIComponent(cfg.code), { cache: 'no-store' }).catch(function () {});
+  }
   function claim() {
-    setApplied(true);
-    addGift().then(function () {
-      window.location.href = '/discount/' + encodeURIComponent(cfg.code) + '?redirect=/cart';
-    });
+    if (busy) return; busy = true;
+    addGift()
+      .then(applyDiscount)
+      .then(function () {
+        setApplied(true); busy = false;
+        closeReveal();
+        notifyCart();
+        if (typeof window.openCartDrawer === 'function') window.openCartDrawer();
+      })
+      .catch(function () { busy = false; });
   }
   function applyCode() {
-    setApplied(true);
-    window.location.href = '/discount/' + encodeURIComponent(cfg.code) + '?redirect=/cart';
+    if (busy) return; busy = true;
+    applyDiscount().then(function () { setApplied(true); busy = false; notifyCart(); });
   }
 
   /* ---- bar markup ---- */
@@ -72,17 +84,16 @@
     var inner;
     if (state === 'locked') {
       var pct = Math.min(100, Math.round((data.subtotal / cfg.threshold) * 100));
-      inner = '<div class="dsfg-bar__text">Add <b>' + money(cfg.threshold - data.subtotal) + '</b> more to unlock a FREE ' + esc(cfg.giftName) + ' 🎁</div>' +
+      inner = '<div class="dsfg-bar__text">Spend <b>' + money(cfg.threshold - data.subtotal) + '</b> more &amp; get a FREE gift 🎁</div>' +
         '<div class="dsfg-bar__track"><div class="dsfg-bar__fill" style="width:' + pct + '%"></div></div>';
     } else if (state === 'unlocked') {
-      inner = '<div class="dsfg-bar__text">🎉 <b>Free gift unlocked!</b> Claim your ' + esc(cfg.giftName) + '</div>' +
-        '<div class="dsfg-bar__actions"><button type="button" class="dsfg-btn" data-dsfg-claim>Claim free gift</button>' +
-        '<span class="dsfg-code" data-dsfg-copy>' + esc(cfg.code) + '</span></div>';
+      inner = '<div class="dsfg-bar__text">🎉 <b>Free gift unlocked!</b></div>' +
+        '<div class="dsfg-bar__actions"><button type="button" class="dsfg-btn" data-dsfg-claim>Claim free gift</button></div>';
     } else if (state === 'free') {
-      inner = '<div class="dsfg-bar__text">🎁 <b>Free gift added!</b> Code ' + esc(cfg.code) + ' applied — ₹0 at checkout ✓</div>';
-    } else { // added-not-free
-      inner = '<div class="dsfg-bar__text"><b>' + esc(cfg.giftName) + '</b> added — apply your code to make it FREE</div>' +
-        '<div class="dsfg-bar__actions"><button type="button" class="dsfg-btn" data-dsfg-apply>Apply ' + esc(cfg.code) + '</button></div>';
+      inner = '<div class="dsfg-bar__text">🎁 <b>Free gift added</b> — free at checkout ✓</div>';
+    } else { // gift in cart, code not applied yet
+      inner = '<div class="dsfg-bar__text"><b>' + esc(cfg.giftName) + '</b> added</div>' +
+        '<div class="dsfg-bar__actions"><button type="button" class="dsfg-btn" data-dsfg-apply>Make it free</button></div>';
     }
     return thumb() + '<div class="dsfg-bar__main">' + inner + '</div>';
   }
@@ -198,6 +209,16 @@
     document.addEventListener('cart:updated', function () { sync(true); });
     if (typeof subscribe === 'function' && typeof PUB_SUB_EVENTS !== 'undefined' && PUB_SUB_EVENTS.cartUpdate) {
       subscribe(PUB_SUB_EVENTS.cartUpdate, function () { sync(true); });
+    }
+    // The drawer's own qty/remove buttons re-render its items without firing
+    // cart:updated — watch the items list so the gift is pulled instantly.
+    var drawerItems = document.getElementById('DyDrawerItems');
+    if (drawerItems && 'MutationObserver' in window) {
+      var dt;
+      new MutationObserver(function () {
+        clearTimeout(dt);
+        dt = setTimeout(function () { sync(false); }, 120);
+      }).observe(drawerItems, { childList: true, subtree: true });
     }
   }
   if (document.readyState !== 'loading') init();

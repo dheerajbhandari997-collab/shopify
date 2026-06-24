@@ -6,3 +6,6 @@ tools/
 *.csv
 *.xlsx
 *.xls
+
+# local-only preview product template (no app blocks) for shopify theme dev
+templates/product.preview.json

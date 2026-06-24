@@ -1,0 +1,48 @@
+{%- comment -%}
+  Free gift over a spend threshold. Shows: a PDP offer banner, a live progress/unlock
+  bar in the cart drawer + cart page, an unlock animation, and a one-tap claim that
+  adds the gift and applies the discount code. Configured in Theme settings → Free Gift 🎁.
+  Rendered once globally from layout/theme.liquid.
+{%- endcomment -%}
+{%- if settings.free_gift_enabled and settings.free_gift_product != blank -%}
+  {%- assign fg_variant = settings.free_gift_product.variants.first -%}
+  {%- assign fg_name = settings.free_gift_name | default: settings.free_gift_product.title -%}
+  {%- assign fg_img_obj = settings.free_gift_image | default: settings.free_gift_product.featured_image -%}
+  {%- if fg_img_obj != blank -%}{%- assign fg_img = fg_img_obj | image_url: width: 200 -%}{%- endif -%}
+  {{ 'ds-free-gift.css' | asset_url | stylesheet_tag }}
+  <script>
+    window.dsFreeGift = {
+      threshold: {{ settings.free_gift_threshold | default: 500 | times: 100 }},
+      thresholdRupees: {{ settings.free_gift_threshold | default: 500 }},
+      giftVariantId: {{ fg_variant.id }},
+      giftAvailable: {{ fg_variant.available | json }},
+      giftName: {{ fg_name | json }},
+      giftImage: {{ fg_img | json }},
+      giftUrl: {{ settings.free_gift_product.url | json }},
+      code: {{ settings.free_gift_code | default: 'FREEGIFT' | json }},
+      onPdp: {% if request.page_type == 'product' %}true{% else %}false{% endif %},
+      showPdp: {{ settings.free_gift_show_pdp | default: true | json }}
+    };
+  </script>
+
+  <div id="DsFreeGiftModal" class="dsfg-modal" aria-hidden="true">
+    <div class="dsfg-modal__overlay" data-dsfg-close></div>
+    <div class="dsfg-modal__card" role="dialog" aria-modal="true" aria-labelledby="DsfgHeadline">
+      <button class="dsfg-modal__close" type="button" data-dsfg-close aria-label="Close">&times;</button>
+      <div class="dsfg-modal__confetti" aria-hidden="true"></div>
+      <div class="dsfg-box" aria-hidden="true">
+        <div class="dsfg-box__lid"><span class="dsfg-box__bow">🎀</span></div>
+        <div class="dsfg-box__body">🎁</div>
+      </div>
+      <span class="dsfg-modal__badge">FREE GIFT 🎁</span>
+      <h3 class="dsfg-modal__headline" id="DsfgHeadline">You've unlocked a FREE gift!</h3>
+      <img class="dsfg-modal__img" alt="" width="96" height="96" hidden>
+      <div class="dsfg-modal__name"></div>
+      <p class="dsfg-modal__sub"></p>
+      <button class="dsfg-modal__cta" type="button" data-dsfg-claim>Claim my free gift ✨</button>
+      <button class="dsfg-modal__later" type="button" data-dsfg-close>Maybe later</button>
+    </div>
+  </div>
+
+  <script src="{{ 'ds-free-gift.js' | asset_url }}" defer></script>
+{%- endif -%}

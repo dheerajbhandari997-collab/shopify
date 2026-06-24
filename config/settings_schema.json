@@ -1479,5 +1479,18 @@
       { "type": "text", "id": "seo_postal", "label": "Postal code", "info": "e.g. 110001." },
       { "type": "text", "id": "seo_price_range", "label": "Typical price range", "info": "e.g. ₹₹ or ₹299–₹2999.", "default": "₹₹" }
     ]
+  },
+  {
+    "name": "Free Gift 🎁",
+    "settings": [
+      { "type": "paragraph", "content": "Free gift when the cart subtotal reaches a threshold; customers apply a code to claim it. SETUP: (1) pick the gift product below. (2) Admin → Discounts → create a code (e.g. FREEGIFT): 'Amount off products' → Percentage 100% (Free), applies to ONLY the gift product, Minimum purchase amount = the threshold below, usage limit 1 per order. (3) Enter that code below. The theme shows progress, an unlock animation, and a one-tap claim that adds the gift and applies the code." },
+      { "type": "checkbox", "id": "free_gift_enabled", "label": "Enable free gift", "default": false },
+      { "type": "number", "id": "free_gift_threshold", "label": "Spend threshold (₹)", "default": 500 },
+      { "type": "product", "id": "free_gift_product", "label": "Free gift product" },
+      { "type": "text", "id": "free_gift_code", "label": "Discount code", "default": "FREEGIFT", "info": "Must exactly match the code created in Discounts." },
+      { "type": "text", "id": "free_gift_name", "label": "Gift display name", "info": "Blank = gift product title." },
+      { "type": "image_picker", "id": "free_gift_image", "label": "Gift image (optional)", "info": "Falls back to the gift product image." },
+      { "type": "checkbox", "id": "free_gift_show_pdp", "label": "Show offer banner on product pages", "default": true }
+    ]
   }
 ]

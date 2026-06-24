@@ -262,22 +262,30 @@
   function itemRow(it) {
     var img = it.image ? '<img src="' + it.image + '" alt="' + esc(it.product_title) + '" loading="lazy">' : '';
     var variant = (!it.product_has_only_default_variant && it.variant_title) ? '<span class="dy-drawer__item-meta">' + esc(it.variant_title) + '</span>' : '';
-    return '<div class="dy-drawer__item" data-key="' + it.key + '">'
+    var isGift = it.properties && (it.properties._free_gift === 'true' || it.properties._free_gift === true);
+    var price = isGift
+      ? '<span class="dy-drawer__item-price dsfg-line-free"><s>' + money(it.final_line_price) + '</s> FREE</span>'
+      : '<span class="dy-drawer__item-price">' + money(it.final_line_price) + '</span>';
+    var bottom = isGift
+      ? '<div class="dy-drawer__item-bottom"><span class="dsfg-line-note">🎁 Free with code</span>'
+        + '<button class="dy-drawer__item-remove" onclick="updateDrawerQty(\'' + it.key + '\',0)">Remove</button></div>'
+      : '<div class="dy-drawer__item-bottom">'
+        + '<div class="dy-drawer__qty-pill">'
+        +   '<button type="button" class="dy-drawer__qty-btn" onclick="updateDrawerQty(\'' + it.key + '\',' + (it.quantity - 1) + ')">−</button>'
+        +   '<span class="dy-drawer__qty-val">' + it.quantity + '</span>'
+        +   '<button type="button" class="dy-drawer__qty-btn" onclick="updateDrawerQty(\'' + it.key + '\',' + (it.quantity + 1) + ')">+</button>'
+        + '</div>'
+        + '<button class="dy-drawer__item-remove" onclick="updateDrawerQty(\'' + it.key + '\',0)">Remove</button>'
+        + '</div>';
+    return '<div class="dy-drawer__item' + (isGift ? ' is-free-gift' : '') + '" data-key="' + it.key + '">'
       + '<a href="' + it.url + '" class="dy-drawer__item-img">' + img + '</a>'
       + '<div class="dy-drawer__item-info">'
       +   '<div class="dy-drawer__item-top">'
-      +     '<a href="' + it.url + '" class="dy-drawer__item-title">' + esc(it.product_title) + '</a>'
-      +     '<span class="dy-drawer__item-price">' + money(it.final_line_price) + '</span>'
+      +     '<a href="' + it.url + '" class="dy-drawer__item-title">' + esc(it.product_title) + (isGift ? ' <span class="dsfg-line-badge">FREE GIFT 🎁</span>' : '') + '</a>'
+      +     price
       +   '</div>'
       +   variant
-      +   '<div class="dy-drawer__item-bottom">'
-      +     '<div class="dy-drawer__qty-pill">'
-      +       '<button type="button" class="dy-drawer__qty-btn" onclick="updateDrawerQty(\'' + it.key + '\',' + (it.quantity - 1) + ')">−</button>'
-      +       '<span class="dy-drawer__qty-val">' + it.quantity + '</span>'
-      +       '<button type="button" class="dy-drawer__qty-btn" onclick="updateDrawerQty(\'' + it.key + '\',' + (it.quantity + 1) + ')">+</button>'
-      +     '</div>'
-      +     '<button class="dy-drawer__item-remove" onclick="updateDrawerQty(\'' + it.key + '\',0)">Remove</button>'
-      +   '</div>'
+      +   bottom
       + '</div>'
       + '</div>';
   }

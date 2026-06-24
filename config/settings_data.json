@@ -121,6 +121,8 @@
     "show_vendor": false,
     "show_cart_note": true,
     "cart_drawer_collection": "",
+    "free_gift_enabled": true,
+    "free_gift_product": "victoria-s-secret-shimmer-temptation",
     "sections": {
       "main-password-header": {
         "type": "main-password-header",
@@ -146,6 +148,21 @@
       "minimal-cart-drawer": {
         "type": "minimal-cart-drawer",
         "settings": {}
+      },
+      "ds-welcome-popup": {
+        "type": "ds-welcome-popup",
+        "settings": {
+          "enabled": false,
+          "discount_code": "WELCOME10",
+          "delay": 4,
+          "eyebrow": "✨ Welcome gift",
+          "heading": "Get 10% off your first order",
+          "subtitle": "Join the inner circle for early drops, restock alerts & a little treat to start.",
+          "placeholder": "Your email",
+          "button_label": "Reveal my code",
+          "success_msg": "You’re in! 🎀 Use this at checkout:",
+          "shop_url": "shopify://collections/all"
+        }
       }
     },
     "content_for_index": [],

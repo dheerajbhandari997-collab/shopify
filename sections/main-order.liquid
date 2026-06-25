@@ -31,6 +31,14 @@
         <p>{{ 'customer.order.cancelled_reason' | t: reason: order.cancel_reason_label }}</p>
       {%- endif -%}
 
+      {%- if settings.track_enabled and settings.track_worker_url != blank -%}
+        {%- assign ds_awbs = '' -%}
+        {%- for f in order.fulfillments -%}
+          {%- if f.tracking_number != blank -%}{%- assign ds_awbs = ds_awbs | append: f.tracking_number | append: ',' -%}{%- endif -%}
+        {%- endfor -%}
+        {%- if ds_awbs != blank -%}{% render 'ds-order-tracking', awbs: ds_awbs, worker: settings.track_worker_url %}{%- endif -%}
+      {%- endif -%}
+
       <table role="table" class="order-details">
         <caption class="visually-hidden">
           {{ 'customer.order.title' | t: name: order.name }}

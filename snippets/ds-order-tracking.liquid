@@ -1,0 +1,15 @@
+{%- comment -%}
+  Auto Delhivery tracking timeline. Reads AWB(s) from the order (no form) and
+  fetches live scans from the ds-order-tracking Worker on load.
+  Params: awbs (comma-separated tracking numbers), worker (Worker URL).
+{%- endcomment -%}
+{%- if awbs != blank and worker != blank -%}
+  {{ 'ds-order-tracking.css' | asset_url | stylesheet_tag }}
+  <div class="ds-track" data-ds-track data-worker="{{ worker }}" data-awbs="{{ awbs | strip }}">
+    <h2 class="ds-track__title">📦 Shipment tracking</h2>
+    <div class="ds-track__result" data-ds-track-result aria-live="polite">
+      <div class="ds-track__loading"><span class="ds-track__spin" aria-hidden></span> Fetching latest updates…</div>
+    </div>
+  </div>
+  <script src="{{ 'ds-order-tracking.js' | asset_url }}" defer></script>
+{%- endif -%}

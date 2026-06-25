@@ -1492,5 +1492,13 @@
       { "type": "image_picker", "id": "free_gift_image", "label": "Gift image (optional)", "info": "Falls back to the gift product image." },
       { "type": "checkbox", "id": "free_gift_show_pdp", "label": "Show offer banner on product pages", "default": true }
     ]
+  },
+  {
+    "name": "Order Tracking 🚚",
+    "settings": [
+      { "type": "paragraph", "content": "Shows a live Delhivery scan timeline on the customer's order page automatically (no form). Deploy the ds-order-tracking Cloudflare Worker (see tools/ds-order-tracking), paste its URL below, and make sure orders are fulfilled in Shopify with the Delhivery tracking number." },
+      { "type": "checkbox", "id": "track_enabled", "label": "Enable auto order tracking", "default": false },
+      { "type": "text", "id": "track_worker_url", "label": "Tracking Worker URL", "info": "e.g. https://ds-order-tracking.you.workers.dev" }
+    ]
   }
 ]

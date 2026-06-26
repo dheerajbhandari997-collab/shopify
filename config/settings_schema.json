@@ -1500,5 +1500,14 @@
       { "type": "checkbox", "id": "track_enabled", "label": "Enable auto order tracking", "default": false },
       { "type": "text", "id": "track_worker_url", "label": "Tracking Worker URL", "info": "e.g. https://ds-order-tracking.you.workers.dev" }
     ]
+  },
+  {
+    "name": "WhatsApp support 💬",
+    "settings": [
+      { "type": "paragraph", "content": "Floating WhatsApp button for quick buyer support — a strong trust signal for Indian shoppers." },
+      { "type": "checkbox", "id": "wa_enabled", "label": "Enable WhatsApp button", "default": false },
+      { "type": "text", "id": "wa_phone", "label": "WhatsApp number", "info": "International format, digits only. e.g. 919876543210" },
+      { "type": "text", "id": "wa_message", "label": "Pre-filled message", "default": "Hi! I have a question about an order on Douyin Shop." }
+    ]
   }
 ]

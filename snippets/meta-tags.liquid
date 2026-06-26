@@ -2,7 +2,7 @@
   assign og_title = page_title | default: shop.name
   assign og_url = canonical_url | default: request.origin
   assign og_type = 'website'
-  assign og_description = page_description | default: shop.description | default: 'Discover premium beauty products at Douyin Shop — skincare, makeup, and wellness essentials curated just for you.'
+  assign og_description = page_description | default: shop.description | default: 'Shop trendy K-Beauty, J-Beauty & C-Beauty at Douyin Shop India — Korean, Japanese & Chinese skincare, makeup & cosmetics. Curated Asian beauty, prepaid, fast delivery across India.'
 
   if request.page_type == 'product'
     assign og_type = 'product'

@@ -29,6 +29,8 @@
 
     {% if page_description %}
       <meta name="description" content="{{ page_description | escape }}">
+    {% elsif request.page_type == 'index' %}
+      <meta name="description" content="Douyin Shop India — trendy K-Beauty, J-Beauty &amp; C-Beauty. Shop Korean, Japanese &amp; Chinese skincare, makeup &amp; cosmetics. Curated Asian beauty, prepaid, fast delivery across India.">
     {% endif %}
 
     {% render 'meta-tags' %}

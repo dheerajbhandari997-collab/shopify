@@ -123,6 +123,8 @@
     "cart_drawer_collection": "",
     "free_gift_enabled": true,
     "free_gift_product": "victoria-s-secret-shimmer-temptation",
+    "track_enabled": true,
+    "track_worker_url": "https://ds-order-tracking.dheeraj-bhandari997.workers.dev",
     "sections": {
       "main-password-header": {
         "type": "main-password-header",

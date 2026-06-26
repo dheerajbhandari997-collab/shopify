@@ -59,10 +59,11 @@
   .douyin-list-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; padding-top: 16px; transition: opacity 0.2s ease; }
   .douyin-pill { cursor: pointer; }
 
-  .douyin-list-card { display: flex; flex-direction: column; padding: 0; position: relative; background: #fff; border: 1px solid #F0ECEF; border-radius: 14px; box-shadow: 0 1px 3px rgba(23,21,34,0.04); overflow: hidden; transition: box-shadow 0.25s ease, transform 0.25s ease, border-color 0.25s ease; }
-  .douyin-list-card:hover { box-shadow: 0 12px 30px rgba(23,21,34,0.10); transform: translateY(-3px); border-color: #E7DEE4; }
+  .douyin-list-card { display: flex; flex-direction: column; padding: 0; position: relative; background: transparent; border: none; box-shadow: none; overflow: visible; transition: transform 0.25s ease; }
+  .douyin-list-card:hover { transform: translateY(-4px); }
 
-  .douyin-list-img-wrap { position: relative; width: 100%; aspect-ratio: 1/1; flex-shrink: 0; background: #fff; overflow: hidden; display: block; border: none; }
+  .douyin-list-img-wrap { position: relative; width: 100%; aspect-ratio: 1/1; flex-shrink: 0; background: #F6F4F5; overflow: hidden; display: block; border: none; border-radius: 16px; transition: box-shadow 0.3s ease; }
+  .douyin-list-card:hover .douyin-list-img-wrap { box-shadow: 0 16px 34px rgba(23,21,34,0.13); }
   .douyin-list-img-wrap > a { position: absolute; inset: 0; display: block; }
   .douyin-list-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; display: block; color: transparent; }
   .douyin-list-img-wrap:hover .douyin-list-img { transform: scale(1.06); }
@@ -75,9 +76,9 @@
   @keyframes heartPop { 0% { transform: scale(0.5); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }
   @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
-  .douyin-list-info { flex: 1; display: flex; flex-direction: column; padding: 10px 10px 12px; min-width: 0; }
+  .douyin-list-info { flex: 1; display: flex; flex-direction: column; padding: 13px 2px 4px; min-width: 0; }
 
-  .douyin-product-title { font-size: 12px; font-weight: 500; color: #2C2829; line-height: 1.4; margin: 0 0 6px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: calc(12px * 1.4 * 2); }
+  .douyin-product-title { font-size: 13px; font-weight: 500; color: #2B1A2E; line-height: 1.45; margin: 0 0 7px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: calc(13px * 1.45 * 2); }
   .douyin-product-title a { text-decoration: none; color: inherit; transition: 0.2s; }
   .douyin-product-title a:hover { color: var(--candy-pink, #FF4FA3); }
 
@@ -99,8 +100,8 @@
   .douyin-btn { flex: 1; height: 38px; border-radius: 10px; font-size: 11px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; text-transform: uppercase; letter-spacing: 0.6px; border: none; transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.1s ease; }
   .douyin-btn:active { transform: scale(0.97); }
 
-  .douyin-add-btn { background: #fff; color: var(--candy-pink, #FF4FA3); border: 1.5px solid var(--candy-pink, #FF4FA3); box-shadow: none; }
-  .douyin-add-btn:hover:not(:disabled):not(.sold-out) { background: var(--grad-cta); color: #fff; border-color: transparent; }
+  .douyin-add-btn { background: var(--grape-ink, #2B1A2E); color: #fff; border: none; box-shadow: none; }
+  .douyin-add-btn:hover:not(:disabled):not(.sold-out) { background: var(--grad-cta); color: #fff; }
   .douyin-add-btn.success { background: #2C2829 !important; color: #fff !important; box-shadow: none !important; }
   .douyin-add-btn.sold-out { background: #FAF7F7; color: #B3ADAE; box-shadow: none; cursor: not-allowed; }
   .douyin-buy-btn { background: #2C2829; color: #fff; box-shadow: 0 3px 10px rgba(44,40,41,0.15); display: none; }

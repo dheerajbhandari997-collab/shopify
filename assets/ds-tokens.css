@@ -236,3 +236,20 @@
 .dy-cart-bump { animation: dy-cart-bump .45s ease; }
 @keyframes dy-cart-bump { 30% { transform: scale(1.25); } 60% { transform: scale(.9); } }
 @media (prefers-reduced-motion: reduce) { .dy-ghost-bag { display: none !important; } .dy-cart-bump { animation: none; } }
+
+/* --- Premium price treatment: prices in near-black; pink stays an accent (CTAs/sale),
+   not the price colour. Sitewide override (loaded before sections, so !important). --- */
+.douyin-current-price,
+.dy-current-price,
+.dy-curr,
+.ds-bundle__price,
+.ds-fbt__price,
+.dy-drawer__item-price,
+.dy-drawer__sub-price,
+.dy-drawer__up-price,
+.dy-search-price,
+.dy-search-item-price,
+.pdp-search-price,
+.cart-item__final-price {
+  color: #1A1820 !important;
+}

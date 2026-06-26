@@ -318,8 +318,12 @@
       }
     </script>
 
-    {%- comment -%} Critical CSS: kill FOUC (blue alt-text flash) {%- endcomment -%}
+    {%- comment -%} Critical CSS: kill FOUC (white bg + neutral links + no alt-text flash) before section CSS parses {%- endcomment -%}
     <style>
+      /* white from first paint */
+      html, body { background: #ffffff; }
+      /* kill the default blue/underlined link flash before theme CSS loads */
+      a { color: inherit; text-decoration: none; }
       /* hide the blue alt-text flash while images load, without affecting layout */
       img { color: transparent; }
       /* Search overlay starts hidden from first paint (its hide rule lives in the

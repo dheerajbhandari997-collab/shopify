@@ -59,10 +59,11 @@
   .douyin-list-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding-top: 16px; transition: opacity 0.2s ease; }
   .douyin-pill { cursor: pointer; }
 
-  .douyin-list-card { display: flex; flex-direction: column; padding: 0; border-bottom: none; position: relative; background: #fff; border-radius: 16px; box-shadow: 0 2px 14px rgba(0,0,0,0.07); overflow: hidden; transition: box-shadow 0.3s ease, transform 0.3s ease; }
-  .douyin-list-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.12); transform: translateY(-2px); }
+  .douyin-list-card { display: flex; flex-direction: column; padding: 0; position: relative; background: transparent; border: none; box-shadow: none; overflow: visible; transition: transform 0.25s ease; }
+  .douyin-list-card:hover { transform: translateY(-4px); }
 
-  .douyin-list-img-wrap { position: relative; width: 100%; aspect-ratio: 4/5; flex-shrink: 0; background: #FAF7F7; overflow: hidden; display: block; border: none; }
+  .douyin-list-img-wrap { position: relative; width: 100%; aspect-ratio: 1/1; flex-shrink: 0; background: #F6F4F5; overflow: hidden; display: block; border: none; border-radius: 14px; transition: box-shadow 0.3s ease; }
+  .douyin-list-card:hover .douyin-list-img-wrap { box-shadow: 0 14px 32px rgba(23,21,34,0.12); }
   .douyin-list-img-wrap > a { position: absolute; inset: 0; display: block; }
   .douyin-list-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; display: block; color: transparent; }
   .douyin-list-img-wrap:hover .douyin-list-img { transform: scale(1.06); }
@@ -75,9 +76,9 @@
   @keyframes heartPop { 0% { transform: scale(0.5); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }
   @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
-  .douyin-list-info { flex: 1; display: flex; flex-direction: column; padding: 10px 10px 12px; min-width: 0; }
+  .douyin-list-info { flex: 1; display: flex; flex-direction: column; padding: 12px 2px 4px; min-width: 0; }
 
-  .douyin-product-title { font-size: 12px; font-weight: 500; color: #2C2829; line-height: 1.4; margin: 0 0 6px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: calc(12px * 1.4 * 2); }
+  .douyin-product-title { font-size: 13px; font-weight: 500; color: #2B1A2E; line-height: 1.45; margin: 0 0 7px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: calc(13px * 1.45 * 2); }
   .douyin-product-title a { text-decoration: none; color: inherit; transition: 0.2s; }
   .douyin-product-title a:hover { color: var(--candy-pink, #FF4FA3); }
 
@@ -96,13 +97,11 @@
   .dy-icon-svg svg { width: 12px; height: 12px; stroke-width: 2; }
 
   .douyin-btn-group { display: flex; gap: 6px; width: 100%; margin-top: auto; }
-  .douyin-btn { flex: 1; height: 30px; border-radius: 50px; font-size: 10px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; text-transform: uppercase; letter-spacing: 0.5px; border: none; transition: transform 0.2s ease, box-shadow 0.2s ease; }
-  .douyin-btn:active { transform: scale(0.95); }
+  .douyin-btn { flex: 1; height: 40px; border-radius: 10px; font-size: 11px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; text-transform: uppercase; letter-spacing: 0.6px; border: none; transition: filter 0.2s ease, transform 0.1s ease; }
+  .douyin-btn:active { transform: scale(0.97); }
 
-  @keyframes dy-btn-bounce { 0%, 100% { transform: scale(1); } 35% { transform: scale(1.06); } 70% { transform: scale(0.97); } }
-
-  .douyin-add-btn { background: var(--grad-cta); color: #fff; box-shadow: 0 3px 10px rgba(255, 20, 147, 0.25); }
-  .douyin-add-btn:hover:not(:disabled):not(.sold-out) { animation: dy-btn-bounce 0.4s ease; box-shadow: 0 5px 14px rgba(255, 20, 147, 0.35); }
+  .douyin-add-btn { background: var(--grad-cta); color: #fff; box-shadow: none; }
+  .douyin-add-btn:hover:not(:disabled):not(.sold-out) { filter: brightness(1.05); }
   .douyin-add-btn.success { background: #2C2829 !important; color: #fff !important; box-shadow: none !important; }
   .douyin-add-btn.sold-out { background: #FAF7F7; color: #B3ADAE; box-shadow: none; cursor: not-allowed; }
   .douyin-buy-btn { background: #2C2829; color: #fff; box-shadow: 0 3px 10px rgba(44,40,41,0.15); display: none; }

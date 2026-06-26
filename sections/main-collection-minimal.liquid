@@ -56,13 +56,13 @@
 
   /* --- PRODUCT GRID (2-COL MOBILE-FIRST CARD LAYOUT) --- */
   .douyin-main-container { padding: 0 12px 16px; max-width: 100%; margin: 0 auto; }
-  .douyin-list-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding-top: 16px; transition: opacity 0.2s ease; }
+  .douyin-list-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; padding-top: 16px; transition: opacity 0.2s ease; }
   .douyin-pill { cursor: pointer; }
 
-  .douyin-list-card { display: flex; flex-direction: column; padding: 0; border-bottom: none; position: relative; background: #fff; border-radius: 16px; box-shadow: 0 2px 14px rgba(0,0,0,0.07); overflow: hidden; transition: box-shadow 0.3s ease, transform 0.3s ease; }
-  .douyin-list-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.12); transform: translateY(-2px); }
+  .douyin-list-card { display: flex; flex-direction: column; padding: 0; position: relative; background: #fff; border: 1px solid #F0ECEF; border-radius: 14px; box-shadow: 0 1px 3px rgba(23,21,34,0.04); overflow: hidden; transition: box-shadow 0.25s ease, transform 0.25s ease, border-color 0.25s ease; }
+  .douyin-list-card:hover { box-shadow: 0 12px 30px rgba(23,21,34,0.10); transform: translateY(-3px); border-color: #E7DEE4; }
 
-  .douyin-list-img-wrap { position: relative; width: 100%; aspect-ratio: 4/5; flex-shrink: 0; background: #FAF7F7; overflow: hidden; display: block; border: none; }
+  .douyin-list-img-wrap { position: relative; width: 100%; aspect-ratio: 1/1; flex-shrink: 0; background: #fff; overflow: hidden; display: block; border: none; }
   .douyin-list-img-wrap > a { position: absolute; inset: 0; display: block; }
   .douyin-list-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; display: block; color: transparent; }
   .douyin-list-img-wrap:hover .douyin-list-img { transform: scale(1.06); }
@@ -82,7 +82,7 @@
   .douyin-product-title a:hover { color: var(--candy-pink, #FF4FA3); }
 
   .douyin-price-block { display: flex; align-items: center; gap: 4px; margin-bottom: 4px; flex-wrap: wrap; }
-  .douyin-current-price { font-size: 14px; font-weight: 700; color: var(--candy-pink, #FF4FA3); }
+  .douyin-current-price { font-size: 15px; font-weight: 800; color: #1C1A22; letter-spacing: -0.2px; }
   .douyin-discount-percent { font-size: 10px; font-weight: 700; color: var(--candy-pink, #FF4FA3); background: var(--candy-pink-soft, #FFE3F1); padding: 1px 5px; border-radius: 4px; }
   .douyin-old-price { font-size: 11px; font-weight: 400; color: #B3ADAE; text-decoration: line-through; margin-left: 1px; }
 
@@ -96,13 +96,11 @@
   .dy-icon-svg svg { width: 12px; height: 12px; stroke-width: 2; }
 
   .douyin-btn-group { display: flex; gap: 6px; width: 100%; margin-top: auto; }
-  .douyin-btn { flex: 1; height: 30px; border-radius: 50px; font-size: 10px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; text-transform: uppercase; letter-spacing: 0.5px; border: none; transition: transform 0.2s ease, box-shadow 0.2s ease; }
-  .douyin-btn:active { transform: scale(0.95); }
+  .douyin-btn { flex: 1; height: 38px; border-radius: 10px; font-size: 11px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; text-transform: uppercase; letter-spacing: 0.6px; border: none; transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.1s ease; }
+  .douyin-btn:active { transform: scale(0.97); }
 
-  @keyframes dy-btn-bounce { 0%, 100% { transform: scale(1); } 35% { transform: scale(1.06); } 70% { transform: scale(0.97); } }
-
-  .douyin-add-btn { background: var(--grad-cta); color: #fff; box-shadow: 0 3px 10px rgba(255, 20, 147, 0.25); }
-  .douyin-add-btn:hover:not(:disabled):not(.sold-out) { animation: dy-btn-bounce 0.4s ease; box-shadow: 0 5px 14px rgba(255, 20, 147, 0.35); }
+  .douyin-add-btn { background: #fff; color: var(--candy-pink, #FF4FA3); border: 1.5px solid var(--candy-pink, #FF4FA3); box-shadow: none; }
+  .douyin-add-btn:hover:not(:disabled):not(.sold-out) { background: var(--grad-cta); color: #fff; border-color: transparent; }
   .douyin-add-btn.success { background: #2C2829 !important; color: #fff !important; box-shadow: none !important; }
   .douyin-add-btn.sold-out { background: #FAF7F7; color: #B3ADAE; box-shadow: none; cursor: not-allowed; }
   .douyin-buy-btn { background: #2C2829; color: #fff; box-shadow: 0 3px 10px rgba(44,40,41,0.15); display: none; }
@@ -187,29 +185,7 @@
 
           {%- comment -%} Ratings come ONLY from real Doran data via ds-doran-rating (CLAUDE.md). {%- endcomment -%}
 
-          {%- comment -%} SAFE DYNAMIC TRUST TAG ENGINE {%- endcomment -%}
-          {%- assign trust_idx = math_seed | modulo: 4 -%}
-          {%- if trust_idx == 0 -%}
-            {%- assign t1_icon = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>' -%}
-            {%- assign t1_label = 'Secure' -%}
-            {%- assign t2_icon = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polyline points="16 8 20 8 23 11 23 16 16 16"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>' -%}
-            {%- assign t2_label = 'Fast Ship' -%}
-          {%- elsif trust_idx == 1 -%}
-            {%- assign t1_icon = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>' -%}
-            {%- assign t1_label = 'Top Rated' -%}
-            {%- assign t2_icon = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>' -%}
-            {%- assign t2_label = 'Premium' -%}
-          {%- elsif trust_idx == 2 -%}
-            {%- assign t1_icon = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>' -%}
-            {%- assign t1_label = 'Trending' -%}
-            {%- assign t2_icon = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>' -%}
-            {%- assign t2_label = 'Secure' -%}
-          {%- else -%}
-            {%- assign t1_icon = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>' -%}
-            {%- assign t1_label = 'In Demand' -%}
-            {%- assign t2_icon = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polyline points="16 8 20 8 23 11 23 16 16 16"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>' -%}
-            {%- assign t2_label = 'Fast Ship' -%}
-          {%- endif -%}
+          {%- comment -%} Trust pills removed for a clean, premium card (no fabricated claims). {%- endcomment -%}
 
           <div class="douyin-list-card">
             <div class="douyin-list-img-wrap">
@@ -248,11 +224,6 @@
                 </div>
 
                 {%- render 'ds-doran-rating', product: product -%}
-
-                <div class="douyin-mini-trust">
-                  <div class="douyin-trust-pill"><span class="dy-icon-svg">{{ t1_icon }}</span> {{ t1_label }}</div>
-                  <div class="douyin-trust-pill"><span class="dy-icon-svg">{{ t2_icon }}</span> {{ t2_label }}</div>
-                </div>
               </div>
               
               <form method="post" action="/cart/add" class="douyin-list-form">

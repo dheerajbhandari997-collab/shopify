@@ -120,7 +120,6 @@
     .douyin-current-price { font-size: 15px; }
     .douyin-mini-trust { display: flex; }
     .douyin-btn { height: 34px; font-size: 11px; }
-    .douyin-buy-btn { display: flex; }
   }
 
   @media screen and (min-width: 990px) {
@@ -260,7 +259,7 @@
                 <input type="hidden" name="id" value="{{ product.variants.first.id }}" />
                 <div class="douyin-btn-group">
                   {%- if product.available -%}
-                    <button type="submit" class="douyin-btn douyin-add-btn" onclick="microBagDrop(event, this)">Add</button>
+                    <button type="submit" class="douyin-btn douyin-add-btn" onclick="microBagDrop(event, this)">Add to Bag</button>
                     <button type="button" class="douyin-btn douyin-buy-btn" onclick="listFastBuy('{{ product.variants.first.id }}')">Buy Now</button>
                   {%- else -%}
                     <button type="button" class="douyin-btn douyin-add-btn sold-out" disabled style="flex:1;">Sold Out</button>

@@ -135,20 +135,20 @@
   
   .dy-buy-wrap { flex: 1; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; }
   
-  .dy-best-offer-badge { 
-    position: absolute; top: -10px; left: 50%; transform: translateX(-50%) rotate(-4deg); 
-    background: #2C2829; color: #fff; font-size: 10px; font-weight: 700; font-style: italic;
-    padding: 3px 8px; border-radius: 4px; z-index: 2; letter-spacing: 0.5px;
-    box-shadow: 2px 2px 0px rgba(0,0,0,0.15);
+  .dy-best-offer-badge {
+    position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+    background: var(--candy-pink-soft, #FFE3F1); color: var(--candy-pink, #FF4FA3); font-size: 10px; font-weight: 800;
+    padding: 4px 11px; border-radius: 999px; z-index: 2; letter-spacing: 0.5px; text-transform: uppercase;
   }
-  
+
   .dy-btn-buy {
     width: 100%; background: var(--grad-cta, #FF4FA3); color: #fff; border: none; height: 50px;
-    border-radius: var(--r-md, 12px); font-weight: 700; font-size: 14px; cursor: pointer; transition: 0.2s cubic-bezier(0.17, 0.89, 0.32, 1.49);
+    border-radius: 12px; font-weight: 700; font-size: 14px; cursor: pointer; transition: filter 0.2s ease, transform 0.1s ease;
     font-family: var(--ds-font-display, inherit);
     display: flex; align-items: center; justify-content: center; gap: 4px;
-    box-shadow: var(--shadow-cta, 0 4px 12px rgba(255, 79, 163, 0.25));
+    box-shadow: none;
   }
+  .dy-btn-buy:hover:not(.sold-out) { filter: brightness(1.05); }
   .dy-btn-buy:active { transform: scale(0.96); }
   .dy-btn-buy.sold-out { background: #FAF7F7 !important; color: #B3ADAE !important; cursor: not-allowed; border: 1px solid #EAE3E3; box-shadow: none; }
   

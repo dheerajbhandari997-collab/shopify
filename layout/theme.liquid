@@ -318,63 +318,17 @@
       }
     </script>
 
-    {%- comment -%} Critical CSS: kill FOUC (blue alt-text flash) + brand preloader (must be inline so it paints first) {%- endcomment -%}
+    {%- comment -%} Critical CSS: kill FOUC (blue alt-text flash) {%- endcomment -%}
     <style>
       /* hide the blue alt-text flash while images load, without affecting layout */
       img { color: transparent; }
-      /* Search overlay starts hidden from first paint — its hide rule otherwise
-         lives in the header section's style block (below the markup), so the fixed
-         panel flashes "dropped" for a frame before that CSS parses. Class-level
-         specificity so .dy-search-overlay.is-active still opens it. */
+      /* Search overlay starts hidden from first paint (its hide rule lives in the
+         header section CSS below the markup, so it would flash open for a frame). */
       .dy-search-overlay { visibility: hidden; opacity: 0; }
-      #ds-preloader { position: fixed; inset: 0; z-index: 2147483647; background: #FFF6FB; display: flex; align-items: center; justify-content: center; transition: opacity .45s ease, visibility .45s ease; }
-      #ds-preloader.ds-hide { opacity: 0; visibility: hidden; pointer-events: none; }
-      .ds-pre__box { display: flex; flex-direction: column; align-items: center; gap: 18px; }
-      .ds-pre__hearts { display: flex; gap: 9px; }
-      .ds-pre__heart { font-size: 19px; line-height: 1; transform: translateY(0); animation: ds-pre-bounce .72s ease-in-out infinite; }
-      .ds-pre__heart::before { content: "\2665"; display: block; }
-      .ds-pre__heart:nth-child(1) { color: #FF4FA3; }
-      .ds-pre__heart:nth-child(2) { color: #A66CFF; animation-delay: .12s; }
-      .ds-pre__heart:nth-child(3) { color: #5CE1E6; animation-delay: .24s; }
-      .ds-pre__name { font-family: 'Fredoka', ui-rounded, 'Segoe UI', system-ui, sans-serif; font-weight: 700; color: #2B1A2E; letter-spacing: .3px; font-size: 15px; }
-      @keyframes ds-pre-bounce { 0%, 100% { transform: translateY(0) scale(1); } 30% { transform: translateY(-11px) scale(1.18); } 60% { transform: translateY(0) scale(.9); } }
-      @media (prefers-reduced-motion: reduce) { .ds-pre__heart { animation: ds-pre-pulse 1s ease-in-out infinite; } @keyframes ds-pre-pulse { 50% { opacity: .45; } } #ds-preloader { transition: opacity .2s ease; } }
     </style>
   </head>
 
   <body class="gradient template-{{ request.page_type | handle }}{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
-    {%- comment -%} Brand preloader — covers the page until styles settle (hides FOUC / blue-link flash). Off in the theme editor. {%- endcomment -%}
-    {%- unless request.design_mode -%}
-      <div id="ds-preloader" aria-hidden="true">
-        <div class="ds-pre__box">
-          <div class="ds-pre__hearts">
-            <span class="ds-pre__heart"></span>
-            <span class="ds-pre__heart"></span>
-            <span class="ds-pre__heart"></span>
-          </div>
-          <span class="ds-pre__name">{{ shop.name }}</span>
-        </div>
-      </div>
-      <script>
-        (function () {
-          var p = document.getElementById('ds-preloader'); if (!p) return;
-          var shown = Date.now(), MIN = 750, MAX = 4000, hidden = false;
-          function hide() {
-            if (hidden) return; hidden = true;
-            var wait = Math.max(0, MIN - (Date.now() - shown));
-            setTimeout(function () {
-              p.classList.add('ds-hide');
-              setTimeout(function () { if (p && p.parentNode) p.parentNode.removeChild(p); }, 520);
-            }, wait);
-          }
-          if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hide);
-          else hide();
-          setTimeout(hide, MAX); // safety: never get stuck
-          window.addEventListener('pageshow', function (e) { if (e.persisted && p) p.classList.add('ds-hide'); });
-        })();
-      </script>
-    {%- endunless -%}
-
     <a class="skip-to-content-link button visually-hidden" href="#MainContent">
       {{ 'accessibility.skip_to_text' | t }}
     </a>

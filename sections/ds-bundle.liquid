@@ -43,7 +43,7 @@
 
 {%- if bundle_count > 0 -%}
 <section class="ds-bundle" data-ids="{{ bundle_ids }}"
-         style="padding: {{ section.settings.padding_y | default: 36 }}px 0; background: {{ section.settings.bg_color | default: '#FFF6FB' }};">
+         style="padding: {{ section.settings.padding_y | default: 36 }}px 0; background: {{ section.settings.bg_color | default: '#FFFFFF' }};">
   <div class="ds-bundle__inner">
     <div class="ds-bundle__head">
       {%- if section.settings.badge != blank -%}<span class="ds-bundle__badge">{{ section.settings.badge }}</span>{%- endif -%}
@@ -168,7 +168,7 @@
     { "type": "product", "id": "product_5", "label": "Product 5" },
     { "type": "header", "content": "Bundle saving" },
     { "type": "paragraph", "content": "The saving is calculated automatically from the products' combined compare-at (MRP) prices — no setup needed. Products without a compare-at price simply contribute no discount." },
-    { "type": "color", "id": "bg_color", "label": "Background", "default": "#FFF6FB" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#FFFFFF" },
     { "type": "range", "id": "padding_y", "min": 0, "max": 80, "step": 4, "unit": "px", "label": "Vertical padding", "default": 36 }
   ],
   "presets": [ { "name": "Beauty Starter Bundle" } ]

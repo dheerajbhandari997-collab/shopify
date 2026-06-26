@@ -3,7 +3,7 @@
   easy returns). Block-based + customizer-editable. No free-shipping/COD claims.
   Semantic <ul>/<li> for SEO + accessibility.
 {%- endcomment -%}
-<section class="ds-trust" style="padding: {{ section.settings.padding_y | default: 28 }}px 0; background: {{ section.settings.bg_color | default: '#FFF6FB' }};" aria-label="{{ section.settings.title | default: 'Why shop with us' | escape }}">
+<section class="ds-trust" style="padding: {{ section.settings.padding_y | default: 28 }}px 0; background: {{ section.settings.bg_color | default: '#FFFFFF' }};" aria-label="{{ section.settings.title | default: 'Why shop with us' | escape }}">
   <div class="ds-trust__inner">
     {%- if section.settings.title != blank -%}
       <h2 class="ds-trust__heading">{{ section.settings.title }}</h2>
@@ -45,7 +45,7 @@
   "tag": "section",
   "settings": [
     { "type": "text", "id": "title", "label": "Heading (optional)", "default": "" },
-    { "type": "color", "id": "bg_color", "label": "Background", "default": "#FFF6FB" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#FFFFFF" },
     { "type": "range", "id": "padding_y", "min": 0, "max": 80, "step": 4, "unit": "px", "label": "Vertical padding", "default": 28 }
   ],
   "blocks": [

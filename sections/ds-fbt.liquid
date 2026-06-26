@@ -14,7 +14,7 @@
      data-product-id="{{ product.id }}"
      data-limit="{{ section.settings.complement_count | default: 2 }}"
      data-anchor-variant="{{ product.selected_or_first_available_variant.id }}"
-     style="padding: {{ section.settings.padding_y | default: 30 }}px 0; background: {{ section.settings.bg_color | default: '#FFF6FB' }};">
+     style="padding: {{ section.settings.padding_y | default: 30 }}px 0; background: {{ section.settings.bg_color | default: '#FFFFFF' }};">
   <div class="ds-fbt__inner">
     <h2 class="ds-fbt__title">{{ section.settings.title | default: 'Frequently bought together' }}</h2>
 
@@ -223,7 +223,7 @@
     { "type": "text", "id": "title", "label": "Heading", "default": "Frequently bought together" },
     { "type": "range", "id": "complement_count", "min": 1, "max": 4, "step": 1, "label": "Number of complements", "default": 2 },
     { "type": "paragraph", "content": "Savings are calculated automatically from the products' compare-at (MRP) prices — no extra discount or code needed. Items without a compare-at price simply add no saving." },
-    { "type": "color", "id": "bg_color", "label": "Background", "default": "#FFF6FB" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#FFFFFF" },
     { "type": "range", "id": "padding_y", "min": 0, "max": 80, "step": 5, "unit": "px", "label": "Vertical padding", "default": 30 }
   ],
   "presets": [ { "name": "Bought Together (FBT)" } ]

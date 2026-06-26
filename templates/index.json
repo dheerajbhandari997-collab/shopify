@@ -313,7 +313,21 @@
           "type": "qa",
           "settings": {
             "question": "What is your return policy?",
-            "answer": "<p>Unopened products can be returned per our returns policy. Reach out to our support team and we'll make it easy.</p>"
+            "answer": "<p>Unopened products can be returned within 7 days of delivery. Just message our support team — approved refunds go back to your original payment method.</p>"
+          }
+        },
+        "qa_kjcdiff": {
+          "type": "qa",
+          "settings": {
+            "question": "What's the difference between K-beauty, J-beauty and C-beauty?",
+            "answer": "<p><strong>K-beauty</strong> (Korean) is about glowy \"glass skin\" — layered hydration, essences, sheet masks and cushion makeup. <strong>J-beauty</strong> (Japanese) is gentle and minimalist, focused on cleansing, hydration and sun protection. <strong>C-beauty</strong> (Chinese) brings bold, trend-led makeup and innovative formulas. Douyin Shop curates the best of all three for India.</p>"
+          }
+        },
+        "qa_indianskin": {
+          "type": "qa",
+          "settings": {
+            "question": "Are these products suitable for Indian skin and weather?",
+            "answer": "<p>Yes — we pick lightweight, non-greasy formulas that suit humid Indian conditions, plus high-SPF sunscreens and hydrating skincare for a range of skin tones and types.</p>"
           }
         }
       },
@@ -322,7 +336,9 @@
         "qa_Q83kAn",
         "qa_yG8VBh",
         "qa_iE4Nfk",
-        "qa_3dcQrd"
+        "qa_3dcQrd",
+        "qa_kjcdiff",
+        "qa_indianskin"
       ],
       "name": "FAQ (SEO)",
       "settings": {

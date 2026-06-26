@@ -1,0 +1,29 @@
+{%- comment -%}
+  Honest product badge — outputs a single label string (or nothing) based on REAL
+  signals only. No fabricated "Top Rated"/random claims (CLAUDE.md: real data only).
+  Priority: merchant tag (bestseller/trending/new) → genuine low stock → newly added.
+  Usage:
+    {%- capture badge -%}{% render 'ds-product-badge', product: card_product %}{%- endcapture -%}
+    {%- assign badge = badge | strip -%}
+    {%- if badge != blank -%}<div class="...pill...">{{ badge }}</div>{%- endif -%}
+{%- endcomment -%}
+{%- liquid
+  assign label = ''
+  assign v = product.selected_or_first_available_variant
+  assign qty = v.inventory_quantity | default: 0
+
+  if product.tags contains 'bestseller' or product.tags contains 'Bestseller'
+    assign label = 'Bestseller'
+  elsif product.tags contains 'trending' or product.tags contains 'Trending'
+    assign label = 'Trending'
+  elsif v.inventory_management != blank and product.available and qty > 0 and qty <= 5
+    assign label = 'Only ' | append: qty | append: ' left'
+  else
+    assign now_s = 'now' | date: '%s' | times: 1
+    assign made_s = product.created_at | date: '%s' | times: 1
+    assign age = now_s | minus: made_s
+    if age > 0 and age < 2592000
+      assign label = 'New'
+    endif
+  endif
+-%}{{ label }}

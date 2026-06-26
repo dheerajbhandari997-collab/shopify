@@ -32,17 +32,9 @@
 
           {%- comment -%} Ratings come ONLY from real Doran data via ds-doran-rating (CLAUDE.md). {%- endcomment -%}
 
-          {%- comment -%} SINGLE TAG ENGINE (NO COD/AUTHENTIC) {%- endcomment -%}
-          {%- assign trust_idx = math_seed | modulo: 4 -%}
-          {%- if trust_idx == 0 -%}
-            {%- assign t_label = 'Top Rated' -%}
-          {%- elsif trust_idx == 1 -%}
-            {%- assign t_label = 'Bestseller' -%}
-          {%- elsif trust_idx == 2 -%}
-            {%- assign t_label = 'Premium' -%}
-          {%- else -%}
-            {%- assign t_label = 'In Demand' -%}
-          {%- endif -%}
+          {%- comment -%} Honest badge from real signals only (tags/stock/new) — no fabricated claims. {%- endcomment -%}
+          {%- capture t_label -%}{% render 'ds-product-badge', product: card_product %}{%- endcapture -%}
+          {%- assign t_label = t_label | strip -%}
 
           <div class="douyin-carousel-card">
             
@@ -81,10 +73,11 @@
 
               {%- render 'ds-doran-rating', product: card_product -%}
 
-              {%- comment -%} SINGLE GRAY PILL TAG {%- endcomment -%}
-              <div class="douyin-carousel-pill-wrap">
-                 <div class="douyin-trust-pill">{{ t_label }}</div>
-              </div>
+              {%- if t_label != blank -%}
+                <div class="douyin-carousel-pill-wrap">
+                   <div class="douyin-trust-pill">{{ t_label }}</div>
+                </div>
+              {%- endif -%}
 
             </div>
           </div>

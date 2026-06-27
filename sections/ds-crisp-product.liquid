@@ -174,13 +174,11 @@
   .cz-pdp__ship { font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--cz-ink-60); margin: 10px 0 18px; }
   .cz-pdp__ship a, .cz-pdp__ship-k { color: var(--cz-blue); text-decoration: underline; text-underline-offset: 3px; }
 
-  /* Full-bleed gallery on mobile (edge-to-edge, no radius), behind the overlay header */
+  /* Contained, uniform gallery on mobile (fixed square, rounded — not edge-to-edge huge) */
   @media (max-width: 989px) {
-    .cz-pdp { padding-top: 0; }
-    .cz-pdp__grid { gap: 20px; }
-    .cz-pdp__gallery { margin-inline: calc(-1 * var(--cz-pad)); }
-    .cz-pdp__stage { border-radius: 0; }
-    .cz-pdp__thumbs { padding-inline: var(--cz-pad); }
+    .cz-pdp { padding-top: 14px; }
+    .cz-pdp__grid { gap: 18px; }
+    .cz-pdp__stage { border-radius: var(--cz-radius); }
   }
 
   .cz-pdp__acc { margin-top: 8px; }

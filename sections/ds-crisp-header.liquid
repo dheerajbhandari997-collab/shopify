@@ -10,7 +10,7 @@
   assign ann_blocks = section.blocks | where: 'type', 'announcement'
   assign tick_blocks = section.blocks | where: 'type', 'ticker'
   assign overlay = false
-  if request.page_type == 'index' or request.page_type == 'product'
+  if request.page_type == 'index'
     assign overlay = true
   endif
 -%}
@@ -90,9 +90,71 @@
 {%- comment -%} ---- Nav drawer ---- {%- endcomment -%}
 <div class="cz cz-scrim" id="CzNav-scrim" onclick="czDrawer('CzNav', false)"></div>
 <aside class="cz cz-drawer cz-drawer--left" id="CzNav" aria-hidden="true">
-  <div class="cz-drawer__head"><span class="cz-drawer__title">Menu</span><button type="button" class="cz-iconbtn" aria-label="Close" onclick="czDrawer('CzNav', false)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button></div>
-  <nav class="cz-nav">{%- for link in menu.links -%}<a class="cz-nav__link" href="{{ link.url }}">{{ link.title }}</a>{%- endfor -%}</nav>
-  <div class="cz-drawer__foot"><a href="{{ routes.account_url }}" class="cz-nav__sub">Account</a><a href="{{ routes.all_products_collection_url }}" class="cz-nav__sub">Shop all</a></div>
+  <div class="cz-drawer__head"><span class="cz-drawer__title" id="CzNavTitle">Menu</span><button type="button" class="cz-iconbtn" aria-label="Close" onclick="czDrawer('CzNav', false)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button></div>
+
+  <div class="cz-menu" id="CzMenu">
+    {%- comment -%} root panel {%- endcomment -%}
+    <div class="cz-menu__panel cz-menu__panel--root is-on">
+      <nav class="cz-menu__nav">
+        {%- for link in menu.links -%}
+          {%- if link.links.size > 0 -%}
+            <button type="button" class="cz-menu__row cz-menu__row--has" onclick="czPanel('CzP{{ forloop.index }}','{{ link.title | escape }}')">
+              <span>{{ link.title }}</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg>
+            </button>
+          {%- else -%}
+            <a class="cz-menu__row{% if link.title == 'Sale' %} cz-menu__row--sale{% endif %}" href="{{ link.url }}">{{ link.title }}</a>
+          {%- endif -%}
+        {%- endfor -%}
+      </nav>
+
+      {%- assign fp = section.settings.menu_product -%}
+      {%- if fp != blank -%}
+        <a class="cz-menu__feat" href="{{ fp.url }}">
+          <span class="cz-menu__feat-img">{%- if fp.featured_media -%}<img src="{{ fp.featured_media | image_url: width: 200 }}" alt="{{ fp.title | escape }}" loading="lazy" width="84" height="84">{%- endif -%}</span>
+          <span class="cz-menu__feat-txt">
+            <span class="cz-menu__feat-k">Featured product</span>
+            <span class="cz-menu__feat-t">{{ fp.title }}</span>
+            <span class="cz-menu__feat-p">{% if fp.price_varies %}From {% endif %}{{ fp.price | money }}</span>
+          </span>
+        </a>
+      {%- endif -%}
+
+      <a class="cz-menu__acct" href="{{ routes.account_url }}">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <span>{% if customer %}My account{% else %}Sign in / Create account{% endif %}</span>
+        <svg class="cz-menu__chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg>
+      </a>
+
+      {%- if localization.available_countries.size > 1 or localization.available_languages.size > 1 -%}
+        <div class="cz-menu__locale">
+          {%- form 'localization', id: 'CzLocale', class: 'cz-menu__locform' -%}
+            {%- if localization.available_countries.size > 1 -%}
+              <label class="cz-menu__sel"><select name="country_code" onchange="this.form.submit()" aria-label="Country">{%- for c in localization.available_countries -%}<option value="{{ c.iso_code }}"{% if c.iso_code == localization.country.iso_code %} selected{% endif %}>{{ c.name }} ({{ c.currency.iso_code }} {{ c.currency.symbol }})</option>{%- endfor -%}</select></label>
+            {%- endif -%}
+            {%- if localization.available_languages.size > 1 -%}
+              <label class="cz-menu__sel"><select name="locale_code" onchange="this.form.submit()" aria-label="Language">{%- for l in localization.available_languages -%}<option value="{{ l.iso_code }}"{% if l.iso_code == localization.language.iso_code %} selected{% endif %}>{{ l.endonym_name }}</option>{%- endfor -%}</select></label>
+            {%- endif -%}
+          {%- endform -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} sub-panels {%- endcomment -%}
+    {%- for link in menu.links -%}
+      {%- if link.links.size > 0 -%}
+        <div class="cz-menu__panel cz-menu__panel--sub" id="CzP{{ forloop.index }}">
+          <button type="button" class="cz-menu__back" onclick="czPanel('root')">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 6 9 12 15 18"/></svg> All
+          </button>
+          <a class="cz-menu__sub cz-menu__sub--all" href="{{ link.url }}">All {{ link.title | downcase }}</a>
+          {%- for child in link.links -%}
+            <a class="cz-menu__sub" href="{{ child.url }}">{{ child.title }}</a>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
 </aside>
 
 {%- comment -%} ---- Search drawer ---- {%- endcomment -%}
@@ -171,6 +233,34 @@
   .cz-search { display: flex; align-items: center; gap: 6px; padding: 14px 14px 14px 20px; max-width: var(--cz-max); margin: 0 auto; width: 100%; }
   .cz-search__input { flex: 1; border: none; outline: none; font-family: 'Mona Sans', sans-serif; font-size: 18px; padding: 8px 0; background: none; color: var(--cz-ink); }
   .cz-search__input::placeholder { color: var(--cz-ink-40); }
+
+  /* Mega-menu */
+  .cz-menu { position: relative; flex: 1; overflow: hidden; }
+  .cz-menu__panel { position: absolute; inset: 0; display: flex; flex-direction: column; overflow-y: auto; background: #fff; transform: translateX(100%); transition: transform .32s cubic-bezier(.22,1,.36,1); }
+  .cz-menu__panel--root { transform: translateX(0); }
+  .cz-menu__panel--sub.is-on { transform: translateX(0); }
+  .cz-menu__nav { display: flex; flex-direction: column; padding: 6px 0; }
+  .cz-menu__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; text-align: left; background: none; border: none; cursor: pointer; font-family: 'Mona Sans', sans-serif; font-size: 22px; font-weight: 400; letter-spacing: -.01em; color: var(--cz-ink); text-decoration: none; padding: 16px 22px; border-bottom: 1px solid var(--cz-bg-alt); }
+  .cz-menu__row:hover { background: var(--cz-bg-alt); }
+  .cz-menu__row--sale { color: var(--cz-blue); }
+  .cz-menu__row svg { color: var(--cz-ink-40); flex: 0 0 auto; }
+  .cz-menu__feat { display: flex; align-items: center; gap: 14px; margin: 18px 22px 8px; padding: 12px; border: 1px solid var(--cz-line); border-radius: 14px; text-decoration: none; color: var(--cz-ink); }
+  .cz-menu__feat-img { width: 64px; height: 64px; border-radius: 10px; overflow: hidden; background: var(--cz-bg-alt); flex: 0 0 auto; }
+  .cz-menu__feat-img img { width: 100%; height: 100%; object-fit: cover; }
+  .cz-menu__feat-txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .cz-menu__feat-k { font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--cz-ink-60); }
+  .cz-menu__feat-t { font-size: 15px; font-weight: 500; }
+  .cz-menu__feat-p { font-size: 14px; color: var(--cz-ink-60); }
+  .cz-menu__acct { display: flex; align-items: center; gap: 12px; padding: 16px 22px; border-top: 1px solid var(--cz-line); border-bottom: 1px solid var(--cz-line); margin-top: auto; text-decoration: none; color: var(--cz-ink); font-size: 15px; }
+  .cz-menu__acct .cz-menu__chev { margin-left: auto; color: var(--cz-ink-40); }
+  .cz-menu__locale { padding: 14px 18px 22px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .cz-menu__locform { display: contents; }
+  .cz-menu__sel { flex: 1; min-width: 130px; }
+  .cz-menu__sel select { width: 100%; -webkit-appearance: none; appearance: none; border: 1px solid var(--cz-line); border-radius: 10px; padding: 10px 12px; font-family: 'Mona Sans', sans-serif; font-size: 13px; background: #fff; color: var(--cz-ink); }
+  .cz-menu__back { display: inline-flex; align-items: center; gap: 6px; background: none; border: none; cursor: pointer; font-family: 'Mona Sans', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--cz-ink-60); padding: 16px 22px 8px; }
+  .cz-menu__sub { font-size: 18px; color: var(--cz-ink); text-decoration: none; padding: 14px 22px; border-bottom: 1px solid var(--cz-bg-alt); }
+  .cz-menu__sub:hover { background: var(--cz-bg-alt); }
+  .cz-menu__sub--all { color: var(--cz-blue); }
 </style>
 
 <script>
@@ -180,6 +270,13 @@
     if (sc) sc.classList.toggle('is-open', open);
     document.documentElement.style.overflow = open ? 'hidden' : '';
     if (open && id === 'CzSearch') { var i = el.querySelector('input[type=search]'); if (i) setTimeout(function(){ i.focus(); }, 250); }
+    if (id === 'CzNav' && !open) setTimeout(function(){ czPanel('root'); }, 200);
+  };
+  window.czPanel = function (id, title) {
+    var menu = document.getElementById('CzMenu'); if (!menu) return;
+    var t = document.getElementById('CzNavTitle');
+    if (id === 'root') { menu.querySelectorAll('.cz-menu__panel--sub').forEach(function(p){ p.classList.remove('is-on'); }); if (t) t.textContent = 'Menu'; }
+    else { var el = document.getElementById(id); if (el) el.classList.add('is-on'); if (t && title) t.textContent = title; }
   };
   window.czOpenCart = window.czOpenCart || function () { if (typeof window.openCartDrawer === 'function') return window.openCartDrawer(); window.location.href = '{{ routes.cart_url }}'; };
   window.czUpdateCartCount = function (n) { var c = document.getElementById('CzCartCount'); if (!c) return; c.textContent = n; c.classList.toggle('is-empty', !n); };
@@ -211,6 +308,7 @@
     { "type": "range", "id": "logo_width", "min": 80, "max": 220, "step": 5, "unit": "px", "label": "Logo width", "default": 130 },
     { "type": "text", "id": "wordmark", "label": "Wordmark (used if no logo image)", "default": "Douyin Shop" },
     { "type": "checkbox", "id": "hide_theme_toggle", "label": "Hide night-mode toggle", "default": false },
+    { "type": "product", "id": "menu_product", "label": "Menu featured product" },
     { "type": "header", "content": "Ticker bar (top)" },
     { "type": "checkbox", "id": "hide_topbar", "label": "Hide ticker bar", "default": false },
     { "type": "color", "id": "topbar_bg", "label": "Ticker background", "default": "#F9DDE8" },

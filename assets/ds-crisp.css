@@ -165,6 +165,8 @@ a { text-decoration-thickness: 1px; }
 }
 @media (min-width: 750px) { :root { --cz-pad: 40px; } }
 
+/* kill any page-level horizontal overflow (carousels scroll inside their own clip) */
+html, body { overflow-x: clip; max-width: 100%; }
 .cz { font-family: 'Mona Sans', sans-serif; color: var(--cz-ink); }
 .cz-wrap { width: 100%; max-width: var(--cz-max); margin: 0 auto; padding-inline: var(--cz-pad); }
 .cz-section { padding-block: clamp(40px, 8vw, 88px); }

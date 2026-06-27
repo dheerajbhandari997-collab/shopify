@@ -10,7 +10,7 @@
 {
   "sections": {
     "main": {
-      "type": "main-product-minimal",
+      "type": "ds-crisp-product",
       "blocks": {
         "google_youtube_automated_discounts_price_X3jerq": {
           "type": "shopify://apps/google-youtube/blocks/automated_discounts_price/14ec7bd0-ac77-49a9-9417-90752398bdff",
@@ -23,11 +23,19 @@
             "form": "",
             "isStatic": false
           }
+        },
+        "shipping_row": {
+          "type": "collapsible",
+          "settings": {
+            "heading": "Shipping & returns",
+            "content": "<p>Prepaid orders ship across India in 24–48h via Speed Post / Delhivery. Easy returns on eligible items — see our policy.</p>"
+          }
         }
       },
       "block_order": [
         "google_youtube_automated_discounts_price_X3jerq",
-        "koin_promotion_widget_x3FcJP"
+        "koin_promotion_widget_x3FcJP",
+        "shipping_row"
       ],
       "custom_css": [],
       "settings": {}

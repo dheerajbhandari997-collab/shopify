@@ -1,0 +1,266 @@
+{%- comment -%}
+  ds-crisp-product — from-scratch editorial PDP (Crisp-style).
+  Gallery (main + thumbs, mobile swipe) · info column with vendor, title,
+  real Doran rating, price, variant pills, quantity, Add to bag + Buy it now
+  (dynamic checkout), payment badges, and accordions. Renders app blocks
+  (koin / google discounts) and custom collapsible rows. Vanilla variant JS.
+{%- endcomment -%}
+
+{%- liquid
+  assign cv = product.selected_or_first_available_variant
+  assign on_sale = false
+  if cv.compare_at_price > cv.price
+    assign on_sale = true
+  endif
+-%}
+
+<section class="cz cz-pdp" data-section="{{ section.id }}">
+  <div class="cz-wrap cz-pdp__grid">
+
+    {%- comment -%} ---------- Gallery ---------- {%- endcomment -%}
+    <div class="cz-pdp__gallery">
+      <div class="cz-pdp__stage" id="CzStage-{{ section.id }}">
+        {%- for media in product.media -%}
+          <div class="cz-pdp__slide{% if forloop.first %} is-on{% endif %}" data-i="{{ forloop.index0 }}">
+            <img src="{{ media.preview_image | image_url: width: 1200 }}"
+                 srcset="{{ media.preview_image | image_url: width: 600 }} 600w, {{ media.preview_image | image_url: width: 1000 }} 1000w, {{ media.preview_image | image_url: width: 1400 }} 1400w"
+                 sizes="(min-width:990px) 48vw, 100vw" alt="{{ media.alt | default: product.title | escape }}"
+                 loading="{% if forloop.first %}eager{% else %}lazy{% endif %}" width="1200" height="1200">
+          </div>
+        {%- else -%}
+          <div class="cz-pdp__slide is-on">{{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}</div>
+        {%- endfor -%}
+      </div>
+      {%- if product.media.size > 1 -%}
+        <div class="cz-pdp__thumbs">
+          {%- for media in product.media -%}
+            <button type="button" class="cz-pdp__thumb{% if forloop.first %} is-on{% endif %}" data-go="{{ forloop.index0 }}" aria-label="View image {{ forloop.index }}">
+              <img src="{{ media.preview_image | image_url: width: 160 }}" alt="" loading="lazy" width="80" height="80">
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} ---------- Info ---------- {%- endcomment -%}
+    <div class="cz-pdp__info">
+      {%- if product.vendor != blank -%}<p class="cz-eyebrow cz-pdp__vendor">{{ product.vendor }}</p>{%- endif -%}
+      <h1 class="cz-h2 cz-pdp__title">{{ product.title }}</h1>
+
+      {%- render 'ds-doran-rating', product: product, style: 'pdp' -%}
+
+      <div class="cz-pdp__price" id="CzPrice-{{ section.id }}">
+        <span class="cz-pdp__now">{{ cv.price | money }}</span>
+        {%- if on_sale -%}<span class="cz-pdp__was">{{ cv.compare_at_price | money }}</span>{%- endif -%}
+        <span class="cz-pdp__tax">Tax included.</span>
+      </div>
+
+      {%- comment -%} app blocks (koin EMI / google discounts) {%- endcomment -%}
+      {%- if section.blocks.size > 0 -%}
+        <div class="cz-pdp__apps">
+          {%- for block in section.blocks -%}
+            {%- if block.type contains 'apps' or block.type contains '://' -%}{%- render block -%}{%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      {%- form 'product', product, id: 'CzForm', class: 'cz-pdp__form', novalidate: 'novalidate' -%}
+        <input type="hidden" name="id" value="{{ cv.id }}" id="CzVid-{{ section.id }}">
+
+        {%- unless product.has_only_default_variant -%}
+          <div class="cz-pdp__options" id="CzOpts-{{ section.id }}">
+            {%- for option in product.options_with_values -%}
+              <div class="cz-pdp__opt" data-opt="{{ forloop.index0 }}">
+                <span class="cz-pdp__opt-label">{{ option.name }}</span>
+                <div class="cz-pdp__opt-vals">
+                  {%- for value in option.values -%}
+                    <button type="button" class="cz-pdp__pill{% if option.selected_value == value %} is-on{% endif %}" data-opt-i="{{ forloop.parentloop.index0 }}" data-val="{{ value | escape }}">{{ value }}</button>
+                  {%- endfor -%}
+                </div>
+              </div>
+            {%- endfor -%}
+          </div>
+        {%- endunless -%}
+
+        <div class="cz-pdp__buy">
+          <div class="cz-qty" aria-label="Quantity">
+            <button type="button" class="cz-qty__b" onclick="czQty(this,-1)" aria-label="Decrease">–</button>
+            <input type="number" name="quantity" value="1" min="1" class="cz-qty__i" aria-label="Quantity">
+            <button type="button" class="cz-qty__b" onclick="czQty(this,1)" aria-label="Increase">+</button>
+          </div>
+          <button type="submit" class="cz-btn cz-btn--dark cz-btn--block cz-pdp__add" id="CzAdd-{{ section.id }}"{% unless product.available %} disabled{% endunless %}>
+            <span>{% if product.available %}Add to bag{% else %}Sold out{% endif %}</span>
+          </button>
+        </div>
+
+        {%- if product.available -%}
+          <div class="cz-pdp__dyn">{{ form | payment_button }}</div>
+        {%- endif -%}
+      {%- endform -%}
+
+      <div class="cz-pdp__trust">
+        <div class="cz-pdp__trust-i"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="6" width="15" height="12" rx="2"/><path d="M16 10h3l3 3v3a2 2 0 0 1-2 2h-4"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Fast shipping across India</span></div>
+        <div class="cz-pdp__trust-i"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>100% authentic, prepaid only</span></div>
+        <div class="cz-pdp__trust-i"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Easy, hassle-free returns</span></div>
+      </div>
+
+      <div style="margin-top:22px">{%- render 'ds-payment-badges', align: 'start' -%}</div>
+
+      {%- comment -%} ---------- Accordions ---------- {%- endcomment -%}
+      <div class="cz-pdp__acc">
+        {%- if product.description != blank -%}
+          <details class="cz-acc" open>
+            <summary class="cz-acc__sum">Description<span class="cz-acc__chev"></span></summary>
+            <div class="cz-acc__body rte">{{ product.description }}</div>
+          </details>
+        {%- endif -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'collapsible' -%}
+            <details class="cz-acc" {{ block.shopify_attributes }}>
+              <summary class="cz-acc__sum">{{ block.settings.heading }}<span class="cz-acc__chev"></span></summary>
+              <div class="cz-acc__body rte">{{ block.settings.content }}</div>
+            </details>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cz-pdp { padding-block: clamp(16px, 3vw, 32px) clamp(40px, 6vw, 64px); }
+  .cz-pdp__grid { display: grid; grid-template-columns: 1fr; gap: 28px; }
+  @media (min-width: 990px) { .cz-pdp__grid { grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; } }
+
+  /* gallery */
+  .cz-pdp__stage { position: relative; border-radius: var(--cz-radius); overflow: hidden; background: var(--cz-bg-alt); aspect-ratio: 1/1; }
+  .cz-pdp__slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .3s ease; }
+  .cz-pdp__slide.is-on { opacity: 1; visibility: visible; }
+  .cz-pdp__slide img { width: 100%; height: 100%; object-fit: cover; }
+  .cz-pdp__thumbs { display: flex; gap: 10px; margin-top: 12px; overflow-x: auto; scrollbar-width: none; }
+  .cz-pdp__thumbs::-webkit-scrollbar { display: none; }
+  .cz-pdp__thumb { flex: 0 0 64px; width: 64px; height: 64px; border-radius: 10px; overflow: hidden; border: 1.5px solid transparent; background: var(--cz-bg-alt); cursor: pointer; padding: 0; }
+  .cz-pdp__thumb.is-on { border-color: var(--cz-blue); }
+  .cz-pdp__thumb img { width: 100%; height: 100%; object-fit: cover; }
+  @media (min-width: 990px) { .cz-pdp__stage { position: sticky; top: 88px; } }
+
+  /* info */
+  .cz-pdp__vendor { margin-bottom: 8px; }
+  .cz-pdp__title { margin-bottom: 10px; }
+  .cz-pdp__price { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 14px 0 4px; }
+  .cz-pdp__now { font-size: 24px; font-weight: 600; color: var(--cz-ink); }
+  .cz-pdp__was { font-size: 17px; color: var(--cz-ink-40); text-decoration: line-through; }
+  .cz-pdp__tax { font-size: 12px; color: var(--cz-ink-60); }
+  .cz-pdp__apps { margin: 10px 0; }
+  .cz-pdp__apps:empty { display: none; }
+
+  .cz-pdp__options { display: flex; flex-direction: column; gap: 18px; margin: 24px 0; }
+  .cz-pdp__opt-label { display: block; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--cz-ink-60); margin-bottom: 10px; }
+  .cz-pdp__opt-vals { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cz-pdp__pill { padding: 10px 18px; border: 1.5px solid var(--cz-line); background: #fff; border-radius: 2000px; font-family: 'Mona Sans', sans-serif; font-size: 14px; color: var(--cz-ink); cursor: pointer; transition: border-color .15s ease, background .15s ease; }
+  .cz-pdp__pill:hover { border-color: var(--cz-ink); }
+  .cz-pdp__pill.is-on { background: var(--cz-ink); color: #fff; border-color: var(--cz-ink); }
+  .cz-pdp__pill.is-off { opacity: .35; text-decoration: line-through; }
+
+  .cz-pdp__buy { display: flex; gap: 12px; margin: 24px 0 12px; }
+  .cz-qty { display: flex; align-items: center; border: 1.5px solid var(--cz-line); border-radius: 2000px; flex: 0 0 auto; }
+  .cz-qty__b { width: 44px; height: 52px; border: none; background: none; font-size: 20px; cursor: pointer; color: var(--cz-ink); }
+  .cz-qty__i { width: 38px; height: 52px; border: none; text-align: center; font-family: 'Mona Sans', sans-serif; font-size: 15px; -moz-appearance: textfield; background: none; }
+  .cz-qty__i::-webkit-outer-spin-button, .cz-qty__i::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .cz-pdp__add { height: 52px; flex: 1; }
+  .cz-pdp__add:disabled { background: var(--cz-bg-alt); color: var(--cz-ink-40); border-color: var(--cz-line); cursor: not-allowed; }
+
+  /* dynamic checkout (Buy it now) */
+  .cz-pdp__dyn .shopify-payment-button__button { border-radius: 2000px !important; height: 52px; font-family: 'Mona Sans', sans-serif !important; text-transform: uppercase; letter-spacing: .05em; font-weight: 600 !important; background: var(--cz-blue) !important; }
+  .cz-pdp__dyn .shopify-payment-button__more-options { display: none !important; }
+
+  .cz-pdp__trust { display: flex; flex-direction: column; gap: 12px; margin: 24px 0; padding: 18px 0; border-top: 1px solid var(--cz-line); border-bottom: 1px solid var(--cz-line); }
+  .cz-pdp__trust-i { display: flex; align-items: center; gap: 12px; font-size: 13.5px; color: var(--cz-ink); }
+  .cz-pdp__trust-i svg { color: var(--cz-blue); flex: 0 0 auto; }
+
+  .cz-pdp__acc { margin-top: 8px; }
+  .cz-acc { border-bottom: 1px solid var(--cz-line); }
+  .cz-acc__sum { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; padding: 18px 0; font-size: 15px; font-weight: 500; }
+  .cz-acc__sum::-webkit-details-marker { display: none; }
+  .cz-acc__chev { width: 10px; height: 10px; border-right: 1.6px solid var(--cz-ink); border-bottom: 1.6px solid var(--cz-ink); transform: rotate(45deg); transition: transform .2s ease; margin-right: 4px; }
+  .cz-acc[open] .cz-acc__chev { transform: rotate(-135deg); }
+  .cz-acc__body { padding: 0 0 20px; color: var(--cz-ink-60); font-size: 14.5px; line-height: 1.6; }
+  .cz-acc__body p { margin: 0 0 10px; }
+</style>
+
+<script>
+(function () {
+  var sid = '{{ section.id }}';
+  var root = document.querySelector('.cz-pdp[data-section="' + sid + '"]');
+  if (!root || root.dataset.bound) return; root.dataset.bound = '1';
+  var variants = {{ product.variants | json }};
+
+  /* gallery */
+  var slides = [].slice.call(root.querySelectorAll('.cz-pdp__slide'));
+  var thumbs = [].slice.call(root.querySelectorAll('.cz-pdp__thumb'));
+  function show(n){ slides.forEach(function(s,k){ s.classList.toggle('is-on', k===n); }); thumbs.forEach(function(t,k){ t.classList.toggle('is-on', k===n); }); }
+  thumbs.forEach(function(t){ t.addEventListener('click', function(){ show(parseInt(t.dataset.go,10)); }); });
+
+  /* variants */
+  var pills = [].slice.call(root.querySelectorAll('.cz-pdp__pill'));
+  var vidInput = document.getElementById('CzVid-' + sid);
+  var priceWrap = document.getElementById('CzPrice-' + sid);
+  var addBtn = document.getElementById('CzAdd-' + sid);
+  var optCount = {{ product.options.size | default: 1 }};
+  function money(c){ return '{{ shop.money_format }}'.replace(/\{\{\s*amount\s*\}\}/, (c/100).toLocaleString('en-IN',{minimumFractionDigits:2})).replace(/\{\{\s*amount_no_decimals\s*\}\}/, Math.round(c/100).toLocaleString('en-IN')); }
+  function selected(){ var o=[]; root.querySelectorAll('.cz-pdp__opt').forEach(function(g){ var on=g.querySelector('.cz-pdp__pill.is-on'); o.push(on?on.dataset.val:null); }); return o; }
+  function findVariant(opts){ return variants.find(function(v){ for (var i=0;i<opts.length;i++){ if (opts[i]!=null && v.options[i]!==opts[i]) return false; } return true; }); }
+  function update(){
+    if (!pills.length) return;
+    var v = findVariant(selected());
+    if (!v){ if(addBtn){ addBtn.disabled=true; addBtn.querySelector('span').textContent='Unavailable'; } return; }
+    vidInput.value = v.id;
+    var html = '<span class="cz-pdp__now">'+money(v.price)+'</span>';
+    if (v.compare_at_price > v.price) html += ' <span class="cz-pdp__was">'+money(v.compare_at_price)+'</span>';
+    html += ' <span class="cz-pdp__tax">Tax included.</span>';
+    if (priceWrap) priceWrap.innerHTML = html;
+    if (addBtn){ addBtn.disabled = !v.available; addBtn.querySelector('span').textContent = v.available ? 'Add to bag' : 'Sold out'; }
+  }
+  pills.forEach(function(p){ p.addEventListener('click', function(){
+    var i = parseInt(p.dataset.optI,10);
+    root.querySelectorAll('.cz-pdp__pill[data-opt-i="'+i+'"]').forEach(function(x){ x.classList.remove('is-on'); });
+    p.classList.add('is-on'); update();
+  }); });
+
+  /* add to bag (fetch) */
+  var form = document.getElementById('CzForm');
+  if (form) form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (addBtn && addBtn.disabled) return;
+    var fd = new FormData(form); var span = addBtn.querySelector('span'); var orig = span.textContent;
+    addBtn.disabled = true; span.textContent = 'Adding…';
+    fetch('/cart/add.js', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ id: parseInt(fd.get('id'),10), quantity: parseInt(fd.get('quantity'),10)||1 }) })
+      .then(function(r){ return r.json(); })
+      .then(function(){
+        span.textContent = 'Added ✓'; document.dispatchEvent(new CustomEvent('cart:updated'));
+        if (typeof window.dyUpdateMobileCartBadge==='function') window.dyUpdateMobileCartBadge();
+        setTimeout(function(){ if (typeof window.czOpenCart==='function') window.czOpenCart(); addBtn.disabled=false; span.textContent=orig; }, 700);
+      }).catch(function(){ addBtn.disabled=false; span.textContent=orig; });
+  });
+})();
+window.czQty = window.czQty || function (b, d) { var i = b.parentNode.querySelector('.cz-qty__i'); var v = (parseInt(i.value,10)||1)+d; i.value = Math.max(1, v); };
+</script>
+
+{% schema %}
+{
+  "name": "Crisp Product",
+  "tag": "section",
+  "blocks": [
+    { "type": "@app" },
+    {
+      "type": "collapsible",
+      "name": "Collapsible row",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Shipping & returns" },
+        { "type": "richtext", "id": "content", "label": "Content", "default": "<p>Prepaid orders ship across India in 24–48h. Easy returns on eligible items.</p>" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Crisp Product" } ]
+}
+{% endschema %}

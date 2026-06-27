@@ -22,10 +22,11 @@
       <div class="cz-pdp__stage" id="CzStage-{{ section.id }}">
         {%- for media in product.media -%}
           <div class="cz-pdp__slide{% if forloop.first %} is-on{% endif %}" data-i="{{ forloop.index0 }}">
-            <img src="{{ media.preview_image | image_url: width: 1200 }}"
-                 srcset="{{ media.preview_image | image_url: width: 600 }} 600w, {{ media.preview_image | image_url: width: 1000 }} 1000w, {{ media.preview_image | image_url: width: 1400 }} 1400w"
-                 sizes="(min-width:990px) 48vw, 100vw" alt="{{ media.alt | default: product.title | escape }}"
-                 loading="{% if forloop.first %}eager{% else %}lazy{% endif %}" width="1200" height="1200">
+            {%- assign mw = media.preview_image.width | default: 2048 -%}
+            <img src="{{ media.preview_image | image_url: width: 1600 }}"
+                 srcset="{{ media.preview_image | image_url: width: 750 }} 750w, {{ media.preview_image | image_url: width: 1100 }} 1100w, {{ media.preview_image | image_url: width: 1500 }} 1500w, {{ media.preview_image | image_url: width: 2000 }} 2000w{% if mw >= 2400 %}, {{ media.preview_image | image_url: width: 2400 }} 2400w{% endif %}"
+                 sizes="(min-width:990px) 50vw, 100vw" alt="{{ media.alt | default: product.title | escape }}"
+                 loading="{% if forloop.first %}eager{% else %}lazy{% endif %}" fetchpriority="{% if forloop.first %}high{% else %}low{% endif %}" width="1600" height="1600">
           </div>
         {%- else -%}
           <div class="cz-pdp__slide is-on">{{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}</div>

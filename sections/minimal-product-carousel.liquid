@@ -92,21 +92,15 @@
                 </div>
 
                 {%- render 'ds-doran-rating', product: card_product -%}
-
-                <div class="douyin-mini-trust">
-                  <div class="douyin-trust-pill"><span class="dy-icon-svg">{{ t1_icon }}</span> {{ t1_label }}</div>
-                  <div class="douyin-trust-pill"><span class="dy-icon-svg">{{ t2_icon }}</span> {{ t2_label }}</div>
-                </div>
               </div>
-              
+
               <form method="post" action="/cart/add" class="douyin-list-form">
                 <input type="hidden" name="id" value="{{ card_product.variants.first.id }}" />
                 <div class="douyin-btn-group">
-                  <button type="submit" class="douyin-btn douyin-add-btn" onclick="microBagDrop(event, this)">Add</button>
-                  <button type="button" class="douyin-btn douyin-buy-btn" onclick="listFastBuy('{{ card_product.variants.first.id }}')">Buy Now</button>
+                  <button type="submit" class="douyin-btn douyin-add-btn" onclick="microBagDrop(event, this)">Add to Bag</button>
                 </div>
               </form>
-              
+
             </div>
           </div>
 

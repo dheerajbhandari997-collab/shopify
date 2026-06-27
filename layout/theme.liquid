@@ -418,11 +418,11 @@
       <script src="{{ 'cart-drawer.js' | asset_url }}" defer="defer"></script>
     {%- endif -%}
     {% section 'ds-crisp-cart-drawer' %}
-    {% section 'ds-welcome-popup' %}
-    {%- comment -%} Crisp is header-driven; bottom tab bar removed to match. {%- endcomment -%}
+    {%- comment -%} Pure-Crisp build: main globals removed (welcome popup, free-gift, mobile tab bar, whatsapp). {%- endcomment -%}
+    {%- comment -%} {% section 'ds-welcome-popup' %} {%- endcomment -%}
     {%- comment -%} {% render 'douyin-mobile-nav' %} {%- endcomment -%}
-    {% render 'ds-free-gift' %}
-    {% render 'ds-whatsapp' %}
+    {%- comment -%} {% render 'ds-free-gift' %} {%- endcomment -%}
+    {%- comment -%} {% render 'ds-whatsapp' %} {%- endcomment -%}
     {%- comment -%} Self-hosted hover/touch prefetch for near-instant navigation (replaces instant.page CDN + its SRI risk). {%- endcomment -%}
     <script src="{{ 'ds-prefetch.js' | asset_url }}" defer="defer"></script>
     {%- comment -%} Top progress bar shown during page navigation {%- endcomment -%}

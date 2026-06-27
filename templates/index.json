@@ -18,9 +18,9 @@
             "image": "",
             "overlay": 30,
             "align": "left",
-            "eyebrow": "K · J · C Beauty",
+            "eyebrow": "K \u00b7 J \u00b7 C Beauty",
             "heading": "Beauty, refined.",
-            "text": "Curated Korean, Japanese & Chinese beauty — skincare, makeup and fragrance, shipped across India.",
+            "text": "Curated Korean, Japanese & Chinese beauty \u2014 skincare, makeup and fragrance, shipped across India.",
             "cta_label": "Shop the edit",
             "cta_link": "shopify://collections/all",
             "cta_style": "cz-btn--light"
@@ -36,32 +36,12 @@
         "autoplay": 6
       }
     },
-    "divider_6FLLw3": {
-      "type": "divider",
-      "name": "Douyin Section Divider",
-      "settings": {
-        "thickness": 1,
-        "line_color": "#f3f3f3",
-        "margin_top": 0,
-        "margin_bottom": 0
-      }
-    },
-    "divider_jQ73nG": {
-      "type": "divider",
-      "name": "Douyin Section Divider",
-      "settings": {
-        "thickness": 8,
-        "line_color": "#eaeaea",
-        "margin_top": 0,
-        "margin_bottom": 0
-      }
-    },
     "ds_bundle": {
       "type": "ds-bundle",
       "settings": {
         "badge": "Bestselling Set",
         "title": "Beauty Starter Bundle",
-        "subtitle": "A curated K-beauty routine — cleanse, treat, glow. One tap.",
+        "subtitle": "A curated K-beauty routine \u2014 cleanse, treat, glow. One tap.",
         "product_1": "original-rice-milk-soap",
         "product_2": "crazy-girl-peptide-lip-tint",
         "product_3": "lucky-scoop",
@@ -73,34 +53,13 @@
         "padding_y": 16
       }
     },
-    "divider_JgJAbk": {
-      "type": "divider",
-      "name": "Douyin Section Divider",
-      "settings": {
-        "thickness": 1,
-        "line_color": "#f4f4f4",
-        "margin_top": 0,
-        "margin_bottom": 0
-      }
-    },
     "product_minimal_car2_nD8WiE": {
-      "type": "product-minimal-car2",
-      "name": "Douyin Product Carousel",
+      "type": "ds-crisp-row",
       "settings": {
-        "title": "New Arrivals",
+        "title": "New arrivals",
         "collection": "new-arrivals",
-        "bg_color": "#ffffff",
-        "padding_y": 25
-      }
-    },
-    "divider_TVgpp8": {
-      "type": "divider",
-      "name": "Douyin Section Divider",
-      "settings": {
-        "thickness": 8,
-        "line_color": "#eaeaea",
-        "margin_top": 0,
-        "margin_bottom": 0
+        "count": 10,
+        "show_view_all": true
       }
     },
     "douyin_brands_cGwfr9": {
@@ -154,38 +113,17 @@
         "padding_y": 10
       }
     },
-    "divider_RJCNdM": {
-      "type": "divider",
-      "name": "Douyin Section Divider",
-      "settings": {
-        "thickness": 1,
-        "line_color": "#f4f4f4",
-        "margin_top": 0,
-        "margin_bottom": 0
-      }
-    },
     "minimal_product_carousel_4daMr8": {
-      "type": "minimal-product-carousel",
-      "name": "Product Carousel",
+      "type": "ds-crisp-row",
       "settings": {
-        "title": "Trending Now",
+        "title": "Trending now",
         "collection": "trending",
-        "bg_color": "#ffffff",
-        "padding_y": 25
-      }
-    },
-    "divider_tghQQi": {
-      "type": "divider",
-      "name": "Douyin Section Divider",
-      "settings": {
-        "thickness": 1,
-        "line_color": "#f3f3f3",
-        "margin_top": 0,
-        "margin_bottom": 0
+        "count": 10,
+        "show_view_all": true
       }
     },
     "minimal_categories_RhN8Pp": {
-      "type": "minimal-categories",
+      "type": "ds-crisp-categories",
       "blocks": {
         "category_bwVRJk": {
           "type": "category",
@@ -207,7 +145,7 @@
           "type": "category",
           "settings": {
             "image": "shopify://shop_images/minimalist-eye-makeup-products-asian-style.png",
-            "title": "EYe",
+            "title": "Eye",
             "link": "shopify://collections/eye-make-up"
           }
         },
@@ -228,19 +166,8 @@
       ],
       "name": "Category Circles",
       "settings": {
-        "title": "Shop by Category",
-        "bg_color": "#ffffff",
-        "padding_y": 25
-      }
-    },
-    "divider_W4cWCL": {
-      "type": "divider",
-      "name": "Douyin Section Divider",
-      "settings": {
-        "thickness": 1,
-        "line_color": "#f3f3f3",
-        "margin_top": 0,
-        "margin_bottom": 0
+        "title": "Shop by category",
+        "columns": 4
       }
     },
     "ds_faq_PBjGQB": {
@@ -257,7 +184,7 @@
           "type": "qa",
           "settings": {
             "question": "How long does delivery take?",
-            "answer": "<p>Orders are dispatched within 48 hours and delivered pan-India via Delhivery and Speed Post, typically in 5–7 business days.</p>"
+            "answer": "<p>Orders are dispatched within 48 hours and delivered pan-India via Delhivery and Speed Post, typically in 5\u20137 business days.</p>"
           }
         },
         "qa_yG8VBh": {
@@ -278,21 +205,21 @@
           "type": "qa",
           "settings": {
             "question": "What is your return policy?",
-            "answer": "<p>Unopened products can be returned within 7 days of delivery. Just message our support team — approved refunds go back to your original payment method.</p>"
+            "answer": "<p>Unopened products can be returned within 7 days of delivery. Just message our support team \u2014 approved refunds go back to your original payment method.</p>"
           }
         },
         "qa_kjcdiff": {
           "type": "qa",
           "settings": {
             "question": "What's the difference between K-beauty, J-beauty and C-beauty?",
-            "answer": "<p><strong>K-beauty</strong> (Korean) is about glowy \"glass skin\" — layered hydration, essences, sheet masks and cushion makeup. <strong>J-beauty</strong> (Japanese) is gentle and minimalist, focused on cleansing, hydration and sun protection. <strong>C-beauty</strong> (Chinese) brings bold, trend-led makeup and innovative formulas. Douyin Shop curates the best of all three for India.</p>"
+            "answer": "<p><strong>K-beauty</strong> (Korean) is about glowy \"glass skin\" \u2014 layered hydration, essences, sheet masks and cushion makeup. <strong>J-beauty</strong> (Japanese) is gentle and minimalist, focused on cleansing, hydration and sun protection. <strong>C-beauty</strong> (Chinese) brings bold, trend-led makeup and innovative formulas. Douyin Shop curates the best of all three for India.</p>"
           }
         },
         "qa_indianskin": {
           "type": "qa",
           "settings": {
             "question": "Are these products suitable for Indian skin and weather?",
-            "answer": "<p>Yes — we pick lightweight, non-greasy formulas that suit humid Indian conditions, plus high-SPF sunscreens and hydrating skincare for a range of skin tones and types.</p>"
+            "answer": "<p>Yes \u2014 we pick lightweight, non-greasy formulas that suit humid Indian conditions, plus high-SPF sunscreens and hydrating skincare for a range of skin tones and types.</p>"
           }
         }
       },
@@ -313,33 +240,15 @@
         "bg_color": "#ffffff",
         "padding_y": 48
       }
-    },
-    "divider_fVd93L": {
-      "type": "divider",
-      "name": "Douyin Section Divider",
-      "settings": {
-        "thickness": 8,
-        "line_color": "#eaeaea",
-        "margin_top": 0,
-        "margin_bottom": 0
-      }
     }
   },
   "order": [
     "ds_hero_banner_AGVRMx",
-    "divider_6FLLw3",
-    "divider_jQ73nG",
     "ds_bundle",
-    "divider_JgJAbk",
     "product_minimal_car2_nD8WiE",
-    "divider_TVgpp8",
     "douyin_brands_cGwfr9",
-    "divider_RJCNdM",
     "minimal_product_carousel_4daMr8",
-    "divider_tghQQi",
     "minimal_categories_RhN8Pp",
-    "divider_W4cWCL",
-    "ds_faq_PBjGQB",
-    "divider_fVd93L"
+    "ds_faq_PBjGQB"
   ]
 }

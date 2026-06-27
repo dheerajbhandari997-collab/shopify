@@ -10,65 +10,30 @@
 {
   "sections": {
     "ds_hero_banner_AGVRMx": {
-      "type": "ds-hero-banner",
+      "type": "ds-crisp-hero",
       "blocks": {
         "slide_LPknJe": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/Lucky-scoop-douyinshop-banner.jpg",
-            "link": "shopify://products/lucky-scoop",
-            "badge": "MEGA DEAL",
-            "heading": "Lucky Scoop",
-            "subheading": "Limited period availability"
-          }
-        },
-        "slide_TDGYjh": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/gege-bear-banner-douyinshop.jpg",
-            "link": "/search?type=product&q=gege+bear",
-            "badge": "",
-            "heading": "Gege Bear",
-            "subheading": "Best collection"
-          }
-        },
-        "slide_YpnwDe": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/cappuvini-banner-douyinshop.jpg",
-            "link": "/search?type=product&q=cappuvini",
-            "badge": "",
-            "heading": "CAPPUVINI",
-            "subheading": "Your favorite picks"
-          }
-        },
-        "slide_WqhDef": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/YSL-banner-douyinshop.jpg",
-            "link": "/search?type=product&q=ysl",
-            "badge": "Huge Discounts",
-            "heading": "YSL",
-            "subheading": "Premium picks"
+            "image": "",
+            "overlay": 30,
+            "align": "left",
+            "eyebrow": "K · J · C Beauty",
+            "heading": "Beauty, refined.",
+            "text": "Curated Korean, Japanese & Chinese beauty — skincare, makeup and fragrance, shipped across India.",
+            "cta_label": "Shop the edit",
+            "cta_link": "shopify://collections/all",
+            "cta_style": "cz-btn--light"
           }
         }
       },
       "block_order": [
-        "slide_LPknJe",
-        "slide_TDGYjh",
-        "slide_YpnwDe",
-        "slide_WqhDef"
+        "slide_LPknJe"
       ],
-      "name": "Hero Banner (rounded)",
+      "name": "Crisp Hero",
       "settings": {
-        "mobile_ratio": "1/1",
-        "desktop_ratio": "21/9",
-        "corner_radius": 24,
-        "autoplay_delay": 5,
-        "show_counter": true,
-        "show_dots": true,
-        "padding_y": 8,
-        "side_padding": 12
+        "height": "tall",
+        "autoplay": 6
       }
     },
     "divider_6FLLw3": {

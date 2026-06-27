@@ -1,0 +1,52 @@
+{
+  "current": {
+    "heading_font": "tenor_sans_n4",
+    "body_font": "dm_sans_n4",
+    "heading_scale": 100,
+    "body_scale": 100,
+    "heading_letter_spacing": 0,
+    "heading_uppercase": true,
+
+    "color_bg": "#ffffff",
+    "color_bg_soft": "#f2f2f2",
+    "color_ink": "#000000",
+    "color_muted": "#b2b2b2",
+    "color_line": "#dddddd",
+    "color_on_dark": "#ffffff",
+    "header_bg": "#000000",
+    "header_text": "#ffffff",
+    "footer_bg": "#000000",
+    "footer_text": "#ffffff",
+    "badge_sale_bg": "#ffffff",
+    "badge_sale_text": "#000000",
+    "badge_soldout_bg": "#000000",
+    "badge_soldout_text": "#ffffff",
+    "badge_discount_bg": "#e50000",
+    "badge_discount_text": "#ffffff",
+    "color_success": "#496716",
+    "color_error": "#ff0000",
+
+    "page_width": 1600,
+    "section_spacing": 80,
+    "card_radius": 30,
+    "product_card_radius": 25,
+    "button_radius": 100,
+    "input_radius": 40,
+
+    "cart_type": "drawer",
+    "free_shipping_threshold": 999,
+    "cart_enable_note": true,
+    "cart_enable_shipping_estimate": true,
+    "badge_freegift_label": "FREEGIFT",
+
+    "inventory_urgency_threshold": 10,
+    "enable_share": true,
+    "enable_quick_view": true,
+
+    "badge_sale_label": "SALE",
+    "badge_soldout_label": "SOLD OUT"
+  },
+  "presets": {
+    "Douyin Shop": {}
+  }
+}

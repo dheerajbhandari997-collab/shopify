@@ -1,0 +1,15 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": {}
+    },
+    "mobile-tab-bar": {
+      "type": "mobile-tab-bar",
+      "settings": {}
+    }
+  },
+  "order": ["footer", "mobile-tab-bar"]
+}

@@ -1,0 +1,245 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Douyin Shop",
+    "theme_version": "1.0.0",
+    "theme_author": "Douyin Shop",
+    "theme_documentation_url": "https://douyinshop.in",
+    "theme_support_url": "https://douyinshop.in"
+  },
+
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Fonts"
+      },
+      {
+        "type": "font_picker",
+        "id": "heading_font",
+        "label": "Heading font",
+        "default": "tenor_sans_n4",
+        "info": "Display / titles. Reference uses Tenor Sans (a sans, not a serif)."
+      },
+      {
+        "type": "font_picker",
+        "id": "body_font",
+        "label": "Body font",
+        "default": "dm_sans_n4",
+        "info": "Body, navigation, prices, buttons. Reference uses DM Sans. Accent font (Inter) is loaded separately."
+      },
+      {
+        "type": "header",
+        "content": "Scale"
+      },
+      {
+        "type": "range",
+        "id": "heading_scale",
+        "label": "Heading size scale",
+        "min": 80,
+        "max": 130,
+        "step": 5,
+        "unit": "%",
+        "default": 100
+      },
+      {
+        "type": "range",
+        "id": "body_scale",
+        "label": "Body size scale",
+        "min": 90,
+        "max": 130,
+        "step": 5,
+        "unit": "%",
+        "default": 100
+      },
+      {
+        "type": "range",
+        "id": "heading_letter_spacing",
+        "label": "Heading letter spacing",
+        "min": 0,
+        "max": 6,
+        "step": 1,
+        "unit": "px",
+        "default": 0
+      },
+      {
+        "type": "checkbox",
+        "id": "heading_uppercase",
+        "label": "Uppercase headings",
+        "default": true
+      }
+    ]
+  },
+
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Base"
+      },
+      { "type": "color", "id": "color_bg", "label": "Background", "default": "#ffffff" },
+      { "type": "color", "id": "color_bg_soft", "label": "Soft panel background", "default": "#f2f2f2" },
+      { "type": "color", "id": "color_ink", "label": "Text / ink", "default": "#000000" },
+      { "type": "color", "id": "color_muted", "label": "Muted / secondary text", "default": "#b2b2b2" },
+      { "type": "color", "id": "color_line", "label": "Hairlines / dividers", "default": "#dddddd" },
+      { "type": "color", "id": "color_on_dark", "label": "Text on dark", "default": "#ffffff" },
+      {
+        "type": "header",
+        "content": "Header & footer"
+      },
+      { "type": "color", "id": "header_bg", "label": "Header background", "default": "#000000" },
+      { "type": "color", "id": "header_text", "label": "Header text", "default": "#ffffff" },
+      { "type": "color", "id": "footer_bg", "label": "Footer background", "default": "#000000" },
+      { "type": "color", "id": "footer_text", "label": "Footer text", "default": "#ffffff" },
+      {
+        "type": "header",
+        "content": "Badges"
+      },
+      { "type": "color", "id": "badge_sale_bg", "label": "Sale badge background", "default": "#ffffff" },
+      { "type": "color", "id": "badge_sale_text", "label": "Sale badge text", "default": "#000000" },
+      { "type": "color", "id": "badge_soldout_bg", "label": "Sold-out badge background", "default": "#000000" },
+      { "type": "color", "id": "badge_soldout_text", "label": "Sold-out badge text", "default": "#ffffff" },
+      { "type": "color", "id": "badge_discount_bg", "label": "Discount / FREEGIFT chip background", "default": "#e50000" },
+      { "type": "color", "id": "badge_discount_text", "label": "Discount / FREEGIFT chip text", "default": "#ffffff" },
+      {
+        "type": "header",
+        "content": "Functional"
+      },
+      { "type": "color", "id": "color_success", "label": "Free-shipping bar", "default": "#496716" },
+      { "type": "color", "id": "color_error", "label": "Urgency / error", "default": "#ff0000" }
+    ]
+  },
+
+  {
+    "name": "Layout",
+    "settings": [
+      {
+        "type": "range",
+        "id": "page_width",
+        "label": "Inner content width",
+        "min": 1200,
+        "max": 2400,
+        "step": 40,
+        "unit": "px",
+        "default": 1600,
+        "info": "Sections run full-bleed; this caps the inner wrapper for centered content."
+      },
+      {
+        "type": "range",
+        "id": "section_spacing",
+        "label": "Section vertical spacing",
+        "min": 20,
+        "max": 120,
+        "step": 4,
+        "unit": "px",
+        "default": 80
+      },
+      {
+        "type": "header",
+        "content": "Corner radius"
+      },
+      { "type": "range", "id": "card_radius", "label": "Card radius", "min": 0, "max": 50, "step": 1, "unit": "px", "default": 30 },
+      { "type": "range", "id": "product_card_radius", "label": "Product card radius", "min": 0, "max": 50, "step": 1, "unit": "px", "default": 25 },
+      { "type": "range", "id": "button_radius", "label": "Button radius", "min": 0, "max": 100, "step": 2, "unit": "px", "default": 100 },
+      { "type": "range", "id": "input_radius", "label": "Input radius", "min": 0, "max": 50, "step": 1, "unit": "px", "default": 40 }
+    ]
+  },
+
+  {
+    "name": "Branding",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon"
+      }
+    ]
+  },
+
+  {
+    "name": "Cart",
+    "settings": [
+      {
+        "type": "select",
+        "id": "cart_type",
+        "label": "Cart type",
+        "options": [
+          { "value": "drawer", "label": "Drawer" },
+          { "value": "page", "label": "Page" }
+        ],
+        "default": "drawer"
+      },
+      {
+        "type": "number",
+        "id": "free_shipping_threshold",
+        "label": "Free-shipping threshold",
+        "info": "In your store currency (e.g. 999 for ₹999). 0 disables the progress bar.",
+        "default": 999
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_enable_note",
+        "label": "Enable order note",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_enable_shipping_estimate",
+        "label": "Enable shipping estimator",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "badge_freegift_label",
+        "label": "Free-gift chip label",
+        "default": "FREEGIFT"
+      }
+    ]
+  },
+
+  {
+    "name": "Product",
+    "settings": [
+      {
+        "type": "number",
+        "id": "inventory_urgency_threshold",
+        "label": "Low-stock urgency threshold",
+        "info": "Show the urgency message when tracked inventory is at or below this number.",
+        "default": 10
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_share",
+        "label": "Enable social share on product",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_quick_view",
+        "label": "Enable quick view on product cards",
+        "default": true
+      }
+    ]
+  },
+
+  {
+    "name": "Badges",
+    "settings": [
+      { "type": "text", "id": "badge_sale_label", "label": "Sale label", "default": "SALE" },
+      { "type": "text", "id": "badge_soldout_label", "label": "Sold-out label", "default": "SOLD OUT" }
+    ]
+  },
+
+  {
+    "name": "Social",
+    "settings": [
+      { "type": "text", "id": "social_facebook", "label": "Facebook URL" },
+      { "type": "text", "id": "social_instagram", "label": "Instagram URL" },
+      { "type": "text", "id": "social_tiktok", "label": "TikTok URL" },
+      { "type": "text", "id": "social_youtube", "label": "YouTube URL" },
+      { "type": "text", "id": "social_pinterest", "label": "Pinterest URL" }
+    ]
+  }
+]

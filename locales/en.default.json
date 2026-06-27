@@ -1,0 +1,195 @@
+{
+  "general": {
+    "meta": {
+      "tags": "Tagged \"{{ tags }}\"",
+      "page": "Page {{ page }}"
+    },
+    "search": {
+      "search": "Search",
+      "placeholder": "Search our store",
+      "submit": "Search",
+      "clear": "Clear",
+      "results_with_count": "{{ count }} results found for \"{{ terms }}\"",
+      "no_results": "No results found for \"{{ terms }}\". Check the spelling or use a different word or phrase.",
+      "suggestions": "Suggestions",
+      "products": "Products",
+      "results_heading": "Search results"
+    },
+    "pagination": {
+      "label": "Pagination",
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {{ number }}"
+    },
+    "social": {
+      "share_on_facebook": "Share on Facebook",
+      "share_on_x": "Share on X",
+      "share_on_pinterest": "Pin on Pinterest",
+      "share_on_telegram": "Share on Telegram",
+      "share_on_whatsapp": "Share on WhatsApp",
+      "share_by_email": "Share by email",
+      "follow_on_facebook": "Facebook",
+      "follow_on_instagram": "Instagram",
+      "follow_on_tiktok": "TikTok",
+      "follow_on_youtube": "YouTube",
+      "follow_on_pinterest": "Pinterest"
+    }
+  },
+
+  "accessibility": {
+    "skip_to_content": "Skip to content",
+    "refresh_page": "Choosing a selection results in a full page refresh.",
+    "close": "Close",
+    "menu": "Menu",
+    "cart": "Cart",
+    "account": "Account",
+    "search": "Search",
+    "home": "Home",
+    "shop": "Shop",
+    "previous": "Previous slide",
+    "next": "Next slide",
+    "loading": "Loading…",
+    "unit_price_separator": "per",
+    "error": "Error"
+  },
+
+  "sections": {
+    "announcement": {
+      "message": "Exclusive Beauty Deals – Limited Time Only!"
+    },
+    "header": {
+      "menu": "Menu",
+      "cart_count": {
+        "one": "{{ count }} item",
+        "other": "{{ count }} items"
+      },
+      "account": "Account",
+      "search": "Search",
+      "home": "Home"
+    },
+    "footer": {
+      "newsletter_heading": "Glow in your inbox",
+      "newsletter_label": "Email",
+      "newsletter_placeholder": "Enter your email",
+      "newsletter_button": "Subscribe",
+      "newsletter_success": "Thanks for subscribing.",
+      "copyright": "Douyin Shop",
+      "powered_by": "Powered by Shopify"
+    },
+    "marquee": {
+      "default_text": "Special Offers on Skincare!"
+    }
+  },
+
+  "products": {
+    "product": {
+      "add_to_cart": "Add to cart",
+      "sold_out": "Sold out",
+      "unavailable": "Unavailable",
+      "on_sale": "Sale",
+      "from_price_html": "From {{ price }}",
+      "regular_price": "Regular price",
+      "sale_price": "Sale price",
+      "price_per_unit": "{{ price }} / {{ unit }}",
+      "quantity": "Quantity",
+      "increase_quantity": "Increase quantity",
+      "decrease_quantity": "Decrease quantity",
+      "shipping_link": "Shipping",
+      "shipping_calculated": "calculated at checkout.",
+      "low_stock_html": "Hurry, only {{ count }} item left in stock!",
+      "low_stock_plural_html": "Hurry, only {{ count }} items left in stock!",
+      "view_full_details": "View full details"
+    },
+    "facets": {
+      "filter": "Filter",
+      "clear": "Clear",
+      "clear_all": "Clear all",
+      "apply": "Apply",
+      "sort_by_label": "Sort by",
+      "results_count": {
+        "one": "{{ count }} product",
+        "other": "{{ count }} products"
+      },
+      "grid": "Grid"
+    }
+  },
+
+  "cart": {
+    "general": {
+      "title": "Shopping bag",
+      "empty": "Your cart is empty",
+      "continue_shopping": "Continue shopping",
+      "subtotal": "Subtotal",
+      "estimated_total": "Total",
+      "taxes_and_shipping_at_checkout": "Taxes, discounts and shipping calculated at checkout.",
+      "checkout": "Check out",
+      "view_cart": "View cart",
+      "remove": "Remove",
+      "note": "Order special instructions",
+      "estimate_shipping": "Estimate shipping",
+      "free_shipping_unlocked": "You got free shipping.",
+      "free_shipping_remaining_html": "Spend {{ amount }} more for free shipping",
+      "free_gift": "FREEGIFT",
+      "heading": "Shopping bag",
+      "description": "Add a short description about your cart.",
+      "empty_outline": "Add items in your cart"
+    }
+  },
+
+  "newsletter": {
+    "label": "Email",
+    "success": "Thanks for subscribing.",
+    "button": "Subscribe"
+  },
+
+  "templates": {
+    "404": {
+      "title": "Page not found",
+      "subtext": "The page you were looking for does not exist."
+    },
+    "search": {
+      "title": "Search results",
+      "no_results": "No results found.",
+      "search_for": "Search for…"
+    },
+    "contact": {
+      "form": {
+        "name": "Name",
+        "email": "Email",
+        "phone": "Phone number",
+        "message": "Message",
+        "send": "Send",
+        "post_success": "Thanks for contacting us. We'll get back to you as soon as possible."
+      }
+    }
+  },
+
+  "customer": {
+    "account": {
+      "title": "Account",
+      "details": "Account details",
+      "view_addresses": "View addresses",
+      "return": "Return to account details"
+    },
+    "log_in": "Log in",
+    "log_out": "Log out",
+    "login_page": {
+      "title": "Login",
+      "email": "Email",
+      "password": "Password",
+      "sign_in": "Sign in",
+      "create_account": "Create account",
+      "forgot_password": "Forgot your password?"
+    },
+    "register": {
+      "title": "Create account",
+      "submit": "Create"
+    },
+    "orders": {
+      "title": "Order history",
+      "order_number": "Order",
+      "date": "Date",
+      "total": "Total"
+    }
+  }
+}

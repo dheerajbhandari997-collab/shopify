@@ -1,0 +1,284 @@
+/* =============================================================================
+   base.css — design tokens + resets for the Douyin Shop original theme build
+   Values are MEASURED from the live reference (see TOKENS-MEASURED.md).
+   This is the brief's own design system, reproduced in fresh original code.
+   Fonts (Tenor Sans / DM Sans / Inter) are public Google Fonts (SIL OFL) — load
+   them via the theme's font picker or @font-face from Google. Do NOT use the
+   reference theme's bundled GTStandard face.
+
+   Every value here should also be exposed through settings_schema.json so the
+   merchant can fine-tune in the theme editor. Defaults below match the reference.
+   ============================================================================= */
+
+:root {
+  /* ---- Typography: families ------------------------------------------------ */
+  --heading-font: "Tenor Sans", sans-serif;   /* 400 only — display / titles */
+  --body-font:    "DM Sans", sans-serif;       /* 400/700 (+italic) — body/UI/price/buttons */
+  --accent-font:  "Inter", sans-serif;         /* 400/700 — accents */
+
+  --heading-weight: 400;
+  --heading-line-height: 1.1;
+  --heading-letter-spacing: 0px;
+  --body-weight: 400;
+  --body-line-height: 1.5;
+  --body-letter-spacing: 0px;
+
+  /* global type scaling knobs (expose as theme settings) */
+  --heading-font-scale: 1;
+  --body-font-scale: 1;
+
+  /* ---- Typography: scale (desktop; measured) ------------------------------- */
+  --h1-large: calc(var(--heading-font-scale) * 120px);
+  --h1:       calc(var(--heading-font-scale) * 100px);
+  --h2:       calc(var(--heading-font-scale) * 70px);
+  --h3:       calc(var(--heading-font-scale) * 60px);
+  --h4:       calc(var(--heading-font-scale) * 50px);
+  --h5:       calc(var(--heading-font-scale) * 40px);
+  --h6:       calc(var(--heading-font-scale) * 28px);
+  --h6-small: calc(var(--heading-font-scale) * 20px);
+
+  --text-xxs: calc(var(--body-font-scale) * 12px);
+  --text-xs:  calc(var(--body-font-scale) * 14px);
+  --text-sm:  calc(var(--body-font-scale) * 16px);
+  --text:     calc(var(--body-font-scale) * 18px);
+  --text-md:  calc(var(--body-font-scale) * 20px);
+  --text-lg:  calc(var(--body-font-scale) * 22px);
+  --text-xl:  calc(var(--body-font-scale) * 26px);
+  --text-xxl: calc(var(--body-font-scale) * 28px);
+
+  --text-stroke-width: 1px;          /* outline-effect headlines */
+  --text-bgshape-stroke-width: 8px;  /* shaped/outlined hero headings */
+
+  /* ---- Core colors (measured) ---------------------------------------------- */
+  --color-bg: #ffffff;
+  --color-bg-soft: #f2f2f2;          /* light grey panels / cart bg */
+  --color-ink: #000000;              /* primary text, black header/footer, buttons */
+  --color-ink-1b: #1b1b1b;
+  --color-ink-1d: #1d1d1d;
+  --color-line: #dddddd;             /* hairlines, dividers, compare-at strike */
+  --color-on-dark: #ffffff;
+  --color-muted: #b2b2b2;            /* soft grey text (rgb 178,178,178) */
+  --color-muted-2: #bdbdc1;          /* (rgb 189,189,193) */
+
+  /* warm neutral section backgrounds (measured) */
+  --color-tan: #ad937c;
+  --color-tan-2: #d8b39b;
+  --color-sand: #d8ccb5;
+  --color-cream: #f2e5d2;
+  --color-espresso: #3f280c;
+  --color-brown-text: #382718;
+
+  /* lilac / plum / blue promo blocks (measured) */
+  --color-lilac: #dbbbe3;
+  --color-lilac-soft: #e5ddf5;
+  --color-plum: #54346f;
+  --color-periwinkle: #bfccd8;
+
+  /* ---- Functional / badge colors (measured) -------------------------------- */
+  --badge-sale-bg: #ffffff;       --badge-sale-text: #000000;     /* SALE: white bg, black text */
+  --badge-soldout-bg: #000000;    --badge-soldout-text: #ffffff;  /* SOLDOUT: black bg, white text */
+  --badge-discount-bg: #e50000;   --badge-discount-text: #ffffff; /* discount / FREEGIFT chip */
+  --badge-preorder-bg: #8f00ff;   --badge-preorder-text: #ffffff;
+  --badge-custom-bg: #000080;     --badge-custom-text: #ffffff;
+
+  --color-success: #496716;       /* free-shipping bar fill */
+  --color-ship-bar-alt: #7ea341;  /* brighter green variant */
+  --color-error: #ff0000;         /* urgency / error */
+  --color-pink-accent: #d46692;
+
+  --overlay-rgb: 0, 0, 0;         --overlay-opacity: 0.3;
+  --backdrop-rgb: 0, 0, 0;        --backdrop-opacity: 0.7;
+
+  /* ---- Radius (measured) --------------------------------------------------- */
+  --section-radius: 50px;
+  --card-radius: 30px;
+  --product-card-radius: 25px;
+  --button-radius: 100px;
+  --form-input-radius: 40px;
+  --progress-radius: 20px;        /* free-shipping bar */
+  --slider-arrow-size: 48px;
+  --slider-arrow-radius: 48px;
+
+  /* ---- Imagery ratios (measured) ------------------------------------------- */
+  --image-ratio: 100%;
+  --img-square: 100%;
+  --img-portrait: 130%;
+  --img-landscape: 75%;
+
+  /* ---- Spacing / layout (measured) ----------------------------------------- */
+  --container: 100%;              /* full-bleed; pad via inner wrappers */
+  --gutter: 20px;
+  --spacer-height: 100px;
+  --border-size: 1px;
+
+  /* ---- Shadows (measured) -------------------------------------------------- */
+  --shadow-card: 0 10px 30px rgba(65, 72, 86, 0.05);
+  --shadow-up:   0 -3px 30px -5px rgba(0, 0, 0, 0.25);  /* sticky bars / drawer top */
+
+  /* ---- Buttons ------------------------------------------------------------- */
+  --button-font-family: var(--body-font);
+  --button-font-weight: var(--body-weight);
+  --button-text-transform: none;
+}
+
+/* Responsive type: scale headings down on small screens.
+   TODO(confirm): exact mobile sizes from mobile capture; these are sensible steps. */
+@media (max-width: 749px) {
+  :root {
+    --h1-large: calc(var(--heading-font-scale) * 56px);
+    --h1:       calc(var(--heading-font-scale) * 44px);
+    --h2:       calc(var(--heading-font-scale) * 34px);
+    --h3:       calc(var(--heading-font-scale) * 28px);
+    --h4:       calc(var(--heading-font-scale) * 24px);
+    --h5:       calc(var(--heading-font-scale) * 22px);
+    --h6:       calc(var(--heading-font-scale) * 20px);
+  }
+}
+
+/* =============================================================================
+   Minimal reset
+   ============================================================================= */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--body-font);
+  font-weight: var(--body-weight);
+  font-size: var(--text-sm);
+  line-height: var(--body-line-height);
+  letter-spacing: var(--body-letter-spacing);
+  color: var(--color-ink);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--heading-font);
+  font-weight: var(--heading-weight);
+  line-height: var(--heading-line-height);
+  letter-spacing: var(--heading-letter-spacing);
+  margin: 0;
+}
+h1 { font-size: var(--h1); }
+h2 { font-size: var(--h2); }
+h3 { font-size: var(--h3); }
+h4 { font-size: var(--h4); }
+h5 { font-size: var(--h5); }
+h6 { font-size: var(--h6); }
+img, picture, svg, video { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; }
+
+/* =============================================================================
+   Shared component primitives (extend in component-*.css)
+   ============================================================================= */
+
+/* Pill buttons: solid = filled black; outline = bordered. (Theme uses
+   button-solid / button-outlined / button-block / button-medium naming —
+   reproduce the variants with your OWN class names.) */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 8px;
+  padding: 16px 28px;
+  border-radius: var(--button-radius);
+  font-family: var(--button-font-family);
+  font-weight: var(--button-weight, 400);
+  font-size: var(--text-sm);
+  border: var(--border-size) solid var(--color-ink);
+  transition: opacity .2s ease, background-color .2s ease, color .2s ease;
+}
+.btn--solid   { background: var(--color-ink); color: var(--color-on-dark); }
+.btn--outline { background: transparent; color: var(--color-ink); }
+.btn--block   { display: flex; width: 100%; }
+.btn--solid:hover { opacity: .85; }
+.btn--outline:hover { background: var(--color-ink); color: var(--color-on-dark); }
+
+/* Badges */
+.badge { display: inline-block; padding: 4px 12px; border-radius: var(--button-radius);
+         font-size: var(--text-xxs); line-height: 1; }
+.badge--sale    { background: var(--badge-sale-bg);    color: var(--badge-sale-text); }
+.badge--soldout { background: var(--badge-soldout-bg); color: var(--badge-soldout-text); }
+.badge--discount{ background: var(--badge-discount-bg);color: var(--badge-discount-text); }
+
+/* Inputs (newsletter / search) — very rounded */
+.input {
+  border-radius: var(--form-input-radius);
+  border: var(--border-size) solid var(--color-line);
+  padding: 14px 20px;
+  font: inherit;
+  background: transparent;
+}
+
+/* Outline-effect headline span */
+.text-outline {
+  -webkit-text-stroke: var(--text-stroke-width) currentColor;
+  color: transparent;
+}
+
+/* =============================================================================
+   Layout utilities (shared; loaded globally via base.css)
+   ============================================================================= */
+
+/* Inner content wrapper. Sections are full-bleed; this caps centered content. */
+.page-width {
+  width: 100%;
+  max-width: var(--page-width, 1600px);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+@media (min-width: 990px) {
+  .page-width { padding-inline: 40px; }
+}
+
+.section-spacing {
+  padding-block: var(--section-spacing, 80px);
+}
+
+/* Screen-reader-only text */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  clip: rect(0 0 0 0); clip-path: inset(50%);
+  overflow: hidden; white-space: nowrap;
+}
+
+/* Skip link */
+.skip-to-content {
+  position: absolute;
+  top: -60px; left: 8px; z-index: 1000;
+  padding: 10px 18px;
+  background: var(--color-ink); color: var(--color-on-dark);
+  border-radius: var(--button-radius);
+  transition: top .2s ease;
+}
+.skip-to-content:focus { top: 8px; }
+
+/* Body scroll lock while a drawer/overlay is open */
+html.scroll-locked { overflow: hidden; }
+html.scroll-locked body { overflow: hidden; }
+
+/* Generic full-screen backdrop used by drawers/overlays */
+.overlay-backdrop {
+  position: fixed; inset: 0; z-index: 60;
+  background: rgba(var(--backdrop-rgb), var(--backdrop-opacity));
+  opacity: 0; visibility: hidden;
+  transition: opacity .3s ease, visibility .3s ease;
+}
+.overlay-backdrop.is-open { opacity: 1; visibility: visible; }
+
+/* Pill "ghost"/control used across header, toolbars */
+.pill-control {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 18px;
+  border: var(--border-size) solid var(--color-line);
+  border-radius: var(--button-radius);
+  background: transparent; color: inherit;
+  font-size: var(--text-xs);
+  line-height: 1;
+}
+
+/* Accessibility floor */
+:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}

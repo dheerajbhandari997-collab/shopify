@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}" class="no-js">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="theme-color" content="{{ settings.color_ink }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {%- endif -%}
+
+    <title>
+      {{ page_title }}
+      {%- if current_tags %} &ndash; {{ 'general.meta.tags' | t: tags: current_tags | join: ', ' }}{% endif -%}
+      {%- if current_page != 1 %} &ndash; {{ 'general.meta.page' | t: page: current_page }}{% endif -%}
+      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+    </title>
+
+    {%- if page_description -%}
+      <meta name="description" content="{{ page_description | escape }}">
+    {%- endif -%}
+
+    <script>document.documentElement.className = document.documentElement.className.replace('no-js','js');</script>
+
+    {%- comment -%} Fonts: Tenor Sans + DM Sans via Shopify font library; Inter via Google (not in Shopify lib). {%- endcomment -%}
+    {%- liquid
+      assign heading_font = settings.heading_font
+      assign body_font = settings.body_font
+      assign body_font_bold = body_font | font_modify: 'weight', '700'
+      assign body_font_italic = body_font | font_modify: 'style', 'italic'
+    -%}
+    {{ heading_font | font_face: font_display: 'swap' }}
+    {{ body_font | font_face: font_display: 'swap' }}
+    {{ body_font_bold | font_face: font_display: 'swap' }}
+    {{ body_font_italic | font_face: font_display: 'swap' }}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,700;1,400;1,700&display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,700;1,400;1,700&display=swap"></noscript>
+
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+
+    {%- comment -%} Merchant settings override the design tokens defined in base.css. {%- endcomment -%}
+    <style>
+      :root {
+        --heading-font: {{ heading_font.family }}, {{ heading_font.fallback_families }};
+        --heading-weight: {{ heading_font.weight }};
+        --body-font: {{ body_font.family }}, {{ body_font.fallback_families }};
+        --body-weight: {{ body_font.weight }};
+        --heading-font-scale: {{ settings.heading_scale | divided_by: 100.0 }};
+        --body-font-scale: {{ settings.body_scale | divided_by: 100.0 }};
+        --heading-letter-spacing: {{ settings.heading_letter_spacing }}px;
+
+        --color-bg: {{ settings.color_bg }};
+        --color-bg-soft: {{ settings.color_bg_soft }};
+        --color-ink: {{ settings.color_ink }};
+        --color-line: {{ settings.color_line }};
+        --color-on-dark: {{ settings.color_on_dark }};
+        --color-muted: {{ settings.color_muted }};
+
+        --color-header-bg: {{ settings.header_bg }};
+        --color-header-text: {{ settings.header_text }};
+        --color-footer-bg: {{ settings.footer_bg }};
+        --color-footer-text: {{ settings.footer_text }};
+
+        --badge-sale-bg: {{ settings.badge_sale_bg }};        --badge-sale-text: {{ settings.badge_sale_text }};
+        --badge-soldout-bg: {{ settings.badge_soldout_bg }};  --badge-soldout-text: {{ settings.badge_soldout_text }};
+        --badge-discount-bg: {{ settings.badge_discount_bg }};--badge-discount-text: {{ settings.badge_discount_text }};
+        --color-success: {{ settings.color_success }};
+        --color-error: {{ settings.color_error }};
+
+        --page-width: {{ settings.page_width }}px;
+        --section-spacing: {{ settings.section_spacing }}px;
+        --card-radius: {{ settings.card_radius }}px;
+        --button-radius: {{ settings.button_radius }}px;
+        --product-card-radius: {{ settings.product_card_radius }}px;
+        --form-input-radius: {{ settings.input_radius }}px;
+      }
+      {%- if settings.heading_uppercase -%}
+      h1, h2, h3, h4, h5, h6, .heading-font { text-transform: uppercase; }
+      {%- endif -%}
+    </style>
+
+    {%- comment -%} Cart count + free-ship threshold exposed to JS modules. {%- endcomment -%}
+    <script>
+      window.theme = {
+        routes: {
+          cart_url: '{{ routes.cart_url }}',
+          cart_add_url: '{{ routes.cart_add_url }}',
+          cart_change_url: '{{ routes.cart_change_url }}',
+          cart_update_url: '{{ routes.cart_update_url }}',
+          predictive_search_url: '{{ routes.predictive_search_url }}'
+        },
+        cart: {
+          free_shipping_threshold: {{ settings.free_shipping_threshold | default: 0 | times: 100 }},
+          currency: '{{ cart.currency.iso_code }}'
+        },
+        moneyFormat: {{ shop.money_format | json }},
+        strings: {
+          addToCart: {{ 'products.product.add_to_cart' | t | json }},
+          soldOut: {{ 'products.product.sold_out' | t | json }}
+        }
+      };
+    </script>
+
+    {{ content_for_header }}
+
+    <script src="{{ 'global.js' | asset_url }}" defer="defer"></script>
+  </head>
+
+  <body class="template-{{ request.page_type | handle }}">
+    <a class="skip-to-content" href="#MainContent">{{ 'accessibility.skip_to_content' | t }}</a>
+
+    {% sections 'header-group' %}
+
+    <main id="MainContent" class="content-for-layout" role="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+    {% sections 'footer-group' %}
+
+    {%- if settings.cart_type == 'drawer' -%}
+      {% section 'cart-drawer' %}
+    {%- endif -%}
+
+    <ul hidden>
+      <li id="a11y-refresh-page-message">{{ 'accessibility.refresh_page' | t }}</li>
+    </ul>
+  </body>
+</html>

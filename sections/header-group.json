@@ -1,0 +1,19 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "settings": {}
+    },
+    "header": {
+      "type": "header",
+      "settings": {}
+    },
+    "mobile-nav-drawer": {
+      "type": "mobile-nav-drawer",
+      "settings": {}
+    }
+  },
+  "order": ["announcement-bar", "header", "mobile-nav-drawer"]
+}

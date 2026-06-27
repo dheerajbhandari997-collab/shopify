@@ -1,0 +1,192 @@
+{%- comment -%}
+  ds-crisp-header — clean editorial header (Crisp-style).
+  Announcement bar (rotating blocks) + main bar: menu + search | centered
+  wordmark/logo | account + cart with live count. Slide-in nav drawer and
+  search drawer. Self-contained markup/CSS/JS. Mona Sans + royal-blue tokens.
+{%- endcomment -%}
+
+{%- liquid
+  assign menu = linklists[section.settings.menu]
+  assign ann_blocks = section.blocks | where: 'type', 'announcement'
+-%}
+
+<div class="cz cz-head{% if section.settings.sticky %} cz-head--sticky{% endif %}" id="CzHead">
+  {%- if ann_blocks.size > 0 -%}
+    <div class="cz-ann" data-rotate="{{ section.settings.ann_rotate }}">
+      {%- for block in ann_blocks -%}
+        <div class="cz-ann__item{% if forloop.first %} is-on{% endif %}" {{ block.shopify_attributes }}>
+          {%- if block.settings.link != blank -%}<a href="{{ block.settings.link }}">{{ block.settings.text }}</a>{%- else -%}<span>{{ block.settings.text }}</span>{%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+
+  <header class="cz-head__bar">
+    <div class="cz-head__inner cz-wrap">
+      <div class="cz-head__left">
+        <button type="button" class="cz-iconbtn" aria-label="Menu" onclick="czDrawer('CzNav', true)">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <button type="button" class="cz-iconbtn cz-hide-mobile-none" aria-label="Search" onclick="czDrawer('CzSearch', true)">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+        </button>
+      </div>
+
+      <a href="{{ routes.root_url }}" class="cz-head__logo" aria-label="{{ shop.name | escape }}">
+        {%- if section.settings.logo != blank -%}
+          {%- assign lw = section.settings.logo_width | default: 130 -%}
+          <img src="{{ section.settings.logo | image_url: width: 400 }}" alt="{{ shop.name | escape }}" width="{{ lw }}" height="auto" style="width:{{ lw }}px">
+        {%- else -%}
+          <span class="cz-wordmark">{{ section.settings.wordmark | default: shop.name }}</span>
+        {%- endif -%}
+      </a>
+
+      <div class="cz-head__right">
+        <a href="{{ routes.account_url }}" class="cz-iconbtn" aria-label="Account">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        </a>
+        <button type="button" class="cz-iconbtn cz-cart" aria-label="Cart" onclick="czOpenCart()">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+          <span class="cz-cart__count{% if cart.item_count == 0 %} is-empty{% endif %}" id="CzCartCount">{{ cart.item_count }}</span>
+        </button>
+      </div>
+    </div>
+  </header>
+</div>
+
+{%- comment -%} ---- Nav drawer ---- {%- endcomment -%}
+<div class="cz cz-scrim" id="CzNav-scrim" onclick="czDrawer('CzNav', false)"></div>
+<aside class="cz cz-drawer cz-drawer--left" id="CzNav" aria-hidden="true">
+  <div class="cz-drawer__head">
+    <span class="cz-drawer__title">Menu</span>
+    <button type="button" class="cz-iconbtn" aria-label="Close" onclick="czDrawer('CzNav', false)">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+    </button>
+  </div>
+  <nav class="cz-nav">
+    {%- for link in menu.links -%}
+      <a class="cz-nav__link" href="{{ link.url }}">{{ link.title }}</a>
+    {%- endfor -%}
+  </nav>
+  <div class="cz-drawer__foot">
+    <a href="{{ routes.account_url }}" class="cz-nav__sub">Account</a>
+    <a href="{{ routes.all_products_collection_url }}" class="cz-nav__sub">Shop all</a>
+  </div>
+</aside>
+
+{%- comment -%} ---- Search drawer ---- {%- endcomment -%}
+<div class="cz cz-scrim" id="CzSearch-scrim" onclick="czDrawer('CzSearch', false)"></div>
+<aside class="cz cz-drawer cz-drawer--top" id="CzSearch" aria-hidden="true">
+  <form action="{{ routes.search_url }}" method="get" class="cz-search" role="search">
+    <input type="search" name="q" class="cz-search__input" placeholder="Search products…" autocomplete="off" aria-label="Search">
+    <input type="hidden" name="type" value="product">
+    <button type="submit" class="cz-iconbtn" aria-label="Search">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+    </button>
+    <button type="button" class="cz-iconbtn" aria-label="Close" onclick="czDrawer('CzSearch', false)">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+    </button>
+  </form>
+</aside>
+
+<style>
+  .cz-head { background: #fff; }
+  .cz-head--sticky { position: sticky; top: 0; z-index: 60; }
+  /* announcement */
+  .cz-ann { background: var(--cz-blue); color: #fff; text-align: center; font-size: 12px; letter-spacing: .04em; min-height: 34px; display: flex; align-items: center; justify-content: center; position: relative; }
+  .cz-ann__item { display: none; padding: 8px 40px; width: 100%; }
+  .cz-ann__item.is-on { display: block; }
+  .cz-ann__item a { color: #fff; text-decoration: none; }
+  /* bar */
+  .cz-head__bar { border-bottom: 1px solid var(--cz-line); background: #fff; }
+  .cz-head__inner { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 60px; }
+  .cz-head__left { display: flex; align-items: center; gap: 2px; justify-self: start; }
+  .cz-head__right { display: flex; align-items: center; gap: 2px; justify-self: end; }
+  .cz-head__logo { justify-self: center; text-decoration: none; display: inline-flex; align-items: center; }
+  .cz-wordmark { font-family: 'Mona Sans', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: .16em; text-transform: uppercase; color: var(--cz-ink); white-space: nowrap; }
+  .cz-iconbtn { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border: none; background: none; color: var(--cz-ink); cursor: pointer; border-radius: 50%; transition: background .15s ease; }
+  .cz-iconbtn:hover { background: var(--cz-bg-alt); }
+  .cz-cart { position: relative; }
+  .cz-cart__count { position: absolute; top: 4px; right: 3px; min-width: 17px; height: 17px; padding: 0 4px; background: var(--cz-blue); color: #fff; font-size: 10px; font-weight: 700; border-radius: 2000px; display: flex; align-items: center; justify-content: center; line-height: 1; }
+  .cz-cart__count.is-empty { display: none; }
+  @media (min-width: 750px) { .cz-head__inner { height: 72px; } .cz-wordmark { font-size: 23px; } }
+
+  /* scrim + drawers */
+  .cz-scrim { position: fixed; inset: 0; background: rgba(10,10,10,.42); opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility .25s; z-index: 90; }
+  .cz-scrim.is-open { opacity: 1; visibility: visible; }
+  .cz-drawer { position: fixed; z-index: 100; background: #fff; display: flex; flex-direction: column; transition: transform .32s cubic-bezier(.22,1,.36,1); }
+  .cz-drawer--left { top: 0; left: 0; height: 100%; width: min(86vw, 360px); transform: translateX(-100%); }
+  .cz-drawer--left.is-open { transform: translateX(0); }
+  .cz-drawer--top { top: 0; left: 0; right: 0; transform: translateY(-100%); padding: 0; }
+  .cz-drawer--top.is-open { transform: translateY(0); }
+  .cz-drawer__head { display: flex; align-items: center; justify-content: space-between; padding: 16px 12px 16px 20px; border-bottom: 1px solid var(--cz-line); }
+  .cz-drawer__title { font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+  .cz-nav { display: flex; flex-direction: column; padding: 8px 0; flex: 1; overflow-y: auto; }
+  .cz-nav__link { font-size: 22px; font-weight: 450; letter-spacing: -.01em; color: var(--cz-ink); text-decoration: none; padding: 14px 22px; border-bottom: 1px solid var(--cz-bg-alt); }
+  .cz-nav__link:hover { background: var(--cz-bg-alt); }
+  .cz-drawer__foot { padding: 18px 22px 26px; display: flex; flex-direction: column; gap: 12px; border-top: 1px solid var(--cz-line); }
+  .cz-nav__sub { font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--cz-ink-60); text-decoration: none; }
+  /* search */
+  .cz-search { display: flex; align-items: center; gap: 6px; padding: 14px 14px 14px 20px; max-width: var(--cz-max); margin: 0 auto; width: 100%; }
+  .cz-search__input { flex: 1; border: none; outline: none; font-family: 'Mona Sans', sans-serif; font-size: 18px; padding: 8px 0; background: none; color: var(--cz-ink); }
+  .cz-search__input::placeholder { color: var(--cz-ink-40); }
+</style>
+
+<script>
+  window.czDrawer = function (id, open) {
+    var el = document.getElementById(id);
+    var sc = document.getElementById(id + '-scrim');
+    if (!el) return;
+    el.classList.toggle('is-open', open);
+    el.setAttribute('aria-hidden', open ? 'false' : 'true');
+    if (sc) sc.classList.toggle('is-open', open);
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    if (open && id === 'CzSearch') { var i = el.querySelector('input[type=search]'); if (i) setTimeout(function(){ i.focus(); }, 250); }
+  };
+  // Cart opener: use a custom drawer if present, else fall back to /cart
+  window.czOpenCart = window.czOpenCart || function () {
+    if (typeof window.openCartDrawer === 'function') return window.openCartDrawer();
+    window.location.href = '{{ routes.cart_url }}';
+  };
+  // Live cart count
+  window.czUpdateCartCount = function (n) {
+    var c = document.getElementById('CzCartCount'); if (!c) return;
+    c.textContent = n; c.classList.toggle('is-empty', !n);
+  };
+  document.addEventListener('cart:updated', function () {
+    fetch('{{ routes.cart_url }}.js').then(function(r){return r.json();}).then(function(c){ window.czUpdateCartCount(c.item_count); }).catch(function(){});
+  });
+  // Announcement rotator
+  (function () {
+    var ann = document.querySelector('.cz-ann'); if (!ann || ann.dataset.rotate !== 'true') return;
+    var items = ann.querySelectorAll('.cz-ann__item'); if (items.length < 2) return;
+    var i = 0; setInterval(function () { items[i].classList.remove('is-on'); i = (i + 1) % items.length; items[i].classList.add('is-on'); }, 4000);
+  })();
+  // Esc closes
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { czDrawer('CzNav', false); czDrawer('CzSearch', false); } });
+</script>
+
+{% schema %}
+{
+  "name": "Crisp Header",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+    { "type": "image_picker", "id": "logo", "label": "Logo image (optional)" },
+    { "type": "range", "id": "logo_width", "min": 80, "max": 220, "step": 5, "unit": "px", "label": "Logo width", "default": 130 },
+    { "type": "text", "id": "wordmark", "label": "Wordmark (used if no logo image)", "default": "Douyin Shop" },
+    { "type": "checkbox", "id": "sticky", "label": "Sticky header", "default": true },
+    { "type": "checkbox", "id": "ann_rotate", "label": "Rotate announcements", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "announcement",
+      "name": "Announcement",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Text", "default": "Free gift on orders over ₹500 · Use code FREEGIFT" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Crisp Header" } ]
+}
+{% endschema %}

@@ -221,13 +221,167 @@
         "eyebrow": "Help",
         "heading": "Frequently asked questions"
       }
+    },
+    "cz_statement": {
+      "type": "ds-crisp-statement",
+      "blocks": {
+        "t1": {
+          "type": "text",
+          "settings": {
+            "text": "The"
+          }
+        },
+        "t2": {
+          "type": "text",
+          "settings": {
+            "text": "routine",
+            "link": "shopify://collections/all"
+          }
+        },
+        "i1": {
+          "type": "image",
+          "settings": {}
+        },
+        "t3": {
+          "type": "text",
+          "settings": {
+            "text": "never lies \u2014",
+            "italic": true
+          }
+        },
+        "t4": {
+          "type": "text",
+          "settings": {
+            "text": "your"
+          }
+        },
+        "t5": {
+          "type": "text",
+          "settings": {
+            "text": "skin",
+            "link": "shopify://collections/skin-care"
+          }
+        },
+        "i2": {
+          "type": "image",
+          "settings": {}
+        },
+        "t6": {
+          "type": "text",
+          "settings": {
+            "text": "shows it, your body knows it."
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "i1",
+        "t3",
+        "t4",
+        "t5",
+        "i2",
+        "t6"
+      ],
+      "settings": {
+        "size": 56
+      }
+    },
+    "cz_split": {
+      "type": "ds-crisp-split",
+      "blocks": {
+        "tile1": {
+          "type": "tile",
+          "settings": {
+            "width": "full",
+            "heading": "Active ingredients. No noise.",
+            "button": "Shop all",
+            "button_style": "cz-btn--light",
+            "link": "shopify://collections/all"
+          }
+        },
+        "tile2": {
+          "type": "tile",
+          "settings": {
+            "width": "half",
+            "heading": "Skin that speaks for itself",
+            "button": "Face care",
+            "button_style": "cz-btn--light",
+            "link": "shopify://collections/face-makeup"
+          }
+        },
+        "tile3": {
+          "type": "tile",
+          "settings": {
+            "width": "half",
+            "heading": "Slow down. Apply. Repeat.",
+            "button": "Shop kits",
+            "button_style": "cz-btn--dark",
+            "link": "shopify://collections/all"
+          }
+        }
+      },
+      "block_order": [
+        "tile1",
+        "tile2",
+        "tile3"
+      ],
+      "settings": {}
+    },
+    "cz_press": {
+      "type": "ds-crisp-press",
+      "blocks": {
+        "l1": {
+          "type": "logo",
+          "settings": {
+            "name": "VOGUE"
+          }
+        },
+        "l2": {
+          "type": "logo",
+          "settings": {
+            "name": "COSMOPOLITAN"
+          }
+        },
+        "l3": {
+          "type": "logo",
+          "settings": {
+            "name": "ELLE"
+          }
+        },
+        "l4": {
+          "type": "logo",
+          "settings": {
+            "name": "ALLURE"
+          }
+        },
+        "l5": {
+          "type": "logo",
+          "settings": {
+            "name": "GLAMOUR"
+          }
+        }
+      },
+      "block_order": [
+        "l1",
+        "l2",
+        "l3",
+        "l4",
+        "l5"
+      ],
+      "settings": {
+        "label": "As seen in"
+      }
     }
   },
   "order": [
     "ds_hero_banner_AGVRMx",
+    "cz_statement",
     "product_minimal_car2_nD8WiE",
+    "cz_split",
     "minimal_categories_RhN8Pp",
     "cz_feature",
+    "cz_press",
     "minimal_product_carousel_4daMr8",
     "cz_collapsible"
   ]

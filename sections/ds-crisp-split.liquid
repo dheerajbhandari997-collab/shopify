@@ -1,0 +1,68 @@
+{%- comment -%}
+  ds-crisp-split — editorial image tiles. Each tile is a full-bleed image with an
+  optional heading (top) and a pill button (bottom). Tiles can be full or half
+  width to build asymmetric editorial layouts. Original implementation.
+{%- endcomment -%}
+
+<section class="cz cz-split cz-section--tight">
+  <div class="cz-wrap">
+    {%- if section.settings.heading != blank -%}<h2 class="cz-h2 cz-split__title">{{ section.settings.heading }}</h2>{%- endif -%}
+    <div class="cz-split__grid">
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        <a class="cz-split__tile cz-split__tile--{{ b.width }}" href="{{ b.link | default: routes.all_products_collection_url }}" style="--ratio: {{ b.ratio }}" {{ block.shopify_attributes }}>
+          <div class="cz-split__media">
+            {%- if b.image != blank -%}<img src="{{ b.image | image_url: width: 1200 }}" srcset="{{ b.image | image_url: width: 600 }} 600w, {{ b.image | image_url: width: 1200 }} 1200w" sizes="(min-width:750px) 50vw, 100vw" alt="{{ b.heading | escape }}" loading="lazy" width="1200" height="900">{%- else -%}{{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}{%- endif -%}
+            <span class="cz-split__scrim"></span>
+          </div>
+          {%- if b.heading != blank -%}<span class="cz-split__head">{{ b.heading }}</span>{%- endif -%}
+          {%- if b.button != blank -%}<span class="cz-btn {{ b.button_style }} cz-split__btn">{{ b.button }}</span>{%- endif -%}
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<style>
+  .cz-split__title { margin-bottom: 22px; }
+  .cz-split__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  @media (min-width: 750px) { .cz-split__grid { gap: 18px; } }
+  .cz-split__tile { position: relative; display: flex; flex-direction: column; justify-content: space-between; text-decoration: none; border-radius: var(--cz-radius); overflow: hidden; min-height: 320px; padding: 18px; }
+  .cz-split__tile--full { grid-column: 1 / -1; min-height: 300px; }
+  .cz-split__tile--half { grid-column: span 1; }
+  @media (max-width: 600px) { .cz-split__tile--half { grid-column: 1 / -1; } }
+  .cz-split__media { position: absolute; inset: 0; z-index: 0; }
+  .cz-split__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.22,1,.36,1); }
+  .cz-split__tile:hover .cz-split__media img { transform: scale(1.04); }
+  .cz-split__scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,10,26,.28) 0%, transparent 32%, transparent 60%, rgba(8,10,26,.42) 100%); }
+  .cz-split__head { position: relative; z-index: 1; color: #fff; font-family: 'Mona Sans', sans-serif; font-weight: 300; font-size: clamp(22px, 3.4vw, 34px); line-height: 1.1; letter-spacing: -0.02em; max-width: 14ch; text-shadow: 0 1px 12px rgba(0,0,0,.25); }
+  .cz-split__btn { position: relative; z-index: 1; align-self: flex-start; }
+</style>
+
+{% schema %}
+{
+  "name": "Crisp Split Tiles",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Section heading (optional)" }
+  ],
+  "blocks": [
+    { "type": "tile", "name": "Tile", "settings": [
+      { "type": "image_picker", "id": "image", "label": "Image" },
+      { "type": "select", "id": "width", "label": "Width", "default": "half", "options": [ { "value": "full", "label": "Full" }, { "value": "half", "label": "Half" } ] },
+      { "type": "text", "id": "heading", "label": "Heading (overlay)" },
+      { "type": "text", "id": "button", "label": "Button label", "default": "Shop now" },
+      { "type": "select", "id": "button_style", "label": "Button style", "default": "cz-btn--light", "options": [ { "value": "cz-btn--light", "label": "Light" }, { "value": "cz-btn--dark", "label": "Dark" }, { "value": "cz-btn--primary", "label": "Blue" } ] },
+      { "type": "url", "id": "link", "label": "Link" }
+    ] }
+  ],
+  "presets": [ {
+    "name": "Crisp Split Tiles",
+    "blocks": [
+      { "type": "tile", "settings": { "width": "full", "heading": "Active ingredients. No noise.", "button": "Shop all", "button_style": "cz-btn--light" } },
+      { "type": "tile", "settings": { "width": "half", "heading": "Skin that speaks for itself", "button": "Face care", "button_style": "cz-btn--light" } },
+      { "type": "tile", "settings": { "width": "half", "heading": "Slow down. Apply. Repeat.", "button": "Shop kits", "button_style": "cz-btn--dark" } }
+    ]
+  } ]
+}
+{% endschema %}

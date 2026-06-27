@@ -1,0 +1,58 @@
+{%- comment -%}
+  ds-crisp-press — "as seen in" press strip. Scrolling marquee of logos (image)
+  or names (text). Original implementation; respects reduced-motion.
+{%- endcomment -%}
+
+{%- capture strip -%}
+  {%- for block in section.blocks -%}
+    <span class="cz-press__item" {{ block.shopify_attributes }}>
+      {%- if block.settings.image != blank -%}<img src="{{ block.settings.image | image_url: width: 240 }}" alt="{{ block.settings.name | escape }}" loading="lazy" height="22">
+      {%- else -%}{{ block.settings.name }}{%- endif -%}
+    </span>
+    <span class="cz-press__dot" aria-hidden="true">·</span>
+  {%- endfor -%}
+{%- endcapture -%}
+
+<section class="cz cz-press cz-section--tight" style="--press-bg: {{ section.settings.bg | default: '#0D2CA2' }}; --press-fg: {{ section.settings.fg | default: '#FFFFFF' }};">
+  {%- if section.settings.label != blank -%}<p class="cz-press__label">{{ section.settings.label }}</p>{%- endif -%}
+  <div class="cz-press__track">{{ strip }}{{ strip }}</div>
+</section>
+
+<style>
+  .cz-press { background: var(--press-bg); color: var(--press-fg); overflow: hidden; padding-block: clamp(24px, 4vw, 40px); }
+  .cz-press__label { text-align: center; font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; opacity: .7; margin: 0 0 18px; }
+  .cz-press__track { display: inline-flex; align-items: center; white-space: nowrap; animation: cz-press-marq 30s linear infinite; will-change: transform; }
+  .cz-press__item { font-family: 'Mona Sans', sans-serif; font-size: clamp(20px, 3.2vw, 30px); font-weight: 400; letter-spacing: .02em; padding: 0 26px; display: inline-flex; align-items: center; opacity: .95; }
+  .cz-press__item img { height: 24px; width: auto; filter: brightness(0) invert(1); opacity: .9; }
+  .cz-press__dot { opacity: .4; }
+  @keyframes cz-press-marq { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .cz-press__track { animation: none; justify-content: center; white-space: normal; flex-wrap: wrap; gap: 8px 0; } }
+</style>
+
+{% schema %}
+{
+  "name": "Crisp Press",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Label", "default": "As seen in" },
+    { "type": "color", "id": "bg", "label": "Background", "default": "#0D2CA2" },
+    { "type": "color", "id": "fg", "label": "Text/logo colour", "default": "#FFFFFF" }
+  ],
+  "blocks": [
+    { "type": "logo", "name": "Press logo / name", "settings": [
+      { "type": "text", "id": "name", "label": "Name (used if no logo)", "default": "VOGUE" },
+      { "type": "image_picker", "id": "image", "label": "Logo (optional)" }
+    ] }
+  ],
+  "presets": [ {
+    "name": "Crisp Press",
+    "blocks": [
+      { "type": "logo", "settings": { "name": "VOGUE" } },
+      { "type": "logo", "settings": { "name": "COSMOPOLITAN" } },
+      { "type": "logo", "settings": { "name": "ELLE" } },
+      { "type": "logo", "settings": { "name": "ALLURE" } },
+      { "type": "logo", "settings": { "name": "GLAMOUR" } }
+    ]
+  } ]
+}
+{% endschema %}

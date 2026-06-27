@@ -13,7 +13,7 @@
 
 <div class="cz cz-head{% if section.settings.sticky %} cz-head--sticky{% endif %}" id="CzHead">
   {%- comment -%} Bar 1 — pink ticker (3 messages + centre sparkle) {%- endcomment -%}
-  {%- if section.settings.show_topbar -%}
+  {%- unless section.settings.show_topbar == false -%}
     <div class="cz-topbar" style="--tb-bg: {{ section.settings.topbar_bg }}; --tb-fg: {{ section.settings.topbar_fg }};">
       <div class="cz-topbar__row cz-wrap">
         {%- if tick_blocks.size > 0 -%}
@@ -28,10 +28,10 @@
         {%- endif -%}
       </div>
     </div>
-  {%- endif -%}
+  {%- endunless -%}
 
   {%- comment -%} Bar 2 — accent bar, rotating announcement + arrows (+ optional countdown) {%- endcomment -%}
-  {%- if section.settings.show_annbar -%}
+  {%- unless section.settings.show_annbar == false -%}
     <div class="cz-annbar" style="--ab-bg: {{ section.settings.annbar_bg }}; --ab-fg: {{ section.settings.annbar_fg }};" data-rotate="{{ section.settings.ann_rotate }}">
       <button type="button" class="cz-annbar__nav" data-dir="-1" aria-label="Previous">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
@@ -53,7 +53,7 @@
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
       </button>
     </div>
-  {%- endif -%}
+  {%- endunless -%}
 
   <header class="cz-head__bar">
     <div class="cz-head__inner cz-wrap">

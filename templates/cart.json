@@ -1,49 +1,14 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
-    "cart-items": {
-      "type": "main-cart-items",
-      "settings": {
-        "color_scheme": "",
-        "padding_top": 36,
-        "padding_bottom": 36
-      }
-    },
-    "cart-footer": {
-      "type": "main-cart-footer",
-      "blocks": {
-        "subtotal": {
-          "type": "subtotal",
-          "settings": {}
-        },
-        "buttons": {
-          "type": "buttons",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "subtotal",
-        "buttons"
-      ],
-      "settings": {
-        "color_scheme": "",
-        "padding_top": 24,
-        "padding_bottom": 40
-      }
+    "cart": {
+      "type": "ds-crisp-cart",
+      "settings": {}
     },
     "minimal_product_carousel_jxJhTb": {
       "type": "minimal-product-carousel",
       "name": "Douyin Product List",
       "settings": {
-        "title": "Shop the new Collection",
+        "title": "You may also like",
         "collection": "new-arrivals",
         "bg_color": "#ffffff",
         "padding_y": 25
@@ -66,8 +31,7 @@
     }
   },
   "order": [
-    "cart-items",
-    "cart-footer",
+    "cart",
     "minimal_product_carousel_jxJhTb",
     "1780495736a1616c1b"
   ]

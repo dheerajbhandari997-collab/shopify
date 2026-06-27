@@ -1,0 +1,121 @@
+{%- comment -%}
+  ds-crisp-cart-drawer — slide-in cart (Crisp-style). Server-renders the
+  current cart, then stays in sync via /cart.js on cart:updated. Qty steppers
+  and remove use /cart/change.js. Honors the spend-threshold free gift line
+  (_free_gift). Checkout via /cart prepaid (Razorpay). Reuses .cz-drawer/.cz-scrim.
+{%- endcomment -%}
+
+<div class="cz cz-scrim" id="CzCart-scrim" onclick="czDrawer('CzCart', false)"></div>
+<aside class="cz cz-drawer cz-drawer--right" id="CzCart" aria-hidden="true" aria-label="Cart">
+  <div class="cz-drawer__head">
+    <span class="cz-drawer__title">Your bag (<span id="CzCartN">{{ cart.item_count }}</span>)</span>
+    <button type="button" class="cz-iconbtn" aria-label="Close" onclick="czDrawer('CzCart', false)">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+    </button>
+  </div>
+
+  <div class="cz-cart__body" id="CzCartBody">
+    <!-- rendered by JS; SSR fallback below -->
+    {%- if cart.item_count == 0 -%}
+      <div class="cz-cart__empty">
+        <p class="cz-h3">Your bag is empty</p>
+        <a href="{{ routes.all_products_collection_url }}" class="cz-btn cz-btn--dark" onclick="czDrawer('CzCart', false)">Start shopping</a>
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="cz-cart__foot" id="CzCartFoot"{% if cart.item_count == 0 %} hidden{% endif %}>
+    <div class="cz-cart__sub"><span>Subtotal</span><span id="CzCartSub">{{ cart.total_price | money }}</span></div>
+    <p class="cz-cart__note">Taxes included · shipping calculated at checkout.</p>
+    <a href="{{ routes.cart_url }}" class="cz-btn cz-btn--dark cz-btn--block">Checkout</a>
+    <button type="button" class="cz-cart__cont" onclick="czDrawer('CzCart', false)">Continue shopping</button>
+  </div>
+</aside>
+
+<style>
+  .cz-drawer--right { top: 0; right: 0; height: 100%; width: min(92vw, 420px); transform: translateX(100%); }
+  .cz-drawer--right.is-open { transform: translateX(0); }
+  .cz-cart__body { flex: 1; overflow-y: auto; padding: 6px 20px; }
+  .cz-cart__empty { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 64px 0; text-align: center; }
+  .cz-cart__row { display: grid; grid-template-columns: 64px 1fr auto; gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--cz-line); }
+  .cz-cart__img { width: 64px; height: 64px; border-radius: 10px; overflow: hidden; background: var(--cz-bg-alt); }
+  .cz-cart__img img { width: 100%; height: 100%; object-fit: cover; }
+  .cz-cart__mid { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .cz-cart__name { font-size: 14px; font-weight: 450; line-height: 1.3; color: var(--cz-ink); text-decoration: none; }
+  .cz-cart__var { font-size: 12px; color: var(--cz-ink-60); }
+  .cz-cart__gift { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--cz-blue); background: var(--cz-blue-soft); padding: 2px 7px; border-radius: 4px; width: fit-content; }
+  .cz-cart__qty { display: inline-flex; align-items: center; border: 1px solid var(--cz-line); border-radius: 2000px; margin-top: 2px; width: fit-content; }
+  .cz-cart__qb { width: 30px; height: 30px; border: none; background: none; cursor: pointer; font-size: 16px; color: var(--cz-ink); }
+  .cz-cart__qn { min-width: 22px; text-align: center; font-size: 13px; }
+  .cz-cart__right { display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; }
+  .cz-cart__price { font-size: 14px; font-weight: 600; }
+  .cz-cart__price s { font-weight: 400; color: var(--cz-ink-40); font-size: 12px; }
+  .cz-cart__rm { border: none; background: none; cursor: pointer; color: var(--cz-ink-40); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; padding: 0; text-decoration: underline; text-underline-offset: 2px; }
+  .cz-cart__rm:hover { color: var(--cz-ink); }
+  .cz-cart__foot { border-top: 1px solid var(--cz-line); padding: 18px 20px 24px; display: flex; flex-direction: column; gap: 10px; }
+  .cz-cart__sub { display: flex; justify-content: space-between; font-size: 16px; font-weight: 600; }
+  .cz-cart__note { font-size: 11.5px; color: var(--cz-ink-60); margin: 0 0 4px; }
+  .cz-cart__cont { border: none; background: none; cursor: pointer; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--cz-ink-60); padding: 4px; }
+  .cz-cart__cont:hover { color: var(--cz-ink); }
+</style>
+
+<script>
+(function () {
+  if (window.czCartBound) return; window.czCartBound = true;
+  var fmt = '{{ shop.money_format }}';
+  function money(c){
+    return fmt.replace(/\{\{\s*amount\s*\}\}/, (c/100).toLocaleString('en-IN',{minimumFractionDigits:2}))
+              .replace(/\{\{\s*amount_no_decimals\s*\}\}/, Math.round(c/100).toLocaleString('en-IN'))
+              .replace(/\{\{\s*amount_with_comma_separator\s*\}\}/, (c/100).toLocaleString('en-IN',{minimumFractionDigits:2}));
+  }
+  function esc(s){ var d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
+  function render(cart){
+    var body = document.getElementById('CzCartBody');
+    var foot = document.getElementById('CzCartFoot');
+    document.getElementById('CzCartN').textContent = cart.item_count;
+    var n = document.getElementById('CzCartSub'); if (n) n.textContent = money(cart.total_price);
+    if (!cart.items || !cart.items.length){
+      body.innerHTML = '<div class="cz-cart__empty"><p class="cz-h3">Your bag is empty</p><a href="/collections/all" class="cz-btn cz-btn--dark" onclick="czDrawer(\'CzCart\',false)">Start shopping</a></div>';
+      if (foot) foot.hidden = true; return;
+    }
+    if (foot) foot.hidden = false;
+    var html = '';
+    cart.items.forEach(function(it, i){
+      var line = i + 1;
+      var gift = it.properties && it.properties._free_gift;
+      var img = it.image ? it.image.replace(/(\.[a-z]+)(\?|$)/i, '_120x$1$2') : '';
+      html += '<div class="cz-cart__row">'
+        + '<a class="cz-cart__img" href="'+it.url+'">'+(img?'<img src="'+img+'" alt="" loading="lazy">':'')+'</a>'
+        + '<div class="cz-cart__mid">'
+          + (gift ? '<span class="cz-cart__gift">Free gift</span>' : '')
+          + '<a class="cz-cart__name" href="'+it.url+'">'+esc(it.product_title)+'</a>'
+          + (it.variant_title && it.variant_title!=='Default Title' ? '<span class="cz-cart__var">'+esc(it.variant_title)+'</span>' : '')
+          + (gift ? '' : '<div class="cz-cart__qty"><button type="button" class="cz-cart__qb" aria-label="Decrease" data-line="'+line+'" data-q="'+(it.quantity-1)+'">–</button><span class="cz-cart__qn">'+it.quantity+'</span><button type="button" class="cz-cart__qb" aria-label="Increase" data-line="'+line+'" data-q="'+(it.quantity+1)+'">+</button></div>')
+        + '</div>'
+        + '<div class="cz-cart__right">'
+          + '<span class="cz-cart__price">'+(gift?'Free':money(it.final_line_price))+'</span>'
+          + '<button type="button" class="cz-cart__rm" data-line="'+line+'" data-q="0">Remove</button>'
+        + '</div>'
+      + '</div>';
+    });
+    body.innerHTML = html;
+    body.querySelectorAll('[data-line]').forEach(function(b){
+      b.addEventListener('click', function(){ change(parseInt(b.dataset.line,10), parseInt(b.dataset.q,10)); });
+    });
+  }
+  function change(line, qty){
+    fetch('/cart/change.js', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ line: line, quantity: Math.max(0,qty) }) })
+      .then(function(r){ return r.json(); })
+      .then(function(cart){ render(cart); document.dispatchEvent(new CustomEvent('cart:updated')); if (typeof window.dyUpdateMobileCartBadge==='function') window.dyUpdateMobileCartBadge(); });
+  }
+  window.czCartRefresh = function(){ return fetch('/cart.js').then(function(r){return r.json();}).then(render); };
+  window.czOpenCart = function(){ czDrawer('CzCart', true); window.czCartRefresh(); };
+  window.openCartDrawer = window.czOpenCart; // alias for legacy callers
+  document.addEventListener('cart:updated', function(){ window.czCartRefresh(); });
+  document.addEventListener('DOMContentLoaded', window.czCartRefresh);
+})();
+</script>
+
+{% schema %}
+{ "name": "Crisp Cart Drawer", "settings": [] }
+{% endschema %}

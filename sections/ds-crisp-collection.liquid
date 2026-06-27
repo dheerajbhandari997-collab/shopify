@@ -1,0 +1,145 @@
+{%- comment -%}
+  ds-crisp-collection — clean editorial collection grid (Crisp-style).
+  Page header (title, description, count) + sort + responsive product grid
+  using the shared .cz-card. Real Doran ratings, honest compare-at pricing,
+  quick add-to-bag via fetch. Pagination. Mobile-first.
+{%- endcomment -%}
+
+{%- liquid
+  assign per = section.settings.per_page | default: 24
+  assign cols_d = section.settings.columns_desktop | default: 4
+-%}
+
+<section class="cz cz-coll" style="--cz-cols-d: {{ cols_d }}">
+  <div class="cz-wrap">
+    <header class="cz-coll__head">
+      <p class="cz-eyebrow">{{ collection.metafields.custom.eyebrow | default: 'Shop' }}</p>
+      <h1 class="cz-h2 cz-coll__title">{{ collection.title }}</h1>
+      {%- if collection.description != blank and section.settings.show_description -%}
+        <div class="cz-coll__desc cz-lead">{{ collection.description }}</div>
+      {%- endif -%}
+    </header>
+
+    <div class="cz-coll__bar">
+      <span class="cz-coll__count">{{ collection.products_count }} product{{ collection.products_count | pluralize: '', 's' }}</span>
+      {%- if section.settings.show_sort -%}
+        <div class="cz-coll__sort">
+          {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+          <select name="sort_by" aria-label="Sort" onchange="window.location.href=this.value">
+            {%- for opt in collection.sort_options -%}
+              <option value="{{ collection.url }}?sort_by={{ opt.value }}" {% if opt.value == sort_by %}selected{% endif %}>{{ opt.name }}</option>
+            {%- endfor -%}
+          </select>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- paginate collection.products by per -%}
+      {%- if collection.products.size > 0 -%}
+        <div class="cz-grid">
+          {%- for product in collection.products -%}
+            {%- liquid
+              assign v = product.selected_or_first_available_variant
+              assign on_sale = false
+              if v.compare_at_price > v.price
+                assign on_sale = true
+                assign pct = v.compare_at_price | minus: v.price | times: 100.0 | divided_by: v.compare_at_price | round
+              endif
+            -%}
+            <div class="cz-card cz-card--coll">
+              <a class="cz-card__media" href="{{ product.url }}" aria-label="{{ product.title | escape }}">
+                {%- if product.featured_media -%}
+                  <img src="{{ product.featured_media | image_url: width: 600 }}"
+                       srcset="{{ product.featured_media | image_url: width: 300 }} 300w, {{ product.featured_media | image_url: width: 600 }} 600w, {{ product.featured_media | image_url: width: 900 }} 900w"
+                       sizes="(min-width:990px) 24vw, 48vw" alt="{{ product.featured_media.alt | default: product.title | escape }}" loading="lazy" width="600" height="600">
+                {%- endif -%}
+                {%- if on_sale -%}<span class="cz-card__chip">{{ pct }}% off</span>{%- endif -%}
+                {%- unless product.available -%}<span class="cz-card__chip cz-card__chip--out">Sold out</span>{%- endunless -%}
+              </a>
+              <a href="{{ product.url }}" class="cz-card__title">{{ product.title }}</a>
+              {%- render 'ds-doran-rating', product: product -%}
+              <div class="cz-card__price">
+                {{ v.price | money }}
+                {%- if on_sale -%}<span class="cz-card__was">{{ v.compare_at_price | money }}</span>{%- endif -%}
+              </div>
+              {%- if product.available -%}
+                <button type="button" class="cz-btn cz-btn--outline-blue cz-card__add" data-id="{{ v.id }}" onclick="czAddToCart(this)">Add to bag</button>
+              {%- else -%}
+                <a href="{{ product.url }}" class="cz-btn cz-btn--outline cz-card__add">View</a>
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        </div>
+
+        {%- if paginate.pages > 1 -%}
+          <nav class="cz-pager">
+            {%- if paginate.previous -%}<a href="{{ paginate.previous.url }}" class="cz-pager__a">← Prev</a>{%- endif -%}
+            {%- for part in paginate.parts -%}
+              {%- if part.is_link -%}<a href="{{ part.url }}" class="cz-pager__a">{{ part.title }}</a>
+              {%- else -%}<span class="cz-pager__a is-cur">{{ part.title }}</span>{%- endif -%}
+            {%- endfor -%}
+            {%- if paginate.next -%}<a href="{{ paginate.next.url }}" class="cz-pager__a">Next →</a>{%- endif -%}
+          </nav>
+        {%- endif -%}
+      {%- else -%}
+        <p class="cz-coll__empty cz-lead">No products here yet. <a href="{{ routes.all_products_collection_url }}">Browse everything →</a></p>
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+<style>
+  .cz-coll { padding-block: clamp(24px, 4vw, 44px) clamp(48px, 8vw, 80px); }
+  .cz-coll__head { text-align: center; max-width: 640px; margin: 0 auto clamp(20px,3vw,32px); display: flex; flex-direction: column; gap: 10px; }
+  .cz-coll__desc { color: var(--cz-ink-60); }
+  .cz-coll__desc p { margin: 0; }
+  .cz-coll__bar { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-top: 1px solid var(--cz-line); border-bottom: 1px solid var(--cz-line); margin-bottom: 24px; }
+  .cz-coll__count { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--cz-ink-60); }
+  .cz-coll__sort { position: relative; display: inline-flex; align-items: center; }
+  .cz-coll__sort select { -webkit-appearance: none; appearance: none; border: 1px solid var(--cz-line); background: #fff; border-radius: 2000px; padding: 8px 32px 8px 16px; font-family: 'Mona Sans', sans-serif; font-size: 13px; color: var(--cz-ink); cursor: pointer; }
+  .cz-coll__sort svg { position: absolute; right: 12px; pointer-events: none; color: var(--cz-ink-60); }
+
+  .cz-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 12px; }
+  @media (min-width: 750px) { .cz-grid { grid-template-columns: repeat(3, 1fr); gap: 28px 20px; } }
+  @media (min-width: 990px) { .cz-grid { grid-template-columns: repeat(var(--cz-cols-d, 4), 1fr); } }
+  .cz-card--coll { position: relative; }
+  .cz-card--coll .cz-card__add { margin-top: 10px; padding: 11px 16px; font-size: 12px; width: 100%; }
+  .cz-card__chip--out { background: var(--cz-ink); color: #fff; left: 12px; }
+  .cz-card--coll .ds-rating--card { margin: 8px 0 0; }
+
+  .cz-pager { display: flex; gap: 6px; justify-content: center; align-items: center; margin-top: 44px; flex-wrap: wrap; }
+  .cz-pager__a { min-width: 38px; height: 38px; padding: 0 12px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--cz-line); border-radius: 2000px; text-decoration: none; color: var(--cz-ink); font-size: 13px; }
+  .cz-pager__a:hover { border-color: var(--cz-ink); }
+  .cz-pager__a.is-cur { background: var(--cz-ink); color: #fff; border-color: var(--cz-ink); }
+  .cz-coll__empty { text-align: center; padding: 60px 0; }
+</style>
+
+<script>
+  window.czAddToCart = window.czAddToCart || function (btn) {
+    var id = btn.getAttribute('data-id'); if (!id) return;
+    var label = btn.textContent; btn.disabled = true; btn.textContent = 'Adding…';
+    fetch('/cart/add.js', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ id: parseInt(id,10), quantity: 1 }) })
+      .then(function(r){ return r.json(); })
+      .then(function(){
+        btn.textContent = 'Added ✓';
+        document.dispatchEvent(new CustomEvent('cart:updated'));
+        if (typeof window.dyUpdateMobileCartBadge === 'function') window.dyUpdateMobileCartBadge();
+        setTimeout(function(){ if (typeof window.czOpenCart === 'function') window.czOpenCart(); btn.disabled=false; btn.textContent=label; }, 700);
+      })
+      .catch(function(){ btn.disabled=false; btn.textContent=label; });
+  };
+</script>
+
+{% schema %}
+{
+  "name": "Crisp Collection",
+  "settings": [
+    { "type": "checkbox", "id": "show_description", "label": "Show collection description", "default": true },
+    { "type": "checkbox", "id": "show_sort", "label": "Show sort dropdown", "default": true },
+    { "type": "range", "id": "columns_desktop", "min": 3, "max": 5, "step": 1, "label": "Columns (desktop)", "default": 4 },
+    { "type": "range", "id": "per_page", "min": 8, "max": 48, "step": 4, "label": "Products per page", "default": 24 }
+  ],
+  "presets": [ { "name": "Crisp Collection" } ]
+}
+{% endschema %}

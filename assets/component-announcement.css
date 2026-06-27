@@ -1,0 +1,29 @@
+/* component-announcement.css — thin top strip above the header */
+.announcement-bar {
+  background: var(--announcement-bg, var(--color-bg-soft));
+  color: var(--announcement-text, var(--color-ink));
+  font-size: var(--text-xs);
+}
+.announcement-bar__inner {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+}
+.announcement-bar__list {
+  list-style: none;
+  margin: 0;
+  padding: 6px 0;
+  width: 100%;
+}
+.announcement-bar__item {
+  text-align: left;
+  letter-spacing: 0.02em;
+}
+.announcement-bar__item[hidden] { display: none; }
+.announcement-bar__link {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+@media (max-width: 749px) {
+  .announcement-bar__item { text-align: center; }
+}

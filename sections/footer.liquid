@@ -1,0 +1,151 @@
+{{ 'component-footer.css' | asset_url | stylesheet_tag }}
+
+<footer class="site-footer" style="--footer-bg: {{ settings.footer_bg }}; --footer-text: {{ settings.footer_text }};">
+  {%- if section.settings.show_marquee -%}
+    {% render 'marquee',
+      text: section.settings.marquee_text,
+      speed: section.settings.marquee_speed,
+      bg: settings.color_ink,
+      color: settings.color_on_dark
+    %}
+  {%- endif -%}
+
+  <div class="page-width site-footer__inner">
+    {%- comment -%} Newsletter {%- endcomment -%}
+    {%- if section.settings.show_newsletter -%}
+      <div class="site-footer__newsletter">
+        <h2 class="site-footer__newsletter-heading">{{ section.settings.newsletter_heading | default: 'Glow in your inbox' | escape }}</h2>
+        {%- if section.settings.newsletter_text != blank -%}
+          <p class="site-footer__newsletter-text">{{ section.settings.newsletter_text | escape }}</p>
+        {%- endif -%}
+        {%- form 'customer', class: 'newsletter-form' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          {%- if form.posted_successfully? -%}
+            <p class="newsletter-form__success">{{ 'sections.footer.newsletter_success' | t }}</p>
+          {%- else -%}
+            <div class="newsletter-form__field">
+              <label class="visually-hidden" for="NewsletterEmail">{{ 'sections.footer.newsletter_label' | t }}</label>
+              <input
+                id="NewsletterEmail"
+                class="newsletter-form__input"
+                type="email"
+                name="contact[email]"
+                placeholder="{{ 'sections.footer.newsletter_placeholder' | t }}"
+                autocomplete="email"
+                required
+              >
+              <button type="submit" class="btn btn--solid newsletter-form__button">{{ 'sections.footer.newsletter_button' | t }}</button>
+            </div>
+          {%- endif -%}
+        {%- endform -%}
+      </div>
+    {%- endif -%}
+
+    {%- comment -%} Footer columns from blocks {%- endcomment -%}
+    <div class="site-footer__columns">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'menu' -%}
+            <div class="footer-col" {{ block.shopify_attributes }}>
+              {%- if block.settings.heading != blank -%}
+                <h3 class="footer-col__heading">{{ block.settings.heading | escape }}</h3>
+              {%- endif -%}
+              {%- if block.settings.menu != blank -%}
+                <ul class="footer-col__list" role="list">
+                  {%- for link in block.settings.menu.links -%}
+                    <li><a href="{{ link.url }}" class="footer-col__link">{{ link.title | escape }}</a></li>
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+            </div>
+          {%- when 'text' -%}
+            <div class="footer-col footer-col--text" {{ block.shopify_attributes }}>
+              {%- if block.settings.heading != blank -%}
+                <h3 class="footer-col__heading">{{ block.settings.heading | escape }}</h3>
+              {%- endif -%}
+              <div class="footer-col__body rte">{{ block.settings.text }}</div>
+            </div>
+          {%- when 'social' -%}
+            <div class="footer-col footer-col--social" {{ block.shopify_attributes }}>
+              {%- if block.settings.heading != blank -%}
+                <h3 class="footer-col__heading">{{ block.settings.heading | escape }}</h3>
+              {%- endif -%}
+              <ul class="footer-social" role="list">
+                {%- if settings.social_facebook != blank -%}<li><a href="{{ settings.social_facebook }}" aria-label="{{ 'general.social.follow_on_facebook' | t }}">{% render 'icon', icon: 'facebook', size: 20 %}</a></li>{%- endif -%}
+                {%- if settings.social_instagram != blank -%}<li><a href="{{ settings.social_instagram }}" aria-label="{{ 'general.social.follow_on_instagram' | t }}">{% render 'icon', icon: 'instagram', size: 20 %}</a></li>{%- endif -%}
+                {%- if settings.social_tiktok != blank -%}<li><a href="{{ settings.social_tiktok }}" aria-label="{{ 'general.social.follow_on_tiktok' | t }}">{% render 'icon', icon: 'tiktok', size: 20 %}</a></li>{%- endif -%}
+                {%- if settings.social_youtube != blank -%}<li><a href="{{ settings.social_youtube }}" aria-label="{{ 'general.social.follow_on_youtube' | t }}">{% render 'icon', icon: 'youtube', size: 20 %}</a></li>{%- endif -%}
+                {%- if settings.social_pinterest != blank -%}<li><a href="{{ settings.social_pinterest }}" aria-label="{{ 'general.social.follow_on_pinterest' | t }}">{% render 'icon', icon: 'pinterest', size: 20 %}</a></li>{%- endif -%}
+              </ul>
+            </div>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+  </div>
+
+  <div class="site-footer__bottom">
+    <div class="page-width site-footer__bottom-inner">
+      <span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. {{ 'sections.footer.powered_by' | t }}</span>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "tag": "footer",
+  "class": "footer-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Marquee"
+    },
+    { "type": "checkbox", "id": "show_marquee", "label": "Show marquee", "default": true },
+    { "type": "text", "id": "marquee_text", "label": "Marquee text", "default": "Special Offers on Skincare!" },
+    { "type": "range", "id": "marquee_speed", "label": "Marquee duration", "min": 10, "max": 60, "step": 5, "unit": "s", "default": 30 },
+    {
+      "type": "header",
+      "content": "Newsletter"
+    },
+    { "type": "checkbox", "id": "show_newsletter", "label": "Show newsletter", "default": true },
+    { "type": "text", "id": "newsletter_heading", "label": "Heading", "default": "Glow in your inbox" },
+    { "type": "textarea", "id": "newsletter_text", "label": "Text", "default": "Soft skin starts with small rituals. Subscribe for offers and tips." }
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Menu column",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Shop" },
+        { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text column",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "About" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Your skin deserves a little ritual every day.</p>" }
+      ]
+    },
+    {
+      "type": "social",
+      "name": "Social column",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Follow us" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Footer",
+      "blocks": [
+        { "type": "menu" },
+        { "type": "menu" },
+        { "type": "text" },
+        { "type": "social" }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,50 @@
+/* component-tab-bar.css — fixed bottom navigation on mobile only */
+.mobile-tab-bar {
+  display: none;
+}
+
+@media (max-width: 989px) {
+  .mobile-tab-bar {
+    display: block;
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 55;
+    background: var(--color-bg, #fff);
+    border-top: var(--border-size) solid var(--color-line);
+    box-shadow: var(--shadow-up);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .mobile-tab-bar__list {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .mobile-tab-bar__item { flex: 1 1 0; }
+  .mobile-tab-bar__link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    width: 100%;
+    padding: 8px 2px;
+    background: transparent;
+    border: 0;
+    color: var(--color-ink);
+    font-family: var(--body-font);
+    font-size: 10px;
+    letter-spacing: 0.02em;
+  }
+  .mobile-tab-bar__link[aria-current="page"] { font-weight: 700; }
+  .mobile-tab-bar__cart { position: relative; display: inline-flex; }
+  .mobile-tab-bar__cart .cart-count-bubble {
+    top: -4px; right: -8px;
+    color: var(--color-on-dark);
+    background: var(--color-ink);
+  }
+
+  /* keep page content clear of the fixed bar */
+  body { padding-bottom: 64px; }
+}

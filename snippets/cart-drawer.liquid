@@ -1,0 +1,148 @@
+{%- comment -%}
+  cart-drawer.liquid — right-side cart drawer markup.
+  Rendered site-wide via sections/cart-drawer.liquid. Re-rendered on AJAX cart
+  changes through the Section Rendering API (section id: 'cart-drawer').
+{%- endcomment -%}
+
+{%- liquid
+  assign threshold = settings.free_shipping_threshold | times: 100
+  assign reached = false
+  assign remaining = 0
+  assign progress = 0
+  if threshold > 0
+    assign remaining = threshold | minus: cart.total_price
+    if remaining <= 0
+      assign reached = true
+      assign remaining = 0
+    endif
+    assign progress = cart.total_price | times: 100 | divided_by: threshold
+    if progress > 100
+      assign progress = 100
+    endif
+  else
+    assign reached = true
+  endif
+-%}
+
+<div class="overlay-backdrop" data-cart-backdrop hidden></div>
+
+<cart-drawer
+  class="drawer drawer--right cart-drawer{% if cart.item_count == 0 %} cart-drawer--empty{% endif %}"
+  data-cart-drawer
+  aria-hidden="true"
+  role="dialog"
+  aria-modal="true"
+  aria-label="{{ 'cart.general.title' | t }}"
+  tabindex="-1"
+>
+  <div class="drawer__header">
+    <span class="drawer__title">{{ 'cart.general.title' | t }}</span>
+    <button type="button" class="drawer__close header-icon" data-cart-close aria-label="{{ 'accessibility.close' | t }}">
+      {% render 'icon', icon: 'close', size: 22 %}
+    </button>
+  </div>
+
+  {%- if cart.item_count == 0 -%}
+    <div class="drawer__body cart-drawer__empty">
+      <span class="cart-drawer__empty-icon" aria-hidden="true">{% render 'icon', icon: 'cart', size: 48 %}</span>
+      <p class="cart-drawer__empty-title">{{ 'cart.general.empty' | t }}</p>
+      <a href="{{ routes.all_products_collection_url }}" class="btn btn--solid">{{ 'cart.general.continue_shopping' | t }}</a>
+    </div>
+  {%- else -%}
+    {%- comment -%} Free-shipping progress {%- endcomment -%}
+    {%- if threshold > 0 -%}
+      <div class="cart-shipping" data-cart-shipping>
+        <p class="cart-aside-free-shipping-text" data-cart-shipping-text>
+          {%- if reached -%}
+            {{ 'cart.general.free_shipping_unlocked' | t }}
+          {%- else -%}
+            {{ 'cart.general.free_shipping_remaining_html' | t: amount: remaining | money }}
+          {%- endif -%}
+        </p>
+        <progress-bar class="cart-shipping-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ progress }}">
+          <span class="cart-shipping-progress__fill" style="width: {{ progress }}%;"></span>
+        </progress-bar>
+      </div>
+    {%- endif -%}
+
+    <ul class="drawer__body cart-drawer__items" role="list" data-cart-items>
+      {%- for item in cart.items -%}
+        {%- assign is_gift = false -%}
+        {%- if item.final_price == 0 or item.properties._freegift -%}
+          {%- assign is_gift = true -%}
+        {%- endif -%}
+        <li class="cart-item" data-cart-item data-line="{{ forloop.index }}" data-key="{{ item.key }}">
+          <a href="{{ item.url }}" class="cart-item__media" tabindex="-1" aria-hidden="true">
+            {%- if item.image -%}
+              <img src="{{ item.image | image_url: width: 160 }}" alt="{{ item.image.alt | escape }}" width="80" height="80" loading="lazy">
+            {%- endif -%}
+          </a>
+          <div class="cart-item__info">
+            <a href="{{ item.url }}" class="cart-item__title">{{ item.product.title | escape }}</a>
+            {%- unless item.variant.title contains 'Default' -%}
+              <p class="cart-item__variant">{{ item.variant.title | escape }}</p>
+            {%- endunless -%}
+            {%- if is_gift -%}
+              {%- comment -%} FREEGIFT is display-only. A Shopify Function (cart transform / discount)
+                 would slot in here to actually add & zero-price the gift line. {%- endcomment -%}
+              <span class="badge badge--discount cart-item__gift">{{ settings.badge_freegift_label | default: 'FREEGIFT' }}</span>
+            {%- endif -%}
+
+            <div class="cart-item__controls">
+              <quantity-input class="qty" data-quantity>
+                <button type="button" class="qty__btn" data-qty-minus aria-label="{{ 'products.product.decrease_quantity' | t }}">{% render 'icon', icon: 'minus', size: 16 %}</button>
+                <input
+                  class="qty__input"
+                  type="number"
+                  inputmode="numeric"
+                  min="0"
+                  value="{{ item.quantity }}"
+                  data-qty-input
+                  data-line="{{ forloop.index }}"
+                  aria-label="{{ 'products.product.quantity' | t }}"
+                >
+                <button type="button" class="qty__btn" data-qty-plus aria-label="{{ 'products.product.increase_quantity' | t }}">{% render 'icon', icon: 'plus', size: 16 %}</button>
+              </quantity-input>
+              <button type="button" class="cart-item__remove" data-cart-remove data-line="{{ forloop.index }}">{{ 'cart.general.remove' | t }}</button>
+            </div>
+          </div>
+          <div class="cart-item__price">
+            {%- if is_gift -%}
+              <span class="cart-item__price-gift">{{ item.original_line_price | money }}</span>
+              {{ 0 | money }}
+            {%- else -%}
+              {{ item.final_line_price | money }}
+            {%- endif -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+
+    <div class="drawer__footer cart-drawer__footer">
+      {%- if settings.cart_enable_note -%}
+        <details class="cart-note">
+          <summary class="cart-note__summary">
+            <span>{{ 'cart.general.note' | t }}</span>
+            {% render 'icon', icon: 'plus', size: 16 %}
+          </summary>
+          <textarea class="cart-note__input input" name="note" data-cart-note rows="3" aria-label="{{ 'cart.general.note' | t }}">{{ cart.note }}</textarea>
+        </details>
+      {%- endif -%}
+
+      <div class="cart-totals">
+        <div class="cart-totals__row">
+          <span>{{ 'cart.general.subtotal' | t }}</span>
+          <span data-cart-subtotal>{{ cart.total_price | money }}</span>
+        </div>
+        <p class="cart-totals__note">{{ 'cart.general.taxes_and_shipping_at_checkout' | t }}</p>
+      </div>
+
+      <div class="cart-drawer__actions">
+        <a href="{{ routes.cart_url }}" class="btn btn--outline btn--block">{{ 'cart.general.view_cart' | t }}</a>
+        <button type="submit" name="checkout" form="cart-drawer-form" class="btn btn--solid btn--block">{{ 'cart.general.checkout' | t }}</button>
+      </div>
+    </div>
+
+    <form id="cart-drawer-form" action="{{ routes.cart_url }}" method="post" hidden></form>
+  {%- endif -%}
+</cart-drawer>

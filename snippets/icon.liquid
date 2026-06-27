@@ -1,0 +1,63 @@
+{%- comment -%}
+  Inline SVG icon. All paths drawn originally for this theme.
+  Usage: {% render 'icon', icon: 'cart', size: 22 %}
+  Params: icon (required), size (px, default 24), class (extra classes)
+{%- endcomment -%}
+{%- liquid
+  assign s = size | default: 24
+  assign extra = class | default: ''
+-%}
+{%- case icon -%}
+  {%- when 'search' -%}
+    <svg class="icon icon-search {{ extra }}" width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+  {%- when 'account' -%}
+    <svg class="icon icon-account {{ extra }}" width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+  {%- when 'cart' -%}
+    <svg class="icon icon-cart {{ extra }}" width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+  {%- when 'menu' -%}
+    <svg class="icon icon-menu {{ extra }}" width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+  {%- when 'close' -%}
+    <svg class="icon icon-close {{ extra }}" width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+  {%- when 'chevron-down' -%}
+    <svg class="icon icon-chevron-down {{ extra }}" width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"/></svg>
+  {%- when 'chevron-right' -%}
+    <svg class="icon icon-chevron-right {{ extra }}" width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><polyline points="9 6 15 12 9 18"/></svg>
+  {%- when 'arrow-right' -%}
+    <svg class="icon icon-arrow-right {{ extra }}" width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="14 6 20 12 14 18"/></svg>
+  {%- when 'minus' -%}
+    <svg class="icon icon-minus {{ extra }}" width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+  {%- when 'plus' -%}
+    <svg class="icon icon-plus {{ extra }}" width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+  {%- when 'home' -%}
+    <svg class="icon icon-home {{ extra }}" width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/></svg>
+  {%- when 'shop' -%}
+    <svg class="icon icon-shop {{ extra }}" width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M4 4h16l1 5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0l1-5Z"/><path d="M5 11v9h14v-9"/></svg>
+  {%- when 'check' -%}
+    <svg class="icon icon-check {{ extra }}" width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><polyline points="4 12 10 18 20 6"/></svg>
+  {%- when 'warning' -%}
+    <svg class="icon icon-warning {{ extra }}" width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M12 3 2 20h20L12 3Z"/><line x1="12" y1="10" x2="12" y2="14"/><circle cx="12" cy="17" r="0.6" fill="currentColor"/></svg>
+  {%- when 'truck' -%}
+    <svg class="icon icon-truck {{ extra }}" width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M2 7h11v8H2zM13 10h4l3 3v2h-7z"/><circle cx="6" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>
+  {%- when 'shield' -%}
+    <svg class="icon icon-shield {{ extra }}" width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M12 3 5 6v5c0 4 3 7 7 9 4-2 7-5 7-9V6l-7-3Z"/><polyline points="9 12 11 14 15 10"/></svg>
+  {%- when 'return' -%}
+    <svg class="icon icon-return {{ extra }}" width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><polyline points="9 5 4 10 9 15"/><path d="M4 10h11a5 5 0 0 1 0 10h-2"/></svg>
+  {%- when 'facebook' -%}
+    <svg class="icon icon-facebook {{ extra }}" width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H7v3h3v6h3v-6h2.5l.5-3H13v-2c0-.6.4-1 1-1Z"/></svg>
+  {%- when 'instagram' -%}
+    <svg class="icon icon-instagram {{ extra }}" width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.5"/><circle cx="17" cy="7" r="0.8" fill="currentColor"/></svg>
+  {%- when 'x' -%}
+    <svg class="icon icon-x {{ extra }}" width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M4 4h4l4 5.5L16.5 4H20l-6 7.8L20.5 20H16l-4.3-5.9L7 20H3.5l6.4-8.2L4 4Z"/></svg>
+  {%- when 'pinterest' -%}
+    <svg class="icon icon-pinterest {{ extra }}" width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 0 0-3 17.5c-.1-.8-.2-2 .1-2.8l1-4.2s-.3-.5-.3-1.3c0-1.2.7-2.1 1.6-2.1.8 0 1.1.6 1.1 1.3 0 .8-.5 2-.8 3.1-.2.9.5 1.6 1.4 1.6 1.7 0 2.9-2.2 2.9-4.7 0-1.9-1.3-3.4-3.7-3.4a4.2 4.2 0 0 0-4.4 4.2c0 .8.3 1.4.6 1.8.1.2.2.3.1.5l-.2.8c-.1.3-.3.4-.6.2-1.1-.5-1.7-1.9-1.7-3.1 0-2.5 1.9-5.4 5.6-5.4 3 0 5 2.1 5 4.4 0 3-1.7 5.3-4.2 5.3-.8 0-1.6-.5-1.9-1l-.5 2c-.2.7-.6 1.5-1 2A9 9 0 1 0 12 3Z"/></svg>
+  {%- when 'telegram' -%}
+    <svg class="icon icon-telegram {{ extra }}" width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M21 5 3 12l5 2 2 5 3-3 4 3 4-14ZM9.8 13.4l7-4.4-5.4 5.1-.2 2.6-1.4-3.3Z"/></svg>
+  {%- when 'whatsapp' -%}
+    <svg class="icon icon-whatsapp {{ extra }}" width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.6-1.2A9 9 0 1 0 12 3Zm5 12.5c-.2.6-1.2 1.2-1.7 1.2-.4 0-1 .1-3-1-2.4-1.3-3.8-3.9-3.9-4-.1-.2-.9-1.2-.9-2.3s.6-1.6.8-1.8c.2-.2.4-.2.6-.2h.4c.2 0 .4 0 .6.5l.7 1.7c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.2 1.6 1.9 1.1.9 1.9 1.2 2.2 1.3.2.1.4.1.5-.1l.6-.8c.2-.2.3-.2.6-.1l1.6.8c.2.1.4.2.5.3.1.3.1.7-.1 1.4Z"/></svg>
+  {%- when 'email' -%}
+    <svg class="icon icon-email {{ extra }}" width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg>
+  {%- when 'tiktok' -%}
+    <svg class="icon icon-tiktok {{ extra }}" width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14 3c.3 2 1.7 3.6 3.7 3.9v2.6c-1.3 0-2.6-.4-3.7-1.1v5.4a5.1 5.1 0 1 1-5.1-5.1c.3 0 .5 0 .8.1v2.7a2.4 2.4 0 1 0 1.7 2.3V3H14Z"/></svg>
+  {%- when 'youtube' -%}
+    <svg class="icon icon-youtube {{ extra }}" width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.5 12 5.5 12 5.5s-6 0-7.9.6A3 3 0 0 0 2 8.2 31 31 0 0 0 1.7 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.6 7.9.6 7.9.6s6 0 7.9-.6a3 3 0 0 0 2.1-2.1c.3-1.2.3-3.8.3-3.8s0-2.6-.3-3.8ZM10 15V9l5 3-5 3Z"/></svg>
+{%- endcase -%}

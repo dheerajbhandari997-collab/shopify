@@ -1,0 +1,89 @@
+{{ 'component-drawer.css' | asset_url | stylesheet_tag }}
+
+{%- assign menu = section.settings.menu -%}
+
+<div class="overlay-backdrop" data-mobile-nav-backdrop hidden></div>
+
+<aside
+  id="MobileNavDrawer"
+  class="drawer drawer--left mobile-nav"
+  data-mobile-nav
+  aria-hidden="true"
+  aria-label="{{ 'sections.header.menu' | t }}"
+  role="dialog"
+  aria-modal="true"
+  tabindex="-1"
+>
+  <div class="drawer__header">
+    <span class="drawer__title">{{ section.settings.heading | default: shop.name | escape }}</span>
+    <button type="button" class="drawer__close header-icon" data-mobile-nav-close aria-label="{{ 'accessibility.close' | t }}">
+      {% render 'icon', icon: 'close', size: 22 %}
+    </button>
+  </div>
+
+  <nav class="drawer__body" aria-label="{{ 'sections.header.menu' | t }}">
+    {%- if menu != blank -%}
+      <ul class="mobile-nav__list" role="list">
+        {%- for link in menu.links -%}
+          {%- if link.links != blank -%}
+            <li class="mobile-nav__item">
+              <details class="mobile-nav__details">
+                <summary class="mobile-nav__summary">
+                  <span>{{ link.title | escape }}</span>
+                  {% render 'icon', icon: 'chevron-down', size: 18, class: 'mobile-nav__caret' %}
+                </summary>
+                <ul class="mobile-nav__sublist" role="list">
+                  <li><a href="{{ link.url }}" class="mobile-nav__sublink mobile-nav__sublink--all">{{ link.title | escape }}</a></li>
+                  {%- for child in link.links -%}
+                    <li><a href="{{ child.url }}" class="mobile-nav__sublink"{% if child.current %} aria-current="page"{% endif %}>{{ child.title | escape }}</a></li>
+                  {%- endfor -%}
+                </ul>
+              </details>
+            </li>
+          {%- else -%}
+            <li class="mobile-nav__item">
+              <a href="{{ link.url }}" class="mobile-nav__link"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </nav>
+
+  <div class="drawer__footer mobile-nav__footer">
+    {%- if shop.customer_accounts_enabled -%}
+      <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" class="mobile-nav__footer-link">
+        {% render 'icon', icon: 'account', size: 20 %}
+        <span>{{ 'accessibility.account' | t }}</span>
+      </a>
+    {%- endif -%}
+    <a href="{{ routes.search_url }}" class="mobile-nav__footer-link">
+      {% render 'icon', icon: 'search', size: 20 %}
+      <span>{{ 'accessibility.search' | t }}</span>
+    </a>
+  </div>
+</aside>
+
+<script src="{{ 'mobile-nav.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "Mobile nav drawer",
+  "tag": "section",
+  "class": "mobile-nav-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Drawer heading",
+      "default": "Menu"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    }
+  ]
+}
+{% endschema %}

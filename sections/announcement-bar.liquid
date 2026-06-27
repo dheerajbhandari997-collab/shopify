@@ -1,0 +1,102 @@
+{{ 'component-announcement.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign has_messages = false
+  if section.blocks.size > 0
+    assign has_messages = true
+  endif
+-%}
+
+{%- if has_messages -%}
+  <aside
+    class="announcement-bar{% if section.settings.rotate and section.blocks.size > 1 %} announcement-bar--rotating{% endif %}"
+    style="--announcement-bg: {{ section.settings.bg_color }}; --announcement-text: {{ section.settings.text_color }};"
+    role="region"
+    aria-label="{{ 'sections.announcement.message' | t }}"
+    {% if section.settings.rotate and section.blocks.size > 1 %}data-rotate data-speed="{{ section.settings.rotate_speed | times: 1000 }}"{% endif %}
+  >
+    <div class="page-width announcement-bar__inner">
+      <ul class="announcement-bar__list" role="list">
+        {%- for block in section.blocks -%}
+          <li class="announcement-bar__item" {{ block.shopify_attributes }}{% if section.settings.rotate and forloop.index0 > 0 %} hidden{% endif %}>
+            {%- if block.settings.link != blank -%}
+              <a href="{{ block.settings.link }}" class="announcement-bar__link">{{ block.settings.text | escape }}</a>
+            {%- else -%}
+              <span>{{ block.settings.text | escape }}</span>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </aside>
+
+  {%- if section.settings.rotate and section.blocks.size > 1 -%}
+    <script src="{{ 'announcement-bar.js' | asset_url }}" defer="defer"></script>
+  {%- endif -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "tag": "section",
+  "class": "announcement-bar-section",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background",
+      "default": "#f2f2f2"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#000000"
+    },
+    {
+      "type": "checkbox",
+      "id": "rotate",
+      "label": "Rotate messages",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "rotate_speed",
+      "label": "Rotation interval",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "default": 5
+    }
+  ],
+  "blocks": [
+    {
+      "type": "message",
+      "name": "Message",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Exclusive Beauty Deals – Limited Time Only!"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link (optional)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Announcement bar",
+      "blocks": [
+        { "type": "message" }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,63 @@
+{{ 'component-tab-bar.css' | asset_url | stylesheet_tag }}
+
+<nav class="mobile-tab-bar" data-mobile-tab-bar aria-label="{{ 'sections.header.menu' | t }}">
+  <ul class="mobile-tab-bar__list" role="list">
+    <li class="mobile-tab-bar__item">
+      <a href="{{ routes.root_url }}" class="mobile-tab-bar__link"{% if request.page_type == 'index' %} aria-current="page"{% endif %}>
+        {% render 'icon', icon: 'home', size: 22 %}
+        <span>{{ 'accessibility.home' | t }}</span>
+      </a>
+    </li>
+    <li class="mobile-tab-bar__item">
+      <button type="button" class="mobile-tab-bar__link" data-mobile-nav-toggle aria-controls="MobileNavDrawer" aria-expanded="false">
+        {% render 'icon', icon: 'menu', size: 22 %}
+        <span>{{ 'accessibility.menu' | t }}</span>
+      </button>
+    </li>
+    <li class="mobile-tab-bar__item">
+      <a href="{{ routes.search_url }}" class="mobile-tab-bar__link" data-search-toggle>
+        {% render 'icon', icon: 'search', size: 22 %}
+        <span>{{ 'accessibility.search' | t }}</span>
+      </a>
+    </li>
+    <li class="mobile-tab-bar__item">
+      <a href="{{ section.settings.shop_link | default: routes.all_products_collection_url }}" class="mobile-tab-bar__link">
+        {% render 'icon', icon: 'shop', size: 22 %}
+        <span>{{ 'accessibility.shop' | t }}</span>
+      </a>
+    </li>
+    <li class="mobile-tab-bar__item">
+      <a href="{{ routes.cart_url }}" class="mobile-tab-bar__link"{% if settings.cart_type == 'drawer' %} data-cart-toggle{% endif %}>
+        <span class="mobile-tab-bar__cart">
+          {% render 'icon', icon: 'cart', size: 22 %}
+          <span class="cart-count-bubble{% if cart.item_count == 0 %} is-hidden{% endif %}" data-cart-count aria-hidden="true">{{ cart.item_count }}</span>
+        </span>
+        <span>{{ 'accessibility.cart' | t }}</span>
+      </a>
+    </li>
+    {%- if shop.customer_accounts_enabled -%}
+      <li class="mobile-tab-bar__item">
+        <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" class="mobile-tab-bar__link">
+          {% render 'icon', icon: 'account', size: 22 %}
+          <span>{{ 'accessibility.account' | t }}</span>
+        </a>
+      </li>
+    {%- endif -%}
+  </ul>
+</nav>
+
+{% schema %}
+{
+  "name": "Mobile tab bar",
+  "tag": "section",
+  "class": "mobile-tab-bar-section",
+  "settings": [
+    {
+      "type": "url",
+      "id": "shop_link",
+      "label": "Shop tab link",
+      "info": "Defaults to the all-products collection."
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,204 @@
+{{ 'component-header.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign menu = section.settings.menu
+  assign is_home = false
+  if request.page_type == 'index'
+    assign is_home = true
+  endif
+  assign transparent = false
+  if section.settings.transparent_on_home and is_home
+    assign transparent = true
+  endif
+-%}
+
+<header
+  class="site-header{% if section.settings.sticky %} site-header--sticky{% endif %}{% if transparent %} site-header--transparent{% endif %}"
+  data-site-header
+  {% if section.settings.sticky %}data-sticky{% endif %}
+  {% if transparent %}data-transparent{% endif %}
+>
+  <div class="page-width site-header__inner">
+    {%- comment -%} Left: mobile hamburger + desktop nav {%- endcomment -%}
+    <div class="site-header__left">
+      <button
+        type="button"
+        class="header-icon header-icon--menu"
+        aria-label="{{ 'accessibility.menu' | t }}"
+        aria-controls="MobileNavDrawer"
+        aria-expanded="false"
+        data-mobile-nav-toggle
+      >
+        {% render 'icon', icon: 'menu', size: 24 %}
+      </button>
+
+      {%- if menu != blank -%}
+        <nav class="header-nav" aria-label="{{ 'sections.header.menu' | t }}">
+          <ul class="header-nav__list" role="list">
+            {%- for link in menu.links -%}
+              {%- if link.links != blank -%}
+                <li class="header-nav__item header-nav__item--has-children" data-has-megamenu>
+                  <a href="{{ link.url }}" class="header-nav__link" aria-haspopup="true" aria-expanded="false">
+                    <span>{{ link.title | escape }}</span>
+                    {% render 'icon', icon: 'chevron-down', size: 16, class: 'header-nav__caret' %}
+                  </a>
+                  {% render 'mega-menu', link: link %}
+                </li>
+              {%- else -%}
+                <li class="header-nav__item">
+                  <a href="{{ link.url }}" class="header-nav__link"{% if link.current %} aria-current="page"{% endif %}>
+                    <span>{{ link.title | escape }}</span>
+                  </a>
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        </nav>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} Center: logo {%- endcomment -%}
+    <div class="site-header__logo">
+      {%- if request.page_type == 'index' -%}
+        <h1 class="site-header__heading">
+      {%- else -%}
+        <div class="site-header__heading">
+      {%- endif -%}
+        <a href="{{ routes.root_url }}" class="site-header__logo-link" aria-label="{{ shop.name }}">
+          {%- if section.settings.logo != blank -%}
+            {%- assign logo_alt = section.settings.logo.alt | default: shop.name -%}
+            <img
+              src="{{ section.settings.logo | image_url: width: 400 }}"
+              srcset="{{ section.settings.logo | image_url: width: 200 }} 200w, {{ section.settings.logo | image_url: width: 400 }} 400w"
+              sizes="{{ section.settings.logo_width }}px"
+              alt="{{ logo_alt | escape }}"
+              width="{{ section.settings.logo.width }}"
+              height="{{ section.settings.logo.height }}"
+              style="max-width: {{ section.settings.logo_width }}px;"
+              loading="eager"
+            >
+          {%- else -%}
+            <span class="site-header__logo-text">{{ section.settings.logo_text | default: shop.name | escape }}</span>
+          {%- endif -%}
+        </a>
+      {%- if request.page_type == 'index' -%}
+        </h1>
+      {%- else -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} Right: search / account / cart {%- endcomment -%}
+    <div class="site-header__actions">
+      {%- if section.settings.show_search -%}
+        <a href="{{ routes.search_url }}" class="header-icon header-icon--search" aria-label="{{ 'accessibility.search' | t }}" data-search-toggle>
+          {% render 'icon', icon: 'search', size: 22 %}
+        </a>
+      {%- endif -%}
+
+      {%- if section.settings.show_account and shop.customer_accounts_enabled -%}
+        <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" class="header-icon header-icon--account" aria-label="{{ 'accessibility.account' | t }}">
+          {% render 'icon', icon: 'account', size: 22 %}
+        </a>
+      {%- endif -%}
+
+      {%- if section.settings.show_cart -%}
+        <a
+          href="{{ routes.cart_url }}"
+          class="header-icon header-icon--cart"
+          aria-label="{{ 'accessibility.cart' | t }}"
+          {% if settings.cart_type == 'drawer' %}data-cart-toggle{% endif %}
+        >
+          {% render 'icon', icon: 'cart', size: 22 %}
+          <span class="cart-count-bubble{% if cart.item_count == 0 %} is-hidden{% endif %}" data-cart-count aria-hidden="true">{{ cart.item_count }}</span>
+          <span class="visually-hidden" data-cart-count-text>{{ 'sections.header.cart_count' | t: count: cart.item_count }}</span>
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</header>
+
+<script src="{{ 'header.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "Header",
+  "tag": "section",
+  "class": "header-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Logo"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo image"
+    },
+    {
+      "type": "text",
+      "id": "logo_text",
+      "label": "Logo text",
+      "default": "Douyin Shop"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "label": "Logo width",
+      "min": 80,
+      "max": 280,
+      "step": 10,
+      "unit": "px",
+      "default": 160
+    },
+    {
+      "type": "header",
+      "content": "Navigation"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "header",
+      "content": "Behavior"
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky",
+      "label": "Sticky on scroll",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "transparent_on_home",
+      "label": "Transparent over home hero",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Actions"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "label": "Show search",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_account",
+      "label": "Show account",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cart",
+      "label": "Show cart",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

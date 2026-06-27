@@ -1,0 +1,15 @@
+{{ 'component-cart-drawer.css' | asset_url | stylesheet_tag }}
+{% render 'cart-drawer' %}
+<script src="{{ 'cart-drawer.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "Cart drawer",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "The cart drawer appears site-wide when Cart type is set to Drawer (Theme settings → Cart)."
+    }
+  ]
+}
+{% endschema %}

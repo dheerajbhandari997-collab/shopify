@@ -1,0 +1,27 @@
+{%- comment -%}
+  marquee.liquid — reusable scrolling strip (footer + home promo).
+  Pure CSS animation, duplicated content for a seamless loop, pausable on hover,
+  respects prefers-reduced-motion (falls back to static, non-scrolling text).
+  Usage: {% render 'marquee', text: 'Special Offers!', speed: 30, repeat: 8 %}
+  Params: text (required), speed (seconds, default 30), repeat (copies, default 8),
+          bg, color, separator
+{%- endcomment -%}
+{%- liquid
+  assign m_text = text | default: 'Special Offers!'
+  assign m_speed = speed | default: 30
+  assign m_repeat = repeat | default: 8
+  assign m_sep = separator | default: '•'
+-%}
+<div
+  class="marquee"
+  style="--marquee-speed: {{ m_speed }}s;{% if bg %} --marquee-bg: {{ bg }};{% endif %}{% if color %} --marquee-color: {{ color }};{% endif %}"
+  role="marquee"
+  aria-label="{{ m_text | escape }}"
+>
+  <div class="marquee__track" aria-hidden="true">
+    {%- for i in (1..m_repeat) -%}
+      <span class="marquee__item">{{ m_text | escape }}</span>
+      <span class="marquee__sep">{{ m_sep }}</span>
+    {%- endfor -%}
+  </div>
+</div>

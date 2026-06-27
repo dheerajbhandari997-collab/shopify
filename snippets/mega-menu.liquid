@@ -1,0 +1,29 @@
+{%- comment -%}
+  mega-menu.liquid — dropdown panel for a top-level nav link that has children.
+  Usage: {% render 'mega-menu', link: link %}
+  Renders a single-level dropdown (child links). Grandchild links render as a column.
+{%- endcomment -%}
+<div class="mega-menu" data-megamenu>
+  <div class="page-width">
+    <ul class="mega-menu__grid" role="list">
+      {%- for child in link.links -%}
+        <li class="mega-menu__col">
+          <a href="{{ child.url }}" class="mega-menu__heading"{% if child.current %} aria-current="page"{% endif %}>
+            {{ child.title | escape }}
+          </a>
+          {%- if child.links != blank -%}
+            <ul class="mega-menu__sublist" role="list">
+              {%- for grandchild in child.links -%}
+                <li>
+                  <a href="{{ grandchild.url }}" class="mega-menu__sublink"{% if grandchild.current %} aria-current="page"{% endif %}>
+                    {{ grandchild.title | escape }}
+                  </a>
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>

@@ -187,8 +187,8 @@ a { text-decoration-thickness: 1px; }
 .cz-btn--primary:hover { background: var(--cz-blue-700); border-color: var(--cz-blue-700); }
 .cz-btn--dark { background: var(--cz-ink); color: #fff; border-color: var(--cz-ink); }
 .cz-btn--dark:hover { background: #000; }
-.cz-btn--light { background: #fff; color: var(--cz-ink); border-color: #fff; }
-.cz-btn--light:hover { background: var(--cz-bg-alt); }
+.cz-btn--light { background: #fff; color: #0A0A0A; border-color: #fff; }
+.cz-btn--light:hover { background: #EFEFF2; }
 .cz-btn--outline { background: transparent; color: var(--cz-ink); border-color: var(--cz-ink); }
 .cz-btn--outline:hover { background: var(--cz-ink); color: #fff; }
 .cz-btn--outline-blue { background: #fff; color: var(--cz-blue); border-color: var(--cz-blue); }
@@ -241,3 +241,11 @@ a { text-decoration-thickness: 1px; }
 [data-theme="dark"] .cz-foot, [data-theme="dark"] .cz-filter__foot { background: var(--cz-bg) !important; }
 [data-theme="dark"] .cz-coll__sort select, [data-theme="dark"] .cz-search__input { background: var(--cz-bg) !important; color: var(--cz-ink) !important; }
 [data-theme="dark"] .cz-pdp__dyn .shopify-payment-button__button { background: var(--cz-bg) !important; color: var(--cz-blue) !important; border-color: var(--cz-blue) !important; }
+/* button contrast in dark: invert the "dark" button, fix chips/pager/outline */
+[data-theme="dark"] .cz-btn--dark { background: #F3F3F5; color: #0F0F12; border-color: #F3F3F5; }
+[data-theme="dark"] .cz-btn--dark:hover { background: #fff; }
+[data-theme="dark"] .cz-btn--outline { color: var(--cz-ink); border-color: rgba(243,243,245,.45); }
+[data-theme="dark"] .cz-btn--outline:hover { background: #F3F3F5; color: #0F0F12; }
+[data-theme="dark"] .cz-pager__a.is-cur { background: #F3F3F5; color: #0F0F12; border-color: #F3F3F5; }
+[data-theme="dark"] .cz-card__chip { background: #1A1A20; color: #F3F3F5; box-shadow: none; }
+[data-theme="dark"] .cz-pdp__pill.is-on { background: #F3F3F5; color: #0F0F12; border-color: #F3F3F5; }

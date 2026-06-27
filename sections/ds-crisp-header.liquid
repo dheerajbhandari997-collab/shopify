@@ -13,8 +13,8 @@
 
 <div class="cz cz-head{% if section.settings.sticky %} cz-head--sticky{% endif %}" id="CzHead">
   {%- comment -%} Bar 1 — pink ticker (3 messages + centre sparkle) {%- endcomment -%}
-  {%- unless section.settings.show_topbar == false -%}
-    <div class="cz-topbar" style="--tb-bg: {{ section.settings.topbar_bg }}; --tb-fg: {{ section.settings.topbar_fg }};">
+  {%- unless section.settings.hide_topbar -%}
+    <div class="cz-topbar" style="--tb-bg: {{ section.settings.topbar_bg | default: '#F7D9E5' }}; --tb-fg: {{ section.settings.topbar_fg | default: '#0D2CA2' }};">
       <div class="cz-topbar__row cz-wrap">
         {%- if tick_blocks.size > 0 -%}
           {%- for block in tick_blocks -%}
@@ -31,8 +31,8 @@
   {%- endunless -%}
 
   {%- comment -%} Bar 2 — accent bar, rotating announcement + arrows (+ optional countdown) {%- endcomment -%}
-  {%- unless section.settings.show_annbar == false -%}
-    <div class="cz-annbar" style="--ab-bg: {{ section.settings.annbar_bg }}; --ab-fg: {{ section.settings.annbar_fg }};" data-rotate="{{ section.settings.ann_rotate }}">
+  {%- unless section.settings.hide_annbar -%}
+    <div class="cz-annbar" style="--ab-bg: {{ section.settings.annbar_bg | default: '#0D2CA2' }}; --ab-fg: {{ section.settings.annbar_fg | default: '#FFFFFF' }};" data-rotate="{% if section.settings.hide_rotate %}false{% else %}true{% endif %}">
       <button type="button" class="cz-annbar__nav" data-dir="-1" aria-label="Previous">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
       </button>
@@ -251,12 +251,12 @@
     { "type": "checkbox", "id": "sticky", "label": "Sticky header", "default": true },
     { "type": "checkbox", "id": "show_theme_toggle", "label": "Show night-mode toggle", "default": true },
     { "type": "header", "content": "Ticker bar (top)" },
-    { "type": "checkbox", "id": "show_topbar", "label": "Show ticker bar", "default": true },
+    { "type": "checkbox", "id": "hide_topbar", "label": "Hide ticker bar", "default": false },
     { "type": "color", "id": "topbar_bg", "label": "Ticker background", "default": "#F7D9E5" },
     { "type": "color", "id": "topbar_fg", "label": "Ticker text", "default": "#0D2CA2" },
     { "type": "header", "content": "Announcement bar (rotating)" },
-    { "type": "checkbox", "id": "show_annbar", "label": "Show announcement bar", "default": true },
-    { "type": "checkbox", "id": "ann_rotate", "label": "Auto-rotate announcements", "default": true },
+    { "type": "checkbox", "id": "hide_annbar", "label": "Hide announcement bar", "default": false },
+    { "type": "checkbox", "id": "hide_rotate", "label": "Stop auto-rotate", "default": false },
     { "type": "color", "id": "annbar_bg", "label": "Announcement background", "default": "#0D2CA2" },
     { "type": "color", "id": "annbar_fg", "label": "Announcement text", "default": "#FFFFFF" }
   ],

@@ -1,0 +1,55 @@
+{%- comment -%}
+  ds-crisp-collapsible — clean collapsible content / FAQ (Crisp-style).
+  Centered heading + accordion rows (blocks). Token-driven (light/dark).
+{%- endcomment -%}
+
+<section class="cz cz-coll2 cz-section">
+  <div class="cz-wrap cz-coll2__inner">
+    {%- if section.settings.eyebrow != blank -%}<p class="cz-eyebrow cz-coll2__eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+    {%- if section.settings.heading != blank -%}<h2 class="cz-h2 cz-coll2__title">{{ section.settings.heading }}</h2>{%- endif -%}
+    <div class="cz-coll2__list">
+      {%- for block in section.blocks -%}
+        <details class="cz-acc2" {{ block.shopify_attributes }}>
+          <summary class="cz-acc2__sum">{{ block.settings.question }}<span class="cz-acc2__icon"></span></summary>
+          <div class="cz-acc2__body rte">{{ block.settings.answer }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<style>
+  .cz-coll2__inner { max-width: 760px; }
+  .cz-coll2__eyebrow { text-align: center; }
+  .cz-coll2__title { text-align: center; margin: 8px 0 28px; }
+  .cz-acc2 { border-bottom: 1px solid var(--cz-line); }
+  .cz-acc2:first-child { border-top: 1px solid var(--cz-line); }
+  .cz-acc2__sum { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0; font-size: 16px; font-weight: 500; color: var(--cz-ink); }
+  .cz-acc2__sum::-webkit-details-marker { display: none; }
+  .cz-acc2__icon { position: relative; flex: 0 0 auto; width: 14px; height: 14px; }
+  .cz-acc2__icon::before, .cz-acc2__icon::after { content: ""; position: absolute; background: var(--cz-ink); transition: transform .2s ease, opacity .2s ease; }
+  .cz-acc2__icon::before { top: 6px; left: 0; width: 14px; height: 2px; }
+  .cz-acc2__icon::after { top: 0; left: 6px; width: 2px; height: 14px; }
+  .cz-acc2[open] .cz-acc2__icon::after { opacity: 0; transform: rotate(90deg); }
+  .cz-acc2__body { padding: 0 0 22px; color: var(--cz-ink-60); font-size: 15px; line-height: 1.6; }
+  .cz-acc2__body p { margin: 0 0 10px; }
+  .cz-acc2__body a { color: var(--cz-blue); }
+</style>
+
+{% schema %}
+{
+  "name": "Crisp Collapsible",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Help" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Frequently asked questions" }
+  ],
+  "blocks": [
+    { "type": "row", "name": "Question", "settings": [
+      { "type": "text", "id": "question", "label": "Question", "default": "Are your products 100% authentic?" },
+      { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Yes — every product is genuine and sourced from authorised channels.</p>" }
+    ] }
+  ],
+  "presets": [ { "name": "Crisp Collapsible", "blocks": [ { "type": "row" }, { "type": "row" }, { "type": "row" } ] } ]
+}
+{% endschema %}

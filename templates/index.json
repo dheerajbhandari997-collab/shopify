@@ -78,23 +78,6 @@
         "autoplay": 6
       }
     },
-    "ds_bundle": {
-      "type": "ds-bundle",
-      "settings": {
-        "badge": "Bestselling Set",
-        "title": "Beauty Starter Bundle",
-        "subtitle": "A curated K-beauty routine \u2014 cleanse, treat, glow. One tap.",
-        "product_1": "original-rice-milk-soap",
-        "product_2": "crazy-girl-peptide-lip-tint",
-        "product_3": "lucky-scoop",
-        "product_4": "keke-mood-water-lip-tint",
-        "product_5": "sheet-mask-set-of-10",
-        "discount_amount": 0,
-        "discount_code": "",
-        "bg_color": "#ffffff",
-        "padding_y": 16
-      }
-    },
     "product_minimal_car2_nD8WiE": {
       "type": "ds-crisp-row",
       "settings": {
@@ -102,57 +85,6 @@
         "collection": "new-arrivals",
         "count": 10,
         "show_view_all": true
-      }
-    },
-    "douyin_brands_cGwfr9": {
-      "type": "douyin-brands",
-      "blocks": {
-        "brand_HXfJdb": {
-          "type": "brand",
-          "settings": {
-            "image": "shopify://shop_images/gege-bear-minimal-logo_-_Edited.png",
-            "title": "Gege bear",
-            "link": ""
-          }
-        },
-        "brand_xxBt8z": {
-          "type": "brand",
-          "settings": {
-            "image": "shopify://shop_images/Untitled_design.png",
-            "title": "Cappuvini",
-            "link": ""
-          }
-        },
-        "brand_jibbJE": {
-          "type": "brand",
-          "settings": {
-            "image": "shopify://shop_images/Untitled_design_1.png",
-            "title": "Herorange",
-            "link": ""
-          }
-        },
-        "brand_iEaCeT": {
-          "type": "brand",
-          "settings": {
-            "image": "shopify://shop_images/Untitled_design_2.png",
-            "title": "Ysl",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "brand_HXfJdb",
-        "brand_xxBt8z",
-        "brand_jibbJE",
-        "brand_iEaCeT"
-      ],
-      "name": "Douyin Brands",
-      "settings": {
-        "title": "Shop by brand",
-        "view_all_link": "",
-        "show_names": true,
-        "bg_color": "#fcfafa",
-        "padding_y": 10
       }
     },
     "minimal_product_carousel_4daMr8": {
@@ -212,53 +144,64 @@
         "columns": 4
       }
     },
-    "ds_faq_PBjGQB": {
-      "type": "ds-faq",
+    "cz_feature": {
+      "type": "ds-crisp-feature",
+      "settings": {
+        "layout": "left",
+        "eyebrow": "Our edit",
+        "heading": "Curated for Indian skin",
+        "text": "<p>Every product is hand-picked and authenticity-checked \u2014 K, J and C-beauty that actually works in Indian weather, shipped fast and prepaid.</p>",
+        "cta_label": "Explore the edit",
+        "cta_link": "shopify://collections/all"
+      }
+    },
+    "cz_collapsible": {
+      "type": "ds-crisp-collapsible",
       "blocks": {
-        "qa_a7Qmfj": {
-          "type": "qa",
+        "row_0": {
+          "type": "row",
           "settings": {
             "question": "Are your products 100% authentic?",
             "answer": "<p>All the K/J/C-beauty product is genuine and sourced directly from authorised channels.</p>"
           }
         },
-        "qa_Q83kAn": {
-          "type": "qa",
+        "row_1": {
+          "type": "row",
           "settings": {
             "question": "How long does delivery take?",
             "answer": "<p>Orders are dispatched within 48 hours and delivered pan-India via Delhivery and Speed Post, typically in 5\u20137 business days.</p>"
           }
         },
-        "qa_yG8VBh": {
-          "type": "qa",
+        "row_2": {
+          "type": "row",
           "settings": {
             "question": "Do you offer Cash on Delivery (COD)?",
             "answer": "<p>We're prepaid-only for now, with secure Razorpay checkout. This keeps orders fast, safe, and helps us pass on better prices.</p>"
           }
         },
-        "qa_iE4Nfk": {
-          "type": "qa",
+        "row_3": {
+          "type": "row",
           "settings": {
             "question": "Is checkout secure?",
             "answer": "<p>Yes. Payments are processed through Razorpay with bank-grade encryption. Your card details never touch our servers.</p>"
           }
         },
-        "qa_3dcQrd": {
-          "type": "qa",
+        "row_4": {
+          "type": "row",
           "settings": {
             "question": "What is your return policy?",
             "answer": "<p>Unopened products can be returned within 7 days of delivery. Just message our support team \u2014 approved refunds go back to your original payment method.</p>"
           }
         },
-        "qa_kjcdiff": {
-          "type": "qa",
+        "row_5": {
+          "type": "row",
           "settings": {
             "question": "What's the difference between K-beauty, J-beauty and C-beauty?",
             "answer": "<p><strong>K-beauty</strong> (Korean) is about glowy \"glass skin\" \u2014 layered hydration, essences, sheet masks and cushion makeup. <strong>J-beauty</strong> (Japanese) is gentle and minimalist, focused on cleansing, hydration and sun protection. <strong>C-beauty</strong> (Chinese) brings bold, trend-led makeup and innovative formulas. Douyin Shop curates the best of all three for India.</p>"
           }
         },
-        "qa_indianskin": {
-          "type": "qa",
+        "row_6": {
+          "type": "row",
           "settings": {
             "question": "Are these products suitable for Indian skin and weather?",
             "answer": "<p>Yes \u2014 we pick lightweight, non-greasy formulas that suit humid Indian conditions, plus high-SPF sunscreens and hydrating skincare for a range of skin tones and types.</p>"
@@ -266,31 +209,26 @@
         }
       },
       "block_order": [
-        "qa_a7Qmfj",
-        "qa_Q83kAn",
-        "qa_yG8VBh",
-        "qa_iE4Nfk",
-        "qa_3dcQrd",
-        "qa_kjcdiff",
-        "qa_indianskin"
+        "row_0",
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5",
+        "row_6"
       ],
-      "name": "FAQ (SEO)",
       "settings": {
-        "title": "Frequently asked questions",
-        "subtitle": "Everything you need to know before you order",
-        "open_first": true,
-        "bg_color": "#ffffff",
-        "padding_y": 48
+        "eyebrow": "Help",
+        "heading": "Frequently asked questions"
       }
     }
   },
   "order": [
     "ds_hero_banner_AGVRMx",
-    "ds_bundle",
     "product_minimal_car2_nD8WiE",
-    "douyin_brands_cGwfr9",
-    "minimal_product_carousel_4daMr8",
     "minimal_categories_RhN8Pp",
-    "ds_faq_PBjGQB"
+    "cz_feature",
+    "minimal_product_carousel_4daMr8",
+    "cz_collapsible"
   ]
 }

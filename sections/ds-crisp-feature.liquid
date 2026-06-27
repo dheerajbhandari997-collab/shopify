@@ -1,0 +1,53 @@
+{%- comment -%}
+  ds-crisp-feature — editorial image-with-text band (Crisp-style). Big image on
+  one side, eyebrow + heading + text + CTA on the other. Token-driven (light/dark).
+{%- endcomment -%}
+
+<section class="cz cz-feature cz-section{% if section.settings.layout == 'right' %} cz-feature--right{% endif %}">
+  <div class="cz-wrap cz-feature__grid">
+    <div class="cz-feature__media">
+      {%- if section.settings.image != blank -%}
+        <img src="{{ section.settings.image | image_url: width: 1200 }}"
+             srcset="{{ section.settings.image | image_url: width: 600 }} 600w, {{ section.settings.image | image_url: width: 1200 }} 1200w"
+             sizes="(min-width:750px) 50vw, 100vw" alt="{{ section.settings.image.alt | default: section.settings.heading | escape }}" loading="lazy" width="1200" height="1400">
+      {%- else -%}{{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}{%- endif -%}
+    </div>
+    <div class="cz-feature__body">
+      {%- if section.settings.eyebrow != blank -%}<span class="cz-eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+      {%- if section.settings.heading != blank -%}<h2 class="cz-h2">{{ section.settings.heading }}</h2>{%- endif -%}
+      {%- if section.settings.text != blank -%}<div class="cz-lead cz-feature__text">{{ section.settings.text }}</div>{%- endif -%}
+      {%- if section.settings.cta_label != blank -%}
+        <a href="{{ section.settings.cta_link | default: routes.all_products_collection_url }}" class="cz-btn cz-btn--dark cz-feature__cta">{{ section.settings.cta_label }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<style>
+  .cz-feature__grid { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center; }
+  @media (min-width: 750px) { .cz-feature__grid { grid-template-columns: 1fr 1fr; gap: 56px; } .cz-feature--right .cz-feature__media { order: 2; } }
+  .cz-feature__media { aspect-ratio: 4/5; border-radius: var(--cz-radius); overflow: hidden; background: var(--cz-bg-alt); }
+  .cz-feature__media img { width: 100%; height: 100%; object-fit: cover; }
+  .cz-feature__body { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+  .cz-feature__text { color: var(--cz-ink-60); }
+  .cz-feature__text p { margin: 0 0 10px; }
+  .cz-feature__cta { margin-top: 4px; }
+</style>
+
+{% schema %}
+{
+  "name": "Crisp Feature",
+  "tag": "section",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "select", "id": "layout", "label": "Image side", "default": "left",
+      "options": [ { "value": "left", "label": "Left" }, { "value": "right", "label": "Right" } ] },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Our edit" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Curated for Indian skin" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Every product is hand-picked and authenticity-checked — K, J and C-beauty that actually works in Indian weather, shipped fast and prepaid.</p>" },
+    { "type": "text", "id": "cta_label", "label": "Button label", "default": "Explore the edit" },
+    { "type": "url", "id": "cta_link", "label": "Button link" }
+  ],
+  "presets": [ { "name": "Crisp Feature" } ]
+}
+{% endschema %}

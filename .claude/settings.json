@@ -1,11 +1,44 @@
 {
   "permissions": {
     "allow": [
-      "Bash(grep -oE '\"[a-z0-9-]+\"$')",
-      "Read(//tmp/**)",
-      "Bash(git checkout *)",
-      "Bash(git add *)",
-      "Bash(git commit *)"
+      "Read",
+      "Glob",
+      "Grep",
+      "Edit",
+      "Write",
+      "Bash(git *)",
+      "Bash(gh *)",
+      "Bash(shopify *)",
+      "Bash(npm *)",
+      "Bash(npx *)",
+      "Bash(node *)",
+      "Bash(yarn *)",
+      "Bash(pnpm *)",
+      "Bash(ls *)",
+      "Bash(cat *)",
+      "Bash(head *)",
+      "Bash(tail *)",
+      "Bash(grep *)",
+      "Bash(rg *)",
+      "Bash(find *)",
+      "Bash(sed *)",
+      "Bash(awk *)",
+      "Bash(echo *)",
+      "Bash(mkdir *)",
+      "Bash(cp *)",
+      "Bash(mv *)",
+      "Bash(touch *)",
+      "Bash(diff *)",
+      "Bash(jq *)",
+      "Bash(curl *)",
+      "Bash(theme-check *)",
+      "Bash(prettier *)",
+      "Read(//tmp/**)"
+    ],
+    "deny": [
+      "Bash(rm -rf /*)",
+      "Bash(git push --force *)",
+      "Bash(git push -f *)"
     ]
   }
 }

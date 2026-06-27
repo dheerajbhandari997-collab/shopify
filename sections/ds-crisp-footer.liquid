@@ -1,0 +1,109 @@
+{%- comment -%}
+  ds-crisp-footer — clean editorial footer (Crisp-style). Wordmark + newsletter,
+  link-list columns (blocks), social icons, payment note. Token-driven so it
+  follows light/dark. Replaces minimal-footer in footer-group.
+{%- endcomment -%}
+
+<footer class="cz cz-foot">
+  <div class="cz-wrap cz-foot__top">
+    <div class="cz-foot__brand">
+      {%- if section.settings.logo != blank -%}
+        <img src="{{ section.settings.logo | image_url: width: 360 }}" alt="{{ shop.name | escape }}" width="{{ section.settings.logo_width | default: 140 }}" style="width:{{ section.settings.logo_width | default: 140 }}px">
+      {%- else -%}
+        <span class="cz-wordmark cz-foot__wordmark">{{ section.settings.wordmark | default: shop.name }}</span>
+      {%- endif -%}
+      {%- if section.settings.newsletter_text != blank -%}<p class="cz-foot__tag cz-muted">{{ section.settings.newsletter_text }}</p>{%- endif -%}
+      {%- if section.settings.show_newsletter -%}
+        {%- form 'customer', class: 'cz-foot__news' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <input type="email" name="contact[email]" placeholder="Email address" aria-label="Email" required>
+          <button type="submit" aria-label="Subscribe">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="14 6 20 12 14 18"/></svg>
+          </button>
+          {%- if form.posted_successfully? -%}<p class="cz-foot__ok">Thanks — you're in. ✓</p>{%- endif -%}
+        {%- endform -%}
+      {%- endif -%}
+    </div>
+
+    <div class="cz-foot__cols">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'link_list' -%}
+            <div class="cz-foot__col" {{ block.shopify_attributes }}>
+              <h3 class="cz-foot__h">{{ block.settings.title }}</h3>
+              <ul>
+                {%- for link in linklists[block.settings.menu].links -%}
+                  <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- when 'text' -%}
+            <div class="cz-foot__col" {{ block.shopify_attributes }}>
+              <h3 class="cz-foot__h">{{ block.settings.title }}</h3>
+              <div class="cz-foot__rte cz-muted">{{ block.settings.content }}</div>
+            </div>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+  </div>
+
+  <div class="cz-wrap cz-foot__bot">
+    <div class="cz-foot__social">
+      {%- if section.settings.instagram != blank -%}<a href="{{ section.settings.instagram }}" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>{%- endif -%}
+      {%- if section.settings.whatsapp != blank -%}<a href="{{ section.settings.whatsapp }}" aria-label="WhatsApp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.6c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.2.1.4.1.6-.1l.7-.9c.2-.2.4-.2.6-.1l1.9.9c.2.1.4.2.4.3.1.2.1.7-.1 1.2z"/></svg></a>{%- endif -%}
+    </div>
+    <p class="cz-foot__copy cz-muted">© {{ 'now' | date: '%Y' }} {{ shop.name }} · Prepaid only · GST-inclusive · Made in India</p>
+  </div>
+</footer>
+
+<style>
+  .cz-foot { background: var(--cz-bg); border-top: 1px solid var(--cz-line); color: var(--cz-ink); }
+  .cz-foot__top { display: grid; grid-template-columns: 1fr; gap: 36px; padding-block: clamp(40px,6vw,64px) 32px; }
+  @media (min-width: 750px) { .cz-foot__top { grid-template-columns: 1.4fr 2fr; gap: 56px; } }
+  .cz-foot__wordmark { font-size: 22px; }
+  .cz-foot__tag { margin: 14px 0 18px; max-width: 40ch; font-size: 14px; }
+  .cz-foot__news { display: flex; align-items: center; border: 1px solid var(--cz-line); border-radius: 2000px; padding: 4px 4px 4px 18px; max-width: 360px; }
+  .cz-foot__news input { flex: 1; border: none; background: none; outline: none; font-family: 'Mona Sans',sans-serif; font-size: 14px; color: var(--cz-ink); padding: 10px 0; }
+  .cz-foot__news input::placeholder { color: var(--cz-ink-40); }
+  .cz-foot__news button { width: 42px; height: 42px; border: none; border-radius: 50%; background: var(--cz-blue); color: #fff; cursor: pointer; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; }
+  .cz-foot__ok { font-size: 13px; color: var(--cz-blue); margin: 8px 0 0; }
+  .cz-foot__cols { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+  @media (min-width: 750px) { .cz-foot__cols { grid-template-columns: repeat(3, 1fr); } }
+  .cz-foot__h { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 14px; color: var(--cz-ink); }
+  .cz-foot__col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .cz-foot__col a { color: var(--cz-ink-60); text-decoration: none; font-size: 14px; }
+  .cz-foot__col a:hover { color: var(--cz-ink); }
+  .cz-foot__rte { font-size: 14px; line-height: 1.55; }
+  .cz-foot__bot { display: flex; flex-direction: column-reverse; gap: 16px; align-items: flex-start; padding-block: 24px 32px; border-top: 1px solid var(--cz-line); }
+  @media (min-width: 750px) { .cz-foot__bot { flex-direction: row; justify-content: space-between; align-items: center; } }
+  .cz-foot__social { display: flex; gap: 8px; }
+  .cz-foot__social a { width: 40px; height: 40px; border: 1px solid var(--cz-line); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--cz-ink); }
+  .cz-foot__social a:hover { background: var(--cz-bg-alt); }
+  .cz-foot__copy { font-size: 12px; margin: 0; }
+</style>
+
+{% schema %}
+{
+  "name": "Crisp Footer",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo (optional)" },
+    { "type": "range", "id": "logo_width", "min": 80, "max": 220, "step": 5, "unit": "px", "label": "Logo width", "default": 140 },
+    { "type": "text", "id": "wordmark", "label": "Wordmark (if no logo)", "default": "Douyin Shop" },
+    { "type": "checkbox", "id": "show_newsletter", "label": "Show newsletter", "default": true },
+    { "type": "textarea", "id": "newsletter_text", "label": "Newsletter text", "default": "Join our inner circle for 10% off your first order and early access to new drops." },
+    { "type": "url", "id": "instagram", "label": "Instagram URL" },
+    { "type": "url", "id": "whatsapp", "label": "WhatsApp URL" }
+  ],
+  "blocks": [
+    { "type": "link_list", "name": "Menu column", "settings": [
+      { "type": "text", "id": "title", "label": "Heading", "default": "Quick links" },
+      { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" }
+    ] },
+    { "type": "text", "name": "Text column", "settings": [
+      { "type": "text", "id": "title", "label": "Heading", "default": "About" },
+      { "type": "richtext", "id": "content", "label": "Content", "default": "<p>Curated Asian beauty for India.</p>" }
+    ] }
+  ],
+  "presets": [ { "name": "Crisp Footer" } ]
+}
+{% endschema %}

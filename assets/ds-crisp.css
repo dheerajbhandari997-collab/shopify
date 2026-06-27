@@ -205,3 +205,39 @@ a { text-decoration-thickness: 1px; }
 .cz-card__price { font-size: 14px; font-weight: 600; margin-top: 5px; color: var(--cz-ink); display: flex; align-items: baseline; gap: 8px; }
 .cz-card__was { font-weight: 400; color: var(--cz-ink-40); text-decoration: line-through; font-size: 13px; }
 .cz-card__chip { position: absolute; top: 12px; left: 12px; background: #fff; color: var(--cz-ink); font-size: 10.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; padding: 5px 10px; border-radius: 2000px; box-shadow: 0 2px 8px rgba(10,10,10,.10); }
+
+/* ============================================================
+   NIGHT MODE — [data-theme="dark"] on <html>. Charcoal base,
+   brighter periwinkle-blue accent. Remaps cz + legacy tokens.
+   ============================================================ */
+[data-theme="dark"] {
+  --cz-bg: #0F0F12; --cz-bg-alt: #1A1A20; --cz-ink: #F3F3F5;
+  --cz-ink-60: #ABABB4; --cz-ink-40: #76767E; --cz-line: #2A2A31;
+  --cz-blue: #6E8BFF; --cz-blue-700: #5B79F5; --cz-blue-soft: #1C2140;
+  --crisp-blue: #6E8BFF; --crisp-blue-700: #5B79F5; --crisp-blue-soft: #1C2140;
+  --candy-pink: #6E8BFF; --electric-lilac: #6E8BFF; --candy-pink-soft: #1C2140; --lilac-soft: #1C2140;
+  --douyin-pink: #6E8BFF; --douyin-pink-deep: #6E8BFF;
+  --grape-ink: #F3F3F5; --cream: #1A1A20; --surface: #0F0F12; --surface-tint: #1A1A20;
+  --ink-60: rgba(243,243,245,.62); --ink-45: rgba(243,243,245,.5); --ink-12: rgba(243,243,245,.14); --hairline: rgba(243,243,245,.12);
+  --grad-cta: #6E8BFF; --grad-cta-hover: #5B79F5; --pop-yellow: #6E8BFF;
+}
+[data-theme="dark"] body { background: #0F0F12; color: #F3F3F5; }
+[data-theme="dark"] .douyin-current-price, [data-theme="dark"] .dy-current-price, [data-theme="dark"] .dy-curr,
+[data-theme="dark"] .ds-bundle__price, [data-theme="dark"] .ds-fbt__price, [data-theme="dark"] .dy-drawer__item-price,
+[data-theme="dark"] .dy-drawer__sub-price, [data-theme="dark"] .dy-drawer__up-price, [data-theme="dark"] .dy-search-price,
+[data-theme="dark"] .dy-search-item-price, [data-theme="dark"] .pdp-search-price, [data-theme="dark"] .cart-item__final-price,
+[data-theme="dark"] .cz-card__price, [data-theme="dark"] .cz-pdp__now { color: #F3F3F5 !important; }
+[data-theme="dark"] .ds-bundle, [data-theme="dark"] .ds-fbt, [data-theme="dark"] .ds-faq,
+[data-theme="dark"] .minimal-categories, [data-theme="dark"] .douyin-brands,
+[data-theme="dark"] .minimal-recommendations, [data-theme="dark"] .douyin-product-carousel,
+[data-theme="dark"] .minimal-product-list { background: var(--cz-bg) !important; }
+[data-theme="dark"] .ds-bundle__item, [data-theme="dark"] .ds-bundle__bar, [data-theme="dark"] .ds-fbt__item,
+[data-theme="dark"] .ds-faq__item, [data-theme="dark"] .douyin-card, [data-theme="dark"] .douyin-list-card,
+[data-theme="dark"] .douyin-product-card, [data-theme="dark"] .minimal-card, [data-theme="dark"] .dy-card,
+[data-theme="dark"] .ds-fbt__thumb, [data-theme="dark"] .ds-bundle__thumb,
+[data-theme="dark"] .cz-card__media, [data-theme="dark"] .cz-pdp__stage { background: var(--cz-bg-alt) !important; }
+[data-theme="dark"] .ds-faq__item { border-color: var(--cz-line) !important; }
+[data-theme="dark"] .cz-head, [data-theme="dark"] .cz-head__bar, [data-theme="dark"] .cz-drawer,
+[data-theme="dark"] .cz-foot, [data-theme="dark"] .cz-filter__foot { background: var(--cz-bg) !important; }
+[data-theme="dark"] .cz-coll__sort select, [data-theme="dark"] .cz-search__input { background: var(--cz-bg) !important; color: var(--cz-ink) !important; }
+[data-theme="dark"] .cz-pdp__dyn .shopify-payment-button__button { background: var(--cz-bg) !important; color: var(--cz-blue) !important; border-color: var(--cz-blue) !important; }

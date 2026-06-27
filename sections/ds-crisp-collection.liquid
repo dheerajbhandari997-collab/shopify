@@ -1,85 +1,100 @@
 {%- comment -%}
-  ds-crisp-collection — clean editorial collection grid (Crisp-style).
-  Page header (title, description, count) + sort + responsive product grid
-  using the shared .cz-card. Real Doran ratings, honest compare-at pricing,
-  quick add-to-bag via fetch. Pagination. Mobile-first.
+  ds-crisp-collection — editorial collection grid matched to Crisp.
+  Breadcrumb + left-aligned title, FILTER drawer (real Shopify filters) + sort
+  + grid toggle. Image-fill cards with a small circular quick-add. Pagination.
 {%- endcomment -%}
 
 {%- liquid
   assign per = section.settings.per_page | default: 24
   assign cols_d = section.settings.columns_desktop | default: 4
+  assign sort_by = collection.sort_by | default: collection.default_sort_by
 -%}
 
 <section class="cz cz-coll" style="--cz-cols-d: {{ cols_d }}">
   <div class="cz-wrap">
+    <nav class="cz-bread" aria-label="Breadcrumb">
+      <a href="{{ routes.root_url }}">Home</a><span>/</span>
+      <a href="{{ routes.all_products_collection_url }}">Collections</a><span>/</span>
+      <span class="cz-bread__cur">{{ collection.title }}</span>
+    </nav>
     <header class="cz-coll__head">
-      <p class="cz-eyebrow">{{ collection.metafields.custom.eyebrow | default: 'Shop' }}</p>
-      <h1 class="cz-h2 cz-coll__title">{{ collection.title }}</h1>
+      <h1 class="cz-h1 cz-coll__title">{{ collection.title }}</h1>
       {%- if collection.description != blank and section.settings.show_description -%}
         <div class="cz-coll__desc cz-lead">{{ collection.description }}</div>
       {%- endif -%}
     </header>
 
     <div class="cz-coll__bar">
-      <span class="cz-coll__count">{{ collection.products_count }} product{{ collection.products_count | pluralize: '', 's' }}</span>
-      {%- if section.settings.show_sort -%}
-        <div class="cz-coll__sort">
-          {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
-          <select name="sort_by" aria-label="Sort" onchange="window.location.href=this.value">
-            {%- for opt in collection.sort_options -%}
-              <option value="{{ collection.url }}?sort_by={{ opt.value }}" {% if opt.value == sort_by %}selected{% endif %}>{{ opt.name }}</option>
-            {%- endfor -%}
-          </select>
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+      {%- if section.settings.show_filter and collection.filters.size > 0 -%}
+        <button type="button" class="cz-coll__filter" onclick="czDrawer('CzFilter', true)">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
+          Filter
+        </button>
+      {%- else -%}<span class="cz-coll__count">{{ collection.products_count }} items</span>{%- endif -%}
+
+      <div class="cz-coll__bar-r">
+        {%- if section.settings.show_sort -%}
+          <div class="cz-coll__sort">
+            <select name="sort_by" aria-label="Sort" onchange="window.location.href=this.value">
+              {%- for opt in collection.sort_options -%}
+                <option value="{{ collection.url }}?sort_by={{ opt.value }}" {% if opt.value == sort_by %}selected{% endif %}>{{ opt.name }}</option>
+              {%- endfor -%}
+            </select>
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        {%- endif -%}
+        <div class="cz-coll__toggle" role="group" aria-label="Grid density">
+          <button type="button" class="cz-coll__tg" data-cols="1" aria-label="1 column"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><rect x="4" y="4" width="16" height="16" rx="2"/></svg></button>
+          <button type="button" class="cz-coll__tg is-on" data-cols="2" aria-label="2 columns"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/></svg></button>
         </div>
-      {%- endif -%}
+      </div>
     </div>
 
     {%- paginate collection.products by per -%}
       {%- if collection.products.size > 0 -%}
-        <div class="cz-grid">
+        <div class="cz-grid" id="CzGrid">
           {%- for product in collection.products -%}
             {%- liquid
               assign v = product.selected_or_first_available_variant
               assign on_sale = false
               if v.compare_at_price > v.price
                 assign on_sale = true
-                assign pct = v.compare_at_price | minus: v.price | times: 100.0 | divided_by: v.compare_at_price | round
               endif
             -%}
             <div class="cz-card cz-card--coll">
-              <a class="cz-card__media" href="{{ product.url }}" aria-label="{{ product.title | escape }}">
-                {%- if product.featured_media -%}
-                  <img src="{{ product.featured_media | image_url: width: 600 }}"
-                       srcset="{{ product.featured_media | image_url: width: 300 }} 300w, {{ product.featured_media | image_url: width: 600 }} 600w, {{ product.featured_media | image_url: width: 900 }} 900w"
-                       sizes="(min-width:990px) 24vw, 48vw" alt="{{ product.featured_media.alt | default: product.title | escape }}" loading="lazy" width="600" height="600">
-                {%- endif -%}
-                {%- if on_sale -%}<span class="cz-card__chip">{{ pct }}% off</span>{%- endif -%}
+              <div class="cz-card__media">
+                <a href="{{ product.url }}" aria-label="{{ product.title | escape }}">
+                  {%- if product.featured_media -%}
+                    <img src="{{ product.featured_media | image_url: width: 600 }}"
+                         srcset="{{ product.featured_media | image_url: width: 300 }} 300w, {{ product.featured_media | image_url: width: 600 }} 600w, {{ product.featured_media | image_url: width: 900 }} 900w"
+                         sizes="(min-width:990px) 24vw, 48vw" alt="{{ product.featured_media.alt | default: product.title | escape }}" loading="lazy" width="600" height="600">
+                  {%- endif -%}
+                </a>
+                {%- if on_sale -%}<span class="cz-card__chip">Sale</span>{%- endif -%}
                 {%- unless product.available -%}<span class="cz-card__chip cz-card__chip--out">Sold out</span>{%- endunless -%}
-              </a>
+                {%- if product.available -%}
+                  <button type="button" class="cz-card__quick" data-id="{{ v.id }}" onclick="czAddToCart(this)" aria-label="Add {{ product.title | escape }} to bag">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+                  </button>
+                {%- endif -%}
+              </div>
               <a href="{{ product.url }}" class="cz-card__title">{{ product.title }}</a>
-              {%- render 'ds-doran-rating', product: product -%}
               <div class="cz-card__price">
                 {{ v.price | money }}
                 {%- if on_sale -%}<span class="cz-card__was">{{ v.compare_at_price | money }}</span>{%- endif -%}
               </div>
-              {%- if product.available -%}
-                <button type="button" class="cz-btn cz-btn--outline-blue cz-card__add" data-id="{{ v.id }}" onclick="czAddToCart(this)">Add to bag</button>
-              {%- else -%}
-                <a href="{{ product.url }}" class="cz-btn cz-btn--outline cz-card__add">View</a>
-              {%- endif -%}
             </div>
           {%- endfor -%}
         </div>
 
         {%- if paginate.pages > 1 -%}
           <nav class="cz-pager">
-            {%- if paginate.previous -%}<a href="{{ paginate.previous.url }}" class="cz-pager__a">← Prev</a>{%- endif -%}
+            {%- if paginate.previous -%}<a href="{{ paginate.previous.url }}" class="cz-pager__a">←</a>{%- endif -%}
             {%- for part in paginate.parts -%}
               {%- if part.is_link -%}<a href="{{ part.url }}" class="cz-pager__a">{{ part.title }}</a>
               {%- else -%}<span class="cz-pager__a is-cur">{{ part.title }}</span>{%- endif -%}
             {%- endfor -%}
-            {%- if paginate.next -%}<a href="{{ paginate.next.url }}" class="cz-pager__a">Next →</a>{%- endif -%}
+            {%- if paginate.next -%}<a href="{{ paginate.next.url }}" class="cz-pager__a">→</a>{%- endif -%}
           </nav>
         {%- endif -%}
       {%- else -%}
@@ -89,46 +104,129 @@
   </div>
 </section>
 
-<style>
-  .cz-coll { padding-block: clamp(24px, 4vw, 44px) clamp(48px, 8vw, 80px); }
-  .cz-coll__head { text-align: center; max-width: 640px; margin: 0 auto clamp(20px,3vw,32px); display: flex; flex-direction: column; gap: 10px; }
-  .cz-coll__desc { color: var(--cz-ink-60); }
-  .cz-coll__desc p { margin: 0; }
-  .cz-coll__bar { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-top: 1px solid var(--cz-line); border-bottom: 1px solid var(--cz-line); margin-bottom: 24px; }
-  .cz-coll__count { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--cz-ink-60); }
-  .cz-coll__sort { position: relative; display: inline-flex; align-items: center; }
-  .cz-coll__sort select { -webkit-appearance: none; appearance: none; border: 1px solid var(--cz-line); background: #fff; border-radius: 2000px; padding: 8px 32px 8px 16px; font-family: 'Mona Sans', sans-serif; font-size: 13px; color: var(--cz-ink); cursor: pointer; }
-  .cz-coll__sort svg { position: absolute; right: 12px; pointer-events: none; color: var(--cz-ink-60); }
+{%- comment -%} ---- Filter drawer ---- {%- endcomment -%}
+{%- if section.settings.show_filter and collection.filters.size > 0 -%}
+<div class="cz cz-scrim" id="CzFilter-scrim" onclick="czDrawer('CzFilter', false)"></div>
+<aside class="cz cz-drawer cz-drawer--left" id="CzFilter" aria-hidden="true" aria-label="Filters">
+  <div class="cz-drawer__head">
+    <span class="cz-drawer__title">Filter</span>
+    <button type="button" class="cz-iconbtn" aria-label="Close" onclick="czDrawer('CzFilter', false)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+  </div>
+  <form class="cz-filter" id="CzFilterForm">
+    {%- if sort_by != blank -%}<input type="hidden" name="sort_by" value="{{ sort_by }}">{%- endif -%}
+    {%- for filter in collection.filters -%}
+      <details class="cz-filter__grp" open>
+        <summary class="cz-filter__sum">{{ filter.label }}<span class="cz-acc__chev"></span></summary>
+        <div class="cz-filter__body">
+          {%- case filter.type -%}
+            {%- when 'list', 'boolean' -%}
+              {%- for value in filter.values -%}
+                <label class="cz-filter__opt{% if value.count == 0 and value.active == false %} is-dim{% endif %}">
+                  <input type="checkbox" name="{{ value.param_name }}" value="{{ value.value }}" {% if value.active %}checked{% endif %}>
+                  <span>{{ value.label }} <i>({{ value.count }})</i></span>
+                </label>
+              {%- endfor -%}
+            {%- when 'price_range' -%}
+              <div class="cz-filter__price">
+                <label>Min <input type="number" name="{{ filter.min_value.param_name }}" value="{{ filter.min_value.value }}" placeholder="0" min="0"></label>
+                <label>Max <input type="number" name="{{ filter.max_value.param_name }}" value="{{ filter.max_value.value }}" placeholder="{{ filter.range_max | money_without_currency | replace: ',', '' }}"></label>
+              </div>
+          {%- endcase -%}
+        </div>
+      </details>
+    {%- endfor -%}
+    <div class="cz-filter__foot">
+      <a href="{{ collection.url }}" class="cz-btn cz-btn--outline">Clear</a>
+      <button type="submit" class="cz-btn cz-btn--dark">Apply</button>
+    </div>
+  </form>
+</aside>
+{%- endif -%}
 
-  .cz-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 12px; }
-  @media (min-width: 750px) { .cz-grid { grid-template-columns: repeat(3, 1fr); gap: 28px 20px; } }
+<style>
+  .cz-coll { padding-block: clamp(16px,3vw,28px) clamp(48px,8vw,80px); }
+  .cz-bread { display: flex; gap: 8px; align-items: center; font-size: 12px; color: var(--cz-ink-60); margin-bottom: 16px; }
+  .cz-bread a { color: var(--cz-ink-60); text-decoration: none; }
+  .cz-bread a:hover { color: var(--cz-ink); }
+  .cz-bread__cur { color: var(--cz-ink); }
+  .cz-coll__head { margin-bottom: 22px; }
+  .cz-coll__title { margin: 0; }
+  .cz-coll__desc { color: var(--cz-ink-60); margin-top: 12px; max-width: 60ch; }
+  .cz-coll__desc p { margin: 0; }
+  .cz-coll__bar { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-top: 1px solid var(--cz-line); border-bottom: 1px solid var(--cz-line); margin-bottom: 24px; gap: 12px; }
+  .cz-coll__filter { display: inline-flex; align-items: center; gap: 8px; border: none; background: none; cursor: pointer; font-family: 'Mona Sans',sans-serif; font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--cz-blue); padding: 0; }
+  .cz-coll__count { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--cz-ink-60); }
+  .cz-coll__bar-r { display: flex; align-items: center; gap: 12px; }
+  .cz-coll__sort { position: relative; display: inline-flex; align-items: center; }
+  .cz-coll__sort select { -webkit-appearance: none; appearance: none; border: none; background: none; padding: 6px 22px 6px 0; font-family: 'Mona Sans',sans-serif; font-size: 13px; color: var(--cz-ink); cursor: pointer; }
+  .cz-coll__sort svg { position: absolute; right: 4px; pointer-events: none; color: var(--cz-ink-60); }
+  .cz-coll__toggle { display: inline-flex; gap: 2px; }
+  .cz-coll__tg { border: none; background: none; cursor: pointer; color: var(--cz-ink-40); padding: 4px; line-height: 0; }
+  .cz-coll__tg.is-on { color: var(--cz-ink); }
+  @media (min-width: 750px) { .cz-coll__toggle { display: none; } }
+
+  .cz-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px 12px; }
+  .cz-grid.cz-grid--one { grid-template-columns: 1fr; }
+  @media (min-width: 750px) { .cz-grid { grid-template-columns: repeat(3, 1fr); gap: 36px 20px; } }
   @media (min-width: 990px) { .cz-grid { grid-template-columns: repeat(var(--cz-cols-d, 4), 1fr); } }
-  .cz-card--coll { position: relative; }
-  .cz-card--coll .cz-card__add { margin-top: 10px; padding: 11px 16px; font-size: 12px; width: 100%; }
-  .cz-card__chip--out { background: var(--cz-ink); color: #fff; left: 12px; }
-  .cz-card--coll .ds-rating--card { margin: 8px 0 0; }
+  .cz-card--coll .cz-card__media { background: var(--cz-bg-alt); }
+  .cz-card--coll .cz-card__media a { display: block; width: 100%; height: 100%; }
+  .cz-card__quick { position: absolute; bottom: 10px; right: 10px; width: 38px; height: 38px; border-radius: 50%; border: none; background: var(--cz-blue); color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(13,44,162,.30); transition: background .15s ease, transform .12s ease; }
+  .cz-card__quick:hover { background: var(--cz-blue-700); }
+  .cz-card__quick:active { transform: scale(.9); }
+  .cz-card__chip--out { background: var(--cz-ink); color: #fff; }
+  .cz-card__title { font-size: 14px; }
 
   .cz-pager { display: flex; gap: 6px; justify-content: center; align-items: center; margin-top: 44px; flex-wrap: wrap; }
   .cz-pager__a { min-width: 38px; height: 38px; padding: 0 12px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--cz-line); border-radius: 2000px; text-decoration: none; color: var(--cz-ink); font-size: 13px; }
   .cz-pager__a:hover { border-color: var(--cz-ink); }
   .cz-pager__a.is-cur { background: var(--cz-ink); color: #fff; border-color: var(--cz-ink); }
   .cz-coll__empty { text-align: center; padding: 60px 0; }
+
+  /* filter drawer */
+  .cz-filter { display: flex; flex-direction: column; flex: 1; overflow-y: auto; padding: 6px 20px; }
+  .cz-filter__grp { border-bottom: 1px solid var(--cz-line); }
+  .cz-filter__sum { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; padding: 16px 0; font-size: 14px; font-weight: 500; }
+  .cz-filter__sum::-webkit-details-marker { display: none; }
+  .cz-filter__grp[open] .cz-acc__chev { transform: rotate(-135deg); }
+  .cz-filter__body { padding-bottom: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .cz-filter__opt { display: flex; align-items: center; gap: 10px; font-size: 14px; cursor: pointer; }
+  .cz-filter__opt input { width: 18px; height: 18px; accent-color: var(--cz-blue); }
+  .cz-filter__opt i { color: var(--cz-ink-40); font-style: normal; font-size: 12px; }
+  .cz-filter__opt.is-dim { opacity: .4; }
+  .cz-filter__price { display: flex; gap: 12px; }
+  .cz-filter__price label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--cz-ink-60); flex: 1; }
+  .cz-filter__price input { border: 1px solid var(--cz-line); border-radius: 8px; padding: 8px 10px; font-family: 'Mona Sans',sans-serif; }
+  .cz-filter__foot { position: sticky; bottom: 0; background: #fff; display: flex; gap: 10px; padding: 16px 0; border-top: 1px solid var(--cz-line); }
+  .cz-filter__foot .cz-btn { flex: 1; }
 </style>
 
 <script>
   window.czAddToCart = window.czAddToCart || function (btn) {
     var id = btn.getAttribute('data-id'); if (!id) return;
-    var label = btn.textContent; btn.disabled = true; btn.textContent = 'Adding…';
+    btn.disabled = true; btn.style.opacity = '.6';
     fetch('/cart/add.js', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ id: parseInt(id,10), quantity: 1 }) })
       .then(function(r){ return r.json(); })
       .then(function(){
-        btn.textContent = 'Added ✓';
         document.dispatchEvent(new CustomEvent('cart:updated'));
         if (typeof window.dyUpdateMobileCartBadge === 'function') window.dyUpdateMobileCartBadge();
-        setTimeout(function(){ if (typeof window.czOpenCart === 'function') window.czOpenCart(); btn.disabled=false; btn.textContent=label; }, 700);
+        setTimeout(function(){ if (typeof window.czOpenCart === 'function') window.czOpenCart(); btn.disabled=false; btn.style.opacity=''; }, 500);
       })
-      .catch(function(){ btn.disabled=false; btn.textContent=label; });
+      .catch(function(){ btn.disabled=false; btn.style.opacity=''; });
   };
+  (function(){
+    var grid = document.getElementById('CzGrid');
+    document.querySelectorAll('.cz-coll__tg').forEach(function(b){ b.addEventListener('click', function(){
+      document.querySelectorAll('.cz-coll__tg').forEach(function(x){x.classList.remove('is-on');}); b.classList.add('is-on');
+      if (grid) grid.classList.toggle('cz-grid--one', b.dataset.cols === '1');
+    }); });
+    var ff = document.getElementById('CzFilterForm');
+    if (ff) ff.addEventListener('submit', function(e){ e.preventDefault();
+      var params = new URLSearchParams();
+      new FormData(ff).forEach(function(v,k){ if (v!=='') params.append(k, v); });
+      window.location.href = '{{ collection.url }}?' + params.toString();
+    });
+  })();
 </script>
 
 {% schema %}
@@ -136,7 +234,8 @@
   "name": "Crisp Collection",
   "settings": [
     { "type": "checkbox", "id": "show_description", "label": "Show collection description", "default": true },
-    { "type": "checkbox", "id": "show_sort", "label": "Show sort dropdown", "default": true },
+    { "type": "checkbox", "id": "show_filter", "label": "Show filters", "default": true },
+    { "type": "checkbox", "id": "show_sort", "label": "Show sort", "default": true },
     { "type": "range", "id": "columns_desktop", "min": 3, "max": 5, "step": 1, "label": "Columns (desktop)", "default": 4 },
     { "type": "range", "id": "per_page", "min": 8, "max": 48, "step": 4, "label": "Products per page", "default": 24 }
   ],

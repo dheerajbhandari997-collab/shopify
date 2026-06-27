@@ -1,6 +1,8 @@
 <!doctype html>
 <html class="js" lang="{{ request.locale.iso_code }}">
   <head>
+    {%- comment -%} Night-mode: apply saved theme before paint to avoid flash {%- endcomment -%}
+    <script>(function(){try{if(localStorage.getItem('cz-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
     {%- comment -%} Shopify auto-injects a cdn.shopify.com preconnect via response
       headers, so we only add the font origin here (avoids the "unused/duplicate
       preconnect" Lighthouse warning). {%- endcomment -%}
@@ -417,7 +419,8 @@
     {%- endif -%}
     {% section 'ds-crisp-cart-drawer' %}
     {% section 'ds-welcome-popup' %}
-    {% render 'douyin-mobile-nav' %}
+    {%- comment -%} Crisp is header-driven; bottom tab bar removed to match. {%- endcomment -%}
+    {%- comment -%} {% render 'douyin-mobile-nav' %} {%- endcomment -%}
     {% render 'ds-free-gift' %}
     {% render 'ds-whatsapp' %}
     {%- comment -%} Self-hosted hover/touch prefetch for near-instant navigation (replaces instant.page CDN + its SRI risk). {%- endcomment -%}

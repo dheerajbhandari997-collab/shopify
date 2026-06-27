@@ -44,6 +44,11 @@
 
     {%- comment -%} ---------- Info ---------- {%- endcomment -%}
     <div class="cz-pdp__info">
+      <nav class="cz-bread" aria-label="Breadcrumb">
+        <a href="{{ routes.root_url }}">Home</a><span>/</span>
+        {%- if collection -%}<a href="{{ collection.url }}">{{ collection.title }}</a><span>/</span>{%- else -%}<a href="{{ routes.all_products_collection_url }}">Collections</a><span>/</span>{%- endif -%}
+        <span class="cz-bread__cur">{{ product.title }}</span>
+      </nav>
       {%- if product.vendor != blank -%}<p class="cz-eyebrow cz-pdp__vendor">{{ product.vendor }}</p>{%- endif -%}
       <h1 class="cz-h2 cz-pdp__title">{{ product.title }}</h1>
 
@@ -82,16 +87,11 @@
           </div>
         {%- endunless -%}
 
-        <div class="cz-pdp__buy">
-          <div class="cz-qty" aria-label="Quantity">
-            <button type="button" class="cz-qty__b" onclick="czQty(this,-1)" aria-label="Decrease">–</button>
-            <input type="number" name="quantity" value="1" min="1" class="cz-qty__i" aria-label="Quantity">
-            <button type="button" class="cz-qty__b" onclick="czQty(this,1)" aria-label="Increase">+</button>
-          </div>
-          <button type="submit" class="cz-btn cz-btn--dark cz-btn--block cz-pdp__add" id="CzAdd-{{ section.id }}"{% unless product.available %} disabled{% endunless %}>
-            <span>{% if product.available %}Add to bag{% else %}Sold out{% endif %}</span>
-          </button>
-        </div>
+        <input type="hidden" name="quantity" value="1">
+        <button type="submit" class="cz-btn cz-btn--primary cz-btn--block cz-pdp__add" id="CzAdd-{{ section.id }}"{% unless product.available %} disabled{% endunless %}>
+          <span class="cz-pdp__add-price" id="CzBtnPrice-{{ section.id }}">{{ cv.price | money }}</span>
+          <span class="cz-pdp__add-label">{% if product.available %}Add to bag{% else %}Sold out{% endif %}</span>
+        </button>
 
         {%- if product.available -%}
           <div class="cz-pdp__dyn">{{ form | payment_button }}</div>
@@ -99,9 +99,9 @@
       {%- endform -%}
 
       <div class="cz-pdp__trust">
-        <div class="cz-pdp__trust-i"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="6" width="15" height="12" rx="2"/><path d="M16 10h3l3 3v3a2 2 0 0 1-2 2h-4"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Fast shipping across India</span></div>
-        <div class="cz-pdp__trust-i"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>100% authentic, prepaid only</span></div>
-        <div class="cz-pdp__trust-i"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Easy, hassle-free returns</span></div>
+        <div class="cz-pdp__trust-i"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="6" width="15" height="12" rx="2"/><path d="M16 10h3l3 3v3a2 2 0 0 1-2 2h-4"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Fast shipping<br>across India</span></div>
+        <div class="cz-pdp__trust-i"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Secure<br>prepaid checkout</span></div>
+        <div class="cz-pdp__trust-i"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Hassle-free<br>returns</span></div>
       </div>
 
       <div style="margin-top:22px">{%- render 'ds-payment-badges', align: 'start' -%}</div>
@@ -162,21 +162,19 @@
   .cz-pdp__pill.is-on { background: var(--cz-ink); color: #fff; border-color: var(--cz-ink); }
   .cz-pdp__pill.is-off { opacity: .35; text-decoration: line-through; }
 
-  .cz-pdp__buy { display: flex; gap: 12px; margin: 24px 0 12px; }
-  .cz-qty { display: flex; align-items: center; border: 1.5px solid var(--cz-line); border-radius: 2000px; flex: 0 0 auto; }
-  .cz-qty__b { width: 44px; height: 52px; border: none; background: none; font-size: 20px; cursor: pointer; color: var(--cz-ink); }
-  .cz-qty__i { width: 38px; height: 52px; border: none; text-align: center; font-family: 'Mona Sans', sans-serif; font-size: 15px; -moz-appearance: textfield; background: none; }
-  .cz-qty__i::-webkit-outer-spin-button, .cz-qty__i::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-  .cz-pdp__add { height: 52px; flex: 1; }
-  .cz-pdp__add:disabled { background: var(--cz-bg-alt); color: var(--cz-ink-40); border-color: var(--cz-line); cursor: not-allowed; }
+  .cz-pdp__add { height: 54px; width: 100%; justify-content: space-between; padding: 0 26px; margin: 22px 0 12px; }
+  .cz-pdp__add-price { font-weight: 700; }
+  .cz-pdp__add:disabled { background: var(--cz-bg-alt); color: var(--cz-ink-40); border-color: var(--cz-line); cursor: not-allowed; justify-content: center; }
+  .cz-pdp__add:disabled .cz-pdp__add-price { display: none; }
 
-  /* dynamic checkout (Buy it now) */
-  .cz-pdp__dyn .shopify-payment-button__button { border-radius: 2000px !important; height: 52px; font-family: 'Mona Sans', sans-serif !important; text-transform: uppercase; letter-spacing: .05em; font-weight: 600 !important; background: var(--cz-blue) !important; }
+  /* dynamic checkout (Buy it now) — outline to match Crisp */
+  .cz-pdp__dyn .shopify-payment-button__button { border-radius: 2000px !important; height: 54px; font-family: 'Mona Sans', sans-serif !important; text-transform: uppercase; letter-spacing: .05em; font-weight: 600 !important; background: #fff !important; color: var(--cz-blue) !important; border: 1.5px solid var(--cz-blue) !important; box-shadow: none !important; }
+  .cz-pdp__dyn .shopify-payment-button__button:hover { background: var(--cz-blue-soft) !important; }
   .cz-pdp__dyn .shopify-payment-button__more-options { display: none !important; }
 
-  .cz-pdp__trust { display: flex; flex-direction: column; gap: 12px; margin: 24px 0; padding: 18px 0; border-top: 1px solid var(--cz-line); border-bottom: 1px solid var(--cz-line); }
-  .cz-pdp__trust-i { display: flex; align-items: center; gap: 12px; font-size: 13.5px; color: var(--cz-ink); }
-  .cz-pdp__trust-i svg { color: var(--cz-blue); flex: 0 0 auto; }
+  .cz-pdp__trust { display: flex; gap: 8px; margin: 26px 0; padding: 20px 0; border-top: 1px solid var(--cz-line); border-bottom: 1px solid var(--cz-line); }
+  .cz-pdp__trust-i { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; font-size: 12px; line-height: 1.3; color: var(--cz-ink); }
+  .cz-pdp__trust-i svg { color: var(--cz-blue); }
 
   .cz-pdp__acc { margin-top: 8px; }
   .cz-acc { border-bottom: 1px solid var(--cz-line); }
@@ -206,6 +204,8 @@
   var vidInput = document.getElementById('CzVid-' + sid);
   var priceWrap = document.getElementById('CzPrice-' + sid);
   var addBtn = document.getElementById('CzAdd-' + sid);
+  var btnPrice = document.getElementById('CzBtnPrice-' + sid);
+  var addLabel = addBtn ? addBtn.querySelector('.cz-pdp__add-label') : null;
   var optCount = {{ product.options.size | default: 1 }};
   function money(c){ return '{{ shop.money_format }}'.replace(/\{\{\s*amount\s*\}\}/, (c/100).toLocaleString('en-IN',{minimumFractionDigits:2})).replace(/\{\{\s*amount_no_decimals\s*\}\}/, Math.round(c/100).toLocaleString('en-IN')); }
   function selected(){ var o=[]; root.querySelectorAll('.cz-pdp__opt').forEach(function(g){ var on=g.querySelector('.cz-pdp__pill.is-on'); o.push(on?on.dataset.val:null); }); return o; }
@@ -213,13 +213,14 @@
   function update(){
     if (!pills.length) return;
     var v = findVariant(selected());
-    if (!v){ if(addBtn){ addBtn.disabled=true; addBtn.querySelector('span').textContent='Unavailable'; } return; }
+    if (!v){ if(addLabel){ addBtn.disabled=true; addLabel.textContent='Unavailable'; } return; }
     vidInput.value = v.id;
     var html = '<span class="cz-pdp__now">'+money(v.price)+'</span>';
     if (v.compare_at_price > v.price) html += ' <span class="cz-pdp__was">'+money(v.compare_at_price)+'</span>';
     html += ' <span class="cz-pdp__tax">Tax included.</span>';
     if (priceWrap) priceWrap.innerHTML = html;
-    if (addBtn){ addBtn.disabled = !v.available; addBtn.querySelector('span').textContent = v.available ? 'Add to bag' : 'Sold out'; }
+    if (btnPrice) btnPrice.textContent = money(v.price);
+    if (addBtn){ addBtn.disabled = !v.available; if(addLabel) addLabel.textContent = v.available ? 'Add to bag' : 'Sold out'; }
   }
   pills.forEach(function(p){ p.addEventListener('click', function(){
     var i = parseInt(p.dataset.optI,10);
@@ -232,18 +233,17 @@
   if (form) form.addEventListener('submit', function(e){
     e.preventDefault();
     if (addBtn && addBtn.disabled) return;
-    var fd = new FormData(form); var span = addBtn.querySelector('span'); var orig = span.textContent;
-    addBtn.disabled = true; span.textContent = 'Adding…';
+    var fd = new FormData(form); var orig = addLabel ? addLabel.textContent : 'Add to bag';
+    addBtn.disabled = true; if(addLabel) addLabel.textContent = 'Adding…';
     fetch('/cart/add.js', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ id: parseInt(fd.get('id'),10), quantity: parseInt(fd.get('quantity'),10)||1 }) })
       .then(function(r){ return r.json(); })
       .then(function(){
-        span.textContent = 'Added ✓'; document.dispatchEvent(new CustomEvent('cart:updated'));
+        if(addLabel) addLabel.textContent = 'Added ✓'; document.dispatchEvent(new CustomEvent('cart:updated'));
         if (typeof window.dyUpdateMobileCartBadge==='function') window.dyUpdateMobileCartBadge();
-        setTimeout(function(){ if (typeof window.czOpenCart==='function') window.czOpenCart(); addBtn.disabled=false; span.textContent=orig; }, 700);
-      }).catch(function(){ addBtn.disabled=false; span.textContent=orig; });
+        setTimeout(function(){ if (typeof window.czOpenCart==='function') window.czOpenCart(); addBtn.disabled=false; if(addLabel) addLabel.textContent=orig; }, 700);
+      }).catch(function(){ addBtn.disabled=false; if(addLabel) addLabel.textContent=orig; });
   });
 })();
-window.czQty = window.czQty || function (b, d) { var i = b.parentNode.querySelector('.cz-qty__i'); var v = (parseInt(i.value,10)||1)+d; i.value = Math.max(1, v); };
 </script>
 
 {% schema %}

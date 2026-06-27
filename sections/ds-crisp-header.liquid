@@ -8,16 +8,50 @@
 {%- liquid
   assign menu = linklists[section.settings.menu]
   assign ann_blocks = section.blocks | where: 'type', 'announcement'
+  assign tick_blocks = section.blocks | where: 'type', 'ticker'
 -%}
 
 <div class="cz cz-head{% if section.settings.sticky %} cz-head--sticky{% endif %}" id="CzHead">
-  {%- if ann_blocks.size > 0 -%}
-    <div class="cz-ann" data-rotate="{{ section.settings.ann_rotate }}">
-      {%- for block in ann_blocks -%}
-        <div class="cz-ann__item{% if forloop.first %} is-on{% endif %}" {{ block.shopify_attributes }}>
-          {%- if block.settings.link != blank -%}<a href="{{ block.settings.link }}">{{ block.settings.text }}</a>{%- else -%}<span>{{ block.settings.text }}</span>{%- endif -%}
-        </div>
-      {%- endfor -%}
+  {%- comment -%} Bar 1 — pink ticker (3 messages + centre sparkle) {%- endcomment -%}
+  {%- if section.settings.show_topbar -%}
+    <div class="cz-topbar" style="--tb-bg: {{ section.settings.topbar_bg }}; --tb-fg: {{ section.settings.topbar_fg }};">
+      <div class="cz-topbar__row cz-wrap">
+        {%- if tick_blocks.size > 0 -%}
+          {%- for block in tick_blocks -%}
+            <span class="cz-topbar__msg" {{ block.shopify_attributes }}>{{ block.settings.text }}</span>
+            {%- unless forloop.last -%}<span class="cz-topbar__star" aria-hidden="true">✦</span>{%- endunless -%}
+          {%- endfor -%}
+        {%- else -%}
+          <span class="cz-topbar__msg">New arrivals just dropped</span>
+          <span class="cz-topbar__star" aria-hidden="true">✦</span>
+          <span class="cz-topbar__msg">Skin first. Always.</span>
+        {%- endif -%}
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- comment -%} Bar 2 — accent bar, rotating announcement + arrows (+ optional countdown) {%- endcomment -%}
+  {%- if section.settings.show_annbar -%}
+    <div class="cz-annbar" style="--ab-bg: {{ section.settings.annbar_bg }}; --ab-fg: {{ section.settings.annbar_fg }};" data-rotate="{{ section.settings.ann_rotate }}">
+      <button type="button" class="cz-annbar__nav" data-dir="-1" aria-label="Previous">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="cz-annbar__items">
+        {%- if ann_blocks.size > 0 -%}
+          {%- for block in ann_blocks -%}
+            <div class="cz-annbar__item{% if forloop.first %} is-on{% endif %}"{% if block.settings.countdown_to != blank %} data-countdown="{{ block.settings.countdown_to }}" data-prefix="{{ block.settings.text | escape }}"{% endif %} {{ block.shopify_attributes }}>
+              {%- if block.settings.link != blank -%}<a href="{{ block.settings.link }}">{{ block.settings.text }}</a>{%- else -%}<span>{{ block.settings.text }}</span>{%- endif -%}
+            </div>
+          {%- endfor -%}
+        {%- else -%}
+          <div class="cz-annbar__item is-on"><span>Your beauty store, refined</span></div>
+          <div class="cz-annbar__item"><span>100% authentic K · J · C beauty</span></div>
+          <div class="cz-annbar__item"><span>Free gift over ₹500 · code FREEGIFT</span></div>
+        {%- endif -%}
+      </div>
+      <button type="button" class="cz-annbar__nav" data-dir="1" aria-label="Next">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
     </div>
   {%- endif -%}
 
@@ -98,11 +132,20 @@
 <style>
   .cz-head { background: #fff; }
   .cz-head--sticky { position: sticky; top: 0; z-index: 60; }
-  /* announcement */
-  .cz-ann { background: var(--cz-blue); color: #fff; text-align: center; font-size: 12px; letter-spacing: .04em; min-height: 34px; display: flex; align-items: center; justify-content: center; position: relative; }
-  .cz-ann__item { display: none; padding: 8px 40px; width: 100%; }
-  .cz-ann__item.is-on { display: block; }
-  .cz-ann__item a { color: #fff; text-decoration: none; }
+  /* Bar 1 — ticker */
+  .cz-topbar { background: var(--tb-bg, #F7D9E5); color: var(--tb-fg, #0D2CA2); }
+  .cz-topbar__row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 32px; padding-block: 7px; }
+  .cz-topbar__msg { font-size: 12px; letter-spacing: .02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cz-topbar__star { flex: 0 0 auto; opacity: .8; font-size: 11px; }
+  @media (max-width: 480px) { .cz-topbar__msg { font-size: 11px; } }
+  /* Bar 2 — rotating announcement + arrows */
+  .cz-annbar { background: var(--ab-bg, #0D2CA2); color: var(--ab-fg, #fff); display: flex; align-items: center; min-height: 38px; }
+  .cz-annbar__nav { flex: 0 0 auto; width: 40px; height: 38px; border: none; background: none; color: inherit; cursor: pointer; display: flex; align-items: center; justify-content: center; opacity: .85; }
+  .cz-annbar__nav:hover { opacity: 1; }
+  .cz-annbar__items { flex: 1; position: relative; text-align: center; overflow: hidden; }
+  .cz-annbar__item { display: none; font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; padding: 9px 4px; }
+  .cz-annbar__item.is-on { display: block; }
+  .cz-annbar__item a { color: inherit; text-decoration: none; }
   /* bar */
   .cz-head__bar { border-bottom: 1px solid var(--cz-line); background: #fff; }
   .cz-head__inner { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 60px; }
@@ -165,11 +208,27 @@
   document.addEventListener('cart:updated', function () {
     fetch('{{ routes.cart_url }}.js').then(function(r){return r.json();}).then(function(c){ window.czUpdateCartCount(c.item_count); }).catch(function(){});
   });
-  // Announcement rotator
+  // Announcement bar: rotate + arrows + countdown
   (function () {
-    var ann = document.querySelector('.cz-ann'); if (!ann || ann.dataset.rotate !== 'true') return;
-    var items = ann.querySelectorAll('.cz-ann__item'); if (items.length < 2) return;
-    var i = 0; setInterval(function () { items[i].classList.remove('is-on'); i = (i + 1) % items.length; items[i].classList.add('is-on'); }, 4000);
+    var bar = document.querySelector('.cz-annbar'); if (!bar) return;
+    var items = [].slice.call(bar.querySelectorAll('.cz-annbar__item'));
+    var i = 0, timer = null, delay = 4500;
+    function show(n){ items[i].classList.remove('is-on'); i = (n + items.length) % items.length; items[i].classList.add('is-on'); }
+    function play(){ if (bar.dataset.rotate !== 'true' || items.length < 2) return; stop(); timer = setInterval(function(){ show(i + 1); }, delay); }
+    function stop(){ clearInterval(timer); }
+    bar.querySelectorAll('.cz-annbar__nav').forEach(function(b){ b.addEventListener('click', function(){ show(i + parseInt(b.dataset.dir, 10)); play(); }); });
+    play();
+    items.forEach(function(it){
+      var to = it.getAttribute('data-countdown'); if (!to) return;
+      var target = new Date(to).getTime(); var prefix = it.getAttribute('data-prefix') || '';
+      var span = it.querySelector('span') || it.querySelector('a') || it;
+      function tick(){ var d = target - Date.now();
+        if (d < 0) { span.textContent = prefix; return; }
+        var dd=Math.floor(d/864e5), hh=Math.floor(d%864e5/36e5), mm=Math.floor(d%36e5/6e4), ss=Math.floor(d%6e4/1e3);
+        span.textContent = (prefix ? prefix + ' ' : '') + dd+'d : '+hh+'h : '+mm+'m : '+ss+'s';
+      }
+      tick(); setInterval(tick, 1000);
+    });
   })();
   // Esc closes
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { czDrawer('CzNav', false); czDrawer('CzSearch', false); } });
@@ -191,15 +250,31 @@
     { "type": "text", "id": "wordmark", "label": "Wordmark (used if no logo image)", "default": "Douyin Shop" },
     { "type": "checkbox", "id": "sticky", "label": "Sticky header", "default": true },
     { "type": "checkbox", "id": "show_theme_toggle", "label": "Show night-mode toggle", "default": true },
-    { "type": "checkbox", "id": "ann_rotate", "label": "Rotate announcements", "default": true }
+    { "type": "header", "content": "Ticker bar (top)" },
+    { "type": "checkbox", "id": "show_topbar", "label": "Show ticker bar", "default": true },
+    { "type": "color", "id": "topbar_bg", "label": "Ticker background", "default": "#F7D9E5" },
+    { "type": "color", "id": "topbar_fg", "label": "Ticker text", "default": "#0D2CA2" },
+    { "type": "header", "content": "Announcement bar (rotating)" },
+    { "type": "checkbox", "id": "show_annbar", "label": "Show announcement bar", "default": true },
+    { "type": "checkbox", "id": "ann_rotate", "label": "Auto-rotate announcements", "default": true },
+    { "type": "color", "id": "annbar_bg", "label": "Announcement background", "default": "#0D2CA2" },
+    { "type": "color", "id": "annbar_fg", "label": "Announcement text", "default": "#FFFFFF" }
   ],
   "blocks": [
     {
-      "type": "announcement",
-      "name": "Announcement",
+      "type": "ticker",
+      "name": "Ticker message (top bar)",
       "settings": [
-        { "type": "text", "id": "text", "label": "Text", "default": "Free gift on orders over ₹500 · Use code FREEGIFT" },
-        { "type": "url", "id": "link", "label": "Link" }
+        { "type": "text", "id": "text", "label": "Text", "default": "New arrivals just dropped" }
+      ]
+    },
+    {
+      "type": "announcement",
+      "name": "Announcement (rotating bar)",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Text", "default": "Your beauty store, refined" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "text", "id": "countdown_to", "label": "Countdown to (optional)", "info": "e.g. 2026-07-31T23:59. Shows a live D:H:M:S countdown after the text." }
       ]
     }
   ],

@@ -28,7 +28,7 @@
           "type": "collapsible",
           "settings": {
             "heading": "Shipping & returns",
-            "content": "<p>Prepaid orders ship across India in 24–48h via Speed Post / Delhivery. Easy returns on eligible items — see our policy.</p>"
+            "content": "<p>Prepaid orders ship across India in 24\u201348h via Speed Post / Delhivery. Easy returns on eligible items \u2014 see our policy.</p>"
           }
         }
       },
@@ -39,17 +39,6 @@
       ],
       "custom_css": [],
       "settings": {}
-    },
-    "ds_fbt": {
-      "type": "ds-fbt",
-      "settings": {
-        "title": "Frequently bought together",
-        "complement_count": 2,
-        "discount_amount": 20,
-        "discount_code": "BUNDLE20",
-        "bg_color": "#ffffff",
-        "padding_y": 16
-      }
     },
     "178142233784892af4": {
       "type": "apps",
@@ -70,21 +59,17 @@
         "include_margins": true
       }
     },
-    "recommendations": {
-      "type": "minimal-recommendations",
+    "related": {
+      "type": "ds-crisp-related",
       "settings": {
-        "title": "You May Also Like",
-        "intent": "related",
-        "products_count": 8,
-        "bg_color": "#ffffff",
-        "padding_y": 25
+        "title": "Pairs well with",
+        "count": 8
       }
     }
   },
   "order": [
     "main",
-    "ds_fbt",
-    "178142233784892af4",
-    "recommendations"
+    "related",
+    "178142233784892af4"
   ]
 }

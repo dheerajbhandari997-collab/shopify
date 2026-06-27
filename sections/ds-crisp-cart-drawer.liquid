@@ -14,8 +14,15 @@
     </button>
   </div>
 
+  {%- if section.settings.progress_enabled -%}
+    <div class="cz-cart__prog" id="CzCartProg" data-goal="{{ section.settings.progress_goal | times: 100 }}"
+         data-text="{{ section.settings.progress_text | escape }}" data-done="{{ section.settings.progress_done | escape }}"{% if cart.item_count == 0 %} hidden{% endif %}>
+      <p class="cz-cart__prog-msg" id="CzCartProgMsg"></p>
+      <span class="cz-cart__prog-bar"><span class="cz-cart__prog-fill" id="CzCartProgFill"></span></span>
+    </div>
+  {%- endif -%}
+
   <div class="cz-cart__body" id="CzCartBody">
-    <!-- rendered by JS; SSR fallback below -->
     {%- if cart.item_count == 0 -%}
       <div class="cz-cart__empty">
         <p class="cz-h3">Your bag is empty</p>
@@ -25,8 +32,24 @@
   </div>
 
   <div class="cz-cart__foot" id="CzCartFoot"{% if cart.item_count == 0 %} hidden{% endif %}>
+    {%- if section.settings.show_discount -%}
+      <details class="cz-cart__acc">
+        <summary class="cz-cart__acc-sum">Discount code<span class="cz-cart__acc-plus"></span></summary>
+        <div class="cz-cart__disc">
+          <input type="text" id="CzDiscInput" class="cz-cart__disc-in" placeholder="Enter code" autocomplete="off">
+          <button type="button" class="cz-btn cz-btn--dark" onclick="czApplyDiscount()">Apply</button>
+        </div>
+        <p class="cz-cart__disc-msg" id="CzDiscMsg"></p>
+      </details>
+    {%- endif -%}
+    {%- if section.settings.show_note -%}
+      <details class="cz-cart__acc">
+        <summary class="cz-cart__acc-sum">Order note<span class="cz-cart__acc-plus"></span></summary>
+        <textarea id="CzNote" class="cz-cart__note-in" rows="2" placeholder="Add a note to your order…" onblur="czSaveNote(this.value)">{{ cart.note }}</textarea>
+      </details>
+    {%- endif -%}
     <div class="cz-cart__sub"><span>Subtotal</span><span id="CzCartSub">{{ cart.total_price | money }}</span></div>
-    <p class="cz-cart__note">Taxes included · shipping calculated at checkout.</p>
+    <p class="cz-cart__fine">Taxes included · shipping calculated at checkout · prepaid only.</p>
     <a href="{{ routes.cart_url }}" class="cz-btn cz-btn--dark cz-btn--block">Checkout</a>
     <button type="button" class="cz-cart__cont" onclick="czDrawer('CzCart', false)">Continue shopping</button>
   </div>
@@ -57,6 +80,29 @@
   .cz-cart__note { font-size: 11.5px; color: var(--cz-ink-60); margin: 0 0 4px; }
   .cz-cart__cont { border: none; background: none; cursor: pointer; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--cz-ink-60); padding: 4px; }
   .cz-cart__cont:hover { color: var(--cz-ink); }
+  .cz-cart__fine { font-size: 11.5px; color: var(--cz-ink-60); margin: 0 0 4px; }
+  /* progress */
+  .cz-cart__prog { padding: 14px 20px 6px; }
+  .cz-cart__prog-msg { font-size: 13px; color: var(--cz-ink); margin: 0 0 8px; }
+  .cz-cart__prog-msg b { font-weight: 700; }
+  .cz-cart__prog-bar { display: block; height: 5px; border-radius: 999px; background: var(--cz-bg-alt); overflow: hidden; }
+  .cz-cart__prog-fill { display: block; height: 100%; width: 0; border-radius: 999px; background: var(--cz-blue); transition: width .4s ease; }
+  /* discount + note accordions */
+  .cz-cart__acc { border-top: 1px solid var(--cz-line); }
+  .cz-cart__acc-sum { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; padding: 12px 0; font-size: 13px; font-weight: 500; }
+  .cz-cart__acc-sum::-webkit-details-marker { display: none; }
+  .cz-cart__acc-plus { position: relative; width: 12px; height: 12px; flex: 0 0 auto; }
+  .cz-cart__acc-plus::before, .cz-cart__acc-plus::after { content: ""; position: absolute; background: var(--cz-ink); transition: opacity .2s; }
+  .cz-cart__acc-plus::before { top: 5px; left: 0; width: 12px; height: 2px; }
+  .cz-cart__acc-plus::after { top: 0; left: 5px; width: 2px; height: 12px; }
+  .cz-cart__acc[open] .cz-cart__acc-plus::after { opacity: 0; }
+  .cz-cart__disc { display: flex; gap: 8px; padding-bottom: 10px; }
+  .cz-cart__disc-in, .cz-cart__note-in { flex: 1; border: 1px solid var(--cz-line); border-radius: 10px; padding: 10px 12px; font-family: 'Mona Sans', sans-serif; font-size: 13px; background: #fff; color: var(--cz-ink); width: 100%; }
+  .cz-cart__disc .cz-btn { padding: 10px 18px; }
+  .cz-cart__disc-msg { font-size: 12px; margin: 0 0 8px; min-height: 0; }
+  .cz-cart__disc-msg.is-ok { color: #1a7f4b; }
+  .cz-cart__disc-msg.is-err { color: #c0392b; }
+  .cz-cart__note-in { margin-bottom: 10px; resize: vertical; }
 </style>
 
 <script>
@@ -74,6 +120,19 @@
     var foot = document.getElementById('CzCartFoot');
     document.getElementById('CzCartN').textContent = cart.item_count;
     var n = document.getElementById('CzCartSub'); if (n) n.textContent = money(cart.total_price);
+    var prog = document.getElementById('CzCartProg');
+    if (prog) {
+      var goal = parseInt(prog.dataset.goal, 10) || 0;
+      var hasItems = cart.items && cart.items.length;
+      prog.hidden = !(goal > 0 && hasItems);
+      if (goal > 0 && hasItems) {
+        var pct = Math.min(100, Math.round(cart.total_price / goal * 100));
+        document.getElementById('CzCartProgFill').style.width = pct + '%';
+        var msg = document.getElementById('CzCartProgMsg');
+        if (cart.total_price >= goal) { msg.innerHTML = prog.dataset.done || 'Unlocked!'; }
+        else { msg.innerHTML = (prog.dataset.text || 'Spend {{amount}} more').replace('{{amount}}', '<b>' + money(goal - cart.total_price) + '</b>'); }
+      }
+    }
     if (!cart.items || !cart.items.length){
       body.innerHTML = '<div class="cz-cart__empty"><p class="cz-h3">Your bag is empty</p><a href="/collections/all" class="cz-btn cz-btn--dark" onclick="czDrawer(\'CzCart\',false)">Start shopping</a></div>';
       if (foot) foot.hidden = true; return;
@@ -111,11 +170,35 @@
   window.czCartRefresh = function(){ return fetch('/cart.js').then(function(r){return r.json();}).then(render); };
   window.czOpenCart = function(){ czDrawer('CzCart', true); window.czCartRefresh(); };
   window.openCartDrawer = window.czOpenCart; // alias for legacy callers
+  window.czApplyDiscount = function(){
+    var inp = document.getElementById('CzDiscInput'); var msg = document.getElementById('CzDiscMsg');
+    if (!inp || !inp.value.trim()) return; var code = inp.value.trim();
+    msg.textContent = 'Applying…'; msg.className = 'cz-cart__disc-msg';
+    fetch('/discount/' + encodeURIComponent(code), { method: 'GET' })
+      .then(function(){ return fetch('/cart.js'); }).then(function(r){ return r.json(); })
+      .then(function(cart){ render(cart);
+        var ok = (cart.discount_codes || []).some(function(d){ return d.applicable; }) || (cart.cart_level_discount_applications || []).length;
+        msg.textContent = ok ? 'Code applied ✓' : 'Saved — applies at checkout.'; msg.className = 'cz-cart__disc-msg' + (ok ? ' is-ok' : '');
+      }).catch(function(){ msg.textContent = 'Could not apply code.'; msg.className = 'cz-cart__disc-msg is-err'; });
+  };
+  window.czSaveNote = function(v){ fetch('/cart/update.js', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ note: v }) }); };
   document.addEventListener('cart:updated', function(){ window.czCartRefresh(); });
   document.addEventListener('DOMContentLoaded', window.czCartRefresh);
 })();
 </script>
 
 {% schema %}
-{ "name": "Crisp Cart Drawer", "settings": [] }
+{
+  "name": "Crisp Cart Drawer",
+  "settings": [
+    { "type": "header", "content": "Progress bar (off by default)" },
+    { "type": "checkbox", "id": "progress_enabled", "label": "Show progress bar", "default": false },
+    { "type": "range", "id": "progress_goal", "min": 100, "max": 5000, "step": 50, "unit": "₹", "label": "Goal amount", "default": 1500 },
+    { "type": "text", "id": "progress_text", "label": "Before goal text", "default": "Spend {{amount}} more to unlock a treat" },
+    { "type": "text", "id": "progress_done", "label": "Goal reached text", "default": "You've unlocked your treat 🎉" },
+    { "type": "header", "content": "Cart extras" },
+    { "type": "checkbox", "id": "show_discount", "label": "Show discount code field", "default": true },
+    { "type": "checkbox", "id": "show_note", "label": "Show order note", "default": true }
+  ]
+}
 {% endschema %}

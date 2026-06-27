@@ -24,6 +24,27 @@
       {%- endif -%}
     </header>
 
+    {%- assign subnav = linklists[section.settings.subnav_menu] -%}
+    {%- if section.settings.show_subnav and subnav.links.size > 0 -%}
+      <div class="cz-coll__tiles" role="list">
+        {%- for l in subnav.links -%}
+          {%- liquid
+            assign timg = blank
+            if l.type == 'collection_link' and l.object != blank
+              assign timg = l.object.featured_image | default: l.object.image
+              if timg == blank and l.object.products.first != blank
+                assign timg = l.object.products.first.featured_media.preview_image
+              endif
+            endif
+          -%}
+          <a class="cz-coll__tile" href="{{ l.url }}" role="listitem">
+            <span class="cz-coll__tile-img">{%- if timg != blank -%}<img src="{{ timg | image_url: width: 360 }}" alt="{{ l.title | escape }}" loading="lazy" width="180" height="130">{%- endif -%}<span class="cz-coll__tile-scrim"></span></span>
+            <span class="cz-coll__tile-label">{{ l.title }}</span>
+          </a>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
     <div class="cz-coll__bar">
       {%- if section.settings.show_filter and collection.filters.size > 0 -%}
         <button type="button" class="cz-coll__filter" onclick="czDrawer('CzFilter', true)">
@@ -153,6 +174,16 @@
   .cz-coll__title { margin: 0; }
   .cz-coll__desc { color: var(--cz-ink-60); margin-top: 12px; max-width: 60ch; }
   .cz-coll__desc p { margin: 0; }
+  /* smooth horizontal scroll of collection tiles */
+  .cz-coll__tiles { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scroll-behavior: smooth; scrollbar-width: none; margin: 0 0 8px; padding-bottom: 8px; }
+  .cz-coll__tiles::-webkit-scrollbar { display: none; }
+  .cz-coll__tile { flex: 0 0 46%; max-width: 220px; scroll-snap-align: start; position: relative; text-decoration: none; }
+  @media (min-width: 750px) { .cz-coll__tile { flex-basis: 24%; } }
+  .cz-coll__tile-img { display: block; position: relative; aspect-ratio: 5/4; border-radius: 12px; overflow: hidden; background: var(--cz-bg-alt); }
+  .cz-coll__tile-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.22,1,.36,1); }
+  .cz-coll__tile:hover .cz-coll__tile-img img { transform: scale(1.05); }
+  .cz-coll__tile-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(8,10,26,.5) 100%); }
+  .cz-coll__tile-label { position: absolute; left: 12px; bottom: 10px; z-index: 1; color: #fff; font-size: 14px; font-weight: 500; letter-spacing: .01em; text-shadow: 0 1px 8px rgba(0,0,0,.3); }
   .cz-coll__bar { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-top: 1px solid var(--cz-line); border-bottom: 1px solid var(--cz-line); margin-bottom: 24px; gap: 12px; }
   .cz-coll__filter { display: inline-flex; align-items: center; gap: 8px; border: none; background: none; cursor: pointer; font-family: 'Mona Sans',sans-serif; font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--cz-blue); padding: 0; }
   .cz-coll__count { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--cz-ink-60); }
@@ -236,6 +267,8 @@
     { "type": "checkbox", "id": "show_description", "label": "Show collection description", "default": true },
     { "type": "checkbox", "id": "show_filter", "label": "Show filters", "default": true },
     { "type": "checkbox", "id": "show_sort", "label": "Show sort", "default": true },
+    { "type": "checkbox", "id": "show_subnav", "label": "Show collection tiles row", "default": true },
+    { "type": "link_list", "id": "subnav_menu", "label": "Collection tiles menu", "default": "main-menu" },
     { "type": "range", "id": "columns_desktop", "min": 3, "max": 5, "step": 1, "label": "Columns (desktop)", "default": 4 },
     { "type": "range", "id": "per_page", "min": 8, "max": 48, "step": 4, "label": "Products per page", "default": 24 }
   ],

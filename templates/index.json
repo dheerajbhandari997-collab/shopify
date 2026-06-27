@@ -25,10 +25,52 @@
             "cta_link": "shopify://collections/all",
             "cta_style": "cz-btn--light"
           }
+        },
+        "slide_new": {
+          "type": "slide",
+          "settings": {
+            "collection": "new-arrivals",
+            "align": "left",
+            "overlay": 45,
+            "eyebrow": "Just dropped",
+            "heading": "New arrivals",
+            "text": "Fresh K, J & C-beauty, restocked weekly.",
+            "cta_label": "Shop new",
+            "cta_style": "cz-btn--light"
+          }
+        },
+        "slide_trend": {
+          "type": "slide",
+          "settings": {
+            "collection": "trending",
+            "align": "left",
+            "overlay": 45,
+            "eyebrow": "Loved right now",
+            "heading": "Trending now",
+            "text": "The viral picks everyone's adding to bag.",
+            "cta_label": "Shop trending",
+            "cta_style": "cz-btn--light"
+          }
+        },
+        "slide_skin": {
+          "type": "slide",
+          "settings": {
+            "collection": "skin-care",
+            "align": "left",
+            "overlay": 45,
+            "eyebrow": "Glow up",
+            "heading": "The skincare edit",
+            "text": "Glass-skin essentials for Indian weather.",
+            "cta_label": "Shop skincare",
+            "cta_style": "cz-btn--light"
+          }
         }
       },
       "block_order": [
-        "slide_LPknJe"
+        "slide_LPknJe",
+        "slide_new",
+        "slide_trend",
+        "slide_skin"
       ],
       "name": "Crisp Hero",
       "settings": {

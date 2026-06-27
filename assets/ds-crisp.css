@@ -126,3 +126,20 @@ h1, h2, h3, .h0, .h1, .h2, .h3,
 a { text-decoration-thickness: 1px; }
 .ds-rating--card .ds-rating__star, .ds-rating--card .douyin-star,
 .ds-rating--pdp .ds-rating__stars { color: var(--crisp-blue) !important; }
+
+/* ---------- 7. Neutralize cream/candy tints site-wide ---------- */
+:root { --cream: #F5F5F7; --surface-tint: #F5F5F7; --pop-yellow: #0D2CA2; }
+
+/* ---------- 8. FAQ: clean editorial accordions (no pink fill) ---------- */
+.ds-faq__item { background: #fff !important; border: 1px solid rgba(10,10,10,.10) !important; }
+.ds-faq__item[open] { background: #fff !important; border-color: rgba(10,10,10,.20) !important; box-shadow: none !important; }
+
+/* ---------- 9. Hero: strip candy (blob glow, float wobble, glossy stickers, pink shadows) ---------- */
+.ds-hero__stage::before { display: none !important; }
+.ds-hero__card .ds-hero__link { box-shadow: 0 8px 24px rgba(10,10,10,.10) !important; }
+.ds-hero__card.is-front .ds-hero__link { animation: none !important; box-shadow: 0 12px 32px rgba(10,10,10,.13) !important; }
+.ds-hero__card:hover .ds-hero__link { box-shadow: 0 16px 36px rgba(10,10,10,.15) !important; }
+.ds-hero__arrow { background: var(--crisp-blue) !important; box-shadow: 0 6px 16px rgba(10,10,10,.20) !important; border-color: #fff !important; }
+.ds-hero__corner { background: var(--crisp-blue) !important; box-shadow: none !important; transform: none !important; border-radius: 8px !important; }
+.ds-hero__count b { color: #fff !important; }
+.ds-hero__pill { box-shadow: 0 2px 8px rgba(10,10,10,.14) !important; }

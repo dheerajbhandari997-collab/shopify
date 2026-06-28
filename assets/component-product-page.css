@@ -4,9 +4,13 @@
 .product__grid {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr) minmax(0, 1.1fr);
+  grid-template-areas: "accordions gallery info";
   gap: 40px;
   align-items: start;
 }
+.product__accordions { grid-area: accordions; }
+.product__gallery { grid-area: gallery; }
+.product__info { grid-area: info; }
 
 /* ---- Gallery --------------------------------------------------------------- */
 .product__gallery { display: block; position: sticky; top: 90px; }
@@ -101,7 +105,14 @@
 
 /* ---- Responsive ------------------------------------------------------------ */
 @media (max-width: 989px) {
-  .product__grid { grid-template-columns: 1fr; gap: 28px; }
-  .product__gallery { position: static; order: -1; }
-  .product__accordions { order: 1; }
+  .product__grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "gallery"
+      "info"
+      "accordions";
+    gap: 28px;
+  }
+  .product__gallery { position: static; }
+  .product__title { font-size: var(--text-xl); }
 }

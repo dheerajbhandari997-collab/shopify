@@ -1,0 +1,55 @@
+{{ 'section-home.css' | asset_url | stylesheet_tag }}
+
+<section class="category-grid section-spacing">
+  <div class="page-width">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="home-section__heading">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+    <div class="category-grid__items" style="--cols: {{ section.settings.columns }};">
+      {%- for block in section.blocks -%}
+        {%- assign col = block.settings.collection -%}
+        <a href="{{ col.url | default: block.settings.link | default: '#' }}" class="category-card" {{ block.shopify_attributes }}>
+          <div class="category-card__media">
+            {%- if block.settings.image -%}
+              <img src="{{ block.settings.image | image_url: width: 600 }}" srcset="{{ block.settings.image | image_url: width: 400 }} 400w, {{ block.settings.image | image_url: width: 600 }} 600w" sizes="(min-width:990px) 25vw, 50vw" alt="{{ block.settings.image.alt | escape }}" width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}" loading="lazy">
+            {%- elsif col.featured_image -%}
+              <img src="{{ col.featured_image | image_url: width: 600 }}" sizes="(min-width:990px) 25vw, 50vw" alt="{{ col.title | escape }}" width="{{ col.featured_image.width }}" height="{{ col.featured_image.height }}" loading="lazy">
+            {%- else -%}
+              {{ 'collection-1' | placeholder_svg_tag: 'placeholder' }}
+            {%- endif -%}
+          </div>
+          <span class="category-card__title">{{ block.settings.title | default: col.title | default: 'Category' | escape }}</span>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Category grid",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Self-Care Starts Here" },
+    { "type": "range", "id": "columns", "label": "Columns (desktop)", "min": 2, "max": 5, "step": 1, "default": 4 }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "image_picker", "id": "image", "label": "Image (overrides collection image)" },
+        { "type": "text", "id": "title", "label": "Title (overrides collection title)" },
+        { "type": "url", "id": "link", "label": "Link (if no collection)" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Category grid",
+      "blocks": [ { "type": "category" }, { "type": "category" }, { "type": "category" }, { "type": "category" } ]
+    }
+  ]
+}
+{% endschema %}

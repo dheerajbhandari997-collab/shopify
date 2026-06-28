@@ -1,0 +1,76 @@
+{{ 'section-home.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign overlay = section.settings.overlay_opacity | divided_by: 100.0
+-%}
+<section
+  class="hero"
+  style="--hero-min-height: {{ section.settings.height }}vh; --hero-overlay: {{ overlay }}; --hero-text: {{ section.settings.text_color }};"
+>
+  {%- if section.settings.image -%}
+    <img
+      class="hero__bg"
+      src="{{ section.settings.image | image_url: width: 2000 }}"
+      srcset="{{ section.settings.image | image_url: width: 800 }} 800w, {{ section.settings.image | image_url: width: 1400 }} 1400w, {{ section.settings.image | image_url: width: 2000 }} 2000w"
+      sizes="100vw"
+      alt="{{ section.settings.image.alt | escape }}"
+      width="{{ section.settings.image.width }}"
+      height="{{ section.settings.image.height }}"
+      loading="eager"
+      fetchpriority="high"
+    >
+  {%- else -%}
+    <div class="hero__bg hero__bg--placeholder"></div>
+  {%- endif -%}
+
+  <div class="hero__overlay"></div>
+
+  <div class="page-width hero__content hero__content--{{ section.settings.alignment }}">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="hero__heading">
+        {{ section.settings.heading | escape }}
+        {%- if section.settings.heading_outline != blank -%}
+          <span class="hero__heading-outline text-outline">{{ section.settings.heading_outline | escape }}</span>
+        {%- endif -%}
+      </h2>
+    {%- endif -%}
+    {%- if section.settings.subtext != blank -%}
+      <p class="hero__subtext">{{ section.settings.subtext | escape }}</p>
+    {%- endif -%}
+    {%- if section.settings.button_label != blank -%}
+      <a href="{{ section.settings.button_link | default: routes.all_products_collection_url }}" class="hero__cta">
+        <span class="hero__cta-label">{{ section.settings.button_label | escape }}</span>
+        <span class="hero__cta-arrow">{% render 'icon', icon: 'arrow-right', size: 20 %}</span>
+      </a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "tag": "section",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Background image" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Indulge in the ultimate" },
+    { "type": "text", "id": "heading_outline", "label": "Outlined heading line", "default": "beauty experience" },
+    { "type": "textarea", "id": "subtext", "label": "Subtext", "default": "Clean, elegant skincare crafted for your daily ritual." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop Now" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Content alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ],
+      "default": "left"
+    },
+    { "type": "range", "id": "height", "label": "Height", "min": 50, "max": 100, "step": 5, "unit": "vh", "default": 90 },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#ffffff" },
+    { "type": "range", "id": "overlay_opacity", "label": "Image overlay", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 20 }
+  ],
+  "presets": [{ "name": "Hero" }]
+}
+{% endschema %}

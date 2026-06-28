@@ -1,0 +1,70 @@
+{{ 'section-home.css' | asset_url | stylesheet_tag }}
+
+<section class="feature-list section-spacing feature-list--image-{{ section.settings.image_position }}" style="--fl-bg: {{ section.settings.bg_color }}; --fl-text: {{ section.settings.text_color }};">
+  <div class="page-width feature-list__inner">
+    <div class="feature-list__media">
+      {%- if section.settings.image -%}
+        <img src="{{ section.settings.image | image_url: width: 900 }}" srcset="{{ section.settings.image | image_url: width: 500 }} 500w, {{ section.settings.image | image_url: width: 900 }} 900w" sizes="(min-width:990px) 45vw, 90vw" alt="{{ section.settings.image.alt | escape }}" width="{{ section.settings.image.width }}" height="{{ section.settings.image.height }}" loading="lazy">
+      {%- else -%}
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder' }}
+      {%- endif -%}
+    </div>
+    <div class="feature-list__content">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="feature-list__heading">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      <ul class="feature-list__items" role="list">
+        {%- for block in section.blocks -%}
+          <li class="feature-list__item" {{ block.shopify_attributes }}>
+            <span class="feature-list__icon">{% render 'icon', icon: block.settings.icon, size: 22 %}</span>
+            <div>
+              <h3 class="feature-list__item-title">{{ block.settings.title | escape }}</h3>
+              {%- if block.settings.text != blank -%}<p class="feature-list__item-text">{{ block.settings.text | escape }}</p>{%- endif -%}
+            </div>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Feature list",
+  "tag": "section",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Reveal Smoother, Brighter Skin with Nature-Infused Formulas" },
+    {
+      "type": "select", "id": "image_position", "label": "Image position",
+      "options": [ { "value": "left", "label": "Left" }, { "value": "right", "label": "Right" } ], "default": "left"
+    },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#f2f2f2" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#000000" }
+  ],
+  "blocks": [
+    {
+      "type": "feature", "name": "Feature",
+      "settings": [
+        {
+          "type": "select", "id": "icon", "label": "Icon",
+          "options": [
+            { "value": "shield", "label": "Shield" },
+            { "value": "truck", "label": "Truck" },
+            { "value": "return", "label": "Return" },
+            { "value": "check", "label": "Check" }
+          ], "default": "check"
+        },
+        { "type": "text", "id": "title", "label": "Title", "default": "Eco-Friendly Packaging" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Recyclable, thoughtfully designed." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Feature list",
+      "blocks": [ { "type": "feature" }, { "type": "feature" }, { "type": "feature" } ]
+    }
+  ]
+}
+{% endschema %}

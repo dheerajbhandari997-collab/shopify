@@ -1,0 +1,53 @@
+{{ 'section-home.css' | asset_url | stylesheet_tag }}
+
+<section class="promo-blocks section-spacing">
+  <div class="page-width promo-blocks__grid" style="--cols: {{ section.blocks.size | at_most: 3 }};">
+    {%- for block in section.blocks -%}
+      <article class="promo-block" style="--pb-bg: {{ block.settings.bg_color }}; --pb-text: {{ block.settings.text_color }};" {{ block.shopify_attributes }}>
+        {%- if block.settings.image -%}
+          <img class="promo-block__bg" src="{{ block.settings.image | image_url: width: 900 }}" sizes="(min-width:990px) 45vw, 90vw" alt="{{ block.settings.image.alt | escape }}" width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}" loading="lazy">
+        {%- endif -%}
+        <div class="promo-block__content">
+          {%- if block.settings.subheading != blank -%}<p class="promo-block__subheading">{{ block.settings.subheading | escape }}</p>{%- endif -%}
+          {%- if block.settings.heading != blank -%}<h3 class="promo-block__heading">{{ block.settings.heading | escape }}</h3>{%- endif -%}
+          {%- if block.settings.text != blank -%}<p class="promo-block__text">{{ block.settings.text | escape }}</p>{%- endif -%}
+          {%- if block.settings.button_label != blank -%}
+            <a href="{{ block.settings.button_link | default: '#' }}" class="btn btn--outline promo-block__button">{{ block.settings.button_label | escape }}</a>
+          {%- endif -%}
+        </div>
+      </article>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Promo blocks",
+  "tag": "section",
+  "max_blocks": 3,
+  "blocks": [
+    {
+      "type": "block", "name": "Promo block",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Background image" },
+        { "type": "text", "id": "subheading", "label": "Subheading", "default": "SELF-CARE" },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Self-Care Starts Here" },
+        { "type": "text", "id": "text", "label": "Text", "default": "A daily ritual for radiant skin." },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop" },
+        { "type": "url", "id": "button_link", "label": "Button link" },
+        { "type": "color", "id": "bg_color", "label": "Background", "default": "#dbbbe3" },
+        { "type": "color", "id": "text_color", "label": "Text", "default": "#54346f" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Promo blocks",
+      "blocks": [
+        { "type": "block", "settings": { "heading": "Self-Care Starts Here", "bg_color": "#dbbbe3", "text_color": "#54346f" } },
+        { "type": "block", "settings": { "subheading": "NATURE", "heading": "Nature's Touch", "bg_color": "#d8ccb5", "text_color": "#3f280c" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

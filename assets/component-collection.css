@@ -44,7 +44,7 @@
 .collection-results.is-loading { opacity: 0.5; pointer-events: none; transition: opacity .2s ease; }
 .collection-results .product-grid {
   display: grid;
-  grid-template-columns: repeat(var(--cols, 4), 1fr);
+  grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
   gap: 28px 20px;
 }
 .collection-empty { padding: 60px 0; text-align: center; color: var(--color-muted); }
@@ -99,7 +99,7 @@
 .facets__footer .btn { flex: 1 1 0; }
 
 @media (max-width: 749px) {
-  .collection-results .product-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .collection-results .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
   .collection-toolbar { flex-wrap: wrap; }
   .grid-toggle { display: none; }
 }

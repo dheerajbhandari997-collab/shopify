@@ -146,13 +146,16 @@
 /* ---- Responsive ------------------------------------------------------------ */
 @media (max-width: 989px) {
   .product__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       "gallery"
       "info"
       "accordions";
     gap: 28px;
   }
+  .product__gallery,
+  .product__info,
+  .product__accordions { min-width: 0; }
   .product__gallery { position: static; }
   .product__title { font-size: var(--text-xl); }
 }

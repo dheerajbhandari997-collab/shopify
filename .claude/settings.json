@@ -9,7 +9,13 @@
       "Bash(git commit -q -m 'Gallery: hard max-height cap on the image itself \\(74vh, natural ratio, centered\\) - cannot enlarge the page regardless of aspect-ratio/positioning behavior *)",
       "Bash(git commit -q -m 'Fix mobile header overflow \\(hide wishlist/account on mobile - they'\\\\''re in the tab bar - single-line logo, tighter spacing\\) so the hamburger shows; overflow-x hidden safety; glassy mega-menu + mobile nav drawer *)",
       "Bash(git commit -q -m 'Gallery: clean square cover crop \\(all slides absolute so image can'\\\\''t dictate height, max-height 78vh cap\\) - fills the box, never enlarges *)",
-      "Bash(git commit -q -m 'Product images: object-fit contain everywhere \\(gallery + cards\\) - whole image fits in a fixed same-size box, never cropped/cut off; white box background *)"
+      "Bash(git commit -q -m 'Product images: object-fit contain everywhere \\(gallery + cards\\) - whole image fits in a fixed same-size box, never cropped/cut off; white box background *)",
+      "Bash(npm init *)",
+      "Bash(npm i *)",
+      "Bash(node -e \"require\\('playwright-core'\\); console.log\\('require OK'\\)\")",
+      "Bash(node inspect.mjs \"https://5g63o26bclh19fyn-62589108293.shopifypreview.com\")",
+      "Bash(node inspect2.mjs \"https://5g63o26bclh19fyn-62589108293.shopifypreview.com\")",
+      "Bash(git commit -q -m 'FIX root cause of mobile breakage: mobile grids used 1fr which won'\\\\''t shrink below content min-width, blowing the product grid to 1100px \\(gallery 682px, clipped by overflow-x\\). Switch product grid + all multi-col grids to minmax\\(0,1fr\\) so columns shrink to viewport. This is what made images look giant. *)"
     ]
   }
 }

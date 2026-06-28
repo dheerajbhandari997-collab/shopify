@@ -88,4 +88,10 @@
   text-transform: uppercase;
   color: var(--color-muted);
 }
+.price__save {
+  width: 100%;
+  font-size: var(--text-xxs);
+  color: var(--badge-discount-bg, #e50000);
+  font-weight: 700;
+}
 .price__unit { width: 100%; font-size: var(--text-xxs); color: var(--color-muted); }

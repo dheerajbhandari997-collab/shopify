@@ -88,6 +88,22 @@
       if (!this.form) return;
       this.button = this.querySelector('[data-add-to-cart]');
       this.form.addEventListener('submit', (e) => this.onSubmit(e));
+
+      // 1+1 bundle: a bundle radio sets the quantity and toggles the line property.
+      const bundle = this.querySelector('[data-bundle]');
+      if (bundle) {
+        const qtyInput = this.querySelector('[data-qty-input]');
+        const prop = this.querySelector('[data-bundle-property]');
+        bundle.addEventListener('change', (e) => {
+          const r = e.target.closest('input[type="radio"]');
+          if (!r) return;
+          if (qtyInput) {
+            qtyInput.value = parseInt(r.dataset.bundleQty, 10) || 1;
+            qtyInput.dispatchEvent(new Event('change', { bubbles: true }));
+          }
+          if (prop) prop.disabled = r.value !== 'bogo';
+        });
+      }
     }
 
     onSubmit(e) {

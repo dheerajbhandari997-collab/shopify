@@ -63,10 +63,37 @@
 .product__shipping-link span { display: block; }
 .product__short-desc { font-size: var(--text-xs); color: var(--color-muted); line-height: 1.6; margin: 0; }
 
+/* ---- 1+1 bundle ------------------------------------------------------------ */
+.product-bundle { border: 0; margin: 0; padding: 0; display: grid; gap: 10px; }
+.bundle-tier {
+  position: relative;
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 16px;
+  border: 1.5px solid var(--color-line);
+  border-radius: 16px;
+  cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.bundle-tier:has(input:checked) { border-color: var(--color-ink); background: var(--color-bg-soft); }
+.bundle-tier--bogo { border-color: var(--color-ink); }
+.bundle-tier input { accent-color: var(--color-ink); width: 18px; height: 18px; flex: 0 0 auto; }
+.bundle-tier__body { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; }
+.bundle-tier__label { font-size: var(--text-sm); display: flex; flex-direction: column; }
+.bundle-tier__label small { color: var(--color-muted); font-size: var(--text-xxs); margin-top: 2px; }
+.bundle-tier__price { font-size: var(--text-sm); white-space: nowrap; text-align: right; }
+.bundle-tier__price s { color: var(--color-muted); font-size: var(--text-xxs); }
+.bundle-tier__tag {
+  position: absolute; top: -9px; right: 14px;
+  background: var(--color-ink); color: var(--color-on-dark);
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em;
+  padding: 3px 8px; border-radius: 100px;
+}
+
 .product__qty-row {
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   padding: 4px 0;
 }
+.product__save, .price__save { color: var(--badge-discount-bg, #e50000); font-weight: 700; font-size: var(--text-xs); }
 .product__qty-label { font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.04em; }
 .product__stock { display: flex; align-items: center; gap: 7px; font-size: var(--text-xs); margin: 0; }
 .product__stock--low { color: var(--color-error); }

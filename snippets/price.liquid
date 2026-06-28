@@ -46,6 +46,10 @@
     <span class="price__compare">
       <s data-compare-amount>{{ compare_price | money }}</s>
     </span>
+    {%- assign savings = compare_price | minus: current_price -%}
+    {%- assign savings_money = savings | money -%}
+    {%- assign savings_pct = savings | times: 100 | divided_by: compare_price -%}
+    <span class="price__save" data-price-save>{{ 'products.product.save_html' | t: amount: savings_money, percent: savings_pct }}</span>
   {%- endif -%}
 
   {%- if use_variant and target.unit_price_measurement -%}

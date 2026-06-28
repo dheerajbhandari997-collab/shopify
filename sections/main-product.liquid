@@ -107,6 +107,28 @@
         {%- form 'product', product, id: 'ProductForm', novalidate: 'novalidate', class: 'product-form__form' -%}
           {% render 'variant-picker', product: product, picker_id: section.id %}
 
+          {%- if section.settings.show_bundle and current_variant.available -%}
+            <fieldset class="product-bundle" data-bundle>
+              <legend class="visually-hidden">{{ 'products.product.bundle_bogo' | t }}</legend>
+              <label class="bundle-tier">
+                <input type="radio" name="bundle_choice" value="single" data-bundle-qty="1" checked>
+                <span class="bundle-tier__body">
+                  <span class="bundle-tier__label">{{ 'products.product.bundle_single' | t }}</span>
+                  <span class="bundle-tier__price">{{ current_variant.price | money }}</span>
+                </span>
+              </label>
+              <label class="bundle-tier bundle-tier--bogo">
+                <span class="bundle-tier__tag">{{ 'products.product.bundle_tag' | t }}</span>
+                <input type="radio" name="bundle_choice" value="bogo" data-bundle-qty="2">
+                <span class="bundle-tier__body">
+                  <span class="bundle-tier__label">{{ 'products.product.bundle_bogo' | t }}<small>{{ 'products.product.bogo_note' | t }}</small></span>
+                  <span class="bundle-tier__price">{{ current_variant.price | money }} <s>{{ current_variant.price | times: 2 | money }}</s></span>
+                </span>
+              </label>
+            </fieldset>
+            <input type="hidden" name="properties[Offer]" value="{{ 'products.product.bundle_bogo' | t }}" data-bundle-property disabled>
+          {%- endif -%}
+
           <div class="product__qty-row">
             <span class="product__qty-label">{{ 'products.product.quantity' | t }}</span>
             {% render 'quantity-input', value: 1, min: 1, name: 'quantity' %}
@@ -189,6 +211,7 @@
     },
     { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show dynamic checkout (Buy it now)", "default": true },
     { "type": "checkbox", "id": "show_urgency", "label": "Show stock availability (green count + low-stock urgency)", "default": true },
+    { "type": "checkbox", "id": "show_bundle", "label": "Show 1+1 bundle offer", "info": "Adds 2 to cart + tags the line 'Offer: 1 + 1 Bundle'. Create a Shopify 'Buy X Get Y' automatic discount (free, no app) to actually make the 2nd free.", "default": true },
     { "type": "header", "content": "Trust row" },
     { "type": "checkbox", "id": "show_trust", "label": "Show trust row", "default": true },
     { "type": "text", "id": "trust_1", "label": "Trust item 1", "default": "Verified payment" },

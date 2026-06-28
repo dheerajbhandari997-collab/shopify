@@ -1,0 +1,21 @@
+{{ 'component-content.css' | asset_url | stylesheet_tag }}
+
+<section class="content-page section-spacing">
+  <div class="page-width content-page__inner content-page__inner--{{ section.settings.width }}">
+    <h1 class="content-page__title">{{ page.title | escape }}</h1>
+    <div class="content-page__body rte">{{ page.content }}</div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Page",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "select", "id": "width", "label": "Content width",
+      "options": [ { "value": "narrow", "label": "Narrow" }, { "value": "wide", "label": "Wide" } ], "default": "narrow"
+    }
+  ]
+}
+{% endschema %}

@@ -94,7 +94,8 @@
 
   section.querySelector('[data-facets-clear]')?.addEventListener('click', (e) => {
     e.preventDefault();
-    render(window.location.pathname, true);
+    const href = e.currentTarget.getAttribute('href') || window.location.pathname;
+    render(href, true);
   });
 
   window.addEventListener('popstate', () => render(window.location.pathname + window.location.search, false));

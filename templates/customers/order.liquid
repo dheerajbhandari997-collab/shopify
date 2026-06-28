@@ -1,0 +1,35 @@
+{{ 'component-content.css' | asset_url | stylesheet_tag }}
+
+<section class="customer">
+  <div class="page-width content-page__inner content-page__inner--wide">
+    <p class="customer__links"><a href="{{ routes.account_url }}">&larr; {{ 'customer.account.return' | t }}</a></p>
+    <h1 class="customer__title">{{ order.name }}</h1>
+    <p class="article__meta">{{ order.created_at | date: '%b %d, %Y' }}</p>
+
+    <table class="customer__table">
+      <thead>
+        <tr><th>Product</th><th>Qty</th><th>Total</th></tr>
+      </thead>
+      <tbody>
+        {%- for line in order.line_items -%}
+          <tr>
+            <td>{{ line.title }}</td>
+            <td>{{ line.quantity }}</td>
+            <td>{{ line.final_line_price | money }}</td>
+          </tr>
+        {%- endfor -%}
+      </tbody>
+      <tfoot>
+        <tr><td colspan="2">{{ 'cart.general.subtotal' | t }}</td><td>{{ order.subtotal_price | money }}</td></tr>
+        <tr><td colspan="2">{{ 'customer.orders.total' | t }}</td><td>{{ order.total_price | money }}</td></tr>
+      </tfoot>
+    </table>
+
+    {%- if order.shipping_address -%}
+      <div class="customer__panel" style="margin-top:24px;">
+        <h2 class="content-page__title">Shipping address</h2>
+        <p class="rte">{{ order.shipping_address | format_address }}</p>
+      </div>
+    {%- endif -%}
+  </div>
+</section>

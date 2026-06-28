@@ -1,0 +1,84 @@
+/* component-content.css — page, blog, article, customer forms */
+
+.content-page__inner { margin-inline: auto; }
+.content-page__inner--narrow { max-width: 720px; }
+.content-page__inner--wide { max-width: var(--page-width); }
+.content-page__title { font-size: var(--h3); text-transform: uppercase; letter-spacing: 0.02em; margin-bottom: 24px; }
+.content-page__title--center { text-align: center; }
+.content-page__body { font-size: var(--text-sm); line-height: 1.7; }
+
+/* RTE shared */
+.rte > * + * { margin-top: 1em; }
+.rte h2 { font-size: var(--h5); margin-top: 1.4em; }
+.rte h3 { font-size: var(--h6); }
+.rte a { text-decoration: underline; text-underline-offset: 2px; }
+.rte img { border-radius: var(--card-radius); }
+.rte ul, .rte ol { padding-left: 1.2em; }
+
+/* ---- Forms (contact / customer) -------------------------------------------- */
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field--full { grid-column: 1 / -1; }
+.field__label { font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.03em; }
+.contact-form { margin-top: 28px; }
+.contact-form__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+.contact-form__success { padding: 14px 18px; background: var(--color-bg-soft); border-radius: var(--card-radius); margin-bottom: 18px; font-size: var(--text-sm); }
+.input { width: 100%; }
+textarea.input { resize: vertical; }
+
+/* ---- Blog ------------------------------------------------------------------ */
+.blog__grid { display: grid; grid-template-columns: repeat(var(--cols, 3), 1fr); gap: 32px 24px; margin-top: 12px; }
+.article-card__media { display: block; aspect-ratio: 3 / 2; border-radius: var(--card-radius); overflow: hidden; background: var(--color-bg-soft); }
+.article-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.article-card:hover .article-card__media img { transform: scale(1.04); }
+.article-card__body { padding-top: 14px; }
+.article-card__meta { font-size: var(--text-xxs); color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 6px; }
+.article-card__title { font-size: var(--text-md); text-transform: uppercase; letter-spacing: 0.02em; margin: 0 0 8px; }
+.article-card__excerpt { font-size: var(--text-xs); color: var(--color-muted); margin: 0; line-height: 1.6; }
+
+/* ---- Article --------------------------------------------------------------- */
+.article__header { text-align: center; margin-bottom: 24px; }
+.article__meta { font-size: var(--text-xxs); text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-muted); }
+.article__title { font-size: var(--h3); text-transform: uppercase; letter-spacing: 0.02em; margin-top: 8px; }
+.article__media { border-radius: var(--card-radius); overflow: hidden; margin-bottom: 28px; }
+.article__media img { width: 100%; height: auto; }
+.article__content { font-size: var(--text-sm); line-height: 1.7; }
+.article__comments { margin-top: 48px; padding-top: 32px; border-top: var(--border-size) solid var(--color-line); }
+.article-comment { padding: 16px 0; border-bottom: var(--border-size) solid var(--color-line); }
+.article-comment__author { font-size: var(--text-xxs); color: var(--color-muted); margin: 6px 0 0; }
+
+/* ---- Customer -------------------------------------------------------------- */
+.customer { padding-block: 56px; }
+.customer__inner { max-width: 460px; margin-inline: auto; }
+.customer__inner--wide { max-width: var(--page-width); }
+.customer__title { font-size: var(--h4); text-transform: uppercase; letter-spacing: 0.03em; text-align: center; margin-bottom: 28px; }
+.customer__form { display: grid; gap: 16px; }
+.customer__links { margin-top: 18px; text-align: center; font-size: var(--text-xs); }
+.customer__links a { text-decoration: underline; text-underline-offset: 2px; }
+.customer__table { width: 100%; border-collapse: collapse; font-size: var(--text-xs); }
+.customer__table th, .customer__table td { text-align: left; padding: 12px; border-bottom: var(--border-size) solid var(--color-line); }
+.customer__account-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 32px; align-items: start; }
+.customer__panel { background: var(--color-bg-soft); border-radius: var(--card-radius); padding: 24px; }
+
+/* ---- Password page --------------------------------------------------------- */
+.password-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; }
+.password-page__inner { max-width: 480px; display: flex; flex-direction: column; align-items: center; gap: 18px; padding-block: 60px; }
+.password-page__logo { max-width: 200px; }
+.password-page__logo-text { font-family: var(--heading-font); font-size: var(--h4); text-transform: uppercase; letter-spacing: 0.06em; }
+.password-page__heading { font-size: var(--text-xl); text-transform: uppercase; letter-spacing: 0.03em; }
+.password-page__text { font-size: var(--text-sm); color: var(--color-muted); }
+.password-form { display: flex; gap: 10px; width: 100%; max-width: 420px; }
+.password-form__input { flex: 1 1 auto; }
+.password-page__footer { font-size: var(--text-xxs); color: var(--color-muted); margin-top: 8px; }
+
+/* ---- Gift card ------------------------------------------------------------- */
+.gift-card { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: var(--color-bg-soft); }
+.gift-card__inner { max-width: 460px; width: 100%; padding: 32px; background: var(--color-bg); border-radius: var(--card-radius); text-align: center; box-shadow: var(--shadow-card); }
+.gift-card__amount { font-family: var(--heading-font); font-size: var(--h3); margin: 12px 0; }
+.gift-card__code { font-size: var(--text-lg); letter-spacing: 0.1em; padding: 12px 18px; border: var(--border-size) dashed var(--color-line); border-radius: var(--button-radius); display: inline-block; margin: 16px 0; }
+.gift-card__qr { margin: 16px auto; }
+
+@media (max-width: 749px) {
+  .contact-form__grid { grid-template-columns: 1fr; }
+  .blog__grid { grid-template-columns: 1fr; }
+  .customer__account-grid { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,33 @@
+{%- comment -%}
+  predictive-search.liquid — full-width search overlay (rendered site-wide).
+  predictive-search.js fetches /search/suggest.json and renders into it.
+{%- endcomment -%}
+{{ 'component-search.css' | asset_url | stylesheet_tag }}
+
+<div class="overlay-backdrop" data-search-backdrop hidden></div>
+
+<div class="search-overlay" data-search-overlay aria-hidden="true" role="dialog" aria-modal="true" aria-label="{{ 'general.search.search' | t }}">
+  <div class="page-width search-overlay__inner">
+    <form action="{{ routes.search_url }}" method="get" role="search" class="search-overlay__form">
+      <input type="hidden" name="type" value="product">
+      <span class="search-overlay__icon">{% render 'icon', icon: 'search', size: 22 %}</span>
+      <input
+        type="search"
+        name="q"
+        class="search-overlay__input"
+        placeholder="{{ 'general.search.placeholder' | t }}"
+        autocomplete="off"
+        autocorrect="off"
+        spellcheck="false"
+        data-search-input
+        aria-label="{{ 'general.search.search' | t }}"
+      >
+      <button type="button" class="search-overlay__clear" data-search-clear hidden>{{ 'general.search.clear' | t }}</button>
+      <button type="button" class="search-overlay__close header-icon" data-search-close aria-label="{{ 'accessibility.close' | t }}">{% render 'icon', icon: 'close', size: 22 %}</button>
+    </form>
+
+    <div class="search-overlay__results" data-search-results aria-live="polite"></div>
+  </div>
+</div>
+
+<script src="{{ 'predictive-search.js' | asset_url }}" defer="defer"></script>

@@ -1,0 +1,38 @@
+{% layout none %}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ shop.name }} — Gift card</title>
+    {%- liquid
+      assign heading_font = settings.heading_font
+      assign body_font = settings.body_font
+    -%}
+    <style>
+      {{ heading_font | font_face: font_display: 'swap' }}
+      {{ body_font | font_face: font_display: 'swap' }}
+      :root { --heading-font: {{ heading_font.family }}, {{ heading_font.fallback_families }}; --body-font: {{ body_font.family }}, {{ body_font.fallback_families }}; }
+    </style>
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+    {{ 'component-content.css' | asset_url | stylesheet_tag }}
+  </head>
+  <body class="template-gift-card">
+    <main class="gift-card">
+      <div class="gift-card__inner">
+        <p class="field__label">{{ shop.name }}</p>
+        <h1 class="content-page__title">Gift card</h1>
+        <p class="gift-card__amount">{{ gift_card.initial_value | money }}</p>
+        {%- if gift_card.expired -%}
+          <p style="color: var(--color-error);">This gift card has expired.</p>
+        {%- else -%}
+          <p>Balance: {{ gift_card.balance | money }}</p>
+        {%- endif -%}
+
+        <div class="gift-card__code">{{ gift_card.code | format_code }}</div>
+
+        <p><a class="btn btn--solid" href="{{ shop.url }}">{{ 'cart.general.continue_shopping' | t }}</a></p>
+      </div>
+    </main>
+  </body>
+</html>

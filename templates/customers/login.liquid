@@ -1,0 +1,39 @@
+{{ 'component-content.css' | asset_url | stylesheet_tag }}
+
+<section class="customer">
+  <div class="page-width customer__inner">
+    <h1 class="customer__title">{{ 'customer.login_page.title' | t }}</h1>
+
+    {%- form 'customer_login', class: 'customer__form' -%}
+      {{ form.errors | default_errors }}
+      <label class="field">
+        <span class="field__label">{{ 'customer.login_page.email' | t }}</span>
+        <input class="input" type="email" name="customer[email]" autocomplete="email" required>
+      </label>
+      {%- if form.password_needed -%}
+        <label class="field">
+          <span class="field__label">{{ 'customer.login_page.password' | t }}</span>
+          <input class="input" type="password" name="customer[password]" autocomplete="current-password">
+        </label>
+      {%- endif -%}
+      <button type="submit" class="btn btn--solid btn--block">{{ 'customer.login_page.sign_in' | t }}</button>
+    {%- endform -%}
+
+    <p class="customer__links">
+      <a href="{{ routes.account_register_url }}">{{ 'customer.login_page.create_account' | t }}</a>
+    </p>
+
+    <details class="customer__recover">
+      <summary class="customer__links">{{ 'customer.login_page.forgot_password' | t }}</summary>
+      {%- form 'recover_customer_password', class: 'customer__form' -%}
+        {{ form.errors | default_errors }}
+        {%- if form.posted_successfully? -%}<p class="contact-form__success">We've sent you an email with a link to reset your password.</p>{%- endif -%}
+        <label class="field">
+          <span class="field__label">{{ 'customer.login_page.email' | t }}</span>
+          <input class="input" type="email" name="email" required>
+        </label>
+        <button type="submit" class="btn btn--outline btn--block">{{ 'customer.login_page.forgot_password' | t }}</button>
+      {%- endform -%}
+    </details>
+  </div>
+</section>

@@ -1,0 +1,37 @@
+{{ 'component-content.css' | asset_url | stylesheet_tag }}
+
+<section class="content-page section-spacing">
+  <div class="page-width content-page__inner content-page__inner--narrow">
+    <h1 class="content-page__title">{{ page.title | default: 'Contact' | escape }}</h1>
+    {%- if page.content != blank -%}<div class="content-page__body rte">{{ page.content }}</div>{%- endif -%}
+
+    {%- form 'contact', class: 'contact-form' -%}
+      {%- if form.posted_successfully? -%}
+        <p class="contact-form__success">{{ 'templates.contact.form.post_success' | t }}</p>
+      {%- endif -%}
+      <div class="contact-form__grid">
+        <label class="field">
+          <span class="field__label">{{ 'templates.contact.form.name' | t }}</span>
+          <input class="input" type="text" name="contact[name]" value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}">
+        </label>
+        <label class="field">
+          <span class="field__label">{{ 'templates.contact.form.email' | t }}</span>
+          <input class="input" type="email" name="contact[email]" required value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}">
+        </label>
+        <label class="field field--full">
+          <span class="field__label">{{ 'templates.contact.form.phone' | t }}</span>
+          <input class="input" type="tel" name="contact[phone]" value="{% if form.phone %}{{ form.phone }}{% endif %}">
+        </label>
+        <label class="field field--full">
+          <span class="field__label">{{ 'templates.contact.form.message' | t }}</span>
+          <textarea class="input" name="contact[body]" rows="6">{% if form.body %}{{ form.body }}{% endif %}</textarea>
+        </label>
+      </div>
+      <button type="submit" class="btn btn--solid">{{ 'templates.contact.form.send' | t }}</button>
+    {%- endform -%}
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Contact form", "tag": "section", "settings": [] }
+{% endschema %}

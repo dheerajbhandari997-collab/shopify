@@ -1,0 +1,90 @@
+{{ 'component-search.css' | asset_url | stylesheet_tag }}
+{{ 'component-collection.css' | asset_url | stylesheet_tag }}
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+
+<section class="search-page" data-section-id="{{ section.id }}">
+  <div class="page-width">
+    <h1 class="search-page__title">{{ 'general.search.results_heading' | t }}</h1>
+
+    <form action="{{ routes.search_url }}" method="get" role="search" class="search-page__form">
+      <input type="hidden" name="type" value="product">
+      <input type="search" name="q" value="{{ search.terms | escape }}" class="search-page__input" placeholder="{{ 'general.search.placeholder' | t }}" aria-label="{{ 'general.search.search' | t }}">
+      {%- if search.terms != blank -%}
+        <a href="{{ routes.search_url }}" class="search-page__clear">{{ 'general.search.clear' | t }}</a>
+      {%- endif -%}
+      <button type="submit" class="btn btn--solid">{{ 'general.search.submit' | t }}</button>
+    </form>
+
+    {%- if search.performed -%}
+      <p class="search-page__count">{{ 'general.search.results_with_count' | t: count: search.results_count, terms: search.terms }}</p>
+    {%- endif -%}
+  </div>
+
+  {%- if search.performed -%}
+    {%- paginate search.results by section.settings.products_per_page -%}
+      <div class="page-width">
+        <div class="collection-toolbar" data-collection-toolbar>
+          {%- if search.filters.size > 0 -%}
+            <button type="button" class="pill-control collection-toolbar__filter" data-facets-open aria-controls="FacetsDrawer">{% render 'icon', icon: 'menu', size: 16 %}<span>{{ 'products.facets.filter' | t }}</span></button>
+          {%- endif -%}
+          <div class="collection-toolbar__right">
+            {%- if search.sort_options.size > 0 -%}
+              <label class="visually-hidden" for="SearchSort">{{ 'products.facets.sort_by_label' | t }}</label>
+              <select id="SearchSort" class="collection-toolbar__sort" data-sort>
+                {%- assign sort_by = search.sort_by | default: search.default_sort_by -%}
+                {%- for option in search.sort_options -%}<option value="{{ option.value }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name }}</option>{%- endfor -%}
+              </select>
+            {%- endif -%}
+            <div class="grid-toggle" data-grid-toggle role="group" aria-label="{{ 'products.facets.grid' | t }}">
+              <button type="button" class="grid-toggle__btn" data-grid-cols="4" aria-pressed="true">4</button>
+              <button type="button" class="grid-toggle__btn" data-grid-cols="6" aria-pressed="false">6</button>
+              <button type="button" class="grid-toggle__btn" data-grid-cols="8" aria-pressed="false">8</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="collection-layout">
+          {%- if search.filters.size > 0 -%}
+            {% render 'facets', results: search, search_terms: search.terms %}
+          {%- endif -%}
+
+          <div id="ProductGridContainer" class="collection-results" data-grid-container>
+            {%- if search.results.size > 0 -%}
+              <div class="product-grid" data-product-grid style="--cols: 4;">
+                {%- for item in search.results -%}
+                  {%- if item.object_type == 'product' -%}
+                    {% render 'product-card', card_product: item, sizes: '(min-width:990px) 22vw, 50vw' %}
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+              {%- if paginate.pages > 1 -%}
+                <nav class="pagination" role="navigation" aria-label="{{ 'general.pagination.label' | t }}">
+                  {%- if paginate.previous -%}<a href="{{ paginate.previous.url }}" class="pagination__link">{{ 'general.pagination.previous' | t }}</a>{%- endif -%}
+                  {%- for part in paginate.parts -%}
+                    {%- if part.is_link -%}<a href="{{ part.url }}" class="pagination__link">{{ part.title }}</a>{%- else -%}<span class="pagination__link pagination__link--current" aria-current="page">{{ part.title }}</span>{%- endif -%}
+                  {%- endfor -%}
+                  {%- if paginate.next -%}<a href="{{ paginate.next.url }}" class="pagination__link">{{ 'general.pagination.next' | t }}</a>{%- endif -%}
+                </nav>
+              {%- endif -%}
+            {%- else -%}
+              <p class="collection-empty">{{ 'general.search.no_results' | t: terms: search.terms }}</p>
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+    {%- endpaginate -%}
+  {%- endif -%}
+</section>
+
+<script src="{{ 'grid-toggle.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'facets.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "Search results",
+  "tag": "section",
+  "settings": [
+    { "type": "range", "id": "products_per_page", "label": "Results per page", "min": 8, "max": 48, "step": 4, "default": 24 }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,34 @@
+{{ 'component-content.css' | asset_url | stylesheet_tag }}
+
+<section class="customer">
+  <div class="page-width content-page__inner content-page__inner--wide">
+    <p class="customer__links"><a href="{{ routes.account_url }}">&larr; {{ 'customer.account.return' | t }}</a></p>
+    <h1 class="customer__title">Addresses</h1>
+
+    <details class="customer__panel" style="margin-bottom:24px;">
+      <summary class="field__label">Add a new address</summary>
+      {%- form 'customer_address', customer.new_address, class: 'customer__form' -%}
+        {{ form.errors | default_errors }}
+        <label class="field"><span class="field__label">First name</span><input class="input" type="text" name="address[first_name]"></label>
+        <label class="field"><span class="field__label">Last name</span><input class="input" type="text" name="address[last_name]"></label>
+        <label class="field"><span class="field__label">Address</span><input class="input" type="text" name="address[address1]"></label>
+        <label class="field"><span class="field__label">City</span><input class="input" type="text" name="address[city]"></label>
+        <label class="field"><span class="field__label">Country</span><select class="input" name="address[country]">{{ country_option_tags }}</select></label>
+        <label class="field"><span class="field__label">Province / State</span><input class="input" type="text" name="address[province]"></label>
+        <label class="field"><span class="field__label">Postal / ZIP</span><input class="input" type="text" name="address[zip]"></label>
+        <label class="field"><span class="field__label">Phone</span><input class="input" type="tel" name="address[phone]"></label>
+        <button type="submit" class="btn btn--solid">Save address</button>
+      {%- endform -%}
+    </details>
+
+    {%- for address in customer.addresses -%}
+      <div class="customer__panel" style="margin-bottom:16px;">
+        {%- if address == customer.default_address -%}<p class="field__label">Default</p>{%- endif -%}
+        <p class="rte">{{ address | format_address }}</p>
+        {%- form 'customer_address', address, method: 'delete' -%}
+          <button type="submit" class="cart-line__remove">Delete</button>
+        {%- endform -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</section>

@@ -1,0 +1,46 @@
+{{ 'component-content.css' | asset_url | stylesheet_tag }}
+
+<article class="article section-spacing">
+  <div class="page-width content-page__inner content-page__inner--narrow">
+    <header class="article__header">
+      <p class="article__meta">{{ article.published_at | date: '%b %d, %Y' }}{% if article.author != blank %} · {{ article.author }}{% endif %}</p>
+      <h1 class="article__title">{{ article.title | escape }}</h1>
+    </header>
+
+    {%- if article.image -%}
+      <div class="article__media">
+        <img src="{{ article.image | image_url: width: 1200 }}" sizes="(min-width:990px) 760px, 100vw" alt="{{ article.image.alt | default: article.title | escape }}" width="{{ article.image.width }}" height="{{ article.image.height }}" loading="eager">
+      </div>
+    {%- endif -%}
+
+    <div class="article__content rte">{{ article.content }}</div>
+
+    {%- if blog.comments_enabled? -%}
+      <section class="article__comments">
+        {%- if article.comments_count > 0 -%}
+          <h2 class="article__comments-title">{{ article.comments_count }}</h2>
+          {%- for comment in article.comments -%}
+            <div class="article-comment">
+              <p class="article-comment__body">{{ comment.content }}</p>
+              <p class="article-comment__author">{{ comment.author }}</p>
+            </div>
+          {%- endfor -%}
+        {%- endif -%}
+
+        {%- form 'new_comment', article, class: 'contact-form' -%}
+          {%- if form.posted_successfully? -%}<p class="contact-form__success">Thanks for your comment.</p>{%- endif -%}
+          <div class="contact-form__grid">
+            <label class="field"><span class="field__label">{{ 'templates.contact.form.name' | t }}</span><input class="input" type="text" name="comment[author]" required></label>
+            <label class="field"><span class="field__label">{{ 'templates.contact.form.email' | t }}</span><input class="input" type="email" name="comment[email]" required></label>
+            <label class="field field--full"><span class="field__label">{{ 'templates.contact.form.message' | t }}</span><textarea class="input" name="comment[body]" rows="5" required></textarea></label>
+          </div>
+          <button type="submit" class="btn btn--solid">{{ 'templates.contact.form.send' | t }}</button>
+        {%- endform -%}
+      </section>
+    {%- endif -%}
+  </div>
+</article>
+
+{% schema %}
+{ "name": "Article", "tag": "section", "settings": [] }
+{% endschema %}

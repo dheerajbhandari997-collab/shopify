@@ -1,0 +1,16 @@
+{{ 'component-content.css' | asset_url | stylesheet_tag }}
+
+<section class="customer">
+  <div class="page-width customer__inner">
+    <h1 class="customer__title">Activate account</h1>
+    {%- form 'activate_customer_password', class: 'customer__form' -%}
+      {{ form.errors | default_errors }}
+      <label class="field"><span class="field__label">Password</span><input class="input" type="password" name="customer[password]" autocomplete="new-password" required></label>
+      <label class="field"><span class="field__label">Confirm password</span><input class="input" type="password" name="customer[password_confirmation]" autocomplete="new-password" required></label>
+      <div class="customer__actions" style="display:flex; gap:10px;">
+        <button type="submit" name="commit" class="btn btn--solid">Activate account</button>
+        <button type="submit" name="decline" class="btn btn--outline">Decline</button>
+      </div>
+    {%- endform -%}
+  </div>
+</section>

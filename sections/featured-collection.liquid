@@ -17,7 +17,7 @@
         {%- endif -%}
       </div>
       {%- if section.settings.view_all and collection.url -%}
-        <a href="{{ collection.url }}" class="pill-control home-section__view-all">{{ 'general.search.products' | t | default: 'View all' }}</a>
+        <a href="{{ collection.url }}" class="pill-control home-section__view-all">{{ 'general.search.view_all' | t }}</a>
       {%- endif -%}
     </div>
 

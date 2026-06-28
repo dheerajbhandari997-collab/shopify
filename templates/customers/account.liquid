@@ -1,0 +1,49 @@
+{{ 'component-content.css' | asset_url | stylesheet_tag }}
+
+<section class="customer">
+  <div class="page-width">
+    <div class="customer__head">
+      <h1 class="customer__title">{{ 'customer.account.title' | t }}</h1>
+      <p class="customer__links"><a href="{{ routes.account_logout_url }}">{{ 'customer.log_out' | t }}</a></p>
+    </div>
+
+    <div class="customer__account-grid">
+      <div class="customer__orders">
+        <h2 class="content-page__title">{{ 'customer.orders.title' | t }}</h2>
+        {%- paginate customer.orders by 12 -%}
+          {%- if customer.orders.size > 0 -%}
+            <table class="customer__table">
+              <thead>
+                <tr>
+                  <th>{{ 'customer.orders.order_number' | t }}</th>
+                  <th>{{ 'customer.orders.date' | t }}</th>
+                  <th>{{ 'customer.orders.total' | t }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {%- for order in customer.orders -%}
+                  <tr>
+                    <td><a href="{{ order.customer_url }}">{{ order.name }}</a></td>
+                    <td>{{ order.created_at | date: '%b %d, %Y' }}</td>
+                    <td>{{ order.total_price | money }}</td>
+                  </tr>
+                {%- endfor -%}
+              </tbody>
+            </table>
+          {%- else -%}
+            <p>You haven't placed any orders yet.</p>
+          {%- endif -%}
+        {%- endpaginate -%}
+      </div>
+
+      <aside class="customer__panel">
+        <h2 class="content-page__title">{{ 'customer.account.details' | t }}</h2>
+        <p>{{ customer.name }}</p>
+        {%- if customer.default_address -%}
+          <p class="rte">{{ customer.default_address | format_address }}</p>
+        {%- endif -%}
+        <p class="customer__links"><a href="{{ routes.account_addresses_url }}">{{ 'customer.account.view_addresses' | t }}</a></p>
+      </aside>
+    </div>
+  </div>
+</section>

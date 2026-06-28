@@ -16,6 +16,11 @@
     {%- if results.sort_by != blank -%}
       <input type="hidden" name="sort_by" value="{{ results.sort_by }}">
     {%- endif -%}
+    {%- comment -%} search context: preserve the query + type {%- endcomment -%}
+    {%- if search_terms -%}
+      <input type="hidden" name="q" value="{{ search_terms | escape }}">
+      <input type="hidden" name="type" value="product">
+    {%- endif -%}
 
     <div class="facets__body">
       {%- for filter in results.filters -%}
@@ -56,7 +61,12 @@
     </div>
 
     <div class="facets__footer">
-      <a href="{{ results.url | default: results.products_url }}" class="btn btn--outline" data-facets-clear>{{ 'products.facets.clear_all' | t }}</a>
+      {%- if search_terms -%}
+        {%- assign clear_href = routes.search_url | append: '?q=' | append: search_terms | append: '&type=product' -%}
+      {%- else -%}
+        {%- assign clear_href = results.url -%}
+      {%- endif -%}
+      <a href="{{ clear_href }}" class="btn btn--outline" data-facets-clear>{{ 'products.facets.clear_all' | t }}</a>
       <button type="submit" class="btn btn--solid">{{ 'products.facets.apply' | t }}</button>
     </div>
   </form>

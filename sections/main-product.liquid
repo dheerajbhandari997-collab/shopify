@@ -16,14 +16,15 @@
   overridden by a stale/cached external stylesheet. This guarantees the product image
   is locked to a fixed ratio and never enlarges. {%- endcomment -%}
 <style>
-  /* Clean square crop, hard-capped height. All children absolute → the image
-     can never dictate the box height, so the page can never enlarge. */
+  /* Fixed-size square box; whole image FITS inside it (no cropping/cutoff).
+     All slides absolute → image can never dictate the box height (no enlarging).
+     Every product's gallery is therefore the exact same size. */
   .product-gallery__main {
     position: relative !important;
     aspect-ratio: {{ media_ratio }} !important;
     max-height: 78vh !important;
     overflow: hidden !important;
-    background: var(--color-bg-soft);
+    background: #fff;
   }
   .product-gallery__slide { position: absolute !important; inset: 0 !important; }
   .product-gallery__slide:not(.is-active) { display: none !important; }
@@ -31,7 +32,7 @@
   .product-gallery__slide svg {
     width: 100% !important;
     height: 100% !important;
-    object-fit: cover !important;
+    object-fit: contain !important;
   }
   .product-gallery__arrow { position: absolute !important; }
 </style>

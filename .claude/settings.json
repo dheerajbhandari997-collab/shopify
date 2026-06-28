@@ -8,7 +8,8 @@
       "Bash(git commit -q -m 'Gallery inline-style fix: bare !important classes \\(one gallery per page\\), immune to stale cached CSS *)",
       "Bash(git commit -q -m 'Gallery: hard max-height cap on the image itself \\(74vh, natural ratio, centered\\) - cannot enlarge the page regardless of aspect-ratio/positioning behavior *)",
       "Bash(git commit -q -m 'Fix mobile header overflow \\(hide wishlist/account on mobile - they'\\\\''re in the tab bar - single-line logo, tighter spacing\\) so the hamburger shows; overflow-x hidden safety; glassy mega-menu + mobile nav drawer *)",
-      "Bash(git commit -q -m 'Gallery: clean square cover crop \\(all slides absolute so image can'\\\\''t dictate height, max-height 78vh cap\\) - fills the box, never enlarges *)"
+      "Bash(git commit -q -m 'Gallery: clean square cover crop \\(all slides absolute so image can'\\\\''t dictate height, max-height 78vh cap\\) - fills the box, never enlarges *)",
+      "Bash(git commit -q -m 'Product images: object-fit contain everywhere \\(gallery + cards\\) - whole image fits in a fixed same-size box, never cropped/cut off; white box background *)"
     ]
   }
 }

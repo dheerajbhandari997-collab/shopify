@@ -24,7 +24,7 @@
 .product-gallery__slide { position: absolute; inset: 0; display: none; }
 .product-gallery__slide.is-active { display: block; }
 .product-gallery__slide img,
-.product-gallery__slide svg { width: 100%; height: 100%; object-fit: cover; }
+.product-gallery__slide svg { width: 100%; height: 100%; object-fit: contain; }
 .product-gallery__arrow { top: 50%; transform: translateY(-50%); }
 .product-gallery__arrow.slider-arrow--prev { transform: translateY(-50%) scaleX(-1); left: 12px; }
 .product-gallery__arrow.slider-arrow--next { right: 12px; }

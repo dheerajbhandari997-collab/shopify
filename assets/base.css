@@ -320,21 +320,25 @@ html.scroll-locked body { overflow: hidden; }
    Hard image safety (global) — product media can NEVER enlarge the page.
    Loaded here in base.css so it applies even if a section stylesheet is slow.
    ============================================================================= */
+/* Fixed-size boxes; the whole image FITS inside (object-fit: contain — never
+   cropped/cut off). Every product image renders at the same box size. */
 .product-gallery__main {
   position: relative;
   aspect-ratio: var(--pdp-media-ratio, 1 / 1);
   overflow: hidden;
   max-height: 86vh;
+  background: #fff;
 }
 .product-gallery__slide { position: absolute; inset: 0; }
 .product-gallery__slide:not(.is-active) { display: none; }
 .product-gallery__slide img,
-.product-gallery__slide svg { width: 100%; height: 100%; object-fit: cover; }
+.product-gallery__slide svg { width: 100%; height: 100%; object-fit: contain; }
 
 .product-card__media-wrap {
   position: relative;
   aspect-ratio: 1 / var(--ratio, 1.3);
   overflow: hidden;
+  background: #fff;
 }
 .product-card__media { position: absolute; inset: 0; }
 .product-card__image,
@@ -343,7 +347,7 @@ html.scroll-locked body { overflow: hidden; }
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 /* Breadcrumbs */

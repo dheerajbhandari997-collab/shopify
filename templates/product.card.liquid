@@ -1,0 +1,5 @@
+{%- comment -%}
+  product.card — alternate product template returning just a product card.
+  Used by wishlist.js: GET /products/{handle}?view=card
+{%- endcomment -%}
+{% layout none %}{% render 'product-card', card_product: product %}

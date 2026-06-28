@@ -58,6 +58,10 @@
 
       <div class="product-card__badges">{% render 'badge', product: p %}</div>
 
+      {%- if settings.enable_wishlist -%}
+        {% render 'wishlist-button', product: p, size: 18, class: 'product-card__wishlist' %}
+      {%- endif -%}
+
       {%- if show_qv and p.available -%}
         <button type="button" class="product-card__quick-view pill-control" data-quick-view data-product-url="{{ p.url }}">
           <span>{{ 'products.product.quick_view' | t }}</span>

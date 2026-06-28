@@ -1,0 +1,20 @@
+{%- comment -%}
+  wishlist-button.liquid — heart toggle. Client-side wishlist (localStorage), no app.
+  Usage: {% render 'wishlist-button', product: product, size: 20, class: 'product-card__wishlist' %}
+{%- endcomment -%}
+{%- liquid
+  assign s = size | default: 20
+  assign extra = class | default: ''
+-%}
+<button
+  type="button"
+  class="wishlist-btn {{ extra }}"
+  data-wishlist-toggle
+  data-product-handle="{{ product.handle }}"
+  aria-pressed="false"
+  aria-label="{{ 'wishlist.add' | t }}"
+  title="{{ 'wishlist.add' | t }}"
+>
+  <span class="wishlist-btn__icon wishlist-btn__icon--empty">{% render 'icon', icon: 'heart', size: s %}</span>
+  <span class="wishlist-btn__icon wishlist-btn__icon--filled">{% render 'icon', icon: 'heart-filled', size: s %}</span>
+</button>

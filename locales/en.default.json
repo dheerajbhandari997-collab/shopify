@@ -148,6 +148,13 @@
     "button": "Subscribe"
   },
 
+  "wishlist": {
+    "title": "Wishlist",
+    "add": "Add to wishlist",
+    "remove": "Remove from wishlist",
+    "empty": "Your wishlist is empty"
+  },
+
   "templates": {
     "404": {
       "title": "Page not found",

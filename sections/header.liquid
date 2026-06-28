@@ -96,6 +96,13 @@
         </a>
       {%- endif -%}
 
+      {%- if section.settings.show_wishlist -%}
+        <a href="{{ section.settings.wishlist_page | default: '/pages/wishlist' }}" class="header-icon header-icon--wishlist" aria-label="{{ 'wishlist.title' | t }}">
+          {% render 'icon', icon: 'heart', size: 22 %}
+          <span class="cart-count-bubble is-hidden" data-wishlist-count aria-hidden="true">0</span>
+        </a>
+      {%- endif -%}
+
       {%- if section.settings.show_account and shop.customer_accounts_enabled -%}
         <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" class="header-icon header-icon--account" aria-label="{{ 'accessibility.account' | t }}">
           {% render 'icon', icon: 'account', size: 22 %}
@@ -186,6 +193,18 @@
       "id": "show_search",
       "label": "Show search",
       "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_wishlist",
+      "label": "Show wishlist",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "wishlist_page",
+      "label": "Wishlist page",
+      "info": "Create a page using the 'page.wishlist' template, then link it here. Defaults to /pages/wishlist."
     },
     {
       "type": "checkbox",

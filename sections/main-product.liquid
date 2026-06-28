@@ -73,7 +73,12 @@
 
     {%- comment -%} RIGHT: form {%- endcomment -%}
     <div class="product__info">
-      <h1 class="product__title">{{ product.title | escape }}</h1>
+      <div class="product__title-row">
+        <h1 class="product__title">{{ product.title | escape }}</h1>
+        {%- if settings.enable_wishlist -%}
+          {% render 'wishlist-button', product: product, size: 22, class: 'product__wishlist' %}
+        {%- endif -%}
+      </div>
 
       <div class="product__price-row">
         {% render 'price', product: product, use_variant: true %}

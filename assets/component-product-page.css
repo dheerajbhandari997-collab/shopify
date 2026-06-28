@@ -51,6 +51,7 @@
 
 /* ---- Info column ----------------------------------------------------------- */
 .product__info { display: flex; flex-direction: column; gap: 16px; }
+.product__title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .product__title { font-size: var(--h6-small); font-weight: 400; letter-spacing: 0.02em; }
 .product__price-row {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;

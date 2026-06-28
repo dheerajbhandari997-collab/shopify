@@ -221,6 +221,12 @@
         "id": "enable_quick_view",
         "label": "Enable quick view on product cards",
         "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_wishlist",
+        "label": "Enable wishlist (heart) on products",
+        "default": true
       }
     ]
   },

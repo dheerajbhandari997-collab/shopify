@@ -43,6 +43,7 @@
     {{ 'base.css' | asset_url | stylesheet_tag }}
     {%- comment -%} Shared bundles used across many sections — loaded once to avoid duplicate <link> tags. {%- endcomment -%}
     {{ 'component-card.css' | asset_url | stylesheet_tag }}
+    {{ 'component-wishlist.css' | asset_url | stylesheet_tag }}
     {{ 'section-home.css' | asset_url | stylesheet_tag }}
 
     {%- comment -%} Merchant settings override the design tokens defined in base.css. {%- endcomment -%}
@@ -112,6 +113,7 @@
 
     <script src="{{ 'global.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+    <script src="{{ 'wishlist.js' | asset_url }}" defer="defer"></script>
   </head>
 
   <body class="template-{{ request.page_type | handle }}">

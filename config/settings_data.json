@@ -42,6 +42,7 @@
     "inventory_urgency_threshold": 10,
     "enable_share": true,
     "enable_quick_view": true,
+    "enable_wishlist": true,
 
     "badge_sale_label": "SALE",
     "badge_soldout_label": "SOLD OUT"

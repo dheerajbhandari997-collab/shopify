@@ -49,54 +49,14 @@
   });
 
   function search(q) {
-    const url = `${routes.predictive_search_url || '/search/suggest'}.json?q=${encodeURIComponent(q)}&resources[type]=product,query&resources[limit]=6&resources[options][unavailable_products]=last`;
+    // Section rendering → prices formatted by Liquid's money filter (correct INR).
+    const base = routes.predictive_search_url || '/search/suggest';
+    const url = `${base}?q=${encodeURIComponent(q)}&section_id=predictive-search`
+      + '&resources[type]=product,query&resources[limit]=6&resources[options][unavailable_products]=last';
     results.innerHTML = `<p class="search-overlay__loading">${(window.theme && window.theme.strings && window.theme.strings.loading) || 'Loading…'}</p>`;
     fetch(url)
-      .then((r) => r.json())
-      .then((data) => render(q, (data.resources && data.resources.results) || {}))
+      .then((r) => r.text())
+      .then((html) => { results.innerHTML = html; })
       .catch(() => { results.innerHTML = ''; });
-  }
-
-  function render(q, res) {
-    const queries = res.queries || [];
-    const products = res.products || [];
-    let html = '';
-
-    if (queries.length) {
-      html += '<div class="search-overlay__group"><p class="search-overlay__group-title">Suggestions</p><ul class="search-suggestions" role="list">';
-      html += queries.map((s) => `<li><a class="search-suggestion" href="${s.url}">${highlight(s.text, q)}</a></li>`).join('');
-      html += '</ul></div>';
-    }
-
-    if (products.length) {
-      html += '<div class="search-overlay__group"><p class="search-overlay__group-title">Products</p><div class="search-products">';
-      html += products.map((p) => {
-        const img = p.featured_image && p.featured_image.url ? `<img src="${p.featured_image.url}" alt="" width="80" height="80" loading="lazy">` : '';
-        const price = priceHtml(p);
-        return `<a class="search-product" href="${p.url}"><span class="search-product__media">${img}</span><span class="search-product__info"><span class="search-product__title">${p.title}</span>${price}</span></a>`;
-      }).join('');
-      html += '</div></div>';
-    }
-
-    if (!queries.length && !products.length) {
-      html = `<p class="search-overlay__empty">${(window.theme && window.theme.strings && window.theme.strings.noResults) || 'No results found.'}</p>`;
-    } else {
-      html += `<a class="search-overlay__all" href="${(routes.search_url || '/search')}?q=${encodeURIComponent(q)}&type=product">View all results</a>`;
-    }
-    results.innerHTML = html;
-  }
-
-  function priceHtml(p) {
-    const fmt = (c) => (utils.formatMoney ? utils.formatMoney(c) : c);
-    if (p.compare_at_price_max && p.compare_at_price_max > p.price) {
-      return `<span class="search-product__price"><span>${fmt(p.price)}</span> <s>${fmt(p.compare_at_price_max)}</s></span>`;
-    }
-    return `<span class="search-product__price">${fmt(p.price)}</span>`;
-  }
-
-  function highlight(text, q) {
-    const i = text.toLowerCase().indexOf(q.toLowerCase());
-    if (i === -1) return text;
-    return `${text.slice(0, i)}<mark>${text.slice(i, i + q.length)}</mark>${text.slice(i + q.length)}`;
   }
 })();

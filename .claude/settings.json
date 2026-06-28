@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git commit -q -m 'Glass header \\(Apple-style frosted, adaptive: dark glass over hero / frosted white over light + on mobile, ink text, gold logo, backdrop-filter w/ solid fallback\\); fix predictive search prices via Liquid section rendering \\(money filter, correct INR\\); editable logo color *)"
+    ]
+  }
+}

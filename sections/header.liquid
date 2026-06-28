@@ -15,6 +15,7 @@
 <header
   class="site-header{% if section.settings.sticky %} site-header--sticky{% endif %}{% if transparent %} site-header--transparent{% endif %}"
   data-site-header
+  style="--logo-color: {{ section.settings.logo_color | default: '#b8946a' }};"
   {% if section.settings.sticky %}data-sticky{% endif %}
   {% if transparent %}data-transparent{% endif %}
 >
@@ -157,6 +158,12 @@
       "step": 10,
       "unit": "px",
       "default": 160
+    },
+    {
+      "type": "color",
+      "id": "logo_color",
+      "label": "Logo text color",
+      "default": "#b8946a"
     },
     {
       "type": "header",

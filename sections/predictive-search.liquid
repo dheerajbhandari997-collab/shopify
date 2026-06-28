@@ -1,0 +1,52 @@
+{%- comment -%}
+  predictive-search.liquid (section) — rendered results for the search overlay,
+  fetched via /search/suggest?section_id=predictive-search. Using Liquid means
+  prices are formatted correctly with the money filter (INR).
+{%- endcomment -%}
+{%- if predictive_search.performed -%}
+  {%- assign products = predictive_search.resources.products -%}
+  {%- assign queries = predictive_search.resources.queries -%}
+
+  {%- if queries.size > 0 -%}
+    <div class="search-overlay__group">
+      <p class="search-overlay__group-title">{{ 'general.search.suggestions' | t }}</p>
+      <ul class="search-suggestions" role="list">
+        {%- for q in queries -%}
+          <li><a class="search-suggestion" href="{{ q.url }}">{{ q.styled_text }}</a></li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  {%- endif -%}
+
+  {%- if products.size > 0 -%}
+    <div class="search-overlay__group">
+      <p class="search-overlay__group-title">{{ 'general.search.products' | t }}</p>
+      <div class="search-products">
+        {%- for product in products -%}
+          <a class="search-product" href="{{ product.url }}">
+            <span class="search-product__media">
+              {%- if product.featured_media -%}
+                <img src="{{ product.featured_media | image_url: width: 128 }}" alt="{{ product.featured_media.alt | escape }}" width="64" height="64" loading="lazy">
+              {%- endif -%}
+            </span>
+            <span class="search-product__info">
+              <span class="search-product__title">{{ product.title | escape }}</span>
+              {% render 'price', product: product %}
+            </span>
+          </a>
+        {%- endfor -%}
+      </div>
+    </div>
+    <a class="search-overlay__all" href="{{ routes.search_url }}?q={{ predictive_search.terms | url_encode }}&type=product">
+      {{ 'general.search.view_all' | t }}
+    </a>
+  {%- endif -%}
+
+  {%- if products.size == 0 and queries.size == 0 -%}
+    <p class="search-overlay__empty">{{ 'general.search.no_results' | t: terms: predictive_search.terms }}</p>
+  {%- endif -%}
+{%- endif -%}
+
+{% schema %}
+{ "name": "Predictive search" }
+{% endschema %}

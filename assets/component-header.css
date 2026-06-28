@@ -1,10 +1,22 @@
 /* component-header.css — sticky header, nav, mega-menu, transparency */
 
+/* ---- Glass header (Apple-style frosted, adaptive) -------------------------- */
+/* Default: frosted light glass with ink text — reads as glass over white/light
+   content. Translucency + backdrop blur let the background colour show through. */
 .site-header {
   position: relative;
   z-index: 50;
-  background: var(--color-header-bg, #000);
-  color: var(--color-header-text, #fff);
+  background: rgba(255, 255, 255, 0.68);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  color: var(--color-ink);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+  transition: background-color .3s ease, color .3s ease, border-color .3s ease;
+}
+/* Solid fallback where backdrop-filter is unsupported */
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .site-header { background: var(--color-bg, #fff); }
+  .site-header--transparent { background: rgba(0, 0, 0, 0.55) !important; }
 }
 
 .site-header__inner {
@@ -16,39 +28,31 @@
 }
 
 /* ---- Sticky ---------------------------------------------------------------- */
-.site-header--sticky {
-  position: sticky;
-  top: 0;
-}
-.site-header--sticky.is-stuck {
-  box-shadow: var(--shadow-up);
-}
+.site-header--sticky { position: sticky; top: 0; }
+.site-header--sticky.is-stuck { box-shadow: var(--shadow-up); }
 
-/* ---- Transparent over hero ------------------------------------------------- */
-/* When transparent, the header overlays the first section (hero). It becomes
-   solid once scrolled (is-stuck) — logo reads muted gold/brown over the hero. */
+/* ---- Transparent over hero (desktop) --------------------------------------- */
+/* Over the hero it's a dark glass tint with white text; once scrolled it turns
+   into the frosted light glass. */
 .site-header--transparent {
   position: absolute;
   inset-inline: 0;
   top: 0;
-  background: transparent;
+  background: rgba(18, 18, 18, 0.22);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  color: #fff;
+  border-bottom-color: rgba(255, 255, 255, 0.14);
 }
-/* Scrim keeps white nav/icons legible over a light hero (or empty home). */
-.site-header--transparent::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0));
-  pointer-events: none;
-  z-index: -1;
-}
-.site-header--transparent.is-stuck::before { display: none; }
-.site-header--transparent .site-header__logo-text { color: var(--color-tan, #ad937c); }
 .site-header--transparent.is-stuck {
   position: fixed;
-  background: var(--color-header-bg, #000);
+  background: rgba(255, 255, 255, 0.68);
+  color: var(--color-ink);
+  border-bottom-color: rgba(0, 0, 0, 0.07);
 }
-.site-header--transparent.is-stuck .site-header__logo-text { color: var(--color-header-text, #fff); }
+
+/* ---- Logo (brand gold on every state) -------------------------------------- */
+.site-header__logo-text { color: var(--logo-color, #b8946a); }
 
 /* ---- Left / nav ------------------------------------------------------------ */
 .site-header__left { display: flex; align-items: center; gap: 8px; min-width: 0; }
@@ -93,8 +97,7 @@
 .site-header__logo-text {
   font-family: var(--heading-font);
   font-size: var(--text-xl);
-  letter-spacing: 0.04em;
-  color: inherit;
+  letter-spacing: 0.06em;
 }
 
 /* ---- Actions --------------------------------------------------------------- */
@@ -108,8 +111,8 @@
   display: inline-flex; align-items: center; justify-content: center;
   font-family: var(--body-font);
   font-size: 11px; line-height: 1;
-  color: var(--color-header-bg, #000);
-  background: var(--color-header-text, #fff);
+  color: var(--color-on-dark, #fff);
+  background: var(--color-ink, #000);
   border-radius: 100px;
 }
 .cart-count-bubble.is-hidden { display: none; }
@@ -177,12 +180,14 @@
   .site-header__inner { min-height: 60px; }
   .site-header__logo-text { font-size: var(--text-lg); }
 
-  /* Solid header on mobile so the hamburger/logo/icons are always legible
-     (the transparent-over-hero treatment is desktop-only). */
+  /* On mobile the header is always the frosted light glass (in-flow, not
+     overlaying the hero) so the hamburger, logo and icons are always legible. */
   .site-header--transparent {
     position: sticky;
-    background: var(--color-header-bg, #000);
+    background: rgba(255, 255, 255, 0.72);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    backdrop-filter: blur(18px) saturate(180%);
+    color: var(--color-ink);
+    border-bottom-color: rgba(0, 0, 0, 0.07);
   }
-  .site-header--transparent::before { display: none; }
-  .site-header--transparent .site-header__logo-text { color: var(--color-header-text, #fff); }
 }

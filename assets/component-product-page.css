@@ -68,11 +68,14 @@
   padding: 4px 0;
 }
 .product__qty-label { font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.04em; }
-.product__urgency {
-  display: flex; align-items: center; gap: 6px;
-  color: var(--color-error);
-  font-size: var(--text-xs);
-  margin: 0;
+.product__stock { display: flex; align-items: center; gap: 7px; font-size: var(--text-xs); margin: 0; }
+.product__stock--low { color: var(--color-error); }
+.product__stock--in { color: var(--color-success); }
+.product__stock-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--color-success);
+  box-shadow: 0 0 0 3px rgba(73, 103, 22, 0.18);
+  flex: 0 0 auto;
 }
 .product-form__form { display: flex; flex-direction: column; gap: 16px; }
 .product-form__submit { width: 100%; padding-block: 18px; font-size: var(--text-sm); }
@@ -103,6 +106,15 @@
 .product__description { max-width: 820px; font-size: var(--text-sm); line-height: 1.7; }
 .product__description h2 { font-size: var(--h5); margin: 1.2em 0 0.4em; }
 .product__description h3 { font-size: var(--h6); margin: 1em 0 0.3em; }
+/* Merchant images inside descriptions: never let them blow up page height. */
+.product__description img,
+.rte img {
+  width: auto;
+  max-width: 100%;
+  max-height: 70vh;
+  height: auto;
+  margin-inline: auto;
+}
 
 /* ---- Responsive ------------------------------------------------------------ */
 @media (max-width: 989px) {

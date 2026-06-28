@@ -5,9 +5,18 @@
   assign current_variant = product.selected_or_first_available_variant
   assign share_url = shop.secure_url | append: product.url
   assign threshold = settings.inventory_urgency_threshold
-  assign show_urgency = false
-  if section.settings.show_urgency and current_variant.inventory_management != blank and current_variant.inventory_quantity > 0 and current_variant.inventory_quantity <= threshold
-    assign show_urgency = true
+  assign stock_qty = current_variant.inventory_quantity
+  assign tracked = false
+  if current_variant.inventory_management != blank
+    assign tracked = true
+  endif
+  assign stock_state = ''
+  if section.settings.show_urgency and current_variant.available and tracked and stock_qty > 0
+    if stock_qty <= threshold
+      assign stock_state = 'low'
+    else
+      assign stock_state = 'in'
+    endif
   endif
 -%}
 
@@ -100,10 +109,15 @@
             {% render 'quantity-input', value: 1, min: 1, name: 'quantity' %}
           </div>
 
-          {%- if show_urgency -%}
-            <p class="product__urgency" data-urgency>
+          {%- if stock_state == 'low' -%}
+            <p class="product__stock product__stock--low" data-urgency>
               {% render 'icon', icon: 'warning', size: 16 %}
-              <span>{{ 'products.product.low_stock_html' | t: count: current_variant.inventory_quantity }}</span>
+              <span>{{ 'products.product.low_stock_html' | t: count: stock_qty }}</span>
+            </p>
+          {%- elsif stock_state == 'in' -%}
+            <p class="product__stock product__stock--in" data-stock>
+              <span class="product__stock-dot" aria-hidden="true"></span>
+              <span>{{ 'products.product.in_stock_count_html' | t: count: stock_qty }}</span>
             </p>
           {%- endif -%}
 
@@ -164,7 +178,7 @@
       "default": "square"
     },
     { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show dynamic checkout (Buy it now)", "default": true },
-    { "type": "checkbox", "id": "show_urgency", "label": "Show low-stock urgency", "default": true },
+    { "type": "checkbox", "id": "show_urgency", "label": "Show stock availability (green count + low-stock urgency)", "default": true },
     { "type": "header", "content": "Trust row" },
     { "type": "checkbox", "id": "show_trust", "label": "Show trust row", "default": true },
     { "type": "text", "id": "trust_1", "label": "Trust item 1", "default": "Verified payment" },

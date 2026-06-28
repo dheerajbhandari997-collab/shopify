@@ -103,6 +103,7 @@
       "shipping_calculated": "calculated at checkout.",
       "low_stock_html": "Hurry, only {{ count }} item left in stock!",
       "low_stock_plural_html": "Hurry, only {{ count }} items left in stock!",
+      "in_stock_count_html": "{{ count }} available",
       "view_full_details": "View full details"
     },
     "facets": {

@@ -1,0 +1,33 @@
+{{ 'section-home.css' | asset_url | stylesheet_tag }}
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+
+<product-recommendations
+  class="related-products section-spacing"
+  data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.products_to_show }}"
+>
+  {%- if recommendations.performed and recommendations.products_count > 0 -%}
+    <div class="page-width">
+      <h2 class="home-section__heading home-section__heading--center">{{ section.settings.heading | escape }}</h2>
+      <div class="product-grid" style="--cols: {{ section.settings.columns }};">
+        {%- for product in recommendations.products limit: section.settings.products_to_show -%}
+          {% render 'product-card', card_product: product, sizes: '(min-width:990px) 25vw, 50vw' %}
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
+</product-recommendations>
+
+<script src="{{ 'recommendations.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "Related products",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Related Products" },
+    { "type": "range", "id": "columns", "label": "Columns", "min": 3, "max": 5, "step": 1, "default": 4 },
+    { "type": "range", "id": "products_to_show", "label": "Products", "min": 3, "max": 10, "step": 1, "default": 4 }
+  ],
+  "presets": [{ "name": "Related products" }]
+}
+{% endschema %}

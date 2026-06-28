@@ -1,0 +1,164 @@
+{{ 'component-product.css' | asset_url | stylesheet_tag }}
+{{ 'component-product-page.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign share_url = shop.secure_url | append: product.url
+  assign threshold = settings.inventory_urgency_threshold
+  assign show_urgency = false
+  if section.settings.show_urgency and current_variant.inventory_management != blank and current_variant.inventory_quantity > 0 and current_variant.inventory_quantity <= threshold
+    assign show_urgency = true
+  endif
+-%}
+
+<section class="product" data-product-root>
+  <div class="page-width product__grid">
+
+    {%- comment -%} LEFT: accordions {%- endcomment -%}
+    <aside class="product__accordions">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'accordion' -%}
+          {% render 'accordion', id: block.id, heading: block.settings.heading, content: block.settings.content, open: block.settings.open, shopify_attributes: block.shopify_attributes %}
+        {%- endif -%}
+      {%- endfor -%}
+    </aside>
+
+    {%- comment -%} CENTER: gallery {%- endcomment -%}
+    <product-gallery class="product__gallery" data-product-gallery>
+      <div class="product-gallery__main" data-gallery-main>
+        {%- if product.media.size > 0 -%}
+          {%- for media in product.media -%}
+            <div class="product-gallery__slide{% if forloop.first %} is-active{% endif %}" data-media-id="{{ media.id }}">
+              <img
+                src="{{ media.preview_image | image_url: width: 1200 }}"
+                srcset="{{ media.preview_image | image_url: width: 600 }} 600w, {{ media.preview_image | image_url: width: 1200 }} 1200w"
+                sizes="(min-width: 990px) 46vw, 100vw"
+                alt="{{ media.alt | default: product.title | escape }}"
+                width="{{ media.preview_image.width }}"
+                height="{{ media.preview_image.height }}"
+                loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+              >
+            </div>
+          {%- endfor -%}
+        {%- else -%}
+          <div class="product-gallery__slide is-active">{{ 'product-1' | placeholder_svg_tag: 'placeholder' }}</div>
+        {%- endif -%}
+
+        {%- if product.media.size > 1 -%}
+          <button type="button" class="slider-arrow slider-arrow--prev product-gallery__arrow" data-gallery-prev aria-label="{{ 'accessibility.previous' | t }}">{% render 'icon', icon: 'chevron-right', size: 22 %}</button>
+          <button type="button" class="slider-arrow slider-arrow--next product-gallery__arrow" data-gallery-next aria-label="{{ 'accessibility.next' | t }}">{% render 'icon', icon: 'chevron-right', size: 22 %}</button>
+        {%- endif -%}
+      </div>
+
+      {%- if product.media.size > 1 -%}
+        <div class="product-gallery__thumbs" data-gallery-thumbs role="list">
+          {%- for media in product.media -%}
+            <button type="button" class="product-gallery__thumb{% if forloop.first %} is-active{% endif %}" data-media-id="{{ media.id }}" aria-label="{{ media.alt | default: product.title | escape }}">
+              <img src="{{ media.preview_image | image_url: width: 160 }}" alt="" width="80" height="80" loading="lazy">
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </product-gallery>
+
+    {%- comment -%} RIGHT: form {%- endcomment -%}
+    <div class="product__info">
+      <h1 class="product__title">{{ product.title | escape }}</h1>
+
+      <div class="product__price-row">
+        {% render 'price', product: product, use_variant: true %}
+        <a href="{{ routes.cart_url }}" class="product__shipping-link">
+          {{ 'products.product.shipping_link' | t }} <span>{{ 'products.product.shipping_calculated' | t }}</span>
+        </a>
+      </div>
+
+      {%- if product.description != blank -%}
+        <p class="product__short-desc">{{ product.description | strip_html | truncatewords: 24 }}</p>
+      {%- endif -%}
+
+      <product-form class="product-form" data-product-form>
+        {%- form 'product', product, id: 'ProductForm', novalidate: 'novalidate', class: 'product-form__form' -%}
+          {% render 'variant-picker', product: product, picker_id: section.id %}
+
+          {%- if show_urgency -%}
+            <p class="product__urgency" data-urgency>
+              {% render 'icon', icon: 'warning', size: 16 %}
+              <span>{{ 'products.product.low_stock_html' | t: count: current_variant.inventory_quantity }}</span>
+            </p>
+          {%- endif -%}
+
+          <div class="product__buy">
+            {% render 'quantity-input', value: 1, min: 1, name: 'quantity' %}
+            <button type="submit" name="add" class="btn btn--solid product-form__submit" data-add-to-cart {% unless current_variant.available %}disabled{% endunless %}>
+              <span data-add-to-cart-text>{% if current_variant.available %}{{ 'products.product.add_to_cart' | t }}{% else %}{{ 'products.product.sold_out' | t }}{% endif %}</span>
+            </button>
+          </div>
+
+          {%- if section.settings.show_dynamic_checkout -%}
+            <div class="product__dynamic-checkout">{{ form | payment_button }}</div>
+          {%- endif -%}
+
+          <p data-form-error class="product-form__error" role="alert" hidden></p>
+        {%- endform -%}
+      </product-form>
+
+      {%- if section.settings.show_trust -%}
+        <ul class="product__trust" role="list">
+          <li class="product__trust-item">{% render 'icon', icon: 'shield', size: 22 %}<span>{{ section.settings.trust_1 | escape }}</span></li>
+          <li class="product__trust-item">{% render 'icon', icon: 'return', size: 22 %}<span>{{ section.settings.trust_2 | escape }}</span></li>
+          <li class="product__trust-item">{% render 'icon', icon: 'truck', size: 22 %}<span>{{ section.settings.trust_3 | escape }}</span></li>
+        </ul>
+      {%- endif -%}
+
+      {%- if settings.enable_share -%}
+        <div class="product__share">
+          <a href="https://www.facebook.com/sharer/sharer.php?u={{ share_url }}" target="_blank" rel="noopener" aria-label="{{ 'general.social.share_on_facebook' | t }}">{% render 'icon', icon: 'facebook', size: 18 %}</a>
+          <a href="https://twitter.com/intent/tweet?url={{ share_url }}&text={{ product.title | url_encode }}" target="_blank" rel="noopener" aria-label="{{ 'general.social.share_on_x' | t }}">{% render 'icon', icon: 'x', size: 18 %}</a>
+          <a href="https://pinterest.com/pin/create/button/?url={{ share_url }}&description={{ product.title | url_encode }}" target="_blank" rel="noopener" aria-label="{{ 'general.social.share_on_pinterest' | t }}">{% render 'icon', icon: 'pinterest', size: 18 %}</a>
+          <a href="https://t.me/share/url?url={{ share_url }}&text={{ product.title | url_encode }}" target="_blank" rel="noopener" aria-label="{{ 'general.social.share_on_telegram' | t }}">{% render 'icon', icon: 'telegram', size: 18 %}</a>
+          <a href="https://api.whatsapp.com/send?text={{ product.title | url_encode }}%20{{ share_url }}" target="_blank" rel="noopener" aria-label="{{ 'general.social.share_on_whatsapp' | t }}">{% render 'icon', icon: 'whatsapp', size: 18 %}</a>
+          <a href="mailto:?subject={{ product.title | url_encode }}&body={{ share_url }}" aria-label="{{ 'general.social.share_by_email' | t }}">{% render 'icon', icon: 'email', size: 18 %}</a>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<script src="{{ 'product-gallery.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "Product information",
+  "tag": "section",
+  "settings": [
+    { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show dynamic checkout (Buy it now)", "default": true },
+    { "type": "checkbox", "id": "show_urgency", "label": "Show low-stock urgency", "default": true },
+    { "type": "header", "content": "Trust row" },
+    { "type": "checkbox", "id": "show_trust", "label": "Show trust row", "default": true },
+    { "type": "text", "id": "trust_1", "label": "Trust item 1", "default": "Verified payment" },
+    { "type": "text", "id": "trust_2", "label": "Trust item 2", "default": "Cost-free returns" },
+    { "type": "text", "id": "trust_3", "label": "Trust item 3", "default": "4-day shipping" }
+  ],
+  "blocks": [
+    {
+      "type": "accordion",
+      "name": "Accordion",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "International Shipping" },
+        { "type": "richtext", "id": "content", "label": "Content", "default": "<p>We ship worldwide. Duties calculated at checkout.</p>" },
+        { "type": "checkbox", "id": "open", "label": "Open by default", "default": false }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product information",
+      "blocks": [
+        { "type": "accordion", "settings": { "heading": "International Shipping", "open": true } },
+        { "type": "accordion", "settings": { "heading": "Natural Beauty" } },
+        { "type": "accordion", "settings": { "heading": "Pure Ingredients" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

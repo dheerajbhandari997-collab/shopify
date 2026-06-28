@@ -33,6 +33,16 @@
   top: 0;
   background: transparent;
 }
+/* Scrim keeps white nav/icons legible over a light hero (or empty home). */
+.site-header--transparent::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0));
+  pointer-events: none;
+  z-index: -1;
+}
+.site-header--transparent.is-stuck::before { display: none; }
 .site-header--transparent .site-header__logo-text { color: var(--color-tan, #ad937c); }
 .site-header--transparent.is-stuck {
   position: fixed;

@@ -16,27 +16,22 @@
   overridden by a stale/cached external stylesheet. This guarantees the product image
   is locked to a fixed ratio and never enlarges. {%- endcomment -%}
 <style>
-  /* Hard height cap — the image physically cannot exceed this, so the page can
-     never enlarge, regardless of any other stylesheet. Image stays in natural
-     ratio, centered, fully visible. */
+  /* Clean square crop, hard-capped height. All children absolute → the image
+     can never dictate the box height, so the page can never enlarge. */
   .product-gallery__main {
     position: relative !important;
-    aspect-ratio: auto !important;
-    max-height: 74vh !important;
+    aspect-ratio: {{ media_ratio }} !important;
+    max-height: 78vh !important;
     overflow: hidden !important;
     background: var(--color-bg-soft);
   }
-  .product-gallery__slide { position: static !important; }
+  .product-gallery__slide { position: absolute !important; inset: 0 !important; }
   .product-gallery__slide:not(.is-active) { display: none !important; }
   .product-gallery__slide img,
   .product-gallery__slide svg {
-    display: block !important;
-    width: auto !important;
-    height: auto !important;
-    max-width: 100% !important;
-    max-height: 74vh !important;
-    margin-inline: auto !important;
-    object-fit: contain !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
   }
   .product-gallery__arrow { position: absolute !important; }
 </style>

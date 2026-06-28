@@ -58,16 +58,8 @@
     onClick(e) {
       if (e.target.closest('[data-cart-close]')) { this.close(); return; }
 
-      const minus = e.target.closest('[data-qty-minus]');
-      const plus = e.target.closest('[data-qty-plus]');
-      if (minus || plus) {
-        const wrap = e.target.closest('[data-quantity]');
-        const input = wrap.querySelector('[data-qty-input]');
-        const current = parseInt(input.value, 10) || 0;
-        const next = plus ? current + 1 : Math.max(0, current - 1);
-        this.updateLine(input.dataset.line, next);
-        return;
-      }
+      // Quantity +/- is handled by the <quantity-input> element, which mutates
+      // the input and dispatches a bubbling 'change' (see onChange).
 
       const remove = e.target.closest('[data-cart-remove]');
       if (remove) {

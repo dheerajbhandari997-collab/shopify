@@ -214,6 +214,29 @@ button { font: inherit; cursor: pointer; }
   color: transparent;
 }
 
+/* Quantity stepper (shared: cart drawer, cart page, product, quick view) */
+quantity-input.qty {
+  display: inline-flex;
+  align-items: center;
+  border: var(--border-size) solid var(--color-line);
+  border-radius: var(--button-radius);
+}
+.qty__btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px;
+  background: none; border: 0; color: inherit;
+}
+.qty__input {
+  width: 36px;
+  text-align: center;
+  border: 0; background: transparent;
+  font: inherit; font-size: var(--text-xs);
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.qty__input::-webkit-outer-spin-button,
+.qty__input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
 /* =============================================================================
    Layout utilities (shared; loaded globally via base.css)
    ============================================================================= */

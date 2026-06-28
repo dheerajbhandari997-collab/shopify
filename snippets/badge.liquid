@@ -1,0 +1,16 @@
+{%- comment -%}
+  badge.liquid — product status badge.
+  SALE = white bg / black text; SOLD OUT = black bg / white text (measured).
+  Usage: {% render 'badge', product: product %}
+{%- endcomment -%}
+{%- liquid
+  assign on_sale = false
+  if product.compare_at_price_min > product.price_min
+    assign on_sale = true
+  endif
+-%}
+{%- if product.available == false -%}
+  <span class="badge badge--soldout product-badge">{{ settings.badge_soldout_label | default: 'SOLD OUT' }}</span>
+{%- elsif on_sale -%}
+  <span class="badge badge--sale product-badge">{{ settings.badge_sale_label | default: 'SALE' }}</span>
+{%- endif -%}

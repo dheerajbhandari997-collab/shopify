@@ -1,0 +1,63 @@
+{%- comment -%}
+  quick-view.liquid — compact product form fetched via the Section Rendering API
+  (productUrl?section_id=quick-view). Reuses variant-picker + product-form + price.
+{%- endcomment -%}
+{%- if product != blank -%}
+  <div class="quick-view-product" data-product-root>
+    <div class="quick-view-product__media">
+      {%- if product.featured_media -%}
+        <img
+          src="{{ product.featured_media | image_url: width: 700 }}"
+          srcset="{{ product.featured_media | image_url: width: 400 }} 400w, {{ product.featured_media | image_url: width: 700 }} 700w"
+          sizes="(min-width: 750px) 40vw, 90vw"
+          alt="{{ product.featured_media.alt | default: product.title | escape }}"
+          width="{{ product.featured_media.width }}"
+          height="{{ product.featured_media.height }}"
+          loading="lazy"
+        >
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'placeholder' }}
+      {%- endif -%}
+    </div>
+
+    <div class="quick-view-product__info">
+      <a href="{{ product.url }}" class="quick-view-product__title">{{ product.title | escape }}</a>
+      {% render 'price', product: product, use_variant: true %}
+
+      <product-form class="product-form" data-product-form>
+        {%- form 'product', product, novalidate: 'novalidate', class: 'product-form__form' -%}
+          {% render 'variant-picker', product: product, picker_id: 'quickview' %}
+
+          <div class="quick-view-product__actions">
+            {% render 'quantity-input', value: 1, min: 1, name: 'quantity' %}
+            <button
+              type="submit"
+              name="add"
+              class="btn btn--solid btn--block product-form__submit"
+              data-add-to-cart
+              {% unless product.selected_or_first_available_variant.available %}disabled{% endunless %}
+            >
+              <span data-add-to-cart-text>
+                {%- if product.selected_or_first_available_variant.available -%}
+                  {{ 'products.product.add_to_cart' | t }}
+                {%- else -%}
+                  {{ 'products.product.sold_out' | t }}
+                {%- endif -%}
+              </span>
+            </button>
+          </div>
+          <p data-form-error class="product-form__error" role="alert" hidden></p>
+        {%- endform -%}
+      </product-form>
+
+      <a href="{{ product.url }}" class="quick-view-product__details-link">{{ 'products.product.view_full_details' | t }}</a>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Quick view",
+  "settings": []
+}
+{% endschema %}

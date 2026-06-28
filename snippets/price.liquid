@@ -1,0 +1,60 @@
+{%- comment -%}
+  price.liquid — price display with compare-at strike, "From ₹X", sold-out, unit price.
+  Money filters only (no hard-coded currency).
+  Usage:
+    {% render 'price', product: product %}                (collection/card overview)
+    {% render 'price', product: product, use_variant: true %}  (PDP: selected variant)
+  Params:
+    product      (required) product object
+    use_variant  (bool) use selected_or_first_available_variant instead of product range
+    price_class  (string) extra class on the wrapper
+{%- endcomment -%}
+{%- liquid
+  if use_variant and product.selected_or_first_available_variant
+    assign target = product.selected_or_first_available_variant
+    assign current_price = target.price
+    assign compare_price = target.compare_at_price
+    assign price_varies = false
+  else
+    assign current_price = product.price_min
+    assign compare_price = product.compare_at_price_min
+    assign price_varies = product.price_varies
+  endif
+
+  assign on_sale = false
+  if compare_price and compare_price > current_price
+    assign on_sale = true
+  endif
+
+  assign available = product.available
+-%}
+<div class="price{% if on_sale %} price--on-sale{% endif %}{% unless available %} price--sold-out{% endunless %}{% if price_class %} {{ price_class }}{% endif %}" data-price>
+  {%- unless available -%}
+    <span class="price__badge-soldout">{{ 'products.product.sold_out' | t }}</span>
+  {%- endunless -%}
+
+  <span class="price__regular">
+    {%- if price_varies -%}
+      {{ 'products.product.from_price_html' | t: price: current_price | money }}
+    {%- else -%}
+      <span data-price-amount>{{ current_price | money }}</span>
+    {%- endif -%}
+  </span>
+
+  {%- if on_sale -%}
+    <span class="price__compare">
+      <s data-compare-amount>{{ compare_price | money }}</s>
+    </span>
+  {%- endif -%}
+
+  {%- if use_variant and target.unit_price_measurement -%}
+    <span class="price__unit">
+      {{ target.unit_price | money }}
+      <span aria-hidden="true">/</span>
+      {%- if target.unit_price_measurement.reference_value != 1 -%}
+        {{ target.unit_price_measurement.reference_value }}
+      {%- endif -%}
+      {{ target.unit_price_measurement.reference_unit }}
+    </span>
+  {%- endif -%}
+</div>

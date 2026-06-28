@@ -1,0 +1,28 @@
+{%- comment -%}
+  quick-view-drawer.liquid — empty quick-view modal shell, rendered site-wide.
+  quick-view.js fetches a product's compact form (sections/quick-view.liquid) and
+  injects it into [data-quick-view-content].
+{%- endcomment -%}
+{{ 'component-product.css' | asset_url | stylesheet_tag }}
+{{ 'component-quick-view.css' | asset_url | stylesheet_tag }}
+
+<div class="overlay-backdrop" data-quick-view-backdrop hidden></div>
+
+<quick-view-modal
+  class="quick-view"
+  data-quick-view-modal
+  aria-hidden="true"
+  role="dialog"
+  aria-modal="true"
+  aria-label="{{ 'products.product.quick_view' | t }}"
+  tabindex="-1"
+>
+  <button type="button" class="quick-view__close header-icon" data-quick-view-close aria-label="{{ 'accessibility.close' | t }}">
+    {% render 'icon', icon: 'close', size: 22 %}
+  </button>
+  <div class="quick-view__content" data-quick-view-content aria-live="polite">
+    <p class="quick-view__loading">{{ 'accessibility.loading' | t }}</p>
+  </div>
+</quick-view-modal>
+
+<script src="{{ 'quick-view.js' | asset_url }}" defer="defer"></script>

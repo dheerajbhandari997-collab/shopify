@@ -95,6 +95,48 @@
     customElements.define('disclosure-toggle', DisclosureToggle);
   }
 
+  /* ---- Quantity stepper ---------------------------------------------------- */
+  /* Shared by the cart drawer, cart page, product page and quick view.
+     Buttons mutate the input (clamped to min/max) and dispatch a bubbling
+     'change' so any host (e.g. cart-drawer) can react. */
+  class QuantityInput extends HTMLElement {
+    connectedCallback() {
+      this.input = this.querySelector('[data-qty-input]');
+      if (!this.input) return;
+      this.minus = this.querySelector('[data-qty-minus]');
+      this.plus = this.querySelector('[data-qty-plus]');
+      this.addEventListener('click', (e) => {
+        if (e.target.closest('[data-qty-minus]')) this.step(-1);
+        if (e.target.closest('[data-qty-plus]')) this.step(1);
+      });
+      this.input.addEventListener('change', () => this.clamp());
+    }
+
+    get min() { return parseInt(this.input.getAttribute('min'), 10) || 0; }
+    get max() {
+      const m = this.input.getAttribute('max');
+      return m ? parseInt(m, 10) : null;
+    }
+
+    clamp() {
+      let v = parseInt(this.input.value, 10);
+      if (isNaN(v)) v = this.min;
+      if (v < this.min) v = this.min;
+      if (this.max !== null && v > this.max) v = this.max;
+      this.input.value = v;
+    }
+
+    step(delta) {
+      const v = (parseInt(this.input.value, 10) || 0) + delta;
+      this.input.value = v;
+      this.clamp();
+      this.input.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+  }
+  if (!customElements.get('quantity-input')) {
+    customElements.define('quantity-input', QuantityInput);
+  }
+
   /* ---- Public namespace ---------------------------------------------------- */
   window.theme = window.theme || {};
   window.theme.a11y = { trapFocus, removeTrapFocus, onEscape };

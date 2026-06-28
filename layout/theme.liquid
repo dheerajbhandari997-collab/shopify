@@ -109,6 +109,7 @@
     {{ content_for_header }}
 
     <script src="{{ 'global.js' | asset_url }}" defer="defer"></script>
+    <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
   </head>
 
   <body class="template-{{ request.page_type | handle }}">
@@ -124,6 +125,10 @@
 
     {%- if settings.cart_type == 'drawer' -%}
       {% section 'cart-drawer' %}
+    {%- endif -%}
+
+    {%- if settings.enable_quick_view -%}
+      {% render 'quick-view-drawer' %}
     {%- endif -%}
 
     <ul hidden>

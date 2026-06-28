@@ -1,0 +1,74 @@
+{%- comment -%}
+  product-card.liquid — collection/grid card.
+  Rounded image (25px), SALE/SOLD OUT badge, QUICK VIEW on hover, title (2-line
+  clamp), price + compare-at. Whole card links to PDP except the quick-view button.
+  Usage: {% render 'product-card', card_product: product, sizes: '(min-width:990px) 25vw, 50vw' %}
+  Params: card_product (required), show_quick_view (bool, default theme setting),
+          image_ratio ('portrait'|'square'|'landscape'), sizes (string)
+{%- endcomment -%}
+{%- liquid
+  assign p = card_product
+  assign ratio_name = image_ratio | default: 'portrait'
+  assign card_sizes = sizes | default: '(min-width: 990px) 25vw, 50vw'
+  assign show_qv = show_quick_view
+  if show_qv == nil
+    assign show_qv = settings.enable_quick_view
+  endif
+  case ratio_name
+    when 'square'
+      assign ratio = 1.0
+    when 'landscape'
+      assign ratio = 0.75
+    else
+      assign ratio = 1.3
+  endcase
+-%}
+{%- if p and p != empty -%}
+  <article class="product-card" data-product-card>
+    <div class="product-card__media-wrap" style="--ratio: {{ ratio }};">
+      <a href="{{ p.url }}" class="product-card__media" aria-label="{{ p.title | escape }}">
+        {%- if p.featured_media -%}
+          <img
+            class="product-card__image"
+            src="{{ p.featured_media | image_url: width: 600 }}"
+            srcset="{{ p.featured_media | image_url: width: 300 }} 300w, {{ p.featured_media | image_url: width: 600 }} 600w, {{ p.featured_media | image_url: width: 900 }} 900w"
+            sizes="{{ card_sizes }}"
+            alt="{{ p.featured_media.alt | default: p.title | escape }}"
+            width="{{ p.featured_media.width }}"
+            height="{{ p.featured_media.height }}"
+            loading="lazy"
+          >
+          {%- if p.media[1] -%}
+            <img
+              class="product-card__image product-card__image--hover"
+              src="{{ p.media[1] | image_url: width: 600 }}"
+              srcset="{{ p.media[1] | image_url: width: 300 }} 300w, {{ p.media[1] | image_url: width: 600 }} 600w"
+              sizes="{{ card_sizes }}"
+              alt=""
+              width="{{ p.media[1].width }}"
+              height="{{ p.media[1].height }}"
+              loading="lazy"
+              aria-hidden="true"
+            >
+          {%- endif -%}
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'product-card__image product-card__image--placeholder' }}
+        {%- endif -%}
+      </a>
+
+      <div class="product-card__badges">{% render 'badge', product: p %}</div>
+
+      {%- if show_qv and p.available -%}
+        <button type="button" class="product-card__quick-view pill-control" data-quick-view data-product-url="{{ p.url }}">
+          <span>{{ 'products.product.quick_view' | t }}</span>
+          {% render 'icon', icon: 'plus', size: 14 %}
+        </button>
+      {%- endif -%}
+    </div>
+
+    <div class="product-card__info">
+      <a href="{{ p.url }}" class="product-card__title">{{ p.title | escape }}</a>
+      {% render 'price', product: p %}
+    </div>
+  </article>
+{%- endif -%}

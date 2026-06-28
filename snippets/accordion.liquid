@@ -1,0 +1,18 @@
+{%- comment -%}
+  accordion.liquid — collapsible row using native <details> (no-JS accessible).
+  Usage:
+    {% render 'accordion', id: 'shipping', heading: 'International Shipping', content: block.settings.text, open: true %}
+  Params: id, heading, content (html/string), open (bool), shopify_attributes (string)
+{%- endcomment -%}
+<details class="accordion" id="Accordion-{{ id }}"{% if open %} open{% endif %} {{ shopify_attributes }}>
+  <summary class="accordion__summary">
+    <span class="accordion__heading">{{ heading }}</span>
+    <span class="accordion__icon" aria-hidden="true">
+      {% render 'icon', icon: 'plus', size: 18, class: 'accordion__icon-plus' %}
+      {% render 'icon', icon: 'minus', size: 18, class: 'accordion__icon-minus' %}
+    </span>
+  </summary>
+  <div class="accordion__body rte">
+    {{ content }}
+  </div>
+</details>

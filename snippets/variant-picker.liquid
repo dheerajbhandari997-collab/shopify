@@ -1,0 +1,55 @@
+{%- comment -%}
+  variant-picker.liquid — radio + label pills, accessible, works without JS.
+  Selected pill = black bg / white text (measured). JS (product-form.js) resolves
+  the chosen variant, updates the hidden id input, price, availability and media.
+  Usage: {% render 'variant-picker', product: product, picker_id: section.id %}
+  Params: product (required), picker_id (unique string for input ids/names)
+{%- endcomment -%}
+{%- liquid
+  assign pid = picker_id | default: product.id
+  assign current_variant = product.selected_or_first_available_variant
+-%}
+<variant-radios class="variant-picker" data-variant-radios data-url="{{ product.url }}">
+  <script type="application/json" data-variant-json>
+    {{ product.variants | json }}
+  </script>
+
+  {%- unless product.has_only_default_variant -%}
+    {%- for option in product.options_with_values -%}
+      <fieldset class="variant-option" data-option-position="{{ option.position }}">
+        <legend class="variant-option__label">
+          {{ option.name | escape }} :
+          <span data-option-selected="{{ option.position }}">{{ option.selected_value | escape }}</span>
+        </legend>
+        <div class="variant-option__values">
+          {%- for value in option.values -%}
+            {%- assign input_id = 'opt-' | append: pid | append: '-' | append: option.position | append: '-' | append: forloop.index -%}
+            <input
+              type="radio"
+              class="variant-option__radio visually-hidden"
+              id="{{ input_id }}"
+              name="option-{{ option.position }}-{{ pid }}"
+              value="{{ value | escape }}"
+              data-option-position="{{ option.position }}"
+              {% if value == option.selected_value %}checked{% endif %}
+            >
+            <label class="variant-label" for="{{ input_id }}">{{ value | escape }}</label>
+          {%- endfor -%}
+        </div>
+      </fieldset>
+    {%- endfor -%}
+  {%- endunless -%}
+
+  <noscript>
+    <select name="id" class="variant-picker__select input">
+      {%- for variant in product.variants -%}
+        <option value="{{ variant.id }}"{% if variant == current_variant %} selected{% endif %}{% unless variant.available %} disabled{% endunless %}>
+          {{ variant.title }} — {{ variant.price | money }}
+        </option>
+      {%- endfor -%}
+    </select>
+  </noscript>
+
+  {%- comment -%} JS sets name="id" on this input so it (not the noscript select) is submitted. {%- endcomment -%}
+  <input type="hidden" data-variant-id value="{{ current_variant.id }}">
+</variant-radios>

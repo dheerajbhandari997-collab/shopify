@@ -34,8 +34,9 @@ quick-view-modal.quick-view.is-open {
   gap: 28px;
   padding: 28px;
 }
-.quick-view-product__media { border-radius: var(--product-card-radius); overflow: hidden; background: var(--color-bg-soft); }
-.quick-view-product__media img { width: 100%; height: 100%; object-fit: cover; }
+.quick-view-product__media { aspect-ratio: 1 / 1; border-radius: var(--product-card-radius); overflow: hidden; background: var(--color-bg-soft); }
+.quick-view-product__media img,
+.quick-view-product__media svg { width: 100%; height: 100%; object-fit: cover; }
 .quick-view-product__info { display: flex; flex-direction: column; gap: 14px; }
 .quick-view-product__title {
   font-family: var(--heading-font);

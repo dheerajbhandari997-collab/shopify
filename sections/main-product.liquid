@@ -11,7 +11,17 @@
   endif
 -%}
 
-<section class="product" data-product-root>
+{%- liquid
+  case section.settings.media_ratio
+    when 'portrait'
+      assign media_ratio = '4 / 5'
+    when 'landscape'
+      assign media_ratio = '4 / 3'
+    else
+      assign media_ratio = '1 / 1'
+  endcase
+-%}
+<section class="product" data-product-root style="--pdp-media-ratio: {{ media_ratio }};">
   <div class="page-width product__grid">
 
     {%- comment -%} LEFT: accordions {%- endcomment -%}
@@ -80,6 +90,11 @@
         {%- form 'product', product, id: 'ProductForm', novalidate: 'novalidate', class: 'product-form__form' -%}
           {% render 'variant-picker', product: product, picker_id: section.id %}
 
+          <div class="product__qty-row">
+            <span class="product__qty-label">{{ 'products.product.quantity' | t }}</span>
+            {% render 'quantity-input', value: 1, min: 1, name: 'quantity' %}
+          </div>
+
           {%- if show_urgency -%}
             <p class="product__urgency" data-urgency>
               {% render 'icon', icon: 'warning', size: 16 %}
@@ -87,12 +102,17 @@
             </p>
           {%- endif -%}
 
-          <div class="product__buy">
-            {% render 'quantity-input', value: 1, min: 1, name: 'quantity' %}
-            <button type="submit" name="add" class="btn btn--solid product-form__submit" data-add-to-cart {% unless current_variant.available %}disabled{% endunless %}>
-              <span data-add-to-cart-text>{% if current_variant.available %}{{ 'products.product.add_to_cart' | t }}{% else %}{{ 'products.product.sold_out' | t }}{% endif %}</span>
-            </button>
-          </div>
+          {%- if section.settings.show_trust -%}
+            <ul class="product__trust" role="list">
+              <li class="product__trust-item">{% render 'icon', icon: 'shield', size: 22 %}<span>{{ section.settings.trust_1 | escape }}</span></li>
+              <li class="product__trust-item">{% render 'icon', icon: 'return', size: 22 %}<span>{{ section.settings.trust_2 | escape }}</span></li>
+              <li class="product__trust-item">{% render 'icon', icon: 'truck', size: 22 %}<span>{{ section.settings.trust_3 | escape }}</span></li>
+            </ul>
+          {%- endif -%}
+
+          <button type="submit" name="add" class="btn btn--solid btn--block product-form__submit" data-add-to-cart {% unless current_variant.available %}disabled{% endunless %}>
+            <span data-add-to-cart-text>{% if current_variant.available %}{{ 'products.product.add_to_cart' | t }}{% else %}{{ 'products.product.sold_out' | t }}{% endif %}</span>
+          </button>
 
           {%- if section.settings.show_dynamic_checkout -%}
             <div class="product__dynamic-checkout">{{ form | payment_button }}</div>
@@ -101,14 +121,6 @@
           <p data-form-error class="product-form__error" role="alert" hidden></p>
         {%- endform -%}
       </product-form>
-
-      {%- if section.settings.show_trust -%}
-        <ul class="product__trust" role="list">
-          <li class="product__trust-item">{% render 'icon', icon: 'shield', size: 22 %}<span>{{ section.settings.trust_1 | escape }}</span></li>
-          <li class="product__trust-item">{% render 'icon', icon: 'return', size: 22 %}<span>{{ section.settings.trust_2 | escape }}</span></li>
-          <li class="product__trust-item">{% render 'icon', icon: 'truck', size: 22 %}<span>{{ section.settings.trust_3 | escape }}</span></li>
-        </ul>
-      {%- endif -%}
 
       {%- if settings.enable_share -%}
         <div class="product__share">
@@ -137,6 +149,15 @@
   "name": "Product information",
   "tag": "section",
   "settings": [
+    {
+      "type": "select", "id": "media_ratio", "label": "Gallery image ratio",
+      "options": [
+        { "value": "square", "label": "Square (1:1)" },
+        { "value": "portrait", "label": "Portrait (4:5)" },
+        { "value": "landscape", "label": "Landscape (4:3)" }
+      ],
+      "default": "square"
+    },
     { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show dynamic checkout (Buy it now)", "default": true },
     { "type": "checkbox", "id": "show_urgency", "label": "Show low-stock urgency", "default": true },
     { "type": "header", "content": "Trust row" },

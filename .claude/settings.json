@@ -5,7 +5,8 @@
       "Bash(git commit -q -m 'Bulletproof product-card images \\(ratio on wrapper, absolutely-positioned image/svg\\) so cards on the product page \\(related/complementary grids\\) and everywhere can never enlarge *)",
       "Bash(git commit -q -m 'Add 1+1 bundle offer on PDP \\(single vs 1+1, sets qty + tags line '\\\\''Offer'\\\\''\\); show savings '\\\\''Save Rs.X \\(Y% off\\)'\\\\'' from compare-at price; move critical product image constraints into base.css \\(global\\) so images can never enlarge; fix savings money-filter precedence *)",
       "Bash(git commit -q -m 'Bulletproof gallery sizing with inline !important <style> in the section \\(ships with page HTML, immune to stale external CSS\\); product image locked to fixed ratio *)",
-      "Bash(git commit -q -m 'Gallery inline-style fix: bare !important classes \\(one gallery per page\\), immune to stale cached CSS *)"
+      "Bash(git commit -q -m 'Gallery inline-style fix: bare !important classes \\(one gallery per page\\), immune to stale cached CSS *)",
+      "Bash(git commit -q -m 'Gallery: hard max-height cap on the image itself \\(74vh, natural ratio, centered\\) - cannot enlarge the page regardless of aspect-ratio/positioning behavior *)"
     ]
   }
 }

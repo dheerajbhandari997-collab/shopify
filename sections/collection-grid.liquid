@@ -8,7 +8,7 @@
   {%- paginate collection.products by per_page -%}
     <div class="page-width">
       <div class="collection-toolbar" data-collection-toolbar>
-        {%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
+        {%- if section.settings.enable_filtering -%}
           <button type="button" class="pill-control collection-toolbar__filter" data-facets-open aria-expanded="false" aria-controls="FacetsDrawer">
             {% render 'icon', icon: 'menu', size: 16 %}
             <span>{{ 'products.facets.filter' | t }}</span>

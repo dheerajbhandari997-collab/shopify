@@ -38,10 +38,7 @@
       {{ body_font_italic | font_face: font_display: 'swap' }}
     </style>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,700;1,400;1,700&display=swap" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,700;1,400;1,700&display=swap"></noscript>
+    {{ 'inter.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
 
     {{ 'base.css' | asset_url | stylesheet_tag }}
     {%- comment -%} Shared bundles used across many sections — loaded once to avoid duplicate <link> tags. {%- endcomment -%}

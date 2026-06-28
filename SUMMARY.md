@@ -5,8 +5,10 @@ Design intent recreated from the measured tokens in `TOKENS-MEASURED.md` / `base
 
 ## Build status
 
-All milestones (M0–M8) complete. `shopify theme check` → **0 errors, 4 warnings**
-(the 4 warnings are one `RemoteAsset` notice ×4 for loading Inter from Google Fonts).
+All milestones (M0–M8) complete. `shopify theme check` → **no offenses found**
+(0 errors, 0 warnings). Inter is now self-hosted (`assets/inter.woff2`, variable font,
+preloaded), so there are no external font requests; Tenor Sans + DM Sans load from the
+Shopify font library.
 
 | Area | Files |
 | --- | --- |
@@ -38,8 +40,6 @@ All milestones (M0–M8) complete. `shopify theme check` → **0 errors, 4 warni
 
 ## Original choices (TODO(confirm) — tune in the editor)
 
-- **Inter via Google Fonts** → 4 `RemoteAsset` warnings. Accepted; can self-host Inter
-  (`woff2` + `@font-face`) to silence them and drop the external request.
 - **Mobile type scale** — the steps in `base.css` are sensible defaults, not measured;
   confirm against mobile screenshots.
 - **Product card aspect ratio** — portrait `1 : 1.3`; exposed as a param. Confirm.

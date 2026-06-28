@@ -10,6 +10,17 @@
    merchant can fine-tune in the theme editor. Defaults below match the reference.
    ============================================================================= */
 
+/* Self-hosted Inter (accent). Variable font — one file covers 100–900.
+   Relative URL resolves within the theme's assets folder on the Shopify CDN.
+   Tenor Sans + DM Sans are loaded via the Shopify font library in theme.liquid. */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("inter.woff2") format("woff2");
+}
+
 :root {
   /* ---- Typography: families ------------------------------------------------ */
   --heading-font: "Tenor Sans", sans-serif;   /* 400 only — display / titles */

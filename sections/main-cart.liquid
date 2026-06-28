@@ -64,6 +64,7 @@
         </div>
 
         <aside class="cart-summary" data-cart-summary>
+          <h2 class="cart-summary__title">{{ 'cart.general.order_summary' | t }}</h2>
           {%- if threshold > 0 -%}
             <div class="cart-shipping" data-cart-shipping>
               <p class="cart-aside-free-shipping-text" data-cart-shipping-text>
@@ -106,7 +107,7 @@
             </div>
           </div>
 
-          <button type="submit" name="checkout" class="btn btn--solid btn--block cart-summary__checkout">{{ 'cart.general.checkout' | t }}</button>
+          <button type="submit" name="checkout" class="btn btn--outline btn--block cart-summary__checkout">{{ 'cart.general.checkout' | t }}</button>
         </aside>
       </form>
     {%- endif -%}

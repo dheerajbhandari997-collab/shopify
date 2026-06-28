@@ -1,0 +1,22 @@
+/* section-404.css */
+.not-found__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  min-height: 50vh;
+  justify-content: center;
+}
+.not-found__code {
+  font-family: var(--heading-font);
+  font-size: var(--h2);
+  color: var(--color-muted);
+  margin: 0;
+}
+.not-found__title {
+  font-size: var(--h4);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.not-found__text { font-size: var(--text-sm); color: var(--color-muted); margin: 0; max-width: 40ch; }

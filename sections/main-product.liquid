@@ -11,11 +11,13 @@
     assign tracked = true
   endif
   assign stock_state = ''
-  if section.settings.show_urgency and current_variant.available and tracked and stock_qty > 0
-    if stock_qty <= threshold
+  if section.settings.show_urgency and current_variant.available
+    if tracked and stock_qty > 0 and stock_qty <= threshold
       assign stock_state = 'low'
-    else
+    elsif tracked and stock_qty > 0
       assign stock_state = 'in'
+    else
+      assign stock_state = 'instock'
     endif
   endif
 -%}
@@ -31,6 +33,7 @@
   endcase
 -%}
 <section class="product" data-product-root style="--pdp-media-ratio: {{ media_ratio }};">
+  {% render 'breadcrumbs' %}
   <div class="page-width product__grid">
 
     {%- comment -%} LEFT: accordions {%- endcomment -%}
@@ -119,6 +122,11 @@
               <span class="product__stock-dot" aria-hidden="true"></span>
               <span>{{ 'products.product.in_stock_count_html' | t: count: stock_qty }}</span>
             </p>
+          {%- elsif stock_state == 'instock' -%}
+            <p class="product__stock product__stock--in" data-stock>
+              <span class="product__stock-dot" aria-hidden="true"></span>
+              <span>{{ 'products.product.in_stock' | t }}</span>
+            </p>
           {%- endif -%}
 
           {%- if section.settings.show_trust -%}
@@ -159,6 +167,8 @@
       <div class="product__description rte">{{ product.description }}</div>
     </div>
   {%- endif -%}
+
+  {% render 'product-structured-data' %}
 </section>
 
 <script src="{{ 'product-gallery.js' | asset_url }}" defer="defer"></script>

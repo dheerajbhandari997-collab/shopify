@@ -5,6 +5,7 @@
   assign default_cols = section.settings.columns_desktop
 -%}
 <section class="collection-section" data-section-id="{{ section.id }}">
+  {% render 'breadcrumbs' %}
   {%- paginate collection.products by per_page -%}
     <div class="page-width">
       <div class="collection-toolbar" data-collection-toolbar>

@@ -37,6 +37,15 @@
     if (toggle) toggle.setAttribute('aria-expanded', 'false');
   }
 
+  // Bind every toggle directly (header hamburger + bottom tab-bar "Menu").
+  document.addEventListener('click', (e) => {
+    const trigger = e.target.closest('[data-mobile-nav-toggle]');
+    if (!trigger) return;
+    e.preventDefault();
+    if (drawer.classList.contains('is-open')) close();
+    else open(trigger);
+  });
+  // Back-compat: also respond to the custom event if anything dispatches it.
   document.addEventListener('mobile-nav:toggle', (e) => {
     if (drawer.classList.contains('is-open')) close();
     else open(e.detail && e.detail.trigger);

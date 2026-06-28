@@ -1,0 +1,31 @@
+{%- comment -%}
+  product-structured-data.liquid — Product JSON-LD for Google rich results.
+  Rendered on the product page. INR pricing via money filters.
+{%- endcomment -%}
+{%- liquid
+  assign cur = product.selected_or_first_available_variant
+  assign availability = 'OutOfStock'
+  if product.available
+    assign availability = 'InStock'
+  endif
+-%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "Product",
+  "name": {{ product.title | json }},
+  "url": {{ shop.url | append: product.url | json }},
+  {%- if product.featured_media %}"image": {{ product.featured_media | image_url: width: 1200 | prepend: 'https:' | json }},{% endif %}
+  "description": {{ product.description | default: product.title | strip_html | truncate: 500 | json }},
+  {%- if product.vendor != blank %}"brand": { "@type": "Brand", "name": {{ product.vendor | json }} },{% endif %}
+  {%- if cur.sku != blank %}"sku": {{ cur.sku | json }},{% endif %}
+  "offers": {
+    "@type": "Offer",
+    "url": {{ shop.url | append: product.url | json }},
+    "priceCurrency": {{ cart.currency.iso_code | default: shop.currency | json }},
+    "price": "{{ cur.price | money_without_currency | replace: ',', '' }}",
+    "availability": "https://schema.org/{{ availability }}",
+    "itemCondition": "https://schema.org/NewCondition"
+  }
+}
+</script>

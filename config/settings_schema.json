@@ -160,6 +160,25 @@
   },
 
   {
+    "name": "SEO & social sharing",
+    "settings": [
+      {
+        "type": "textarea",
+        "id": "seo_description",
+        "label": "Default meta description",
+        "info": "Used on pages without their own description (e.g. home). Keep ~150 chars.",
+        "default": "Shop K-Beauty, J-Beauty & C-Beauty makeup, skincare, perfumes and self-care online in India at Douyin Shop. Trending cosmetics delivered across India with cash on delivery."
+      },
+      {
+        "type": "image_picker",
+        "id": "og_image",
+        "label": "Social share image",
+        "info": "Shown when your store is shared on social media (1200×630 recommended)."
+      }
+    ]
+  },
+
+  {
     "name": "Cart",
     "settings": [
       {

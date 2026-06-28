@@ -80,14 +80,8 @@
     }
   });
 
-  /* ---- Drawer triggers: dispatch events the drawer components listen for --- */
-  const mobileToggle = header.querySelector('[data-mobile-nav-toggle]');
-  if (mobileToggle) {
-    mobileToggle.addEventListener('click', () => {
-      document.dispatchEvent(new CustomEvent('mobile-nav:toggle', { detail: { trigger: mobileToggle } }));
-    });
-  }
-
+  /* ---- Drawer triggers ----------------------------------------------------- */
+  /* Mobile nav toggles (header + tab bar) are bound directly in mobile-nav.js. */
   const cartToggle = header.querySelector('[data-cart-toggle]');
   if (cartToggle) {
     cartToggle.addEventListener('click', (e) => {

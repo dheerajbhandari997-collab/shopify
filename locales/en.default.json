@@ -104,6 +104,7 @@
       "low_stock_html": "Hurry, only {{ count }} item left in stock!",
       "low_stock_plural_html": "Hurry, only {{ count }} items left in stock!",
       "in_stock_count_html": "{{ count }} available",
+      "in_stock": "In stock",
       "view_full_details": "View full details"
     },
     "facets": {

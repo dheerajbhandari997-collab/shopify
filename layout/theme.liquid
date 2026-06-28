@@ -20,7 +20,11 @@
 
     {%- if page_description -%}
       <meta name="description" content="{{ page_description | escape }}">
+    {%- elsif settings.seo_description != blank -%}
+      <meta name="description" content="{{ settings.seo_description | escape }}">
     {%- endif -%}
+
+    {% render 'meta-tags' %}
 
     <script>document.documentElement.className = document.documentElement.className.replace('no-js','js');</script>
 

@@ -1,0 +1,78 @@
+{%- comment -%}
+  meta-tags.liquid — SEO: Open Graph, Twitter cards, and global JSON-LD
+  (Organization + WebSite with Sitelinks Search). Rendered in <head>.
+{%- endcomment -%}
+{%- liquid
+  assign seo_title = page_title | default: shop.name
+  assign seo_desc = page_description | default: settings.seo_description | default: shop.description | default: shop.name
+  assign og_type = 'website'
+  if request.page_type == 'product'
+    assign og_type = 'product'
+  elsif request.page_type == 'article'
+    assign og_type = 'article'
+  endif
+
+  assign og_image = ''
+  if request.page_type == 'product' and product.featured_media
+    assign og_image = product.featured_media | image_url: width: 1200 | prepend: 'https:'
+  elsif request.page_type == 'collection' and collection.image
+    assign og_image = collection.image | image_url: width: 1200 | prepend: 'https:'
+  elsif request.page_type == 'article' and article.image
+    assign og_image = article.image | image_url: width: 1200 | prepend: 'https:'
+  elsif settings.og_image != blank
+    assign og_image = settings.og_image | image_url: width: 1200 | prepend: 'https:'
+  elsif settings.logo != blank
+    assign og_image = settings.logo | image_url: width: 1200 | prepend: 'https:'
+  endif
+-%}
+
+<meta property="og:site_name" content="{{ shop.name }}">
+<meta property="og:type" content="{{ og_type }}">
+<meta property="og:title" content="{{ seo_title | escape }}">
+<meta property="og:description" content="{{ seo_desc | escape }}">
+<meta property="og:url" content="{{ canonical_url }}">
+<meta property="og:locale" content="{{ request.locale.iso_code }}">
+{%- if og_image != blank -%}
+  <meta property="og:image" content="{{ og_image }}">
+  <meta property="og:image:width" content="1200">
+{%- endif -%}
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ seo_title | escape }}">
+<meta name="twitter:description" content="{{ seo_desc | escape }}">
+{%- if og_image != blank -%}<meta name="twitter:image" content="{{ og_image }}">{%- endif -%}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": {{ shop.name | json }},
+  "url": {{ shop.url | append: '/' | json }},
+  {%- if settings.logo %}"logo": {{ settings.logo | image_url: width: 400 | prepend: 'https:' | json }},{% endif %}
+  "sameAs": [
+    {%- assign socials = '' -%}
+    {%- if settings.social_facebook != blank %}{{ settings.social_facebook | json }}{% assign socials = 'y' %}{% endif -%}
+    {%- if settings.social_instagram != blank %}{% if socials != '' %},{% endif %}{{ settings.social_instagram | json }}{% assign socials = 'y' %}{% endif -%}
+    {%- if settings.social_tiktok != blank %}{% if socials != '' %},{% endif %}{{ settings.social_tiktok | json }}{% assign socials = 'y' %}{% endif -%}
+    {%- if settings.social_youtube != blank %}{% if socials != '' %},{% endif %}{{ settings.social_youtube | json }}{% assign socials = 'y' %}{% endif -%}
+    {%- if settings.social_pinterest != blank %}{% if socials != '' %},{% endif %}{{ settings.social_pinterest | json }}{% endif -%}
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": {{ shop.name | json }},
+  "url": {{ shop.url | append: '/' | json }},
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "{{ shop.url }}/search?q={search_term_string}"
+    },
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>

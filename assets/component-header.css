@@ -176,4 +176,13 @@
   .header-icon--menu { display: inline-flex; }
   .site-header__inner { min-height: 60px; }
   .site-header__logo-text { font-size: var(--text-lg); }
+
+  /* Solid header on mobile so the hamburger/logo/icons are always legible
+     (the transparent-over-hero treatment is desktop-only). */
+  .site-header--transparent {
+    position: sticky;
+    background: var(--color-header-bg, #000);
+  }
+  .site-header--transparent::before { display: none; }
+  .site-header--transparent .site-header__logo-text { color: var(--color-header-text, #fff); }
 }

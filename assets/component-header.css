@@ -122,9 +122,11 @@
   position: absolute;
   inset-inline: 0;
   top: 100%;
-  background: var(--color-bg, #fff);
+  background: rgba(255, 255, 255, 0.82);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
   color: var(--color-ink, #000);
-  border-top: var(--border-size) solid var(--color-line);
+  border-top: var(--border-size) solid rgba(0, 0, 0, 0.06);
   box-shadow: var(--shadow-card);
   opacity: 0;
   visibility: hidden;
@@ -177,8 +179,14 @@
 @media (max-width: 989px) {
   .header-nav { display: none; }
   .header-icon--menu { display: inline-flex; }
-  .site-header__inner { min-height: 60px; }
-  .site-header__logo-text { font-size: var(--text-lg); }
+  .site-header__inner { min-height: 60px; gap: 4px; }
+  .site-header__logo-text { font-size: var(--text-md); white-space: nowrap; }
+  /* Wishlist + account live in the bottom tab bar on mobile — keep the top bar
+     to hamburger · logo · search · cart so nothing overflows. */
+  .header-icon--wishlist,
+  .header-icon--account { display: none; }
+  .header-icon { width: 40px; }
+  .site-header__actions { gap: 0; }
 
   /* On mobile the header is always the frosted light glass (in-flow, not
      overlaying the hero) so the hamburger, logo and icons are always legible. */

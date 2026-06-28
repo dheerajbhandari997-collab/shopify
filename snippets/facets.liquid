@@ -1,0 +1,63 @@
+{%- comment -%}
+  facets.liquid — Shopify storefront filters (collection.filters / search.filters)
+  rendered as a drawer form. Works without JS (GET submit); facets.js enhances it.
+  Usage: {% render 'facets', results: collection %}
+{%- endcomment -%}
+<div class="overlay-backdrop" data-facets-backdrop hidden></div>
+
+<aside id="FacetsDrawer" class="facets" data-facets aria-hidden="true" role="dialog" aria-modal="true" aria-label="{{ 'products.facets.filter' | t }}" tabindex="-1">
+  <div class="facets__header">
+    <span class="facets__title">{{ 'products.facets.filter' | t }}</span>
+    <button type="button" class="facets__close header-icon" data-facets-close aria-label="{{ 'accessibility.close' | t }}">{% render 'icon', icon: 'close', size: 22 %}</button>
+  </div>
+
+  <form id="FacetsForm" class="facets__form" data-facets-form>
+    {%- comment -%} keep current sort in the filter submit {%- endcomment -%}
+    {%- if results.sort_by != blank -%}
+      <input type="hidden" name="sort_by" value="{{ results.sort_by }}">
+    {%- endif -%}
+
+    <div class="facets__body">
+      {%- for filter in results.filters -%}
+        <details class="facets__group" open>
+          <summary class="facets__group-summary">
+            <span>{{ filter.label | escape }}</span>
+            {% render 'icon', icon: 'chevron-down', size: 16 %}
+          </summary>
+
+          {%- case filter.type -%}
+            {%- when 'list', 'boolean' -%}
+              <ul class="facets__values" role="list">
+                {%- for value in filter.values -%}
+                  <li>
+                    <label class="facets__value{% if value.count == 0 and value.active == false %} facets__value--disabled{% endif %}">
+                      <input type="checkbox" name="{{ value.param_name }}" value="{{ value.value }}"{% if value.active %} checked{% endif %}{% if value.count == 0 and value.active == false %} disabled{% endif %}>
+                      <span>{{ value.label | escape }}</span>
+                      <span class="facets__count">({{ value.count }})</span>
+                    </label>
+                  </li>
+                {%- endfor -%}
+              </ul>
+
+            {%- when 'price_range' -%}
+              <div class="facets__price">
+                <label class="facets__price-field">
+                  <span>{{ 'products.facets.filter' | t }} ₹</span>
+                  <input type="number" name="{{ filter.min_value.param_name }}" value="{{ filter.min_value.value }}" placeholder="0" min="0" max="{{ filter.range_max | money_without_currency | replace: ',', '' }}">
+                </label>
+                <label class="facets__price-field">
+                  <span>₹</span>
+                  <input type="number" name="{{ filter.max_value.param_name }}" value="{{ filter.max_value.value }}" placeholder="{{ filter.range_max | money_without_currency | replace: ',', '' }}" min="0" max="{{ filter.range_max | money_without_currency | replace: ',', '' }}">
+                </label>
+              </div>
+          {%- endcase -%}
+        </details>
+      {%- endfor -%}
+    </div>
+
+    <div class="facets__footer">
+      <a href="{{ results.url | default: results.products_url }}" class="btn btn--outline" data-facets-clear>{{ 'products.facets.clear_all' | t }}</a>
+      <button type="submit" class="btn btn--solid">{{ 'products.facets.apply' | t }}</button>
+    </div>
+  </form>
+</aside>

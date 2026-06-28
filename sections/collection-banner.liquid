@@ -1,0 +1,26 @@
+{{ 'component-collection.css' | asset_url | stylesheet_tag }}
+
+<section class="collection-banner" style="--cb-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }};">
+  {%- if section.settings.show_image and collection.image -%}
+    <img class="collection-banner__bg" src="{{ collection.image | image_url: width: 2000 }}" srcset="{{ collection.image | image_url: width: 1000 }} 1000w, {{ collection.image | image_url: width: 2000 }} 2000w" sizes="100vw" alt="{{ collection.title | escape }}" width="{{ collection.image.width }}" height="{{ collection.image.height }}" loading="eager">
+    <div class="collection-banner__overlay"></div>
+  {%- endif -%}
+  <div class="page-width collection-banner__inner">
+    <h1 class="collection-banner__title">{{ collection.title | default: 'Collection' | escape }}</h1>
+    {%- if section.settings.show_description and collection.description != blank -%}
+      <div class="collection-banner__description rte">{{ collection.description }}</div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection banner",
+  "tag": "section",
+  "settings": [
+    { "type": "checkbox", "id": "show_image", "label": "Show collection image", "default": true },
+    { "type": "checkbox", "id": "show_description", "label": "Show description", "default": true },
+    { "type": "range", "id": "overlay_opacity", "label": "Image overlay", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 45 }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,7 @@
+{
+  "sections": {
+    "banner": { "type": "collection-banner", "settings": {} },
+    "collection-grid": { "type": "collection-grid", "settings": {} }
+  },
+  "order": ["banner", "collection-grid"]
+}

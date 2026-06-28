@@ -1,0 +1,90 @@
+{{ 'component-collection.css' | asset_url | stylesheet_tag }}
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign per_page = section.settings.products_per_page
+  assign default_cols = section.settings.columns_desktop
+-%}
+<section class="collection-section" data-section-id="{{ section.id }}">
+  {%- paginate collection.products by per_page -%}
+    <div class="page-width">
+      <div class="collection-toolbar" data-collection-toolbar>
+        {%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
+          <button type="button" class="pill-control collection-toolbar__filter" data-facets-open aria-expanded="false" aria-controls="FacetsDrawer">
+            {% render 'icon', icon: 'menu', size: 16 %}
+            <span>{{ 'products.facets.filter' | t }}</span>
+          </button>
+        {%- endif -%}
+
+        <p class="collection-toolbar__count" data-products-count>
+          {{ 'products.facets.results_count' | t: count: collection.products_count }}
+        </p>
+
+        <div class="collection-toolbar__right">
+          {%- if section.settings.enable_sorting -%}
+            <label class="visually-hidden" for="SortBy">{{ 'products.facets.sort_by_label' | t }}</label>
+            <select id="SortBy" class="collection-toolbar__sort" data-sort>
+              {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+              {%- for option in collection.sort_options -%}
+                <option value="{{ option.value }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name }}</option>
+              {%- endfor -%}
+            </select>
+          {%- endif -%}
+
+          <div class="grid-toggle" data-grid-toggle role="group" aria-label="{{ 'products.facets.grid' | t }}">
+            <button type="button" class="grid-toggle__btn" data-grid-cols="{{ section.settings.columns_compact }}" aria-pressed="false">{{ section.settings.columns_compact }}</button>
+            <button type="button" class="grid-toggle__btn" data-grid-cols="{{ section.settings.columns_desktop }}" aria-pressed="true">{{ section.settings.columns_desktop }}</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="collection-layout">
+        {%- if section.settings.enable_filtering -%}
+          {% render 'facets', results: collection %}
+        {%- endif -%}
+
+        <div id="ProductGridContainer" class="collection-results" data-grid-container>
+          {%- if collection.products.size > 0 -%}
+            <div class="product-grid" data-product-grid style="--cols: {{ default_cols }};">
+              {%- for product in collection.products -%}
+                {% render 'product-card', card_product: product, sizes: '(min-width:990px) 22vw, 50vw' %}
+              {%- endfor -%}
+            </div>
+
+            {%- if paginate.pages > 1 -%}
+              <nav class="pagination" role="navigation" aria-label="{{ 'general.pagination.label' | t }}">
+                {%- if paginate.previous -%}<a href="{{ paginate.previous.url }}" class="pagination__link">{{ 'general.pagination.previous' | t }}</a>{%- endif -%}
+                {%- for part in paginate.parts -%}
+                  {%- if part.is_link -%}<a href="{{ part.url }}" class="pagination__link">{{ part.title }}</a>
+                  {%- else -%}<span class="pagination__link pagination__link--current" aria-current="page">{{ part.title }}</span>{%- endif -%}
+                {%- endfor -%}
+                {%- if paginate.next -%}<a href="{{ paginate.next.url }}" class="pagination__link">{{ 'general.pagination.next' | t }}</a>{%- endif -%}
+              </nav>
+            {%- endif -%}
+          {%- else -%}
+            <p class="collection-empty">{{ 'general.search.no_results' | t: terms: collection.title }}</p>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  {%- endpaginate -%}
+</section>
+
+<script src="{{ 'grid-toggle.js' | asset_url }}" defer="defer"></script>
+{%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
+  <script src="{{ 'facets.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Collection grid",
+  "tag": "section",
+  "settings": [
+    { "type": "checkbox", "id": "enable_filtering", "label": "Enable filtering", "default": true },
+    { "type": "checkbox", "id": "enable_sorting", "label": "Enable sorting", "default": true },
+    { "type": "range", "id": "products_per_page", "label": "Products per page", "min": 8, "max": 48, "step": 4, "default": 24 },
+    { "type": "range", "id": "columns_desktop", "label": "Grid columns (default)", "min": 3, "max": 8, "step": 1, "default": 4 },
+    { "type": "range", "id": "columns_compact", "label": "Grid columns (compact)", "min": 6, "max": 8, "step": 1, "default": 8 }
+  ]
+}
+{% endschema %}

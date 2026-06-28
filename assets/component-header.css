@@ -94,7 +94,6 @@
   font-family: var(--heading-font);
   font-size: var(--text-xl);
   letter-spacing: 0.04em;
-  text-transform: uppercase;
   color: inherit;
 }
 

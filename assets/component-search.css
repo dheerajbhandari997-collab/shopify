@@ -57,7 +57,7 @@
 
 /* ---- Search page ----------------------------------------------------------- */
 .search-page { padding-block: 48px; }
-.search-page__title { font-size: var(--h3); text-transform: uppercase; letter-spacing: 0.02em; text-align: center; }
+.search-page__title { font-size: var(--h3); letter-spacing: 0.02em; text-align: center; }
 .search-page__form {
   display: flex; gap: 12px; align-items: center;
   max-width: 680px; margin: 28px auto 12px;

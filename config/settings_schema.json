@@ -66,8 +66,9 @@
       {
         "type": "checkbox",
         "id": "heading_uppercase",
-        "label": "Uppercase headings",
-        "default": true
+        "label": "Uppercase all headings",
+        "info": "Off by default — only eyebrows, section headings, badges and labels are uppercase, matching the design.",
+        "default": false
       }
     ]
   },

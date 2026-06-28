@@ -9,15 +9,9 @@
       },
       "block_order": ["h", "t"]
     },
-    "category_grid": {
-      "type": "category-grid",
-      "blocks": {
-        "c1": { "type": "category", "settings": { "title": "Face" } },
-        "c2": { "type": "category", "settings": { "title": "Eyes" } },
-        "c3": { "type": "category", "settings": { "title": "Lips" } },
-        "c4": { "type": "category", "settings": { "title": "Skincare" } }
-      },
-      "block_order": ["c1", "c2", "c3", "c4"]
+    "selfcare_grid": {
+      "type": "product-grid",
+      "settings": { "heading": "Self-Care Starts Here", "columns": 3, "products_to_show": 6 }
     },
     "promo_marquee": { "type": "promo-marquee", "settings": {} },
     "featured_collection": { "type": "featured-collection", "settings": {} },
@@ -44,7 +38,7 @@
   "order": [
     "hero",
     "rich_text",
-    "category_grid",
+    "selfcare_grid",
     "promo_marquee",
     "featured_collection",
     "feature_list",

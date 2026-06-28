@@ -122,6 +122,12 @@
       {%- endif -%}
     </div>
   </div>
+
+  {%- if product.description != blank -%}
+    <div class="page-width product__description-wrap">
+      <div class="product__description rte">{{ product.description }}</div>
+    </div>
+  {%- endif -%}
 </section>
 
 <script src="{{ 'product-gallery.js' | asset_url }}" defer="defer"></script>

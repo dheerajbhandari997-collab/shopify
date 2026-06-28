@@ -3,7 +3,7 @@
 .content-page__inner { margin-inline: auto; }
 .content-page__inner--narrow { max-width: 720px; }
 .content-page__inner--wide { max-width: var(--page-width); }
-.content-page__title { font-size: var(--h3); text-transform: uppercase; letter-spacing: 0.02em; margin-bottom: 24px; }
+.content-page__title { font-size: var(--h3); letter-spacing: 0.02em; margin-bottom: 24px; }
 .content-page__title--center { text-align: center; }
 .content-page__body { font-size: var(--text-sm); line-height: 1.7; }
 
@@ -32,13 +32,13 @@ textarea.input { resize: vertical; }
 .article-card:hover .article-card__media img { transform: scale(1.04); }
 .article-card__body { padding-top: 14px; }
 .article-card__meta { font-size: var(--text-xxs); color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 6px; }
-.article-card__title { font-size: var(--text-md); text-transform: uppercase; letter-spacing: 0.02em; margin: 0 0 8px; }
+.article-card__title { font-size: var(--text-md); letter-spacing: 0.02em; margin: 0 0 8px; }
 .article-card__excerpt { font-size: var(--text-xs); color: var(--color-muted); margin: 0; line-height: 1.6; }
 
 /* ---- Article --------------------------------------------------------------- */
 .article__header { text-align: center; margin-bottom: 24px; }
 .article__meta { font-size: var(--text-xxs); text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-muted); }
-.article__title { font-size: var(--h3); text-transform: uppercase; letter-spacing: 0.02em; margin-top: 8px; }
+.article__title { font-size: var(--h3); letter-spacing: 0.02em; margin-top: 8px; }
 .article__media { border-radius: var(--card-radius); overflow: hidden; margin-bottom: 28px; }
 .article__media img { width: 100%; height: auto; }
 .article__content { font-size: var(--text-sm); line-height: 1.7; }
@@ -50,7 +50,7 @@ textarea.input { resize: vertical; }
 .customer { padding-block: 56px; }
 .customer__inner { max-width: 460px; margin-inline: auto; }
 .customer__inner--wide { max-width: var(--page-width); }
-.customer__title { font-size: var(--h4); text-transform: uppercase; letter-spacing: 0.03em; text-align: center; margin-bottom: 28px; }
+.customer__title { font-size: var(--h4); letter-spacing: 0.03em; text-align: center; margin-bottom: 28px; }
 .customer__form { display: grid; gap: 16px; }
 .customer__links { margin-top: 18px; text-align: center; font-size: var(--text-xs); }
 .customer__links a { text-decoration: underline; text-underline-offset: 2px; }

@@ -25,12 +25,10 @@
   <div class="hero__overlay"></div>
 
   <div class="page-width hero__content hero__content--{{ section.settings.alignment }}">
-    {%- if section.settings.heading != blank -%}
+    {%- if section.settings.heading != blank or section.settings.heading_outline != blank -%}
       <h2 class="hero__heading">
+        {%- if section.settings.heading_outline != blank -%}<span class="hero__heading-outline text-outline">{{ section.settings.heading_outline | escape }}</span> {% endif -%}
         {{ section.settings.heading | escape }}
-        {%- if section.settings.heading_outline != blank -%}
-          <span class="hero__heading-outline text-outline">{{ section.settings.heading_outline | escape }}</span>
-        {%- endif -%}
       </h2>
     {%- endif -%}
     {%- if section.settings.subtext != blank -%}
@@ -38,8 +36,8 @@
     {%- endif -%}
     {%- if section.settings.button_label != blank -%}
       <a href="{{ section.settings.button_link | default: routes.all_products_collection_url }}" class="hero__cta">
-        <span class="hero__cta-label">{{ section.settings.button_label | escape }}</span>
         <span class="hero__cta-arrow">{% render 'icon', icon: 'arrow-right', size: 20 %}</span>
+        <span class="hero__cta-label">{{ section.settings.button_label | escape }}</span>
       </a>
     {%- endif -%}
   </div>
@@ -51,9 +49,9 @@
   "tag": "section",
   "settings": [
     { "type": "image_picker", "id": "image", "label": "Background image" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Indulge in the ultimate" },
-    { "type": "text", "id": "heading_outline", "label": "Outlined heading line", "default": "beauty experience" },
-    { "type": "textarea", "id": "subtext", "label": "Subtext", "default": "Clean, elegant skincare crafted for your daily ritual." },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Essentials for Every Skin Type" },
+    { "type": "text", "id": "heading_outline", "label": "Outlined heading (leads the headline)", "default": "Hydrating Skincare" },
+    { "type": "textarea", "id": "subtext", "label": "Subtext", "default": "Gentle yet effective formulas designed to deeply nourish and repair all skin types for a healthy, radiant glow." },
     { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop Now" },
     { "type": "url", "id": "button_link", "label": "Button link" },
     {

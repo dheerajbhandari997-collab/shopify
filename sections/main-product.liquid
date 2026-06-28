@@ -16,19 +16,16 @@
   overridden by a stale/cached external stylesheet. This guarantees the product image
   is locked to a fixed ratio and never enlarges. {%- endcomment -%}
 <style>
-  #shopify-section-{{ section.id }} .product-gallery__main {
+  .product-gallery__main {
     position: relative !important;
     aspect-ratio: {{ media_ratio }} !important;
     max-height: 80vh !important;
     overflow: hidden !important;
   }
-  #shopify-section-{{ section.id }} .product-gallery__slide {
-    position: absolute !important;
-    inset: 0 !important;
-  }
-  #shopify-section-{{ section.id }} .product-gallery__slide:not(.is-active) { display: none !important; }
-  #shopify-section-{{ section.id }} .product-gallery__slide img,
-  #shopify-section-{{ section.id }} .product-gallery__slide svg {
+  .product-gallery__slide { position: absolute !important; inset: 0 !important; }
+  .product-gallery__slide:not(.is-active) { display: none !important; }
+  .product-gallery__slide img,
+  .product-gallery__slide svg {
     width: 100% !important;
     height: 100% !important;
     object-fit: cover !important;

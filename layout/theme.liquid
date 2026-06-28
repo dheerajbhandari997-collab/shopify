@@ -44,6 +44,9 @@
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,700;1,400;1,700&display=swap"></noscript>
 
     {{ 'base.css' | asset_url | stylesheet_tag }}
+    {%- comment -%} Shared bundles used across many sections — loaded once to avoid duplicate <link> tags. {%- endcomment -%}
+    {{ 'component-card.css' | asset_url | stylesheet_tag }}
+    {{ 'section-home.css' | asset_url | stylesheet_tag }}
 
     {%- comment -%} Merchant settings override the design tokens defined in base.css. {%- endcomment -%}
     <style>

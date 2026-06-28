@@ -2,6 +2,40 @@
 {{ 'component-product-page.css' | asset_url | stylesheet_tag }}
 
 {%- liquid
+  case section.settings.media_ratio
+    when 'portrait'
+      assign media_ratio = '4 / 5'
+    when 'landscape'
+      assign media_ratio = '4 / 3'
+    else
+      assign media_ratio = '1 / 1'
+  endcase
+-%}
+
+{%- comment -%} Inline, !important gallery sizing — ships with the page so it can never be
+  overridden by a stale/cached external stylesheet. This guarantees the product image
+  is locked to a fixed ratio and never enlarges. {%- endcomment -%}
+<style>
+  #shopify-section-{{ section.id }} .product-gallery__main {
+    position: relative !important;
+    aspect-ratio: {{ media_ratio }} !important;
+    max-height: 80vh !important;
+    overflow: hidden !important;
+  }
+  #shopify-section-{{ section.id }} .product-gallery__slide {
+    position: absolute !important;
+    inset: 0 !important;
+  }
+  #shopify-section-{{ section.id }} .product-gallery__slide:not(.is-active) { display: none !important; }
+  #shopify-section-{{ section.id }} .product-gallery__slide img,
+  #shopify-section-{{ section.id }} .product-gallery__slide svg {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+  }
+</style>
+
+{%- liquid
   assign current_variant = product.selected_or_first_available_variant
   assign share_url = shop.secure_url | append: product.url
   assign threshold = settings.inventory_urgency_threshold
@@ -22,16 +56,6 @@
   endif
 -%}
 
-{%- liquid
-  case section.settings.media_ratio
-    when 'portrait'
-      assign media_ratio = '4 / 5'
-    when 'landscape'
-      assign media_ratio = '4 / 3'
-    else
-      assign media_ratio = '1 / 1'
-  endcase
--%}
 <section class="product" data-product-root style="--pdp-media-ratio: {{ media_ratio }};">
   {% render 'breadcrumbs' %}
   <div class="page-width product__grid">

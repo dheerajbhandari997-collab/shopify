@@ -2,28 +2,30 @@
 
 .product-card { position: relative; display: flex; flex-direction: column; }
 
+/* The wrapper owns the fixed ratio; every child is absolutely positioned, so the
+   image can NEVER dictate the card's height (no enlarging, ever). */
 .product-card__media-wrap {
   position: relative;
+  aspect-ratio: 1 / var(--ratio, 1.3);
   border-radius: var(--product-card-radius);
   overflow: hidden;
   background: var(--color-bg-soft);
 }
 .product-card__media {
+  position: absolute;
+  inset: 0;
   display: block;
-  aspect-ratio: 1 / var(--ratio, 1.3);
-  width: 100%;
 }
-.product-card__image {
+.product-card__image,
+.product-card__media-wrap > svg {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: opacity .4s ease, transform .6s ease;
 }
-.product-card__image--hover {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-}
+.product-card__image--hover { opacity: 0; }
 @media (hover: hover) {
   .product-card__media-wrap:hover .product-card__image--hover { opacity: 1; }
   .product-card__media-wrap:hover .product-card__image:not(.product-card__image--hover) { opacity: 0; }

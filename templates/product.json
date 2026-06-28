@@ -9,7 +9,8 @@
       },
       "block_order": ["shipping", "natural", "pure"]
     },
-    "related": { "type": "related-products", "settings": {} }
+    "complementary": { "type": "related-products", "settings": { "heading": "Complete Your Routine", "intent": "complementary" } },
+    "related": { "type": "related-products", "settings": { "heading": "Related Products", "intent": "related" } }
   },
-  "order": ["main", "related"]
+  "order": ["main", "complementary", "related"]
 }

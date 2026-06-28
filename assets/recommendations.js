@@ -16,10 +16,14 @@
           .then((text) => {
             const doc = new DOMParser().parseFromString(text, 'text/html');
             const fresh = doc.querySelector('product-recommendations');
-            if (fresh && fresh.innerHTML.trim()) this.innerHTML = fresh.innerHTML;
+            if (fresh && fresh.querySelector('.product-grid')) {
+              this.innerHTML = fresh.innerHTML;
+            } else {
+              this.hidden = true; // no recommendations — collapse the section
+            }
             this.dataset.loaded = 'true';
           })
-          .catch(() => {});
+          .catch(() => { this.hidden = true; });
       }, { rootMargin: '0px 0px 400px 0px' });
       observer.observe(this);
     }
